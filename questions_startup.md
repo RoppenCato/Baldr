@@ -133,6 +133,10 @@ this answer is a direction, not a verdict.
 - Pictures first: the AD shows three stills from the game's kind; Robin picks.
 - Leave till later / your own answer. Robin, 2026-11-01 (Zite): MapleStory is not a reference; "people not animals";
   simple graphics, bright and playful with magical and adventurous. Check whether that holds here.
+- **Whatever he picks, ask in the same round for his references**: two or three games or pictures he loves the look
+  of, and one he does not, in his own words. FapleGlory (2026-11-04) picked "pictures first", the Art Director painted
+  three stills from nothing, and Robin asked afterwards "I don't think you ever asked me about the art direction".
+  "Pictures first" says who shows first, not that his taste is unknown.
 
 ### 19. Drawn or modelled? (Clive, GD and Miles, GD)
 - (a) Hand-drawn or paper-doll parts: a flat 2D phone game, few directions, faces and UI (Zite's hybrid hero).
