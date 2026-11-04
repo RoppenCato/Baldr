@@ -1,7 +1,7 @@
 # What we learnt about making game art
 
-Numbered so a note can point at one. From Robin's Survival game (Colin, AD, 2026) and his board world game (Perry, AD
-and Mitch, AD, 2026). Each lesson carries its why, because the why is what carries to the next game. Robin's words are
+Numbered so a note can point at one. From Robin's Survival game (Colin, AD, 2026), his board world game Zite (Perry, AD
+and Mitch, AD, 2026) and FapleGlory (Harold, AD, 2026). Each lesson carries its why, because the why is what carries to the next game. Robin's words are
 quoted; they were exact descriptions every time.
 
 ## Construction
@@ -133,6 +133,26 @@ quoted; they were exact descriptions every time.
     PNG weighs. Trim every frame, fewer directions for small things, free a region's kits when the player leaves it.
 50. **New layers may need registering**, nine-slices need their corners in data, and a canvas drawing at 1x on a 2x
     screen halves the art's detail. Check in the running game, not only in the studio's pictures.
+
+## Faces
+
+51. **One view per figure, and the face follows the body.** A three-quarter face on a side-on body, or a frontal face on
+    a three-quarter head, is what Robin called "all weird" in Zite and again in FapleGlory's first stills (2026-11-04).
+    Turn the whole figure the same way: the face's centre line, the collar, the buckle, the arms and the feet all agree
+    on one turn. The construction Robin approved in Zite (Mitch, AD, 2026-11-01), measured on a head of radius 22:
+    the face's centre line at +0.55 of the head's radius toward the way it faces; the nose and the mouth on that line;
+    the eye line just below the head's middle; the near eye wide (about 11.6 by 12.8) on the viewer's side of the line,
+    the far eye beyond it close to the silhouette's edge and NARROWER, not smaller (about 7.2 wide, the same height), its
+    outer end tipping down where the head curves away; both pupils looking the way it faces. Each eye a white almond
+    with a coloured iris, a big dark pupil, one highlight, a heavy upper-lid line, a thin lower lid, a soft shadow under
+    the lid, a light brow above in the hair's shade; moods come from the lid and the brow, not the eye's shape. Never
+    two copies of one eye ("two left eyes"), never two ovals stuck on, never the near eye the smaller one. The mouth a
+    short tapered smile about a quarter of the head's width, centred on the line well below the nose, never tiny.
+    Cheeks soft flattened blushes under the eyes at about a quarter alpha, the far one smaller, never dots. Creatures
+    take the same eye construction as the hero, scaled to their head; small features high on a body read as huge.
+    Judge the face at the game's size beside the player on the real background, never from a big sheet; make the face by
+    this construction before the first still, and show it at one, three and five times with the centre and eye lines
+    drawn on.
 
 ## Drawn or modelled?
 
