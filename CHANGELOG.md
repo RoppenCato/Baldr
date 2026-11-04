@@ -13,3 +13,4 @@ One line per change: the date, the game it came from (or "template"), what chang
 - 2026-11-04 · FapleGlory · The look question asks for Robin's references in the same round whatever he picks (he was not asked and said so).
 - 2026-11-04 · FapleGlory · Art rule 52 and `tools\rig.js`: a figure with limbs is built on a rig (a skeleton, fixed bone lengths, a solver, the clips as poses), from Zite's hybrid rig and FapleGlory's mage; the rig named in the studio's brief, the direction sheet, the tools README and the new-asset skill (Harold, AD).
 - 2026-11-04 · FapleGlory · Question 3b, the setting and the goal, asked before any still: the list had none and FapleGlory ran half a day on a snow placeholder before Robin said Egyptian.
+- 2026-11-04 · FapleGlory · Question 3b also asks who the hero is and what he fights with: the magician became an adventurer with a whip and a gun on the evening of day one, after a rig was done.

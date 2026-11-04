@@ -31,10 +31,13 @@ Suggest three kinds that fit what he has said, each as one line with a known gam
 fights, like Zite"; "a survival and crafting game in a wild place, like the Survival game"; "a short-rounds puzzle game
 you play on the bus"). Then "Leave till later" and his own line. His own line is the usual answer; write it exactly.
 
-### 3b. The setting and the goal (FapleGlory, 2026-11-04)
-Where and when does it take place, and what is the player trying to do? Suggest three settings that fit his one line,
-each with its goal ("a Viking island: survive the winter"; "an Egyptian desert: walk through villages and kill the
-bosses in the pyramids"; "a floating city: climb to the top"). His own words are the usual answer; write them exactly.
+### 3b. The setting, the goal and the hero (FapleGlory, 2026-11-04)
+Where and when does it take place, what is the player trying to do, and who is the player? Suggest three settings that
+fit his one line, each with its goal and its hero ("a Viking island: survive the winter, as a shipwrecked farmer"; "an
+Egyptian desert: walk through villages and kill the bosses in the pyramids, as an adventurer with a whip and a gun"; "a
+floating city: climb to the top, as a thief with a grapple"). His own words are the usual answer; write them exactly.
+The hero's weapons name the attack keys and the first sounds, so ask for them here: FapleGlory's magician became an
+"Indiana jones style character with a whip and a gun" the evening of day one, after a rig of the magician was done.
 The setting decides the first place's name, the first creatures, the look's subject and the music's colour, so it is
 asked before any still is painted. FapleGlory ran half a day on a snow field placeholder before Robin said "an
 egyptian theme, adventure game"; the template's lesson 30 (a whole setting thrown away) was the reason to ask, and the
