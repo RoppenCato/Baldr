@@ -31,6 +31,17 @@ Suggest three kinds that fit what he has said, each as one line with a known gam
 fights, like Zite"; "a survival and crafting game in a wild place, like the Survival game"; "a short-rounds puzzle game
 you play on the bus"). Then "Leave till later" and his own line. His own line is the usual answer; write it exactly.
 
+### 3b. The setting and the goal (FapleGlory, 2026-11-04)
+Where and when does it take place, and what is the player trying to do? Suggest three settings that fit his one line,
+each with its goal ("a Viking island: survive the winter"; "an Egyptian desert: walk through villages and kill the
+bosses in the pyramids"; "a floating city: climb to the top"). His own words are the usual answer; write them exactly.
+The setting decides the first place's name, the first creatures, the look's subject and the music's colour, so it is
+asked before any still is painted. FapleGlory ran half a day on a snow field placeholder before Robin said "an
+egyptian theme, adventure game"; the template's lesson 30 (a whole setting thrown away) was the reason to ask, and the
+list did not.
+- Leave till later / your own answer (then the first place is a plain placeholder, named as such, and the studios wait
+  for the setting before the look).
+
 ### 4. Alone, or with friends?
 - (a) Solo only, for now and always: simplest; the save is on the device.
 - (b) Solo first, with co-op in mind (Zite's way): the rules as a pure function, intents not results, so a shared world
@@ -182,6 +193,7 @@ this answer is a direction, not a verdict.
 - FapleGlory, 2026-11-04, for group 3 (after 12): **when the game is "inspired by X"**, ask whether X's names (its
   spells, places, creatures) stay as placeholders or the game gets its own names, and when. FapleGlory left it open
   and carries MapleStory's spell names as placeholders; better asked on day one.
+- FapleGlory, 2026-11-04, group 1 as 3b: **the setting and the goal** (added above; the list had none).
 - FapleGlory, 2026-11-04, for group 1 (with 2): **the view** for a computer game decides the starter's fit: a top-down
   or three-quarter world uses the browser starter as it is; a side view keeps its bones (loop, logs, input, save, menu,
   checks) and rewrites the world, the hero and the game file into footholds and gravity (about an hour). Say so when the
