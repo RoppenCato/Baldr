@@ -17,6 +17,9 @@ new name here.
 | Perry | AD | Zite, until 2026-11-01 | 2026-10-31 |
 | Mitch | AD | Zite | 2026-11-01 |
 | Nigel | SD | Zite | 2026-10-31 |
+| Edmund | GD | FapleGlory (C:\dev\FapleGlory) | 2026-11-04 |
+| Harold | AD | FapleGlory | 2026-11-04 |
+| Russell | SD | FapleGlory | 2026-11-04 |
 
 ## To pick from
 

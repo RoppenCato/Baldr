@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "game",
-      "runtimeExecutable": "python3",
+      "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8791", "--directory", "."],
       "port": 8791
     }

@@ -6,3 +6,5 @@ One line per change: the date, the game it came from (or "template"), what chang
   principles, the protocol, the three studios, two tested starters (phone PWA, browser 2.5D), the pages, the lessons.
 - 2026-11-04 · template · Robin: the folder is "2D game template" (any platform); its own repo; the /new-game skill
   installed beside START_HERE.md; three studios, a Lore Director only when a game needs one.
+- 2026-11-04 · FapleGlory · Set up from the template (browser-2.5d); Edmund, GD; Harold, AD; Russell, SD.
+- 2026-11-04 · FapleGlory · Lessons 41 to 44 (drive mode not held keys; the root launch.json; the zoomed screenshot; one-liner edits); the setup script writes a root launch.json for the browser platform; two questions added (the inspiration's names; the view decides the starter's fit); the guide says what a side-scroller rewrites; the starter's launch config calls python, not python3.

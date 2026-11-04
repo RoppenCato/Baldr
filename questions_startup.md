@@ -77,6 +77,9 @@ the real art and sound of that loop and no placeholder in sight.
 - Phone: (a) taps and holds only; (b) taps and swipes; (c) a virtual stick (hard to do well; say so).
 - Computer: (a) WASD and keys, the mouse only aims (Robin's rule in the Survival game); (b) mouse first: click to move
   and act; (c) both equal.
+- A side-scroller (FapleGlory, 2026-11-04): offer the shell's keys as one suggestion; Robin gave his own whole list
+  ("Move with arrows, attack with A, Q, space. Jump with D, Loot with W") and that list is then the keys, nothing added.
+  The windows' keys (skills, items, quests) are asked only when a window exists.
 - Leave till later / your own answer.
 
 ### 11. The world
@@ -172,4 +175,10 @@ this answer is a direction, not a verdict.
 
 ## Questions added by later games
 
-(None yet. Add here with the game and the date, then move the question into its group.)
+- FapleGlory, 2026-11-04, for group 3 (after 12): **when the game is "inspired by X"**, ask whether X's names (its
+  spells, places, creatures) stay as placeholders or the game gets its own names, and when. FapleGlory left it open
+  and carries MapleStory's spell names as placeholders; better asked on day one.
+- FapleGlory, 2026-11-04, for group 1 (with 2): **the view** for a computer game decides the starter's fit: a top-down
+  or three-quarter world uses the browser starter as it is; a side view keeps its bones (loop, logs, input, save, menu,
+  checks) and rewrites the world, the hero and the game file into footholds and gravity (about an hour). Say so when the
+  answer is a side-scroller, so the shell's time is expected.

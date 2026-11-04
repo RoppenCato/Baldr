@@ -93,4 +93,16 @@ game adds its own at the bottom, with the game and the date. Read before the set
 
 ## Added by later games
 
-(The game, the date, the mistake, the rule.)
+41. FapleGlory, 2026-11-04: the page driven with held keys (`Input.key(code, true)`, then a wait) moved the hero nine
+    units in a second and a half: the pane's window blurs when a tool call runs, and the page drops every held key on
+    blur. Rule: test a page with `?drive=1` and `Loop.step(n)` inside one call; never with real time.
+42. FapleGlory, 2026-11-04: the browser pane found no launch config, because it reads `.claude\launch.json` in the
+    chat's folder, and the Game Developer's chat keeps the game's root (to commit the studios' drops) while the starter
+    put the config in `Game Developer\`. Rule: the root gets a `launch.json` that serves `Game Developer\`; the setup
+    script writes it.
+43. FapleGlory, 2026-11-04: a screenshot of a drive-mode page timed out (no frame of its own, no paint to wait for),
+    and the next one came back zoomed because the canvas had been fitted before the viewport was set. Rule: take the
+    shot again; after setting the size, send a `resize` event and step one frame first.
+44. FapleGlory, 2026-11-04: a one-line node script for three text replacements lost its backslashes between the shell's
+    quoting and JavaScript's, and wrote `C:devFapleGlory` into a doc. Rule (lesson 4 again, sharper): small edits with
+    the Edit tool or a script file, never a one-liner with paths in it; grep the result.

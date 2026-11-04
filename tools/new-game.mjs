@@ -55,6 +55,9 @@ if (PLATFORMS[platform].doc) {
   copyTree(join(TEMPLATE, 'starters', platform), join(folder, 'Game Developer'));
   copyFile(join(TEMPLATE, 'platforms', PLATFORMS[platform].doc), join(folder, 'Game Developer', 'docs', 'platform.md'));
 }
+// The browser pane reads .claude\launch.json in the chat's folder, and the Game Developer's chat keeps the game's root
+// (FapleGlory, 2026-11-04): a root config that serves the Game Developer folder.
+if (platform === 'browser-2.5d') writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: 'python', runtimeArgs: ['-m', 'http.server', '8791', '--directory', 'Game Developer'], port: 8791 }] }, null, 2) + '\n');
 copyFile(join(TEMPLATE, 'communication', 'request-templates.md'), join(folder, 'Game Developer', 'docs', 'requests.md'));
 
 // 4. The pages into the studios' viewers.
@@ -136,6 +139,13 @@ function copyFile(from, to) {
   if (existsSync(to) && !force) return;
   mkdirSync(dirname(to), { recursive: true });
   cpSync(from, to);
+  copied.push(to);
+}
+
+function writeText(to, text) {
+  if (existsSync(to) && !force) return;
+  mkdirSync(dirname(to), { recursive: true });
+  writeFileSync(to, text);
   copied.push(to);
 }
 
