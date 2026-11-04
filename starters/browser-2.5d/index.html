@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game</title>
+<!-- The game page: one canvas at a fixed logical size (RULES.view), scripts in dependency order, no bundler. Runs from file://
+     (npm start) and from a local server (.claude/launch.json). Open it with ?mute=1 when the AI tests it in its browser pane.
+     Each src file loads in Node too, for the tests; only game.js touches the page. Add a packed sheet or sound set as a script
+     line here (assets/sheets/<name>.js, assets/sounds/<set>.js from tools/pack.js). -->
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; image-rendering: auto; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1200" height="750"></canvas>
+<script src="release.js"></script>
+<script src="src/rules.js"></script>
+<script src="src/log.js"></script>
+<script src="src/input.js"></script>
+<script src="src/loop.js"></script>
+<script src="src/sheets.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/sfx.js"></script>
+<script src="src/save.js"></script>
+<script src="src/world.js"></script>
+<script src="src/hero.js"></script>
+<script src="src/admin.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

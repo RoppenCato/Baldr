@@ -1,0 +1,14 @@
+{
+  "name": "browser-2d-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The bones of a 2D or 2.5D game in a computer browser: Canvas 2D, plain scripts, no bundler (from the 2D game template)",
+  "scripts": {
+    "start": "node tools/open.js",
+    "check": "node tools/parsecheck.js && node tools/dupcheck.js",
+    "test": "node tools/parsecheck.js && node tools/dupcheck.js && node tests/run.js",
+    "pack:sheet": "node tools/pack.js sheet",
+    "pack:sounds": "node tools/pack.js sounds"
+  },
+  "devDependencies": {}
+}

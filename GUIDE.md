@@ -1,0 +1,158 @@
+# The guide: setting up a new game from this template
+
+**Who this is for.** The AI in a fresh chat whose folder is a new game. `START_HERE.md` (copied into that folder) or the
+`/new-game` skill brought you here. Robin wants, after a short setup with questions: a working shell of a game, three
+studios that talk to each other (a Game Developer, an Art Director, a Sound Director), the docs and checklists to work
+through, the chats open, and a summary. You do the setup, then you become the game's **Game Developer**.
+
+The template folder is `C:\dev\2D game template` (Robin, 2026-11-04). It was built on 2026-11-04 by Miles, GD (Zite, a
+2D phone board game) and Clive, GD (the Survival game, a 2.5D computer browser game), from what those two games taught.
+Robin's own words in it are marked "(Robin, date)"; the two developers' choices are marked "mine" or by their names.
+
+## 0. Read first, all short
+
+1. `principles.md`: what every game follows. Non-negotiable unless Robin says otherwise.
+2. `communication\protocol.md`: how the three studios talk and deliver. It is copied into every game.
+3. `questions_startup.md`: the questions, in order, with their suggestions.
+4. `names.md`: the studio names to pick from and the ones already used.
+5. `lessons\common-mistakes.md`: the mistakes both games made, each with its rule.
+6. Once the platform is known: `platforms\phone-pwa.md` or `platforms\browser-desktop.md` (both if unsure), and the
+   matching `lessons\zite-2d-phone.md` or `lessons\survival-2.5d-browser.md`.
+7. `summary_template.md`: what you say at the end.
+
+Do not read the studio templates (`studios\`) or the starters (`starters\`) in full: you copy them. Read a studio's
+`CLAUDE.md` once the folders exist, to know what each studio will do.
+
+## 1. The repo
+
+Robin starts a GitHub repo for every game. If his message gave a link, use it. If it gave none and he did not say he wants
+no GitHub, ask for the link in the first questionnaire (one question, with "No GitHub for this game" as a choice). In the
+game folder: `git init` if there is no `.git`, the remote, and the first commit after the shell runs (step 5). Commit
+messages say what changed and why, in plain words, and end with the attribution line the session's instructions give.
+
+## 2. The names
+
+Pick three names from `names.md` that are not in its used list: classic British or American men's names, very typical
+(Robin, 2026-11-04). Add them to the used list there with the game and the date. Each name carries its studio's tag
+whenever it is written: "Arthur, GD", "Henry, AD", "Walter, SD". Robin may rename anyone at any time.
+
+## 3. The folders
+
+Run the setup script; it copies the template, fills the placeholders and prints what it did:
+
+```
+node "C:\dev\2D game template\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" --gd Arthur --ad Henry --sd Walter --platform phone-pwa --repo https://github.com/RoppenCato/the-name
+```
+
+`--platform` is `phone-pwa`, `browser-2.5d` or `none` (no starter yet; see step 5). It makes:
+
+```
+<game>\CLAUDE.md                 the root brief: the studios, the names, Robin's rules, the protocol (from root\CLAUDE.md)
+<game>\<Game>-brief.md           the design: Robin's decisions with dates, the open questions (from root\brief.md)
+<game>\.gitignore
+<game>\Game Developer\           studios\Game Developer + the starter: the code, the rules, docs\, .claude\skills\
+<game>\Art Director\             studios\Art Director: CLAUDE.md, docs\, tools\, blender\, viewer\ (moving.html, pick.html), skills
+<game>\Sound Director\           studios\Sound Director: CLAUDE.md, docs\, tools\, library\, music\, sfx\, viewer\ (listen.html), skills
+<game>\Game Developer\docs\platform.md   the platform's rules (platforms\<platform>.md)
+```
+
+It replaces `{{GAME}}`, `{{GAME_FOLDER}}`, `{{GD_NAME}}`, `{{AD_NAME}}`, `{{SD_NAME}}`, `{{PLATFORM}}`, `{{REPO}}` and
+`{{DATE}}` in every text file it copied, removes `START_HERE.md`, and adds the names to `names.md` and a line to
+`CHANGELOG.md` in the template. If a placeholder is left anywhere, the script says so; fix it by hand. **A Lore Director
+is not set up** (Robin, 2026-11-04: rarely needed; only when necessary). When a game has many people who speak, names and
+a story that must hold together, propose one, with `communication\lore-director.md` as the contract.
+
+## 4. The questions
+
+Ask them from `questions_startup.md`, in its order and in its groups, with `AskUserQuestion` (up to four questions a
+call). **Every question offers suggestions fitted to what Robin has answered so far, then "Leave till later", and he can
+always type his own answer** (the tool adds "Other"; name it in the question as "or your own answer"). The first group is
+asked before anything is built, because the platform decides the starter. The later groups may be asked after the shell
+runs, so Robin has something to look at while he answers.
+
+- Write each answer into `<Game>-brief.md` as "(Robin, date)". A "Leave till later" goes into the brief's open questions
+  and `Game Developer\docs\idea-bank.md`. A suggestion he picked is still his decision, written in his words.
+- Add questions the game needs that the list lacks; put them into the template's `questions_startup.md` too, under the
+  group they belong to, so the next game has them (Robin, 2026-11-04).
+- Don't ask about everything (Robin's rule). The questionnaire is the asking. What it does not cover, you decide, mark
+  "mine", and show.
+
+## 5. The shell
+
+1. The starter is in place from step 3 (`starters\phone-pwa` or `starters\browser-2.5d`, merged into `Game Developer\`).
+   Platform `none`: write the smallest page that draws one screen and read `platforms\other.md`.
+2. Install and check: phone: `npm install`, `npm test`, `npm run typecheck`, `npm run build`; browser: `npm test`
+   (parse and duplicate checks, the bones tests). Every command must pass before you go on.
+3. Start the dev server in the background, open it in the browser pane with `?mute=1` at the judging size (phone 412 by
+   915 with the pane's mobile preset; computer at Robin's size from the platform doc), take a screenshot, send it into
+   the chat with SendUserFile. Robin follows from his phone: a picture, never only a path.
+4. Give Robin the link to play it himself (the LAN link for a phone, the local page for a computer) and say exactly what
+   to tap.
+5. First commit and push.
+
+## 6. The docs and the plan
+
+From the answers, fill the game's docs (the forms are in the copied files; keep their shape):
+
+- `<Game>-brief.md`: the one line, where it is played, the kind of game, every decision dated, the open questions.
+- `Game Developer\docs\chapters.md`: chapter 1 is the smallest playable loop (move and act, or whatever the game's core
+  is); the later chapters as headlines only. Robin, 2026-11-04: chapters from the start, even when there is one, so the
+  work is split into parts that each end in something playable.
+- `Game Developer\docs\plan-chapter-1.md`: the checklist of chapter 1, each item with its sub-items, who does it (GD, AD,
+  SD), what it needs from the studios, "Built" and "Checked by Robin" boxes.
+- `Game Developer\docs\autonomous.md`: what the Game Developer may do alone in a long session (Robin away or asleep),
+  drawn from the checklist: anything that needs no decision of his. He asks the studios for pieces as he goes.
+- `Game Developer\docs\tests.md`: what tests exist and how a change is checked. `docs\idea-bank.md`: the ideas and the
+  open questions. `docs\art-demands.md` and `docs\sound-demands.md`: the first waves with their budgets.
+- `Game Developer\docs\state\`: one file per system that exists now (the rules, the client), in the form of its README.
+- The studios' `docs\direction.md` stay as templates with "(decide with Robin)" marks; their first sessions fill them.
+
+## 7. The skills
+
+They came with the studios (`.claude\skills\` in each). Read their descriptions; change the words to the game's own
+nouns and names; delete one that cannot apply to this game; write one that is missing. A new skill that would serve any
+game goes back into the template under the same studio.
+
+## 8. The three chats
+
+Ask in the last questionnaire: "Start the three chats now?" On his yes:
+
+1. This chat becomes the Game Developer's: `mcp__ccd_session_mgmt__set_session_title` to "<GD name>, Game Developer".
+   It keeps the game's root folder as its working folder, so it can commit the studios' drops.
+2. Start the two studios with `mcp__ccd_session__start_session`: `initiation` "user_asked" (his yes), `context`
+   "fresh", `cwd` the studio's folder, `use_worktree` false, `title` "<AD name>, Art Director" and "<SD name>, Sound
+   Director". The brief for each, in your words: who they are, that `CLAUDE.md` in their folder and `..\CLAUDE.md` say
+   how to work, where the game's brief is, and that the first thing to do is their first session as their `CLAUDE.md`
+   describes it, ending with a hello to Robin saying what they will do first.
+3. Put the three in a sidebar group named "<Game> game" (`mcp__ccd_sidebar__create_group`, then `move_sessions`).
+4. If a start is refused, tell Robin how to open the chats by hand: a new chat in the studio's folder, first message
+   "You are <Name>, AD. Read CLAUDE.md."
+
+## 9. The summary
+
+End with `summary_template.md` filled in: what kind of game it is, the challenges ahead (game, art, sound), suggestions
+to improve the idea, the first step, and how to ask "what's next" from now on.
+
+## 10. Feed back into the template (every game, not only the first)
+
+The template gets better with every game (Robin, 2026-11-04). Before the summary, update in `C:\dev\2D game template`:
+
+- `questions_startup.md`: questions added, reworded, or found pointless.
+- `lessons\common-mistakes.md`: a mistake made during the setup, with its rule.
+- `names.md`: the used list (the script did it; check).
+- `CHANGELOG.md`: one line: the date, the game, what changed in the template.
+- A tool or a skill improved during the setup: the improved copy, if it serves any game.
+
+The template is a git repo (`https://github.com/RoppenCato/2D_Game_Template`): commit there with a one-line message.
+Push only if Robin says so.
+
+## Rules while setting up
+
+- Plain words, short sentences, no jargon. Robin's decisions "(Robin, date)"; yours "mine".
+- Show, don't describe: every screen and picture goes into the chat with SendUserFile.
+- Keep the repo light: no `node_modules`, no renders, no raw Mixamo files, no copies of other games' art or sound.
+  Tools, scripts and lessons are free to take; a picture or a sound from another game is copied by the studio that
+  needs it, re-levelled or re-finished, with its origin written down, never moved or renamed in the original.
+- The studios never edit the Game Developer folder; the Game Developer copies a drop whole.
+- Test with the sound off (`?mute=1`), judge at the game's size, and never reload a page Robin is playing on.
+- When something in this guide does not fit the game, do what fits, say so in the summary, and change the guide.

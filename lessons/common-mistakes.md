@@ -1,0 +1,96 @@
+# The common mistakes, each with its rule
+
+From the Survival game (Clive, GD) and Zite (Miles, GD), 2026-11-04. The mistake first, then the rule it left. A new
+game adds its own at the bottom, with the game and the date. Read before the setup and before any long session alone.
+
+## Code and build
+
+1. A second function with a name already used in the same scope wins silently; three real bugs in the Survival game.
+   Rule: a duplicate-name check after every build (the browser starter's `tools\dupcheck.js`); TypeScript strict for
+   the phone starter.
+2. A `//` comment in the middle of a long line swallows the rest of the line. Rule: comments at the end of a line or
+   `/* */`; the check reports it.
+3. A build placeholder's name written in a comment got filled too (1.6 MB pasted three times). Rule: never name a
+   placeholder in a comment; the build warns on a big one twice.
+4. Shell quoting broke edits; one command tripped a safety check without cause. Rule: edits as small node scripts with
+   a CRLF-aware replace that throws when the old text is missing or doubled.
+5. Tests run from a subfolder gave ENOENT on fixtures. Rule: run tests and tools from the project root.
+6. A change to what is saved with no migration; a save loaded under another world layout. Rule: a version with
+   once-migrations and a layout key; a save that cannot be read gives nothing, never a crash; a lost save is a lost
+   playtest.
+7. A gate set in three places, found after half a day. Rule: a "what touches what" map in `CLAUDE.md` and a state file
+   per system, read before and updated after a change.
+8. A whole `CLAUDE.md` of 253,000 characters. Rule: `CLAUDE.md` is the direction and the rules; `docs\state\<system>.md`
+   is each system; no dated paragraphs appended; what is gone is removed.
+9. Two keys for one thing (a land's id and its name) left a land silent for days. Rule: one key, and a test that every
+   creature, place and item has what it should (a voice, a picture, a price).
+
+## The screen and the device
+
+10. Reading pixels from a canvas that drew a picture from disk throws on `file://` (the whole frame died). Rule: one
+    guarded pixel-read function with a fallback; try new things on a `file://` page when Robin plays from disk.
+11. `filter`, `getImageData` or an image pattern on the game canvas in a frame drops the frame rate for good or by
+    half. Rule: blur once into a kept picture; never read the canvas back in the loop; patterns from a canvas copy.
+12. Sprite sheets loaded whole: 1.5 GB decoded for one hero. Rule: lazy by clip, warm a clip before it is shown, a
+    decoded budget per model, four facings for small things, every frame trimmed.
+13. Judging light and painted ground at the pane's small canvas. Rule: resize to the player's real size, capture, crop
+    at full size; a hidden pane does not render, so show it first.
+14. A hidden browser pane stops animating; scripted tests drift. Rule: a drive mode (`?drive=1` and `Loop.step` in the
+    browser starter; Phaser's step through `window.dev` in the phone starter).
+15. A tool call into the page over about 45 seconds, or a result too big for the tool. Rule: short steps; big results
+    to a file and read from there.
+16. Testing a page with sound on in the AI's browser pane: Robin hears it and cannot silence it. Rule: `?mute=1` on
+    every page the AI opens.
+17. Reloading the game page in the pane to swap a save. Rule: Robin's save is his; never reload his page; a pane save
+    is not his; the in-game log and save buttons are his to press.
+18. Judging a performance change by its fps alone. Rule: measure in alternation with a near-empty frame (the Admin
+    board's frame skip); the pane shares the graphics card.
+19. A number tuned in an editor living only in Robin's browser. Rule: "Download my settings" on the Admin board; make
+    it the default in the file.
+20. Text overflowed a phone's message box. Rule: a character budget per box, checked at phone size with the real font.
+21. The server restarted while Robin played ("Cant start the game"). Rule: back up the database, restart when he is
+    not mid-session or say so, and let the client reconnect on `visibilitychange` and `pageshow`.
+22. The service worker served the old build after a deploy. Rule: check the live bundle's hash against `dist`;
+    `registration.update()` then reload; Robin runs a deploy the AI is refused.
+
+## Art and sound
+
+23. Rendered pieces on a painted ground look like stickers. Rule: a thinner outer line on set pieces than on figures, a
+    cast shadow, ground contact.
+24. The art direction scrapped after a week of written review rounds. Rule: one still first, agreed on a picture at the
+    judging size; concepts as two or three real, different stills; when Robin loves one thing, measure why.
+25. Code-painted figures read as dolls; AI-made sheets flicker. Rule: a paper doll from one approved painting, or a
+    skeleton with slots and parts on pivots, so every frame is the same character and equipment shows.
+26. Layered synth hits lost to plain recordings nearly every time. Rule: a reference Robin likes first, lead with a
+    recording, three candidates, Robin picks by ear.
+27. A drop copied as a list of files. Rule: the whole folder; the JSON's boxes and anchors move with the pictures.
+28. The look restarted because other games' pictures were taken as the reference. Rule: study how others solve a
+    problem, never take an asset; Robin's own words and pictures are the reference.
+
+## Design and the work
+
+29. Building later chapters before the first was ever played through. Rule: chapters with checklists, the basics
+    first, an idea bank for the rest.
+30. A whole setting thrown away (2026-10-04). Rule: setting, tone, look and guidance settled by the questionnaire before
+    the first asset; write "nothing of the old comes back" if it changes.
+31. The developer writing the people's lines as placeholders that stayed. Rule: lines marked as placeholders with an id;
+    a Lore Director only if the story grows (Robin, 2026-11-04).
+32. The guidance style argued four times. Rule: a questionnaire answer, written in the brief with the date.
+33. Asking Robin's permission at every step ("stop asking me all the time"). Rule: commit and push finished work;
+    several things to do means all of them, tested, one report; ask only when a decision is his.
+34. "More" answered with "new". Rule: when Robin asks for more of a thing, keep what he likes; name any redesign as a
+    choice before making it.
+35. A phone screen with every item on it (the shops). Rule: a few things per screen; rotate, don't list.
+36. The sims blamed the game for the bots' faults. Rule: when the sims show a wall, check the bot before the game; log
+    the deaths with what the bot carried.
+37. A reward paid only on luck (a guard that gave mana only when hit). Rule: a choice's reward is for choosing it; the
+    guide says what each choice gives, with the real numbers.
+38. A creature reused as two things (a land's gate boss as its world boss). Rule: each thing its own.
+39. The tests all green while the game was broken. Rule: tests print labelled numbers that a person reads; a scripted
+    playthrough in the pane finds what Node cannot; Robin's numbered playtest notes are the real test.
+40. A fault reported with no picture and no link. Rule: ask which link and what he sees; test the dev link and the
+    live site before changing anything.
+
+## Added by later games
+
+(The game, the date, the mistake, the rule.)

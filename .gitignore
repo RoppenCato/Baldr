@@ -1,0 +1,8 @@
+# The template holds docs, scripts and small starters; nothing installed or built.
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+*.log
+Thumbs.db
+.DS_Store
