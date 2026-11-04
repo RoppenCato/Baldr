@@ -20,6 +20,9 @@ new name here.
 | Edmund | GD | FapleGlory (C:\dev\FapleGlory) | 2026-11-04 |
 | Harold | AD | FapleGlory | 2026-11-04 |
 | Russell | SD | FapleGlory | 2026-11-04 |
+| Arthur | GD | MrDriver (C:\dev\MrDriver) | 2026-11-04 |
+| Walter | AD | MrDriver | 2026-11-04 |
+| Gordon | SD | MrDriver | 2026-11-04 |
 
 ## To pick from
 

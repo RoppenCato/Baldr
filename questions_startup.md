@@ -201,3 +201,12 @@ this answer is a direction, not a verdict.
   or three-quarter world uses the browser starter as it is; a side view keeps its bones (loop, logs, input, save, menu,
   checks) and rewrites the world, the hero and the game file into footholds and gravity (about an hour). Say so when the
   answer is a side-scroller, so the shell's time is expected.
+- MrDriver, 2026-11-04, for group 1 (with 2): **a 3D game** (a camera in a world: driving, flying, exploring in 3D)
+  fits neither starter; the platform is `platforms\phone-3d.md` and the shell is written from MrDriver's bones (Vite,
+  Three.js, the simulation pure). Say so, so the shell's time is expected (an evening).
+- MrDriver, 2026-11-04, for group 3 (as 11b): **a game on real-world data** (OpenStreetMap or another open source):
+  which places first; how big an area each (a town centre, about 2 km², keeps a phone light); whether the data is
+  bundled as a file per place (yes: Robin, 2026-11-04) or fetched live; and that the source's credit is shown on
+  screen. Robin's first message answered all of it; the list had none.
+- MrDriver, 2026-11-04: all questions in plain words in the chat, never `AskUserQuestion` (the guide's step 4 says
+  how); when the first message answers most of group 1, the shell comes first and the rest is asked at the end.

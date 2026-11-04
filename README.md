@@ -29,7 +29,7 @@ names.md                   studio names to pick from, and the ones already used
 summary_template.md        the closing summary's form
 CHANGELOG.md               one line per game: what it changed in the template
 lessons\                   what Zite taught, what the Survival game taught, the common mistakes with their rules
-platforms\                 the phone PWA, the computer browser, and pointers for the rest
+platforms\                 the phone PWA, the computer browser, the 3D phone game (Three.js), and pointers for the rest
 communication\             how the studios talk and deliver; request forms; the Lore Director contract (when one is needed)
 root\                      the game's root CLAUDE.md and brief, as templates
 studios\Game Developer\    the Game Developer's CLAUDE.md, docs and skills (the code comes from a starter)

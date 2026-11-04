@@ -16,8 +16,8 @@ Robin's own words in it are marked "(Robin, date)"; the two developers' choices 
 3. `questions_startup.md`: the questions, in order, with their suggestions.
 4. `names.md`: the studio names to pick from and the ones already used.
 5. `lessons\common-mistakes.md`: the mistakes both games made, each with its rule.
-6. Once the platform is known: `platforms\phone-pwa.md` or `platforms\browser-desktop.md` (both if unsure), and the
-   matching `lessons\zite-2d-phone.md` or `lessons\survival-2.5d-browser.md`.
+6. Once the platform is known: `platforms\phone-pwa.md`, `platforms\browser-desktop.md` or `platforms\phone-3d.md` (a camera in a 3D world; both
+   of the first two if unsure), and the matching `lessons\zite-2d-phone.md` or `lessons\survival-2.5d-browser.md`.
 7. `summary_template.md`: what you say at the end.
 
 Do not read the studio templates (`studios\`) or the starters (`starters\`) in full: you copy them. Read a studio's
@@ -64,11 +64,14 @@ a story that must hold together, propose one, with `communication\lore-director.
 
 ## 4. The questions
 
-Ask them from `questions_startup.md`, in its order and in its groups, with `AskUserQuestion` (up to four questions a
-call). **Every question offers suggestions fitted to what Robin has answered so far, then "Leave till later", and he can
-always type his own answer** (the tool adds "Other"; name it in the question as "or your own answer"). The first group is
-asked before anything is built, because the platform decides the starter. The later groups may be asked after the shell
-runs, so Robin has something to look at while he answers.
+Ask them from `questions_startup.md`, in its order and in its groups, **in plain words in the chat, never with
+`AskUserQuestion` or any button or choice box** (Robin, 2026-11-04, FapleGlory: "Stop asking me with buttons like
+that... Its better you ask me a question and i just respond via chat"). A few questions per message, numbered, each
+with its suggestions fitted to what Robin has answered so far, then "Leave till later"; he answers in his own words.
+The first group is asked before anything is built, because the platform decides the starter. **When his first message
+already answers most of group 1** (the platform, the kind of game, the setting), do not ask the rest first: build the
+shell, show it, and ask what is left at the end, numbered, so he has something to look at while he answers (MrDriver,
+2026-11-04; Robin's rule: don't ask about everything).
 
 - Write each answer into `<Game>-brief.md` as "(Robin, date)". A "Leave till later" goes into the brief's open questions
   and `Game Developer\docs\idea-bank.md`. A suggestion he picked is still his decision, written in his words.
@@ -80,7 +83,10 @@ runs, so Robin has something to look at while he answers.
 ## 5. The shell
 
 1. The starter is in place from step 3 (`starters\phone-pwa` or `starters\browser-2.5d`, merged into `Game Developer\`).
-   Platform `none`: write the smallest page that draws one screen and read `platforms\other.md`. The browser starter is
+   Platform `none`: write the smallest page that draws one screen and read `platforms\other.md`. A 3D game on a phone
+   (a camera in a world: driving, flying) has no starter yet: `platforms\phone-3d.md` gives the stack (Vite, Three.js,
+   the simulation pure and tested in Node) and MrDriver's `C:\dev\MrDriver\Game Developer` is the model to copy the
+   bones from (MrDriver, 2026-11-04, an evening for the shell with two towns). The browser starter is
    top-down; a side-scroller keeps its bones and rewrites `world.js`, `hero.js` and `game.js` into footholds, gravity and
    a side camera (FapleGlory, 2026-11-04, about an hour; its `Game Developer\src\stage.js` is the model). The old file
    goes to `archive\` with a README.
@@ -91,7 +97,9 @@ runs, so Robin has something to look at while he answers.
    the chat with SendUserFile. Robin follows from his phone: a picture, never only a path. The pane reads
    `.claude\launch.json` in the chat's folder, the game's root: the script writes one there for the browser platform
    (FapleGlory, 2026-11-04). Drive the page with `?drive=1` and `Loop.step(n)` inside one call, never with held keys
-   over real time (the window blurs and the page drops the keys).
+   over real time (the window blurs and the page drops the keys). Check the port first: another game's dev server may
+   hold 5173 (MrDriver took 5174 in `vite.config.js` and both `launch.json`), and the pane can report a port other than
+   the one Vite took: read the preview logs for the real one before opening the page (MrDriver, 2026-11-04).
 4. Give Robin the link to play it himself (the LAN link for a phone, the local page for a computer) and say exactly what
    to tap.
 5. First commit and push.

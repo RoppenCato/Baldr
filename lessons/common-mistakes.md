@@ -106,3 +106,16 @@ game adds its own at the bottom, with the game and the date. Read before the set
 44. FapleGlory, 2026-11-04: a one-line node script for three text replacements lost its backslashes between the shell's
     quoting and JavaScript's, and wrote `C:devFapleGlory` into a doc. Rule (lesson 4 again, sharper): small edits with
     the Edit tool or a script file, never a one-liner with paths in it; grep the result.
+45. MrDriver, 2026-11-04: fifteen source files in one Bash call of heredocs died on a quote ("unexpected EOF while
+    looking for matching `''") and wrote nothing. Rule (lessons 4 and 44 again): source files are written with the
+    Write tool, one call per file, many calls in one message; the template's CRLF docs are edited with a small node
+    script that throws when the old text is missing or doubled.
+46. MrDriver, 2026-11-04: the dev server would not start (another game held 5173); then the pane reported 5175 while
+    Vite took 5174 (`strictPort`), and the first screenshot was a blank error page. Rule: a free port in
+    `vite.config.js` and in both `launch.json` files; read the preview logs for the real port before opening the page.
+47. MrDriver, 2026-11-04: the Overpass API (free, shared) answered 502 and 504 "at capacity" on the first tries. Rule:
+    a fetch script waits and tries again with growing waits (15 s to 8 min), caches the raw answer beside it (not in
+    git), and the game never fetches live; one request per place, with a User-Agent that says who asks.
+48. MrDriver, 2026-11-04: a test's road was shorter than the drive (the car ran off its end and the "on the road" test
+    failed for the wrong reason), and a car deeper inside a building than its radius was never pushed out. Rule: a
+    test world is bigger than anything the test drives; a collision test includes the deep-inside case.
