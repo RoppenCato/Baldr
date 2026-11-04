@@ -37,6 +37,9 @@ A main creature, a boss that fills the screen, a class character, anything that 
   cast (the eye, the face, the skeleton), so it belongs beside them.
 - A new creature is its own idea, never an old one changed a bit (`docs\rules.md` 5). Its own silhouette, its own way
   of moving.
+- Anything with arms and legs is built on `tools\rig.js` from the first still, never posed by hand (`docs\rules.md`
+  52): the skeleton and the bone lengths first, the parts drawn from its joints, the clips as lists of poses; the face
+  by `docs\rules.md` 51.
 - Build, quick check (one action, a few frames), look; iterate; the full set; pack with `tools\pack.js`; the frame data
   (origin at the feet, delay, hit box, head, fades) in the meta.json.
 - Judge: next to our player for scale (`tools\compare.js`); on its own place's background; the animation at real delays

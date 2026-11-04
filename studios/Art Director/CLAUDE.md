@@ -50,7 +50,8 @@ root `..\CLAUDE.md`; `docs\direction.md` (the look, once Robin has decided it, a
 
 1. **Copy.** Never work in the game's folder: copy the asset's sources into `work\<name>\` with the game's current
    version as `before\`.
-2. **Work.** Change the copy. A quick check before a full one (one action, a few frames; one tile; one plane).
+2. **Work.** Change the copy. A quick check before a full one (one action, a few frames; one tile; one plane). A
+   figure with limbs is built on `tools\rig.js`, never posed by hand (`docs\rules.md` 52); its face by rule 51.
 3. **Judge.** At Robin's judging size (`docs\direction.md`), in the real scene, never from a small sheet. Beside our
    player for scale; on the real background of its place; tiles and repeating layers tiled 3 by 3; animation at the
    real delays; then the check in `docs\direction.md`.

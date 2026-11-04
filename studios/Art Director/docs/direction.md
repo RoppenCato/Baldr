@@ -63,6 +63,9 @@ lands on, how many directions: one facing flipped by the game, four, or eight.)
 `move`, the scale an atlas is drawn at, the contact shadow, the flip. Each drop's `NOTES.md` names them; {{GD_NAME}}, GD
 puts them in data.
 
+**The rig:** a figure with limbs is built on `tools\rig.js` (`docs\rules.md` 52): one skeleton, fixed bone lengths, the
+solver, the clips as poses. The parts and their draw order are written here once the first figure is approved.
+
 **The motion rules:** change the silhouette between frames (shading alone does not read at this size); let attached
 parts follow late; keep the feet at the same height unless the thing leaves the ground; the windup is the tell.
 

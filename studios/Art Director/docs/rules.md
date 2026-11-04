@@ -154,6 +154,18 @@ quoted; they were exact descriptions every time.
     this construction before the first still, and show it at one, three and five times with the centre and eye lines
     drawn on.
 
+52. **A figure with limbs is built on the rig, from the first still.** FapleGlory's mage was posed by hand in the
+    concept stills and Robin saw it at once: "you need to get the rigging of the characters arms and legs correct. Are
+    there any templates?" There is one: `tools\rig.js` (from Zite's hybrid rig). One skeleton of named joints; two bones
+    of fixed length per limb; a solver that places the elbow (bent back and down) or the knee (bent forward) from where
+    the hand or the foot goes, and holds a hand asked beyond the bones' reach at their full length; a limb drawn as one
+    smooth shape round its three joints; the hand a mitt at the forearm's end; a held thing gripped at its origin and
+    turned with the hand; a clip a list of poses, the walk and the breath from one formula. The rules it keeps: one
+    view for the whole figure, the near limbs in front; a raised weapon rises beside the head on the near side, never
+    across the face; the feet are the origin of every frame; nothing changes length between poses. Robin, on the first
+    rigged mage: "Yeah thats a lot better." Judge the clips on the moving page at real delays before the layers are
+    split for gear.
+
 ## Drawn or modelled?
 
 **Drawing wins** for a flat 2D game with one facing flipped by the game, for props, the interface, faces and anything
