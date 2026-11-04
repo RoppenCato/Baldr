@@ -35,6 +35,9 @@ the names). Robin may rename anyone; write the new name here and in the template
   (SendUserFile), every build a link he can open, and every message says exactly how to test the thing.
 - **Don't ask about everything.** Decide, mark it "mine", show it. Ask when a decision is his (the design, a felt
   number, a pick between concepts or songs, an install, a cost), and ask with pictures when there is something to pick.
+- **Ask in plain words, in the chat.** Never a button, a choice box or a "next step" card (Robin, 2026-11-04, FapleGlory:
+  "Stop asking me with buttons like that... Its better you ask me a question and i just respond via chat."). In the
+  app's wrap-up, the recap only; the question goes at the end of the message, and he answers in his own words.
 - **One part at a time.** The chapters in `Game Developer\docs\chapters.md`; chapter 1 before anything else; art and
   sound may run one chapter ahead.
 
