@@ -88,11 +88,12 @@ docs\tests.md             what tests exist and how a change is checked
 docs\idea-bank.md         undecided ideas and open questions
 docs\art-demands.md       what art the game needs, in what order, with budgets; docs\sound-demands.md the same for sound
 docs\names.md             everything that carries a name
-docs\lessons.md           what this game taught (and goes back into the template)
+docs\lessons.md           what this game taught, the felt numbers (and goes back into the template: the skill harvest)
+docs\playtests.md         the playtest book: every round of Robin's play, his words, what was found, done, the rule
 docs\state\               how each system stands now, one file per system
 rules\  client\  src\     the game (the starter's layout; README.md says which)
 tools\                    scripts: bots, checks, drivers for the browser pane
 assets\                   what the studios delivered and Robin chose
 archive\                  what is no longer used, with a README
-.claude\skills\           system-state, whats-next, long-session, playtest-check, chapter-plan
+.claude\skills\           system-state, whats-next, long-session, playtest-check, chapter-plan, harvest
 ```

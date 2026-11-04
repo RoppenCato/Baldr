@@ -111,6 +111,8 @@ From the answers, fill the game's docs (the forms are in the copied files; keep 
 - `Game Developer\docs\tests.md`: what tests exist and how a change is checked. `docs\idea-bank.md`: the ideas and the
   open questions. `docs\art-demands.md` and `docs\sound-demands.md`: the first waves with their budgets.
 - `Game Developer\docs\state\`: one file per system that exists now (the rules, the client), in the form of its README.
+- `Game Developer\docs\playtests.md`: the playtest book, empty but for its form; `docs\lessons.md` with its felt-numbers
+  table. Robin's first round of play (the shell from disk) is its first entry (Robin, 2026-11-04).
 - The studios' `docs\direction.md` stay as templates with "(decide with Robin)" marks; their first sessions fill them.
 
 ## 7. The skills
@@ -139,7 +141,7 @@ Ask in the last questionnaire: "Start the three chats now?" On his yes:
 End with `summary_template.md` filled in: what kind of game it is, the challenges ahead (game, art, sound), suggestions
 to improve the idea, the first step, and how to ask "what's next" from now on.
 
-## 10. Feed back into the template (every game, not only the first)
+## 10. Feed back into the template (every game, and every chapter, not only the setup)
 
 The template gets better with every game (Robin, 2026-11-04). Before the summary, update in `C:\dev\2D game template`:
 
@@ -148,6 +150,13 @@ The template gets better with every game (Robin, 2026-11-04). Before the summary
 - `names.md`: the used list (the script did it; check).
 - `CHANGELOG.md`: one line: the date, the game, what changed in the template.
 - A tool or a skill improved during the setup: the improved copy, if it serves any game.
+
+After the setup it goes on (Robin, 2026-11-04, FapleGlory: "so that the game guide easily can create 2D sidescrolling
+games too in the future with all the knowledge we're gonna learn"): the Game Developer keeps `docs\playtests.md` (every
+round of Robin's play, his words, what was found, done, and the rule) and the felt numbers in `docs\lessons.md`, and at
+every chapter's close runs the skill `harvest`, which moves what the chapter taught into `lessons\<game>-<kind>.md`,
+the common mistakes, the questions, the platforms and the tools here, and proposes a starter when the game's bones are
+worth one (a side-scroller starter from FapleGlory at its chapter 1).
 
 The template is a git repo (`https://github.com/RoppenCato/2D_Game_Template`): commit there with a one-line message.
 Push only if Robin says so.

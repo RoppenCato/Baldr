@@ -21,3 +21,8 @@ The levels are in `docs\tests.md`; the judging size and the links in `docs\platf
 
 A fault Robin reports: ask which link and what he sees (or a picture), test that link and the live site before
 changing anything, and say what you found in plain words.
+
+**Every round of Robin's play goes into `docs\playtests.md`** (Robin, 2026-11-04): his notes word for word, then a
+table of note, found, done, rule. A number he says "works well" to becomes a felt number in `docs\lessons.md`. Answer
+him with the same table in the chat, one report for all his notes, then what to check next time in the order he will
+meet things.

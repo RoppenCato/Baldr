@@ -18,3 +18,8 @@ checklist per chapter, broken into sub-items, so "what's next" always has an ans
 4. Mark in `docs\autonomous.md` the items that need no decision of Robin's.
 5. Show Robin the plan in the chat as a short list and stop: his yes before item one (his rule: "if he asks for a
    list or plan to confirm, show it and stop"). When he says go, start at item one.
+
+When a chapter **closes** (its "done when" true on Robin's device, the tag on main), before the next plan is written:
+run the skill `harvest` (Robin, 2026-11-04): what the chapter taught (`docs\lessons.md`, `docs\playtests.md`, the felt
+numbers, the decisions) moves into the template at `C:\dev\2D game template`, and a starter is proposed when the
+game's bones are worth one.

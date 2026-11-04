@@ -28,7 +28,10 @@ game may add its own in its brief; it does not drop these without Robin's word.
    song: three different pieces of about a minute each, Robin picks, then the pick is finished. Not for a random
    monster, a button or a single effect.
 8. **The template improves with every game.** Questions missing, mistakes made, tools improved: back into
-   `C:\dev\2D game template`, so the next game starts further along.
+   `C:\dev\2D game template`, so the next game starts further along. Every game keeps a playtest book
+   (`docs\playtests.md`: Robin's notes word for word, what was found, done, the rule) and its felt numbers, and at every
+   chapter's close the Game Developer runs the skill `harvest`, which moves what the chapter taught into the template's
+   lessons for that kind of game and proposes a starter when the bones are worth one (Robin, 2026-11-04, FapleGlory).
 
 ## Both games' (Miles, GD and Clive, GD, 2026-11-04)
 
