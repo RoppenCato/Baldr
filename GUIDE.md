@@ -80,12 +80,18 @@ runs, so Robin has something to look at while he answers.
 ## 5. The shell
 
 1. The starter is in place from step 3 (`starters\phone-pwa` or `starters\browser-2.5d`, merged into `Game Developer\`).
-   Platform `none`: write the smallest page that draws one screen and read `platforms\other.md`.
+   Platform `none`: write the smallest page that draws one screen and read `platforms\other.md`. The browser starter is
+   top-down; a side-scroller keeps its bones and rewrites `world.js`, `hero.js` and `game.js` into footholds, gravity and
+   a side camera (FapleGlory, 2026-11-04, about an hour; its `Game Developer\src\stage.js` is the model). The old file
+   goes to `archive\` with a README.
 2. Install and check: phone: `npm install`, `npm test`, `npm run typecheck`, `npm run build`; browser: `npm test`
    (parse and duplicate checks, the bones tests). Every command must pass before you go on.
 3. Start the dev server in the background, open it in the browser pane with `?mute=1` at the judging size (phone 412 by
    915 with the pane's mobile preset; computer at Robin's size from the platform doc), take a screenshot, send it into
-   the chat with SendUserFile. Robin follows from his phone: a picture, never only a path.
+   the chat with SendUserFile. Robin follows from his phone: a picture, never only a path. The pane reads
+   `.claude\launch.json` in the chat's folder, the game's root: the script writes one there for the browser platform
+   (FapleGlory, 2026-11-04). Drive the page with `?drive=1` and `Loop.step(n)` inside one call, never with held keys
+   over real time (the window blurs and the page drops the keys).
 4. Give Robin the link to play it himself (the LAN link for a phone, the local page for a computer) and say exactly what
    to tap.
 5. First commit and push.
