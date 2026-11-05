@@ -56,35 +56,42 @@ game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\
     the reverse (4 m/s²), so a car facing a fence on a lawn was stuck for good. A "Till vägen" button lifts a stuck
     car onto the nearest road of the main network; a young player needs it.
 
-11. **The camera keeps out of things**: under an open roof it stays under it; a building between the car and the
+11. **A hit lets go** (Robin, 2026-11-05: "When you hit cars/walls etc you get stuck very easily and its hard to
+    move"). The car is two circles, nose and tail, not one in the middle. A glancing hit turns it along the wall and
+    it slides on (a car that moves only the way it points loses its speed into a wall it points at); a square hit
+    stops it, takes the tapped speed off and flashes BRAKE; one tap backs up, one tap on GAS goes on. The scrape's
+    loss is once per push, not every step; the pedals carry through zero, or a slope holds the car. Checked by
+    `tools\dev\stuck.mjs`: free within 6 s went from 29 to 40% of hits (7 to 9 taps) to 75 to 87% (under 2 taps).
+
+12. **The camera keeps out of things**: under an open roof it stays under it; a building between the car and the
     camera brings the camera in closer and higher. Pictures from the pane showed the inside of walls before this.
 
 ## A game on real places
 
-12. **The places are the map's**: petrol stations, car washes, garages, dealers, estate agents, shops, cafés,
+13. **The places are the map's**: petrol stations, car washes, garages, dealers, estate agents, shops, cafés,
     pharmacies, hotels, the station, each with a drive-in ring on the road at its entrance (stop in it and it opens).
     A town without one the game needs gets a made-up one at a fitting real building, marked as made up. Every ring is
     checked to have room for a car.
 
-13. **Jobs between real addresses** (taxi, groceries, hot food, medicine, a customer's car, street races round
+14. **Jobs between real addresses** (taxi, groceries, hot food, medicine, a customer's car, street races round
     junction checkpoints) give the town a reason to be learned. Houses for sale are real homes with their address; a
     block of flats sells one flat, or nothing in a town centre is affordable. A real person's own home is never marked
     or sold (assumption 5 of MrDriver's plan, Robin's brother's address); one house on his street is for sale.
 
-14. **Traffic on the graph** on the right-hand lane, keeping its distance, giving way at junctions, stopping for a
+15. **Traffic on the graph** on the right-hand lane, keeping its distance, giving way at junctions, stopping for a
     car in its lane (a car's width either side, not 3 m: oncoming cars queued for the player down the middle) and for
     people on a zebra crossing; people on the pavements hop aside from the player's car. Pure and seeded, so tested.
 
 ## Testing a game like this
 
-15. **A bot plays it headless** before anyone says a town is done: it takes the board's jobs, drives with a pure
+16. **A bot plays it headless** before anyone says a town is done: it takes the board's jobs, drives with a pure
     pursuit test driver, refuels, is paid through the rules, and reports stuck spots, unreachable places and money per
     hour. Its first runs found the buildings in the streets, the grass that held the reverse, the stub lift and the
     balance. A test driver sets its speed from the curve to its aim point (or it orbits a point inside its turning
     circle) and backs up after a few seconds without progress. Its stuck count is partly its own driving: read the
     trail before fixing the town.
 
-16. **A town audit test**: one main network holding nearly all the road (98.5% and 99.2%), the start on a road with
+17. **A town audit test**: one main network holding nearly all the road (98.5% and 99.2%), the start on a road with
     room, every place and house reachable by road from the start and from the station.
 
 ## The felt numbers (MrDriver, 2026-11-05; "pending" until Robin has played them on his phone)
@@ -95,6 +102,7 @@ game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\
 | the notches | 0, 15, 30, 50, 70, 90 km/h; one below backs up at 10; BRAKE held 0.35 s stops | his idea, round 1 |
 | the grass | 35% of the top speed, 2 m/s² of drag (under the reverse's 4) | pending |
 | the hills | the relief 1.5 times real; a 10% climb takes a quarter off the notch | "too mild" before; pending after |
+| a hit | square on (within 37°): stopped, a quarter back, the speed off; glancing: turned along the wall, half the angle a step, the speed along it less 30% of the speed into it; the car two circles of half its width | "you get stuck very easily" before; pending after |
 | the handbrake | two taps within 0.3 s; 0.65 s; the turn 1.6 times tighter, the slide up to 50° | pending |
 | traffic | 50 km/h on big roads, 40 on streets, 7.5 m apart; 26, 16, 8 cars by quality | pending |
 | the rings | 3.2 m; stop under 5 km/h for a third of a second | pending |

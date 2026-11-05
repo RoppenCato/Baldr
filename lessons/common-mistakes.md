@@ -136,3 +136,17 @@ game adds its own at the bottom, with the game and the date. Read before the set
     the grass, a lift onto a dead-end road, the balance) were found in one evening by a bot that plays it. Rule: when
     the game has somewhere to go, a headless bot plays it with many seeds and reports where it got stuck, what it
     could not reach and what it earned an hour; its trail is read before the world is blamed.
+54. MrDriver, 2026-11-05: a wall "kept 90% of the speed along it" on every step of contact, not once, so a car
+    scraping a wall stopped in half a second (Robin: "you get stuck very easily and its hard to move"). Rule: a loss
+    written per hit inside a step function is a loss per step; scale it by the step or by the push (friction in
+    proportion to the speed into the wall).
+55. MrDriver, 2026-11-05: on a slope the car could not turn from forward to back: the pedal stopped it at exactly
+    nothing each step and the slope rolled it back a hair, so a car facing downhill never backed out of a wall.
+    Rule: a speed that turns from one way to the other carries the rest of the step through zero; test both ways
+    on a hill.
+56. MrDriver, 2026-11-05: a bumped traffic car never drove off while the player touched it, because every step of
+    the touch started its two seconds' wait again. Rule: a touch starts a timer once, when it begins.
+57. MrDriver, 2026-11-05: after a square hit the tapped speed stayed set, so the car rammed the wall again and again
+    (each ram a new hit) and backing out took four taps. Rule: with speed taps, a hit nose first takes the speed off
+    and shows the one tap that gets out (the pedal flashes); measure "free within a few seconds, taps to get out" with
+    a check that drives into things the way a player does, before and after.
