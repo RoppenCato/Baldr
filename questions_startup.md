@@ -208,5 +208,11 @@ this answer is a direction, not a verdict.
   which places first; how big an area each (a town centre, about 2 km², keeps a phone light); whether the data is
   bundled as a file per place (yes: Robin, 2026-11-04) or fetched live; and that the source's credit is shown on
   screen. Robin's first message answered all of it; the list had none.
+- MrDriver, 2026-11-05, for group 3 (with 11b): **real people in a real place**: whether a real person's home (a
+  friend's, family's: MrDriver is for Robin's brother, who lives in Norrköping) may be shown, and how the game uses
+  real shop names and addresses. MrDriver's answer (Robin's yes to the plan's assumptions, 2026-11-04): real shops by
+  name while the game is private; the family's own home never marked; a house on his street to buy instead.
+- MrDriver, 2026-11-05, for group 1: **who plays it and how old**: a young player bumps a lot and needs a how-to
+  screen, a "back to the road" button and cheap repairs; the balance follows the player, not the developer.
 - MrDriver, 2026-11-04: all questions in plain words in the chat, never `AskUserQuestion` (the guide's step 4 says
   how); when the first message answers most of group 1, the shell comes first and the rest is asked at the end.

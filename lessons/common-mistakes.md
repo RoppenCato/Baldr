@@ -119,3 +119,20 @@ game adds its own at the bottom, with the game and the date. Read before the set
 48. MrDriver, 2026-11-04: a test's road was shorter than the drive (the car ran off its end and the "on the road" test
     failed for the wrong reason), and a car deeper inside a building than its radius was never pushed out. Rule: a
     test world is bigger than anything the test drives; a collision test includes the deep-inside case.
+49. MrDriver, 2026-11-05: a sheet's slide-in animation started from opacity 0, and in a hidden browser pane (where
+    animations do not run) the panel stayed invisible, so a working screen looked broken. Rule: an entrance animation
+    moves; it never starts from opacity 0.
+50. MrDriver, 2026-11-05: two elements had the id `status` (the menu's message line and the money display); the
+    menu's styles shifted the money and the menu wrote into the wrong one. Rule: search the page for an id before
+    giving a new element one.
+51. MrDriver, 2026-11-05: a function called at module load read a `const` declared further down ("Cannot access
+    'borrowed' before initialization") and the whole page stopped at the start screen. Rule: a helper that runs at
+    load is a function declaration, and the state it reads lives on an object made before it; after a refactor, load
+    the page and read the console, not only the build.
+52. MrDriver, 2026-11-05: a resistance stronger than the force that must beat it (the grass's drag over the reverse's
+    pull) left the car stuck forever, and no test drove that way. Rule: every extra drag or friction stays under the
+    weakest push that must overcome it, and a test drives each way out of it.
+53. MrDriver, 2026-11-05: the bugs a game's tests did not find (buildings reaching into the street, a car stuck on
+    the grass, a lift onto a dead-end road, the balance) were found in one evening by a bot that plays it. Rule: when
+    the game has somewhere to go, a headless bot plays it with many seeds and reports where it got stuck, what it
+    could not reach and what it earned an hour; its trail is read before the world is blamed.
