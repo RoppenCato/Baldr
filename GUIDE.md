@@ -17,7 +17,8 @@ Robin's own words in it are marked "(Robin, date)"; the two developers' choices 
 4. `names.md`: the studio names to pick from and the ones already used.
 5. `lessons\common-mistakes.md`: the mistakes both games made, each with its rule.
 6. Once the platform is known: `platforms\phone-pwa.md`, `platforms\browser-desktop.md` or `platforms\phone-3d.md` (a camera in a 3D world; both
-   of the first two if unsure), and the matching `lessons\zite-2d-phone.md` or `lessons\survival-2.5d-browser.md`.
+   of the first two if unsure), and the matching `lessons\zite-2d-phone.md`, `lessons\survival-2.5d-browser.md` or
+   `lessons\mrdriver-3d-real-towns.md` (a 3D game, a game on map data).
 7. `summary_template.md`: what you say at the end.
 
 Do not read the studio templates (`studios\`) or the starters (`starters\`) in full: you copy them. Read a studio's
