@@ -216,3 +216,10 @@ this answer is a direction, not a verdict.
   screen, a "back to the road" button and cheap repairs; the balance follows the player, not the developer.
 - MrDriver, 2026-11-04: all questions in plain words in the chat, never `AskUserQuestion` (the guide's step 4 says
   how); when the first message answers most of group 1, the shell comes first and the rest is asked at the end.
+- Zite2, 2026-11-06, for group 1 (with 3): **when the game starts from another game** ("use Zite in another
+  direction, but keep the old game"): what is copied (the game folder without `node_modules`, builds and the
+  database; the studios without renders and scratch; a GitHub link or not; the git history or a fresh repo), what
+  carries over unchanged (the world, the classes, the gear, the look, the sound), what is replaced (the way it is
+  played), and whether the studios' names are new. Robin's answers that day: "Copy only what you need"; "Do what makes
+  sense"; new names from the template. When the way of playing is itself the open question, chapter 1 is a few
+  playable mock-ups on one link, each the smallest version of one way, and Robin picks after playing them.

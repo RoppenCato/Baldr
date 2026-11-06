@@ -150,3 +150,17 @@ game adds its own at the bottom, with the game and the date. Read before the set
     (each ram a new hit) and backing out took four taps. Rule: with speed taps, a hit nose first takes the speed off
     and shows the one tap that gets out (the pedal flashes); measure "free within a few seconds, taps to get out" with
     a check that drives into things the way a player does, before and after.
+58. Zite2, 2026-11-06: a game set up over a copy of another game (Zite, to take it in a new direction). What worked:
+    copy the old game first (no `node_modules`, builds, renders or scratch), then run the setup script, which skips
+    files that exist and adds the template's newer skills and forms; repoint every old path with one script that uses
+    a regex and a Windows path written with forward slashes; keep the old studios' names in the copied docs as credits
+    and say so in the root `CLAUDE.md`; move the old chapters and brief into `docs\zite\`. Rule: a game that starts
+    from another is copied, then set up, then repointed, in that order, and its brief says what carries over and what
+    is replaced.
+59. Zite2, 2026-11-06: `git init` ran in the Game Developer folder, not the root, because the session's working folder
+    had drifted into the subfolder between calls. Rule: `git -C "<root>" init` with the absolute path, and
+    `git rev-parse --show-toplevel` before the first commit.
+60. Zite2, 2026-11-06: the first version of a tap-to-fight mock-up left the Knight standing idle after his target
+    fell, while the next creature ate him; the pane found it in a minute of play. Rule: in any game with a target,
+    when the target falls the next creature that is after the player becomes the target, and a blow taken while
+    standing idle makes the striker the target (Stardew Valley's phone port taught the first half).

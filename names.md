@@ -23,6 +23,9 @@ new name here.
 | Arthur | GD | MrDriver (C:\dev\MrDriver) | 2026-11-04 |
 | Walter | AD | MrDriver | 2026-11-04 |
 | Gordon | SD | MrDriver | 2026-11-04 |
+| Stanley | GD | Zite2 (C:\dev\Zite2) | 2026-11-06 |
+| Oliver | AD | Zite2 | 2026-11-06 |
+| Frederick | SD | Zite2 | 2026-11-06 |
 
 ## To pick from
 
