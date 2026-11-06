@@ -164,3 +164,16 @@ game adds its own at the bottom, with the game and the date. Read before the set
     fell, while the next creature ate him; the pane found it in a minute of play. Rule: in any game with a target,
     when the target falls the next creature that is after the player becomes the target, and a blow taken while
     standing idle makes the striker the target (Stardew Valley's phone port taught the first half).
+61. Zite2, 2026-11-06: the browser pane ran a Phaser page at one or two animation frames a second while it said it
+    was displayed and visible, so every timed check (a walk's distance, a tap-and-release block) came back wrong by
+    twenty times, and a first stepping harness that passed `performance.now()` to `game.step` made it worse: the
+    scene's clock and the `time` its update receives both come from the step's argument, so no time passed, a bump's
+    kick never ended and a jump never fired. Rule: when the pane crawls, drive the page with `game.step(now +=
+    16.7, 16.7)` from a fake clock started at `scene.time.now` on a fresh page, inside one tool call, and read the
+    numbers back; never judge timing or feel from a crawling pane, and say in the report what was stepped and what was
+    not seen moving.
+62. Zite2, 2026-11-06, Robin's first round on his phone: "make them handle much better". What hurt: a swing or a blow
+    taken froze the hero for half a second while the thumb pushed; every held button let go the moment the thumb
+    wobbled off its disc (`pointerout`); two arrow buttons that a thumb could not slide between. Rule: in a thumb
+    game, movement input wins at once over any animation (a swing cut short still lands if in reach), a held control
+    lets go only when that finger lifts, and left and right are one pad the thumb slides across, not two buttons.
