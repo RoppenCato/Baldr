@@ -177,3 +177,26 @@ game adds its own at the bottom, with the game and the date. Read before the set
     wobbled off its disc (`pointerout`); two arrow buttons that a thumb could not slide between. Rule: in a thumb
     game, movement input wins at once over any animation (a swing cut short still lands if in reach), a held control
     lets go only when that finger lifts, and left and right are one pad the thumb slides across, not two buttons.
+63. Drok, 2026-11-20: nine lettered questions in one chat message, on Robin's phone, got "Questionaire please". Rule:
+    a round of several questions with choices goes as choice boxes, four a page, the recommended choice first; one
+    question, or one that needs his own words, goes in the chat (the guide's step 4).
+64. Drok, 2026-11-20: a commit message with quotation marks in it, passed to `git commit -m` from a PowerShell
+    here-string, was cut into arguments ("pathspec 'vibrant' did not match any file") and nothing was committed; the
+    push after it pushed the older commit and looked fine. Rule: write the message to a file and `git commit -F`;
+    read the commit's own result before the push.
+65. Drok, 2026-11-20: the phone starter came with no `launch.json` in the game's root and with Vite's port 5173,
+    which Zite's dev server held. Rule: the setup script writes the root config for the phone too and takes
+    `--port`; every game its own port, listed in the guide's step 3.
+66. Drok, 2026-11-20: the numbers the tests print did not show: Vitest 5 hides what a passing test prints. Rule:
+    `silent: false` in `vitest.config.ts` (the phone starter has it now), and read the lines after every run.
+67. Drok, 2026-11-20: drive mode stopped the page's clock when the game said it was ready, which is before the
+    clock starts, so it ran on; a screenshot of the stopped page showed the frame before, or timed out; and a script
+    that awaited `requestAnimationFrame` in the hidden pane hung its call for 45 seconds. Rule: stop the clock on
+    the first `POST_STEP` and again inside the step function; step once right before a screenshot and take it again
+    on a timeout; never await an animation frame in the pane.
+68. Drok, 2026-11-20: two quick presses on a menu's "+" counted once: the handler added one to the number the menu
+    had last drawn, and no frame had passed between the presses. Rule: a button changes the state from the state,
+    never from the screen's copy of it.
+69. Drok, 2026-11-20: the console showed two errors that were not the page's: files half-saved during editing and
+    hot-reloaded. Rule: load the page fresh and read its own error count (the starter's `window.dev.log.errorCount`)
+    before believing the console.

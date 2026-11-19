@@ -45,12 +45,15 @@ Run the setup script; it copies the template, fills the placeholders and prints 
 node "C:\dev\2D game template\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" --gd Arthur --ad Henry --sd Walter --platform phone-pwa --repo https://github.com/RoppenCato/the-name
 ```
 
-`--platform` is `phone-pwa`, `browser-2.5d` or `none` (no starter yet; see step 5). It makes:
+`--platform` is `phone-pwa`, `browser-2.5d` or `none` (no starter yet; see step 5). For the phone starter add
+`--port` with a dev port no other game holds on this PC (Zite 5173, MrDriver 5174, Drok 5178): the script sets it in
+`vite.config.ts` and both `launch.json` files, and the preview port a thousand below it (Drok, 2026-11-20). It makes:
 
 ```
 <game>\CLAUDE.md                 the root brief: the studios, the names, Robin's rules, the protocol (from root\CLAUDE.md)
 <game>\<Game>-brief.md           the design: Robin's decisions with dates, the open questions (from root\brief.md)
 <game>\.gitignore
+<game>\.claude\launch.json       the dev server for the browser pane, started from the root (the chat's folder)
 <game>\Game Developer\           studios\Game Developer + the starter: the code, the rules, docs\, .claude\skills\
 <game>\Art Director\             studios\Art Director: CLAUDE.md, docs\, tools\, blender\, viewer\ (moving.html, pick.html), skills
 <game>\Sound Director\           studios\Sound Director: CLAUDE.md, docs\, tools\, library\, music\, sfx\, viewer\ (listen.html), skills
@@ -65,10 +68,16 @@ a story that must hold together, propose one, with `communication\lore-director.
 
 ## 4. The questions
 
-Ask them from `questions_startup.md`, in its order and in its groups, **in plain words in the chat, never with
-`AskUserQuestion` or any button or choice box** (Robin, 2026-11-04, FapleGlory: "Stop asking me with buttons like
-that... Its better you ask me a question and i just respond via chat"). A few questions per message, numbered, each
-with its suggestions fitted to what Robin has answered so far, then "Leave till later"; he answers in his own words.
+Ask them from `questions_startup.md`, in its order and in its groups, **as a questionnaire: the choice boxes of
+`AskUserQuestion`, up to four questions a page**, the choice you would pick first and marked "(Recommended)", "Leave
+till later" where there is room, his own words always possible (Robin, 2026-11-20, Drok: "Questionaire please", after
+nine lettered questions in one chat message on his phone; he then answered four pages of four in a few minutes). Fit
+each page's choices to what he answered on the page before. **One question, or one that needs his own words** (a
+name, a setting, a reference) **goes in plain words in the chat** (Robin, 2026-11-04, FapleGlory: "Stop asking me
+with buttons like that... Its better you ask me a question and i just respond via chat"; the reading that the two
+rules split this way is Victor, GD's, from Drok). When an answer and an earlier decision of his disagree (Drok: "Dark
+fantasy" one day, "Maybe vibrant pirate is a better theme" the next), write neither as decided and ask it first on
+the next page.
 The first group is asked before anything is built, because the platform decides the starter. **When his first message
 already answers most of group 1** (the platform, the kind of game, the setting), do not ask the rest first: build the
 shell, show it, and ask what is left at the end, numbered, so he has something to look at while he answers (MrDriver,

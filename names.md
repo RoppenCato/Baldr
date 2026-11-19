@@ -26,6 +26,9 @@ new name here.
 | Stanley | GD | Zite2 (C:\dev\Zite2) | 2026-11-06 |
 | Oliver | AD | Zite2 | 2026-11-06 |
 | Frederick | SD | Zite2 | 2026-11-06 |
+| Victor | GD | Drok (C:\dev\Drok) | 2026-11-19 |
+| Leonard | AD | Drok | 2026-11-19 |
+| Hugh | SD | Drok | 2026-11-19 |
 
 ## To pick from
 

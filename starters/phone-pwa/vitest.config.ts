@@ -5,5 +5,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['rules/test/**/*.test.ts'],
+    // Tests print the numbers they measured for a person to read; Vitest would hide what a passing test prints.
+    silent: false,
   },
 });

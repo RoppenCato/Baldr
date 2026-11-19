@@ -214,8 +214,26 @@ this answer is a direction, not a verdict.
   name while the game is private; the family's own home never marked; a house on his street to buy instead.
 - MrDriver, 2026-11-05, for group 1: **who plays it and how old**: a young player bumps a lot and needs a how-to
   screen, a "back to the road" button and cheap repairs; the balance follows the player, not the developer.
-- MrDriver, 2026-11-04: all questions in plain words in the chat, never `AskUserQuestion` (the guide's step 4 says
-  how); when the first message answers most of group 1, the shell comes first and the rest is asked at the end.
+- MrDriver, 2026-11-04: when the first message answers most of group 1, the shell comes first and the rest is asked
+  at the end. (It also said "all questions in plain words in the chat, never `AskUserQuestion`"; Robin asked for the
+  questionnaire in Drok on 2026-11-20, and the guide's step 4 now says when each is used.)
+- Drok, 2026-11-20: **all rounds as a questionnaire** (choice boxes, four questions a page, the recommended choice
+  first; the guide's step 4). Robin's first message came from a brainstorm and listed "Decided", "Suggestions (not
+  decided: ask me)" and "Still open": each suggestion became a question with the suggestion as the recommended
+  choice, and none went into the brief before he had picked. He picked the recommended choice in 13 of 16.
+- Drok, 2026-11-20, for group 3 (with 10): **a game fought in real time** (an action RPG, a grinder): a target with
+  auto-attack, or swings the player aims himself; the class's first skills and how many buttons the first build
+  gets; which hand holds the phone. **When the way of steering is itself the open question, the first build is a
+  control test**: one field, one kind of monster, the ways to steer on a switch, before chapter 1. Robin asked for
+  exactly that; the rules know only "walk there", "push this way" and "that is my target", so three ways cost an
+  evening.
+- Drok, 2026-11-20, for group 3 (with 12): **a game with loot and a long grind**: how loot is picked up (walking
+  close or a tap); what death costs in numbers (a share of the money carried, or all of it with a bank that keeps
+  savings); how harsh a failed upgrade is (costs a slot, or can destroy); whether timers (rare spawns, bosses) run
+  on the real clock while the game is closed; whether a collection book gives bonuses or only records.
+- Drok, 2026-11-20, for group 4 (with 18): **when the look named in the first message and a later answer
+  disagree**, ask the theme again before anything else, with "three stills, then pick" as one of the choices, and
+  tell the Art Director at once to hold work on the old one.
 - Zite2, 2026-11-06, for group 1 (with 3): **when the game starts from another game** ("use Zite in another
   direction, but keep the old game"): what is copied (the game folder without `node_modules`, builds and the
   database; the studios without renders and scratch; a GitHub link or not; the git history or a fresh repo), what

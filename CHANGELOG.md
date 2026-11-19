@@ -22,3 +22,4 @@ One line per change: the date, the game it came from (or "template"), what chang
 - 2026-11-06 · Zite2 · Set up from the template (none); Stanley, GD; Oliver, AD; Frederick, SD.
 - 2026-11-06 · Zite2 · The first game set up over a copy of another (Zite, taken in a new direction: fought by hand on a phone, the board gone): lessons 58 to 60 (copy, set up, repoint; `git -C` the root; the target falls and the next hostile is the target); a question for group 1 when a game starts from another; the chapter-1 shape "three mock-ups, Robin picks" for a game whose way of playing is the open question.
 - 2026-11-06 · Zite2 · Robin's first round ("make them handle much better"): lessons 61 (a crawling pane and the stepped-clock harness) and 62 (movement wins over animation, held controls release on the finger's lift, one sliding pad).
+- 2026-11-19 · Drok · Set up from the template (phone-pwa); Victor, GD; Leonard, AD; Hugh, SD.
