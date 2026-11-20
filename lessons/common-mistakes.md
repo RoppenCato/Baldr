@@ -200,3 +200,19 @@ game adds its own at the bottom, with the game and the date. Read before the set
 69. Drok, 2026-11-20: the console showed two errors that were not the page's: files half-saved during editing and
     hot-reloaded. Rule: load the page fresh and read its own error count (the starter's `window.dev.log.errorCount`)
     before believing the console.
+70. Drok, 2026-11-20: a first play-through bot finished the chapter in nine minutes with no falls; nothing in the
+    numbers had shown it, and it also showed money piling up unspent. Rule: before a chapter's numbers are called
+    done, a bot plays the chapter through as a sensible player on several seeds and prints the time for each step
+    of progress, falls, trips home and money earned and left.
+71. Drok, 2026-11-20: a studio's chat could not be started from Robin's phone ("this turn can't start that
+    session"), in the middle of work he had asked not to be asked about. Rule: start every studio's chat during the
+    setup, at the desktop; when one must wait, write its first brief into the file it reads first, so a hand-made
+    chat needs only "You are <Name>. Read CLAUDE.md."
+72. Drok, 2026-11-20: the Art Director laid out a whole place (its own dock, chest, zones, a shoreline, things that
+    block the way) while the Game Developer had laid the same place out in the rules. Rule: say in the first art
+    request who lays a place out. In Drok the Art Director does, as a `place.json` the rules read their places from.
+73. Drok, 2026-11-20: a drop's folder held the loose frames its atlas was packed from; copied whole into the page's
+    public folder they would have shipped in the build. Rule: the game copies a drop whole except the sources the
+    atlas was made from, and the studio keeps those in a folder named for it (`frames\`).
+74. Drok, 2026-11-20: with pictures to load, the stopped page of drive mode had no play scene yet when the test
+    script ran. Rule: a test steps the page until the scene it needs exists, then begins.
