@@ -216,3 +216,25 @@ game adds its own at the bottom, with the game and the date. Read before the set
     atlas was made from, and the studio keeps those in a folder named for it (`frames\`).
 74. Drok, 2026-11-20: with pictures to load, the stopped page of drive mode had no play scene yet when the test
     script ran. Rule: a test steps the page until the scene it needs exists, then begins.
+75. Drok, 2026-11-20: with rocks and trunks in the way, a tap that walked a straight line and slid round what it met
+    got trapped in a notch between two rocks; the play-through bot found it by standing there for 70 minutes. Rule:
+    the day a place has things in the way, a tap needs a way-finder (a coarse grid, the shortest way over open
+    squares, pulled straight), not a slide. The thumb may still slide.
+76. Drok, 2026-11-20: the offline cache took pictures but not their data files (json), so the installed game would
+    have had art it could not place. Rule: after adding a kind of file to the game, read the build's list of what
+    it caches (the phone starter's list has json now).
+77. Drok, 2026-11-20: every test of moving and fighting broke when the Art Director's island replaced the open
+    field, though no rule had changed. Rule: the tests of feel run on a plain test place made in the test's own
+    holder; what must hold in a real place is tested in that place, and only those tests care where a rock stands.
+78. Drok, 2026-11-20: the Art Director's second drop lay in his `out\` for half an hour before the Game Developer
+    saw it: his message did not arrive, and the docs still said "to come". Rule: before saying what is missing
+    from a studio, look in its `out\` and at the repo's log.
+79. Drok, 2026-11-20: a picture from a packed set sat too high in a window: its frame carries the point it stands
+    on as a pivot, and Phaser takes a frame's pivot as the picture's origin. Rule: a picture is placed by its own
+    point on the ground, and its origin set by hand everywhere else.
+80. Drok, 2026-11-20: the budget said "decoded pictures by place, 48 MB", but the game loaded every atlas at the
+    start, 62 MB with two places; nobody broke a budget, the loading by place was never built. Rule: a budget that
+    needs code gets an item on the chapter's plan the day it is written.
+81. Drok, 2026-11-20: a PowerShell replace over a TypeScript file ate the `$` of a template literal, and
+    `Set-Content -Encoding utf8` put a byte-order mark at the top of another. Rule: change source files with the
+    edit tool, never with a shell replace.
