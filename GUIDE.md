@@ -216,6 +216,11 @@ publish command the AI runs. What Zite saw:
   2026-11-13). Then the AI gives Robin the command in a block with a Run button, and checks the live site after.
 - When Robin asked for it in his own words in the chat ("update the game online"), the same command went through
   (2026-11-20). His ask is what gives the access. Nothing was changed in any setting.
+- MrDriver saw the same on 2026-11-10, and one thing more: Robin had asked for the game online ("Update MrDriver so
+  i can play it online away from home"), and the app still refused both making the project and the publish. It let
+  the publish through when he asked for the command itself ("Can you these types of commands moving forward?"). So
+  the plainer the ask names the publish, the better; and making the project stayed his to run. The Run button's
+  shell is cmd.exe: give him one command with full paths, no `cd` and no `;` to chain.
 
 So, to let the AI publish, for example from his phone while he is away:
 
