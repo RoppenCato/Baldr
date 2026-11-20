@@ -242,3 +242,17 @@ game adds its own at the bottom, with the game and the date. Read before the set
     publish went through" without knowing who had run it; and for weeks the rule was "Robin runs the deploy" when the
     truth was narrower. Rule: a publish goes through when Robin asks for it in his own words and is refused when he
     has not; say who published only when you know; the setup and the rule are `GUIDE.md` section 11.
+83. MrDriver, 2026-11-20: "The walking is a bit shaky with the camera" (Robin, on his phone). The game stepped 60
+    times a second and the phone drew 90 or 120 pictures: a walker drawn where the last step left him stood still
+    one picture and jumped the next, while the camera glided. The pane draws 60, so it never showed there. Rule: a
+    game with fixed steps draws everything between its last two steps (a share of the way from the one to the
+    other) from its first day, and a test draws at 50, 60, 90, 120 and 144 pictures a second.
+84. MrDriver, 2026-11-20: a follow camera that a wall pulled in picked the nearest of eight places on its line and
+    jumped in and out along every house. Rule: a camera's wanted place changes evenly with what it avoids, comes in
+    fast and goes out slowly, and the camera is slid to it, never placed.
+85. MrDriver, 2026-11-20: Robin, "the system needs to be separated from the maps so that any maps can be used": two
+    towns had crept into the code (a street, an address, the start, "the other town"). Rule: what is special to a
+    level or a map is in its own file, the game reads every one through one checked door that says in plain words
+    what is wrong and fills in what is left out, a made-up map proves it, and a test reads the code for map names.
+86. MrDriver, 2026-11-20: forty figures of twenty parts would have been 800 draws. Rule: many of the same thing are
+    one instanced mesh for each kind of part across all of them; the hero, the crowd and the monsters share a body.
