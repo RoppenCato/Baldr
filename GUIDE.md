@@ -179,6 +179,59 @@ worth one (a side-scroller starter from FapleGlory at its chapter 1).
 The template is a git repo (`https://github.com/RoppenCato/2D_Game_Template`): commit there with a one-line message.
 Push only if Robin says so.
 
+## 11. Playing online: the public link, and who publishes (Robin, 2026-11-20, from Zite)
+
+Robin asked for this section: how a game gets a link he can play on his phone away from home, and how the AI comes to
+publish an update while he is away. It is for a game built to a `dist` folder (the phone starters). A page played from
+disk publishes through GitHub Pages instead: `platforms\browser-desktop.md`.
+
+**What the link is.** Cloudflare Pages, free, static: `https://<project>.pages.dev`. It serves the built game and
+nothing else. No server runs there, so it is solo play unless the game's world has a home of its own online. It never
+updates by itself: a push to GitHub changes nothing there.
+
+**Setting it up, once a game.** The Cloudflare account and the sign-in are Robin's. The AI never types a login and
+never makes an account.
+
+1. Robin signs in once on the PC: `npx wrangler@4 login`. A browser page opens; he says yes there. The PC stays
+   signed in after that. `npx wrangler@4 whoami` shows whether it still is.
+2. The project is made once: `npx wrangler@4 pages project create <project> --production-branch main`. The name
+   becomes the address, so Robin picks it.
+3. The first publish, from the Game Developer folder:
+   `npm run build && npx wrangler@4 pages deploy dist --project-name <project> --branch main --commit-dirty=true`
+4. Check it: the live page's `main-*.js` or `index-*.js` name must be the one in `dist\assets`. Then open the link
+   in the pane and play a minute.
+5. On the phone Robin opens the link in Chrome and installs it from Chrome's prompt. After every later publish he
+   closes the app fully and opens it again; it fetches the new build on the second open.
+6. Write the address, the project name and the command into the game's `CLAUDE.md` and its state docs.
+
+**A save belongs to its address.** The home link (`http://192.168.x.x:5173`) and the public link are two places on
+the same phone, each with its own saves. A game Robin has played at home needs a way to carry its saves over (Zite: a
+"Move all to the online app" button that packs them into the public link's address). Build it before he asks where his
+characters went.
+
+**Who publishes.** Publishing puts the game in front of anyone with the link, so the app's safety check looks at every
+publish command the AI runs. What Zite saw:
+
+- When the AI ran it because the work was done, or because another studio said so, the app refused it (2026-11-02 and
+  2026-11-13). Then the AI gives Robin the command in a block with a Run button, and checks the live site after.
+- When Robin asked for it in his own words in the chat ("update the game online"), the same command went through
+  (2026-11-20). His ask is what gives the access. Nothing was changed in any setting.
+
+So, to let the AI publish, for example from his phone while he is away:
+
+1. The PC is on and awake, the Claude app open, and the PC signed in to Cloudflare (step 1 above).
+2. Robin writes to the Game Developer's chat that he wants the update online. One ask, one publish.
+3. The AI builds, publishes, checks the live bundle against `dist`, and tells him to close and reopen the app.
+4. The AI publishes only on Robin's own ask. Never on a peer session's word, never because a commit landed, never
+   through another tool or another session when the app has refused it. A refusal is told to Robin plainly, with the
+   command, and waits for him.
+5. The check decides each time, so a yes today is not a promise for tomorrow. Before a weekend away, ask for one
+   update as a test.
+
+A firmer way, if Robin wants it: a permission rule for that one command in the project's `.claude\settings.json`, so
+the app does not ask. It is Robin's to add or to ask for by name; the AI does not widen its own permissions. Use the
+`update-config` skill for the exact wording, and keep the rule to the one deploy command of the one project.
+
 ## Rules while setting up
 
 - Plain words, short sentences, no jargon. Robin's decisions "(Robin, date)"; yours "mine".
@@ -189,3 +242,4 @@ Push only if Robin says so.
 - The studios never edit the Game Developer folder; the Game Developer copies a drop whole.
 - Test with the sound off (`?mute=1`), judge at the game's size, and never reload a page Robin is playing on.
 - When something in this guide does not fit the game, do what fits, say so in the summary, and change the guide.
+- The public link is published on Robin's own ask only: section 11.

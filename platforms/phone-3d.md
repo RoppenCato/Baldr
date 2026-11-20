@@ -52,7 +52,8 @@ Chrome's prompt; after a deploy the service worker can serve the old build for a
 
 ## How it is published
 
-Cloudflare Pages: `https://mrdriver.pages.dev` once Robin has made the project. He runs the deploy command above; the
+Cloudflare Pages: `https://mrdriver.pages.dev` once Robin has made the project (the setup and who publishes:
+`GUIDE.md` section 11). The AI runs the deploy command above when Robin asks for it, or he runs it; the
 AI then checks the live `index-*.js` hash against `dist\index.html` and tests the live site in the pane.
 
 ## What it costs on a phone

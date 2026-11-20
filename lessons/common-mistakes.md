@@ -238,3 +238,7 @@ game adds its own at the bottom, with the game and the date. Read before the set
 81. Drok, 2026-11-20: a PowerShell replace over a TypeScript file ate the `$` of a template literal, and
     `Set-Content -Encoding utf8` put a byte-order mark at the top of another. Rule: change source files with the
     edit tool, never with a shell replace.
+82. Zite, 2026-11-20: the AI saw the public site on its new build after a refused publish and told Robin "your
+    publish went through" without knowing who had run it; and for weeks the rule was "Robin runs the deploy" when the
+    truth was narrower. Rule: a publish goes through when Robin asks for it in his own words and is refused when he
+    has not; say who published only when you know; the setup and the rule are `GUIDE.md` section 11.

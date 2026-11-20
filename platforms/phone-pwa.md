@@ -19,7 +19,7 @@ a big view or a long sitting; that is `browser-desktop.md`.
 | Build | Vite with `vite-plugin-pwa` | A dev server a phone on the LAN can open; an installable build with a manifest and a service worker |
 | Rules | `rules\`: `apply(state, action, rng, now) → { state, events }` | Pure; tested headless with Vitest; the client draws from events |
 | Save | `localStorage` under one key with `STATE_VERSION` and a migration a step | Solo play; the account is the save once there is a server |
-| Hosting | Cloudflare Pages, free, static | `npm run build && npx wrangler@4 pages deploy dist --project-name <name> --branch main --commit-dirty=true`, run by Robin (the login is his) |
+| Hosting | Cloudflare Pages, free, static | `npm run build && npx wrangler@4 pages deploy dist --project-name <name> --branch main --commit-dirty=true`, the login is Robin's; the AI publishes when he asks for it in his own words, else he runs it (`GUIDE.md` section 11) |
 | Server, later | One Node process on Robin's PC: `ws` for sockets, SQLite (`better-sqlite3`), a Cloudflare Tunnel for HTTPS | The same `rules\` package; one actor per region of the world; the shape of a Durable Object, so it can move later |
 
 ## How it is run
@@ -53,7 +53,8 @@ two: close and reopen the page.
 
 ## How it is published
 
-Cloudflare Pages: `https://<project>.pages.dev`. Robin runs the deploy command above; the AI then checks the live
+Cloudflare Pages: `https://<project>.pages.dev`. The setup and who publishes are in `GUIDE.md` section 11: the AI runs
+the deploy command above when Robin asks for the update online, or he runs it himself; the AI then checks the live
 `index-*.js` hash against `dist\index.html` and tests the live site in the pane (with `registration.update()` and a
 reload when the service worker lags). A Play Store listing later is a Trusted Web Activity round the same PWA
 (Bubblewrap), or Capacitor. iOS brings its own rules (no `BarcodeDetector`, storage dropped after 7 days unused, manual
