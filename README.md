@@ -3,7 +3,7 @@
 Robin's template for starting a game with three Claude studios: a Game Developer, an Art Director and a Sound Director,
 each a chat in its own folder, talking to each other. Built on 2026-11-04 by Miles, GD (Zite, a 2D phone board game) and
 Clive, GD (the Survival game, a 2.5D computer browser game) from what those two games taught. It fits a 2D phone game, a
-2.5D computer browser game, and what lies between; a console or a desktop app is a wrapper round a browser build later.
+2.5D computer browser game, what lies between, and since MrDriver a 3D driving game in towns from map data; a console or a desktop app is a wrapper round a browser build later.
 
 ## Starting a new game (three steps)
 
@@ -36,6 +36,7 @@ studios\Game Developer\    the Game Developer's CLAUDE.md, docs and skills (the 
 studios\Art Director\      the Art Director's CLAUDE.md, docs, tools, the Blender pipeline, skills
 studios\Sound Director\    the Sound Director's CLAUDE.md, docs, tools, the common sound library index, skills
 starters\phone-pwa\        a tested Phaser + TypeScript + Vite PWA starter: rules as a pure function with tests
+starters\driving-3d\       a tested Three.js driving starter: towns from map data, a car, a GPS, deliveries; MAPS.md, EXPAND.md
 starters\browser-2.5d\     a tested Canvas 2D plain-script starter: y-sorted scene, sheets, save, admin board, tests
 library\                   the sounds, rigs and clips of the earlier games, ready to take: README.md, sounds.html to hear them
 sites\                     the sound board page, the moving-art page, the pick page; how to publish them

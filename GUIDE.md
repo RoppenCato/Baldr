@@ -45,9 +45,10 @@ Run the setup script; it copies the template, fills the placeholders and prints 
 node "C:\dev\2D game template\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" --gd Arthur --ad Henry --sd Walter --platform phone-pwa --repo https://github.com/RoppenCato/the-name
 ```
 
-`--platform` is `phone-pwa`, `browser-2.5d` or `none` (no starter yet; see step 5). For the phone starter add
-`--port` with a dev port no other game holds on this PC (Zite 5173, MrDriver 5174, Drok 5178): the script sets it in
-`vite.config.ts` and both `launch.json` files, and the preview port a thousand below it (Drok, 2026-11-20). It makes:
+`--platform` is `phone-pwa`, `driving-3d` (a driving game in towns from map data, 3D), `browser-2.5d` or `none` (no
+starter yet; see step 5). For the two Vite starters (`phone-pwa`, `driving-3d`) add `--port` with a dev port no other
+game holds on this PC (Zite 5173, MrDriver 5174, Drok 5178): the script sets it in the Vite config and both
+`launch.json` files, and the preview port a thousand below it (Drok, 2026-11-20). It makes:
 
 ```
 <game>\CLAUDE.md                 the root brief: the studios, the names, Robin's rules, the protocol (from root\CLAUDE.md)
@@ -92,15 +93,18 @@ shell, show it, and ask what is left at the end, numbered, so he has something t
 
 ## 5. The shell
 
-1. The starter is in place from step 3 (`starters\phone-pwa` or `starters\browser-2.5d`, merged into `Game Developer\`).
-   Platform `none`: write the smallest page that draws one screen and read `platforms\other.md`. A 3D game on a phone
-   (a camera in a world: driving, flying) has no starter yet: `platforms\phone-3d.md` gives the stack (Vite, Three.js,
-   the simulation pure and tested in Node) and MrDriver's `C:\dev\MrDriver\Game Developer` is the model to copy the
-   bones from (MrDriver, 2026-11-04, an evening for the shell with two towns). The browser starter is
+1. The starter is in place from step 3 (`starters\phone-pwa`, `starters\driving-3d` or `starters\browser-2.5d`,
+   merged into `Game Developer\`). Platform `none`: write the smallest page that draws one screen and read
+   `platforms\other.md`. **A driving game** (a car in a town, real or made up) starts from `starters\driving-3d`
+   (MrDriver, 2026-12-06): read its `README.md`, get the game's own town with its `MAPS.md` (one line and one
+   command; ask Robin for the town by name before the first fetch, and which addresses in it may not be shown), and
+   add what he asks for with its `EXPAND.md`. Another 3D game on a phone (flying, exploring on foot) takes the same
+   starter for its bones (the scene, the chunks, the camera, the map door) and replaces the car. The browser starter is
    top-down; a side-scroller keeps its bones and rewrites `world.js`, `hero.js` and `game.js` into footholds, gravity and
    a side camera (FapleGlory, 2026-11-04, about an hour; its `Game Developer\src\stage.js` is the model). The old file
    goes to `archive\` with a README.
-2. Install and check: phone: `npm install`, `npm test`, `npm run typecheck`, `npm run build`; browser: `npm test`
+2. Install and check: phone: `npm install`, `npm test`, `npm run typecheck`, `npm run build`; driving: `npm install`,
+   `npm test`, `npm run build`; browser: `npm test`
    (parse and duplicate checks, the bones tests). Every command must pass before you go on.
 3. Start the dev server in the background, open it in the browser pane with `?mute=1` at the judging size (phone 412 by
    915 with the pane's mobile preset; computer at Robin's size from the platform doc), take a screenshot, send it into

@@ -1,10 +1,16 @@
-# What MrDriver taught: a 3D driving game in real towns (Arthur, GD, 2026-11-05)
+# What MrDriver taught: a 3D driving game in real towns (Arthur, GD, 2026-11-05; kept current to 2026-12-06)
 
-MrDriver is Robin's driving game in real Swedish towns (Knivsta and Norrköping) built from OpenStreetMap, for his
-brother who loves cars, at `C:\dev\MrDriver\Game Developer`. It began on 2026-11-04. The stack: Vite, Three.js, plain
-JavaScript, Vitest; the simulation pure and tested in Node, the view separate; played in the phone's browser as an
-installable app (`platforms\phone-3d.md`). In two days it went from free driving to most of a game: jobs, money, a
-car dealer and a customizing garage, houses, traffic, sound, a bot that plays it.
+MrDriver is Robin's driving game in real towns built from OpenStreetMap, for his brother who loves cars, at
+`C:\dev\MrDriver\Game Developer`: Knivsta, Norrköping and Örnsköldsvik in Sweden, and Miami with Key West, the Seven
+Mile Bridge and the Everglades. It began on 2026-11-04. The stack: Vite, Three.js, plain JavaScript, Vitest; the
+simulation pure and tested in Node, the view separate; played in the phone's browser as an installable app and on a
+computer with the keys (`platforms\phone-3d.md`). In two days it went from free driving to most of a game: jobs,
+money, a car dealer and a customizing garage, houses, traffic, sound, a bot that plays it. In a month more: a whole
+city, the sea and boats, roads between maps, animals that live, beaches, a keyboard with gears.
+
+**A new driving game starts from the starter `starters\driving-3d`**, cut from this game: it drives, it has a
+made-up town and the tool that fetches real ones (`MAPS.md` in the starter says how to get a map), and
+its `EXPAND.md` says how each thing below is added when Robin asks for it, and where MrDriver's own is.
 
 Numbered, one paragraph each, with the why. "(Robin, date)" marks his decisions; "mine" the Game Developer's. The
 game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\`.
@@ -94,7 +100,110 @@ game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\
 17. **A town audit test**: one main network holding nearly all the road (98.5% and 99.2%), the start on a road with
     room, every place and house reachable by road from the start and from the station.
 
-## The felt numbers (MrDriver, 2026-11-05; "pending" until Robin has played them on his phone)
+## A big town (2026-11-20)
+
+18. **A town ten times the size is built a piece at a time.** Norrköping whole (52 km², 10 000 houses) was 6.2
+    million triangles and 1.3 GB when built at once. The file is still read whole (5 MB); the picture is made a
+    600 m square at a time near the camera and freed behind it, and the tiles beyond the draw distance are hidden.
+    Everything that picked "a random street" (traffic, people) picks a near one, and every cap set for the small
+    town grows with the area. One square takes 50 to 150 ms to make, a short stop at speed: spread a square's
+    making over several pictures from the first day.
+
+19. **One function says where a thing may stand** (Robin, 2026-11-20: "There are lampposts in the streets"). Each
+    lamp, tree and parked car was put beside its own road and never asked about the next road, a house or a bend.
+    The world has one `free(x, z, margin)`; every scatter asks it, and a test walks the whole town's list.
+
+20. **One huge area gets its own grid.** The sea was one shape of 3 000 corners with 39 holes over every cell of
+    the world's grid: every tree, lamp and car asked it point by point. A feature that covers the town gets a grid
+    of its own (a bit a cell, filled a row at a time), and the exact edge is asked only near the shore.
+
+21. **Count what a picture costs by name before cutting anything.** The guess in Key West was palms and roofs.
+    A count by name said: 300 sign pictures, each a batch of its own, and four batches of parked cars a tile. On a
+    phone the cost is one batch per thing, not its triangles. The budget test builds a town the way the game does
+    (its look, its sea), or it measures another town.
+
+## Water (2026-11-30)
+
+22. **The sea is not on the map as water.** OpenStreetMap draws lakes and rivers as areas but the sea only as its
+    coastline, ways with the land on their left. A town by the sea came out as streets on grass. For a coast town
+    the tool fetches the coastline wider than the town, chains it, cuts it to the square and closes it along the
+    square's edge. Look at the map's picture before anything else.
+
+23. **A marsh is a sea with a great many islands.** The swamp needed water a boat runs on, land a car stays on,
+    banks to moor at and bridges to pass under: all of which the sea had. So the tool makes the marsh as a sea and
+    the game needed nothing new. Before a new kind of ground, ask which old one it is.
+
+24. **A boat is the car with other numbers.** The water is its road and the shores are its walls; it is hired or
+    bought at a station the game finds on a shore with a road near; the car waits there. A river town is not a sea
+    town (steep banks, several heights, low bridges): what is built on level water is tried in the hilly town
+    before it is switched on there.
+
+## More than one map (2026-11-30)
+
+25. **A road between two maps is a ring at the map's edge.** Each map names its roads out (`gates`: where he
+    drives out, where he comes in from there); stopping in the ring loads the other map at its own gate. A long
+    road can be a map of its own with nothing but the road (the Seven Mile Bridge). Real places 35 to 200 km apart
+    are not made one map. The start screen lists a town once, with its parts to choose under it (Robin,
+    2026-11-30: "Borde inte alla de ställena sitta ihop som 'Miami'?").
+
+26. **What the map lacks goes in the town's line, not in the code.** Its look, the language of its signs, lanes
+    as wide as the map says, level ground, the start, a name for a nameless airport: options on the town's one
+    line. A place Robin names that the map does not name is placed at an address the map has, written down as
+    placed; a place no source can find is not invented, and he is asked for a street.
+
+27. **Fetch once.** The free map server is sometimes too busy for half an hour. The raw answer is cached beside
+    the tool and the processing runs from it; what a town still lacks is added in its line, never by a second
+    fetch for one fact.
+
+## Life in the town (2026-11-30)
+
+28. **What will ever move or be hit starts in the simulation.** The first flamingos and alligators were baked
+    into the town's tiles; to walk, fly and stop a car they came out, into a list the simulation steps and a few
+    instanced meshes that hold only those near the camera. So did the bathers, the dolphins and the sharks.
+
+29. **What stands by the hundred thousand is not kept: it is found from its square's number.** The Everglades'
+    245 000 mangroves are in no file and no list. A tree is a pure function of its eight-metre square; the picture
+    asks for the squares it builds and a boat asks for the nine round it. Winding channels are where two smooth
+    fields of numbers pass through nothing, so they join into one web.
+
+30. **What he should see is inside the camera's own cone.** Dolphins beside the boat and a little behind were
+    never seen: the camera behind a boat on an upright phone sees fifteen degrees to each side. Before the bow they
+    are the whole picture. Look from the game's camera, not from a free one.
+
+31. **Every kind of vehicle gets its own rider, its own beat and its own camera** (Robin, 2026-11-21: "Skateboard
+    looks and feels bad"). A skateboard built as a small car was a plank with a stiff man on a car's even pull. It
+    needed a rider who moves, a kick and a glide, and a camera at its size.
+
+32. **The ground changes the drive.** Sand holds a road car to a third of what grass does and lets a buggy, a
+    quad and a jeep go as on grass (Robin, 2026-11-30); a number on each vehicle says how much of a beach vehicle
+    it is. A speed off the road is eased down to its cap, so a test asks for speed the way the game does (the
+    speed strip), not with the pedal to the floor.
+
+## On a computer (2026-11-30)
+
+33. **W, A, S, D, gears on Shift, the drift on Space** (Robin: "Driving should be with aswd, and you shift gear
+    with shift, going faster up. drifting with spacebar"). W held is the gas up to the gear's speed, let go and
+    the car rolls; S is the brake and then backs; Q shifts down (Ctrl with W closes the tab). The engine is heard
+    in the gear he chose, bouncing on its limiter at the top, with a clunk at each shift. A finger on the screen
+    takes the driving back.
+
+34. **"Very laggy on pc" was the fixed step, not the card.** A picture took 2 to 3 ms on his PC; the car stood
+    still in most of a fast screen's pictures and then jumped. The car and the camera are drawn between the last
+    two steps (the template's common mistake 83, found on the phone ten days before on the other branch and never
+    brought to this one). Measure a picture's cost before blaming the card.
+
+## Money and small things
+
+35. **A balance set from a formula is read on the real board.** "Two or three jobs for a simple car" was tuned on
+    a job of 1.5 km; the board offered 2 to 3 km and a race paid a whole car. After setting money, open the job
+    board and read three real offers against three real prices.
+
+36. **Other racers are trusted by their time, not their skill**: each rival's speed is scaled so it drives the
+    course in a share of the par, so "the fastest is 10% under par" is a line of data and a test.
+
+37. **A light at bumper height does not light the road**: it grazes it. The beam hangs above the roof.
+
+## The felt numbers (MrDriver; "pending" until Robin has played them on his phone)
 
 | What | Number | Robin's word |
 | --- | --- | --- |
@@ -109,3 +218,9 @@ game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\
 | the money | start 1 500 kr; a taxi job about 700 to 1 100 kr; the bot earns 4 300 to 7 000 kr an hour | pending |
 | the goals | a first upgrade about 10 min, the first car (38 000 kr) about 2 h, a first home (60 000 to 170 000 kr) a few hours | pending |
 | the draw calls | 366, 315, 158 at high, medium, low in Norrköping's centre | (the pane) |
+| the stick | a pad 28% high and 48% wide at the right, the middle or the left; seven rows (back, stop, 15, 30, 50, 70, 90); straight within 12% of the way to its edge, full lock at 85% | his idea, 2026-11-05; "too big area to steer" with the whole width |
+| the keyboard's gears | 30, 50, 70, 100, 140, 190 km/h, then the car's own top; Shift up, Q down; Space held drifts | his idea, 2026-11-30; the speeds pending |
+| sand | a road car 22 to 31 km/h (a third of grass) and 3.4 m/s² of drag; a buggy, a quad and a jeep as on grass | "Buggys etc should probably be moer convinent and easy on beaches than cars" (2026-11-30); pending |
+| a big town | built in 600 m squares; drawn to 760, 560, 400 m at high, medium, low; a square 50 to 150 ms to make | pending |
+| the budgets | 1 700 000 triangles built round a point at high; the script 1 200 kB (342 kB as fetched); a town file 1.5 MB, a city 6 MB | mine |
+| alligators | 3.7 to 5.2 m long | "De är ju generellt sätt större än människor" (2026-11-30) |

@@ -201,9 +201,10 @@ this answer is a direction, not a verdict.
   or three-quarter world uses the browser starter as it is; a side view keeps its bones (loop, logs, input, save, menu,
   checks) and rewrites the world, the hero and the game file into footholds and gravity (about an hour). Say so when the
   answer is a side-scroller, so the shell's time is expected.
-- MrDriver, 2026-11-04, for group 1 (with 2): **a 3D game** (a camera in a world: driving, flying, exploring in 3D)
-  fits neither starter; the platform is `platforms\phone-3d.md` and the shell is written from MrDriver's bones (Vite,
-  Three.js, the simulation pure). Say so, so the shell's time is expected (an evening).
+- MrDriver, for group 1 (with 2): **a 3D game** (a camera in a world: driving, flying, exploring in 3D) is on the
+  platform `platforms\phone-3d.md`. A driving game has its own starter (`starters\driving-3d`, below); another 3D
+  game takes that starter's bones (the scene, the town in squares, the camera, the map door) and replaces the car.
+  Say so, so the shell's time is expected (an evening for what is not driving).
 - MrDriver, 2026-11-04, for group 3 (as 11b): **a game on real-world data** (OpenStreetMap or another open source):
   which places first; how big an area each (a town centre, about 2 km², keeps a phone light); whether the data is
   bundled as a file per place (yes: Robin, 2026-11-04) or fetched live; and that the source's credit is shown on
@@ -241,3 +242,16 @@ this answer is a direction, not a verdict.
   played), and whether the studios' names are new. Robin's answers that day: "Copy only what you need"; "Do what makes
   sense"; new names from the template. When the way of playing is itself the open question, chapter 1 is a few
   playable mock-ups on one link, each the smallest version of one way, and Robin picks after playing them.
+- MrDriver, 2026-12-06, for group 1 (with 2): **a driving game** has a starter, `starters\driving-3d`
+  (`--platform driving-3d`): it drives in a made-up town on the first evening, and a real town is one line and one
+  command. Ask with it: **which places** (real towns by name, or the made-up one first; each about 2 km² to start,
+  a whole city later); **what he does there in chapter 1** (drive free, jobs between places, races); **which
+  vehicles first**, and whether real makes are named or look-alikes with made-up names; **phone, computer or
+  both** (the stick or the pedals on a phone, W A S D with gears on a computer: both are in the starter);
+  **traffic and people** from the start or later; whether a hit costs anything; who plays it and how old.
+- MrDriver, 2026-12-06, for group 3 (with 11b): **places he names that the map may not name** (a school, a bath
+  house, a shop): ask for the street with the name, in the same round. MrDriver looked for a sweet shop that the
+  chain's own list did not have in that town.
+- MrDriver, 2026-12-06, for group 3 (with 11): **several maps that belong together** (a city, its islands, its
+  marsh): one name in the list with its parts to choose, driven between by a ring at each map's edge; real places
+  far apart are not made one map. Say so when he asks for them "joined".

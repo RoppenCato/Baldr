@@ -6,9 +6,9 @@
 //   node "C:\dev\2D game template\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" \
 //        --gd Arthur --ad Henry --sd Walter --platform phone-pwa [--port 5178] [--repo https://github.com/...] [--date 2026-11-04]
 //
-// --platform is phone-pwa, browser-2.5d or none. The script refuses to overwrite a file that already exists in the game
-// folder unless --force is given, so it can be run again after a partial run. --port (phone-pwa) gives the game its
-// own dev port, because another game's dev server may hold Vite's 5173 (Drok, 2026-11-20). --no-record leaves the
+// --platform is phone-pwa, driving-3d, browser-2.5d or none. The script refuses to overwrite a file that already exists
+// in the game folder unless --force is given, so it can be run again after a partial run. --port (phone-pwa and
+// driving-3d) gives the game its own dev port, because another game's dev server may hold Vite's 5173 (Drok, 2026-11-20). --no-record leaves the
 // template's names.md and CHANGELOG.md alone, for trying the script out.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
@@ -20,7 +20,8 @@ const need = ['game', 'folder', 'gd', 'ad', 'sd'];
 for (const k of need) if (!args[k]) fail(`--${k} is needed. Usage is in the header of this script.`);
 
 const PLATFORMS = {
-  'phone-pwa': { words: 'a phone, in the browser, installable (Android first)', doc: 'phone-pwa.md', next: ['npm install', 'npm test', 'npm run typecheck', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1 at 412 by 915)'] },
+  'phone-pwa': { words: 'a phone, in the browser, installable (Android first)', doc: 'phone-pwa.md', config: 'vite.config.ts', next: ['npm install', 'npm test', 'npm run typecheck', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1 at 412 by 915)'] },
+  'driving-3d': { words: 'a phone and a computer, in the browser, installable; low-poly 3D', doc: 'phone-3d.md', config: 'vite.config.js', next: ['npm install', 'npm test', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1&town=gridby at 412 by 915)', 'read README.md, then MAPS.md for the game\'s own town and EXPAND.md for what to add'] },
   'browser-2.5d': { words: 'a computer, in the browser', doc: 'browser-desktop.md', next: ['npm test', 'the launch config in .claude\\launch.json serves the page; open it at Robin\'s size (docs\\platform.md), walk with WASD'] },
   none: { words: '(platform to decide)', doc: null, next: ['write the smallest page that draws one screen (platforms\\other.md)'] },
 };
@@ -60,16 +61,17 @@ if (PLATFORMS[platform].doc) {
 // The browser pane reads .claude\launch.json in the chat's folder, and the Game Developer's chat keeps the game's root
 // (FapleGlory, 2026-11-04): a root config that serves the Game Developer folder.
 if (platform === 'browser-2.5d') writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: 'python', runtimeArgs: ['-m', 'http.server', '8791', '--directory', 'Game Developer'], port: 8791 }] }, null, 2) + '\n');
-// The phone starter's dev server is `npm run dev` in the Game Developer folder; the root's config calls it from the
-// root, on the game's own port when one is given (Drok, 2026-11-20: Zite's server held 5173).
+// The Vite starters' dev server (phone-pwa, driving-3d) is `npm run dev` in the Game Developer folder; the root's
+// config calls it from the root, on the game's own port when one is given (Drok, 2026-11-20: Zite's server held 5173).
 const port = args.port === undefined ? null : Number(args.port);
 if (port !== null && !(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
-if (port !== null && platform !== 'phone-pwa') fail('--port is for --platform phone-pwa');
-if (platform === 'phone-pwa') {
+const viteConfig = PLATFORMS[platform].config;
+if (port !== null && !viteConfig) fail('--port is for --platform phone-pwa or driving-3d');
+if (viteConfig) {
   writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: 'npm', runtimeArgs: ['--prefix', 'Game Developer', 'run', 'dev'], port: port ?? 5173 }] }, null, 2) + '\n');
   if (port !== null) {
-    swap(join(folder, 'Game Developer', 'vite.config.ts'), 'server: { port: 5173,', `server: { port: ${port},`);
-    swap(join(folder, 'Game Developer', 'vite.config.ts'), 'preview: { port: 4173,', `preview: { port: ${port - 1000},`);
+    swap(join(folder, 'Game Developer', viteConfig), 'server: { port: 5173,', `server: { port: ${port},`);
+    swap(join(folder, 'Game Developer', viteConfig), 'preview: { port: 4173,', `preview: { port: ${port - 1000},`);
     swap(join(folder, 'Game Developer', '.claude', 'launch.json'), '"port": 5173', `"port": ${port}`);
   }
 }
@@ -126,7 +128,7 @@ if (leftover.length) {
 }
 console.log('Next, in the Game Developer folder:');
 for (const n of PLATFORMS[platform].next) console.log(`  ${port !== null ? n.replace('5173', String(port)) : n}`);
-if (platform === 'phone-pwa' && port === null) console.log('  (no --port given: the dev server takes 5173; if another game holds it, set a port in vite.config.ts and both launch.json files)');
+if (viteConfig && port === null) console.log(`  (no --port given: the dev server takes 5173; if another game holds it, set a port in ${viteConfig} and both launch.json files)`);
 console.log('Then GUIDE.md step 4: the questions.');
 
 // ---- helpers ----------------------------------------------------------------------------------------------------
@@ -186,7 +188,7 @@ function copyTree(from, to) {
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name === '.git' || name === 'dist') continue;
+    if (name === 'node_modules' || name === '.git' || name === 'dist' || name === 'cache') continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) yield* walk(p);
     else yield p;
