@@ -179,7 +179,7 @@ game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\
     it is. A speed off the road is eased down to its cap, so a test asks for speed the way the game does (the
     speed strip), not with the pedal to the floor.
 
-## On a computer (2026-11-30)
+## On a computer (2026-11-30 to 2026-12-11)
 
 33. **W, A, S, D, gears on Shift, the drift on Space** (Robin: "Driving should be with aswd, and you shift gear
     with shift, going faster up. drifting with spacebar"). W held is the gas up to the gear's speed, let go and
@@ -187,10 +187,37 @@ game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\
     in the gear he chose, bouncing on its limiter at the top, with a clunk at each shift. A finger on the screen
     takes the driving back.
 
-34. **"Very laggy on pc" was the fixed step, not the card.** A picture took 2 to 3 ms on his PC; the car stood
-    still in most of a fast screen's pictures and then jumped. The car and the camera are drawn between the last
-    two steps (the template's common mistake 83, found on the phone ten days before on the other branch and never
-    brought to this one). Measure a picture's cost before blaming the card.
+34. **A fixed step judders on a fast screen.** The car stood still in most of a 144 Hz screen's pictures and then
+    jumped. The car and the camera are drawn between the last two steps (the template's common mistake 83, found
+    on the phone ten days before on the other branch and never brought to this one). It was mended as the answer
+    to "very laggy on pc... very low fps" (Robin, 2026-12-01) without asking what his screen shows: sixty
+    pictures a second. Right for a fast screen, and not what he had asked about (lesson 38).
+
+38. **"Laggy on a computer" is measured on that computer before anything is changed** (Robin, 2026-12-11: "Its
+    laggy like crazy on pc"). In a hidden Edge and Chrome on his own computer, at his screen's size, in every
+    town, at 250 km/h, for five minutes, sound on and off: 4 ms of work a picture, sixty and more a second. The
+    game was laggy like that only when the browser drew without the graphics card (one to six pictures a
+    second), when its fast script engine was off, as Edge's "enhanced security" does for a site (forty a second
+    and stops of half a second), or when something else had the computer. So the game says what it is drawn
+    with: a yellow note on the start screen when the browser is the cause, with what to switch on, and two
+    lines in the log (the graphics card by name, the script's speed). When the game is fast on the device and
+    slow for the player, his own log is the answer.
+
+39. **The watch over the picture's speed goes by the clock, never stops, and keeps only what it finds at the
+    start.** Counting 120 pictures before the first step down is two seconds at sixty a second and over a
+    minute at two; and a watch that stops once the picture is fast never sees a game that turns slow later.
+    Now: a watch is 90 pictures or 2.5 seconds; slow is a median over 24 ms (a level down), very slow over 80 ms
+    (the lowest level at once); under the lowest level the picture itself is made smaller (75, 55, 40% a side),
+    and a shrink that gives nothing is taken back, because then the script is slow, not the drawing. What is
+    found before the picture has once been fast is about the device and is kept; later it takes two slow
+    watches in a row and is for this drive only. Without the graphics card: 1.4 and 6 pictures a second became
+    12 and 41. All of it is in the driving starter (`src\view\quality.js`, `test\quality.test.js`).
+
+40. **A test browser left running makes every later number wrong.** A hidden Edge started by a script starts
+    itself again under another process id; killing the one the script started leaves the browser, with the game
+    running in it. Twelve were left on Robin's computer in half an hour; the next measurements were three to
+    twenty times slower, and the sound was blamed for it. The starter's `tools\dev\headless.mjs` stops whatever
+    holds its browser's profile when it ends, and says when other hidden browsers are running.
 
 ## Money and small things
 
@@ -223,4 +250,5 @@ game's own record is its `docs\lessons.md`, `docs\playtests.md` and `docs\state\
 | sand | a road car 22 to 31 km/h (a third of grass) and 3.4 m/s² of drag; a buggy, a quad and a jeep as on grass | "Buggys etc should probably be moer convinent and easy on beaches than cars" (2026-11-30); pending |
 | a big town | built in 600 m squares; drawn to 760, 560, 400 m at high, medium, low; a square 50 to 150 ms to make | pending |
 | the budgets | 1 700 000 triangles built round a point at high; the script 1 200 kB (342 kB as fetched); a town file 1.5 MB, a city 6 MB | mine |
+| the watch over the picture's speed | a watch is 90 pictures or 2.5 s; slow over 24 ms (a level down), very slow over 80 ms (the lowest at once); then the picture at 75, 55, 40% a side; two slow watches in a row after the start | mine ("Its laggy like crazy on pc", 2026-12-11) |
 | alligators | 3.7 to 5.2 m long | "De är ju generellt sätt större än människor" (2026-11-30) |

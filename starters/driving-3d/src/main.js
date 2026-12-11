@@ -16,7 +16,7 @@ import { createScene } from './view/scene.js';
 import { createTownChunks } from './view/town/chunks.js';
 import { setTownNight } from './view/town/index.js';
 import { LOOKS, getLook } from './view/look.js';
-import { QUALITY, createAutoQuality, lower } from './view/quality.js';
+import { QUALITY, SCALES, createAutoQuality, lower, scriptSpeed, smaller, softwareGraphics } from './view/quality.js';
 import { createChase } from './view/chase.js';
 import { createPlayerCar } from './view/playerCar.js';
 import { createRings } from './view/rings.js';
@@ -58,8 +58,16 @@ window.addEventListener('unhandledrejection', (e) => errors.push(`${new Date().t
 
 const settings = loadSettings();
 // The picture's level: a switch of the link wins, then the setting, then what auto mode found last time, then high.
-const forced = flags.lite ? 'low' : QUALITY[flags.q] ? flags.q : settings.quality !== 'auto' ? settings.quality : null;
+const forcedLevel = () => (flags.lite ? 'low' : QUALITY[flags.q] ? flags.q : settings.quality !== 'auto' ? settings.quality : null);
+let forced = forcedLevel();
 let level = forced || settings.detected || 'high';
+// The picture's size (auto mode, under the lowest level): what was found last time. A shrink is judged at the next
+// watch (`judgeShrink`): `shrink` is the one waiting, `shrinking` goes false when one made nothing faster.
+let scale = forced ? 1 : settings.detectedScale || 1;
+let shrink = null;
+let shrinking = true;
+// How fast the browser runs the script (quality.js, `scriptSpeed`): measured once, just after the start.
+let script = null;
 const auto = createAutoQuality();
 const sound = createSound({ volume: settings.volume, muted: flags.mute });
 window.addEventListener('pointerdown', () => sound.unlock(), { capture: true });
@@ -70,6 +78,7 @@ const gameEl = document.getElementById('game');
 const hudEl = document.getElementById('hud');
 let look = getLook('plain');
 const view = createScene(document.getElementById('view'), { quality: QUALITY[level], look });
+if (scale !== 1) view.setScale(scale);
 const controls = createControls(gameEl);
 const hud = createHud(hudEl, { onMenu: openPause });
 const menu = createMenu(document.getElementById('menu'), { onPick: pickTown, onLog: () => logPanel.show(), onContinue: continueGame, onSettings: () => settingsUi.show() });
@@ -217,7 +226,18 @@ function applySetting(patch) {
   if ('stickSide' in patch) controls.setStickSide(settings.stickSide);
   if ('volume' in patch) sound.setVolumes(settings.volume);
   if ('quality' in patch) {
-    const want = settings.quality === 'auto' ? settings.detected || 'high' : settings.quality;
+    // "Auto" chosen: measured afresh from the top (the way back up after a slow moment took the picture down).
+    // A level chosen by hand is drawn at its full size.
+    forced = forcedLevel();
+    if (settings.quality === 'auto') {
+      settings.detected = null;
+      auto.reset();
+    }
+    shrink = null;
+    shrinking = true;
+    if (scale !== 1 || settings.detectedScale) setScale(1);
+    saveSettings(settings);
+    const want = settings.quality === 'auto' ? 'high' : settings.quality;
     if (QUALITY[want] && want !== level) setLevel(want);
   }
 }
@@ -226,12 +246,46 @@ function setLevel(l) {
   view.setQuality(QUALITY[level]);
   if (state.town) buildMeshes();
 }
-/** Auto mode found the frames too slow: one level down, remembered on this device. */
-function stepDown() {
-  const next = lower(level);
-  if (next === level) return;
-  settings.detected = next;
+/** The picture's size (quality.js, SCALES); `keep` for next time too. */
+function setScale(k, keep = true) {
+  scale = k;
+  view.setScale(k);
+  if (!keep) return;
+  settings.detectedScale = k === 1 ? null : k;
   saveSettings(settings);
+}
+/**
+ * A shrink, judged by the first watch after it: one that made the picture no faster (the script is what is slow,
+ * not the drawing) is taken back, and there is no more shrinking.
+ */
+function judgeShrink() {
+  const { from, ms, keep } = shrink;
+  shrink = null;
+  if (auto.last < ms * 0.85) return;
+  shrinking = false;
+  setScale(from, keep);
+  errors.push('a smaller picture was no faster: full size again');
+}
+/**
+ * Auto mode found the frames too slow: a level down, and under the lowest level a smaller picture. `far` is a
+ * very slow picture (about twelve a second and worse): the lowest level at once, then the smallest picture at
+ * once. `keep` (what the watch found early, about the device itself) is remembered on this device; a step for a
+ * slow moment later is for this drive only.
+ */
+function stepDown(far = false, keep = true) {
+  if (level === 'low') {
+    const next = far ? SCALES[SCALES.length - 1] : smaller(scale);
+    if (!shrinking || shrink || next === scale) return;
+    shrink = { from: scale, ms: auto.last, at: auto.watches, keep };
+    setScale(next, keep);
+    errors.push(`picture made smaller: ${Math.round(scale * 100)}%`);
+    return;
+  }
+  const next = far ? 'low' : lower(level);
+  if (keep) {
+    settings.detected = next;
+    saveSettings(settings);
+  }
   setLevel(next);
   errors.push(`picture level lowered to ${QUALITY[next].name}`);
 }
@@ -609,19 +663,32 @@ function update(dt) {
   hud.update(state.car, state.world, frames(), controls.notch());
 }
 
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) state.away = true;
+});
+
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.1, state.last ? (now - state.last) / 1000 : 0);
+  // (The game's time moves a tenth of a second a picture at the most; the log and the level's watch get the
+  // picture's real time, or a computer at two pictures a second reads as ten.)
+  const real = state.last ? now - state.last : 0;
+  const dt = Math.min(0.1, real / 1000);
   state.last = now;
   if (!state.running) {
     // Paused (a menu, a sheet): the car hushes.
     sound.drive({ speed: 0, top: 1, pull: 0, drift: 0, offRoad: false, running: false });
     return;
   }
-  frameLog.times[frameLog.at] = dt * 1000;
-  frameLog.at = (frameLog.at + 1) % frameLog.times.length;
-  frameLog.n = Math.min(frameLog.n + 1, frameLog.times.length);
-  if (!forced && auto.frame(dt * 1000) === 'down') stepDown();
+  // (The first picture after the page was away is not a slow picture.)
+  if (state.away) state.away = false;
+  else {
+    frameLog.times[frameLog.at] = real;
+    frameLog.at = (frameLog.at + 1) % frameLog.times.length;
+    frameLog.n = Math.min(frameLog.n + 1, frameLog.times.length);
+    const verdict = forced ? null : auto.frame(real);
+    if (shrink && auto.watches > shrink.at) judgeShrink();
+    else if (verdict) stepDown(verdict === 'far', auto.early);
+  }
   const input = controls.read();
   // The steering's quickness (a setting): more turns the wheel further for the same finger or lean.
   input.steer = Math.max(-1, Math.min(1, input.steer * (settings.sensitivity || 1)));
@@ -664,6 +731,45 @@ function gpuName() {
     return 'unknown';
   }
 }
+/**
+ * What in the browser makes the game slow, when something does: 'graphics' (it draws without the graphics card)
+ * or 'script' (its fast script engine is off); null when all is well.
+ */
+function slowReason() {
+  if (softwareGraphics(gpuName())) return 'graphics';
+  return script && script.slow ? 'script' : null;
+}
+const SLOW_TEXT = {
+  graphics: "⚠️ The browser draws the game without the computer's graphics card, so it runs very slowly. Switch on “Use graphics acceleration” in the browser's settings (under System) and start the browser again.",
+  script: "⚠️ The browser runs the game in a slow mode, so it is sluggish and stutters. Switch off the browser's extra security mode for this page (in Edge: “Enhance your security on the web”, under Privacy, search, and services) and load the page again.",
+};
+/** Says on the start screen what is wrong with the browser, when something is. */
+function showSlowNote() {
+  const why = slowReason();
+  const note = document.getElementById('slowNote');
+  if (!note || !why) return;
+  note.textContent = SLOW_TEXT[why];
+  note.hidden = false;
+}
+/**
+ * The script's speed, measured just after the start (the page is up first). A slow reading is asked again, twice,
+ * a second and a half apart: while a page loads, the browser's fast script engine can be late with its work on a
+ * busy computer, and one reading then says "slow" of a browser that is not. A browser with the engine off reads
+ * slow every time.
+ */
+function measureScript(tries = 3) {
+  const s = scriptSpeed(() => performance.now());
+  if (s.slow && tries > 1) {
+    setTimeout(() => measureScript(tries - 1), 1500);
+    return;
+  }
+  script = s;
+  showSlowNote();
+}
+setTimeout(() => {
+  showSlowNote();
+  measureScript();
+}, 300);
 /** The text of the log panel: what the player can copy and send. */
 function report() {
   const f = frames();
@@ -672,10 +778,11 @@ function report() {
   return [
     `${document.title} ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`,
     `Screen: ${innerWidth} × ${innerHeight}, pixel ratio ${devicePixelRatio}`,
-    `Picture: ${QUALITY[level].name}${forced ? ' (chosen)' : ' (auto)'}`,
+    `Picture: ${QUALITY[level].name}${forced ? ' (chosen)' : ' (auto)'}${scale < 1 ? `, at ${Math.round(scale * 100)}% of its size` : ''}`,
     f ? `Frames: ${f.fps} a second (average ${f.avgMs} ms, worst ${f.worstMs} ms)` : 'Frames: no drive yet',
     `Drawn: ${info.calls} calls, ${info.triangles} triangles`,
-    `Graphics: ${gpuName()}`,
+    `Graphics: ${gpuName()}${softwareGraphics(gpuName()) ? " (NO GRAPHICS CARD: the browser's graphics acceleration is off)" : ''}`,
+    script ? `Script: ${Math.round(script.loopMs * 10) / 10} ms against ${Math.round(script.ownMs * 10) / 10}${script.slow ? " (SLOW: the browser's fast script engine is off)" : ' (fast)'}` : 'Script: not measured yet',
     s ? `Town: ${state.town.name}, ${s.tiles} tiles (${state.shown} shown), ${s.meshes} parts, ${s.triangles} triangles, built in ${state.buildMs} ms` : 'Town: none loaded',
     `Errors: ${errors.length ? '' : 'none'}`,
     ...errors.slice(-20).map((e) => `  ${e}`),

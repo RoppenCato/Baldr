@@ -13,10 +13,10 @@
 // --chrome the browser's path, when it is not where it usually is (or set CHROME)
 //
 // It needs Chrome or Edge on the computer and Node 22 or later. Nothing is installed and nothing is downloaded.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 const args = process.argv.slice(2);
 const opt = (name, def) => {
@@ -50,8 +50,23 @@ if (!chrome) {
 
 const profile = mkdtempSync(join(tmpdir(), 'headless-'));
 const browser = spawn(chrome, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, `--window-size=${width},${height}`, '--no-first-run', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
+// Edge starts itself again under another process id, so killing the one started here leaves the browser running,
+// with the game in it (MrDriver, 2026-12-11: twelve were left on the computer, and made every later number wrong).
+// Whatever still holds this run's profile is stopped when the script ends, however it ends.
+const hidden = () => {
+  if (process.platform !== 'win32') return [];
+  const out = spawnSync('powershell', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process -Filter "Name='msedge.exe' OR Name='chrome.exe'" | Where-Object { $_.CommandLine -match '--headless' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine)" }`], { encoding: 'utf8' });
+  return String(out.stdout || '').split(/\r?\n/).filter(Boolean);
+};
+const stopAll = () => {
+  for (const line of hidden()) if (line.includes(basename(profile))) spawnSync('taskkill', ['/PID', line.split(' ')[0], '/T', '/F'], { stdio: 'ignore' });
+};
+process.on('exit', stopAll);
 const done = (code) => {
   browser.kill();
+  stopAll();
+  const left = hidden().length;
+  if (left) console.log(`NOTE: ${left} hidden browser processes are still running on this computer (not this run's): their work makes frame times wrong.`);
   // (The browser lets go of its folder a moment after it is told to close.)
   setTimeout(() => {
     try {

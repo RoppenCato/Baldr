@@ -11,7 +11,7 @@ has its tests, and reads clearly. One per kind of game:
   number in one table; a town as one file made by `npm run town <id>` from OpenStreetMap, or made up, and read
   through one checked door; the picture built in 600 m squares round the car at three levels of detail; a chase
   camera; the stick, the pedals, tilt, and W, A, S, D with gears; a GPS line and a turn sign; one job (a delivery
-  paid by the metre); a save with a version; every sound made in code; 20 test files with the budgets among them;
+  paid by the metre); a save with a version; every sound made in code; 21 test files with the budgets among them;
   a headless-browser check of the real loop. Three stand-in cars and one made-up town, nothing of MrDriver's own.
   `README.md` runs it, `MAPS.md` gets a town, `EXPAND.md` says how each next thing is added (traffic, people, more
   cars, boats, shops, music) and where MrDriver has it working.

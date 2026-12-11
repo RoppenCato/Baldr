@@ -52,7 +52,8 @@ The judging size is 412 by 915, a phone in portrait. In the Claude desktop app t
   picture: `dev.step(120, { cruise: 14, steer: 0 })` drives two seconds at 50 km/h. `?drive=1` stops the game's own loop
   altogether, so only `dev.step` moves it.
 - **`npm run headless`** runs the real loop (keys held, real frames) and prints the frame times and every error. Use it
-  for anything about smoothness, and for the keyboard.
+  for anything about smoothness, and for the keyboard. It stops its browser for certain when it ends, and says when
+  other hidden browsers are running on the computer (their work makes frame times wrong).
 - `window.dev` also has `car()`, `town()`, `places()`, `job()`, `frames()`, `report()`, `quality('low')`, `load(id)`,
   `drawn()` (draw calls and triangles), `place(x, z, heading)` and `rescue()`.
 - Nobody here hears the sound: test with `?mute=1`, and let a person judge every sound (`test/sound.test.js` only
@@ -71,7 +72,9 @@ reverse, A and D steer, Shift shifts up, Q down, Space drifts; the engine is hea
 the road and a turn sign lead to a ring; stopping in it pays by the metre and gives the next delivery. The round map
 opens the whole town; a place tapped there can be driven to. The day turns to night and the lamps come on. A crash
 shows "Back to the road". The game saves after every delivery and comes back on reload. **Log and frames** on the
-start screen shows what the device drew and every error (a phone has no console).
+start screen shows what the device drew and every error (a phone has no console). The game lowers its picture by
+itself when the device is slow, and a yellow note on the start screen says when the browser is the cause (it draws
+without the graphics card, or runs the script in a slow mode) and what to switch on.
 
 ## Where things live
 
@@ -103,7 +106,7 @@ index.html              the page and all its styles
 tools/                  fetch-town.mjs (npm run town), osm.mjs, terrain.mjs, sea.mjs, swamp.mjs, gridtown.mjs,
                         towns.config.mjs (the list of towns), dev/weigh.mjs, dev/headless.mjs
 public/towns/           the towns' files and index.json
-test/                   20 files: purity, car, drift, cruise, hits, walls, roads, places, mapfile, towns, osm,
+test/                   21 files: quality, purity, car, drift, cruise, hits, walls, roads, places, mapfile, towns, osm,
                         budget, sound, keyboard, stick, css, terrain, geom, parked, inside
 ```
 

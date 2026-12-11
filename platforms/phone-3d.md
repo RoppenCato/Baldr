@@ -48,7 +48,9 @@ aim.
 3. The browser pane at 412 by 915: a screenshot, the console read, `window.dev.step` to drive. **The pane does not run
    frames while it is hidden**, so a judder, a slow frame or a held key is never judged there.
 4. `npm run headless`: the game's real loop in a Chrome nobody sees, keys held for a few seconds, the frame times
-   and every error printed, a picture saved. This is how smoothness and the keyboard are checked.
+   and every error printed, a picture saved. This is how smoothness and the keyboard are checked. It stops its
+   browser for certain when it ends: a hidden browser left running keeps playing the game and makes every later
+   number wrong.
 5. Robin's phone and his computer: the LAN link while he is home, the public site otherwise; "Log and frames" on the
    start screen shows what his device drew.
 
@@ -69,11 +71,16 @@ publish the service worker serves the old build for a load: the second load has 
   kilometre costs. Budgets (`test\budget.test.js`): 70 000 triangles and 60 meshes in a 200 m tile; 1.7 million
   triangles built at the high level, 1.4 at the low. A new square costs 50 to 150 ms when the car reaches it.
 - **The frame**: 60 pictures a second on Robin's phone, 30 on a weak one. Three levels (high, medium, low) picked by
-  the game from the first seconds' frame times and kept; the pixel ratio capped at 2; one shadow map that follows the
-  car, off at low; fog hides the edge of what is built.
+  the game from the pictures' real times: a watch of 90 pictures or 2.5 seconds, a level down over 24 ms, the lowest
+  at once over 80 ms, and under the lowest the picture itself made smaller (75, 55, 40%). What it finds at a town's
+  start is kept; later it takes two slow watches and is for the drive only. The pixel ratio capped at 2; one shadow
+  map that follows the car, off at low; fog hides the edge of what is built.
+- **A slow computer** is most often the browser, not the game: it draws without the graphics card (one to six
+  pictures a second on a fast desktop) or runs the script with its fast engine off (Edge's "enhanced security").
+  The game knows both, says so on the start screen with what to switch on, and writes it in the log. Measure on the
+  player's own computer before changing anything (`npm run headless`); when it is fast there, ask for his log.
 - **A fast screen**: the simulation steps 60 times a second whatever the screen does; the picture is drawn between
-  the last two steps (`carBetween`), or a 144 Hz screen shows the car jumping. "Very laggy on pc" was this, not the
-  graphics card.
+  the last two steps (`carBetween`), or a 144 Hz screen shows the car jumping.
 
 ## How it is published
 

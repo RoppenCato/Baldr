@@ -300,3 +300,21 @@ game adds its own at the bottom, with the game and the date. Read before the set
     could not be seen working. Rule: when the loop itself must be seen running, start a headless Chrome with a
     debugging port, hold the keys through it, and read the frame log and the errors (the driving starter's
     `tools\dev\headless.mjs`).
+102. MrDriver, 2026-12-11: "very laggy on pc" was answered with a guess (a fast screen's judder) and came back ten
+    days later as "laggy like crazy". On his computer the game drew sixty pictures a second in every test; the
+    browser was the suspect (no graphics card, or its fast script engine off), or another program. Rule: slow is
+    measured on the device before anything is changed; when the game is fast there, the browser and the computer
+    are measured next; and the game says what it is drawn with, on the start screen and in its log.
+103. MrDriver, 2026-12-11: twelve hidden test browsers were left running on Robin's computer (Edge starts itself
+    again under another process id, so killing the process a script started leaves the browser). The next
+    numbers were up to twenty times worse and the sound was blamed. Rule: a script that starts a browser stops
+    everything that holds its profile when it ends, however it ends, and counts the hidden browsers left; a
+    number that is suddenly several times worse is first a question about the computer.
+104. MrDriver, 2026-12-11: the watch that lowers the picture's level counted 120 pictures before its first step:
+    over a minute at two pictures a second. It stopped watching once the picture was fast, and the log cut a
+    picture's time at a tenth of a second ("10 a second" at two). Rule: a watch over time goes by the clock and
+    never stops; what it finds at the start is kept, what it finds later is for this session; a log shows what
+    was measured.
+105. MrDriver, 2026-12-11: the start screen was a column centred in its box; taller than the screen, it lost its
+    top (the title cut on a phone, nothing to scroll to). Rule: a scrolling list starts at the top and is
+    centred by its first and last things' own "auto" margins, which give way when there is no room.
