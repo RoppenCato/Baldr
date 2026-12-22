@@ -37,6 +37,7 @@ studios\Art Director\      the Art Director's CLAUDE.md, docs, tools, the Blende
 studios\Sound Director\    the Sound Director's CLAUDE.md, docs, tools, the common sound library index, skills
 starters\phone-pwa\        a tested Phaser + TypeScript + Vite PWA starter: rules as a pure function with tests
 starters\browser-2.5d\     a tested Canvas 2D plain-script starter: y-sorted scene, sheets, save, admin board, tests
+library\                   the sounds, rigs and clips of the earlier games, ready to take: README.md, sounds.html to hear them
 sites\                     the sound board page, the moving-art page, the pick page; how to publish them
 tools\new-game.mjs         copies the template into a new game and fills the names in
 install\new-game\          the /new-game skill (installed in your skills folder on 2026-11-04)
@@ -44,11 +45,16 @@ install\new-game\          the /new-game skill (installed in your skills folder 
 
 ## Where the big things live
 
-Nothing heavy is in here. Art renders, models, music and sounds stay in the games that made them; the docs say where:
-the Survival game's sound library at `C:\dev\SG\Sound Director\out\sfx\` (indexed in
-`studios\Sound Director\library\INDEX.md`, fetched by name with `tools\fetch-common-sounds.mjs`), its Blender pipeline
-scripts (copied here, small), Zite's atlas tools (copied here, small). Blender 5.2, Sonic Pi 5, ffmpeg (`C:\dev\ffmpeg`),
-Node 24 and Python 3.14 are on this PC; the docs say which tool needs which.
+The sounds and the rigs are in here, in `library\` (Robin, 2026-12-22: "there should be easy accessible rigs, sounds,
+animations etc there"; until then nothing heavy was). It holds copies of the Survival game's eleven sound sets and Zite's
+fourteen (1,035 sound files, about 60 MB), the Survival game's rigged Blender models with their clips, and the builder
+scripts. `library\README.md` says what is there and how to take it; `library\sounds.html` plays every sound;
+`library\tools\collect-library.mjs` copies in whatever a machine's games have that the library lacks. The originals stay
+in the games that made them (the Survival game's sounds at `C:\dev\SG\Sound Director\out\sfx\` and
+`C:\dev\SG\Game Developer\assets\sfx\`, indexed in `studios\Sound Director\library\INDEX.md`, fetched by name with
+`tools\fetch-common-sounds.mjs`). The Mixamo clips are in `library\rigs\survival\mixamo\` on a machine that has collected
+them and never in the repo. Art renders, sprite sheets and music stay in their games. Blender 5.2, Sonic Pi 5, ffmpeg
+(`C:\dev\ffmpeg`), Node 24 and Python 3.14 are on this PC; the docs say which tool needs which.
 
 ## The repo
 

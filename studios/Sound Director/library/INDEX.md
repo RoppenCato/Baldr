@@ -20,6 +20,11 @@ recording nearly every time.
 | --- | --- | --- |
 | `combat`, `chapter1`, `flesh`, `ui` | `C:\dev\SG\Sound Director\out\sfx\<set>\` | the studio's deliveries; the game bundles them and keeps no copy |
 | `free`, `bow`, `ships`, `weather`, `fishing`, `runes`, `robin` | `C:\dev\SG\Game Developer\assets\sfx\<set>\` | the game's own copies with their JSON and NOTES |
+| all eleven, as copies | `C:\dev\2D game template\library\sounds\survival\<set>\` | the template's own copies (Robin, 2026-12-22: "there should be easy accessible rigs, sounds, animations etc there"), so a machine without the Survival game has them; `fetch-common-sounds.mjs` falls back to these |
+| Zite's fourteen sets | `C:\dev\2D game template\library\sounds\zite\<set>\` | copies of Zite's deliveries: see "Zite's sounds" below |
+
+**To hear and find them:** open `C:\dev\2D game template\library\sounds.html` in Chrome or Edge (search, play, copy the
+path); a script reads `library\sounds\index.json`. `library\README.md` says how the copies are kept current.
 
 ## Fighting
 
@@ -108,12 +113,28 @@ recording nearly every time.
 | --- | --- | --- | --- |
 | his two sword swings (24 kbps MP3) | `swing_light`, `swing_heavy` | robin | his; the source and the licence are his to say |
 
+## Zite's sounds (added 2026-12-22; copies in the template's `library\sounds\zite\`)
+
+Zite's Sound Director delivered these for a phone board game; none is judged for another game yet. Each set folder has a
+`<name>.json` per sound (its use and gain), the Sonic Pi source `<name>.rb`, a `NOTES.md` and a `preview.mp3`; the files a
+game plays are the OGGs in the set's `game\` folder, named `<set>-<name>.ogg` (variations `-1`, `-2` ...).
+
+| Set | Holds |
+| --- | --- |
+| `ui` (123 files) | a tap and a refused tap, sheets opening and closing, buy and sell, gold gained and lost, a chip, a card, a die shaken, tumbling and landing, chests (a ding, a shimmer, a burst per rarity), level up, a quest done, a hint, steps on grass, mud, sand, snow, stone and wood, morning and night |
+| `fight`, `fight-classes` (133) | a swing, light and heavy hits, a miss, a crit, a dodge, guards, a heal, potions, effects (poison, burn, bleed, barrier, stun and more), impacts (fire, arcane, holy), lightning, victory, defeat, an ending sting |
+| `talents` (40) | the class talents' sounds |
+| `creatures`, `bogglemire`, `crown`, `forest`, `frostcrown`, `giants`, `honeyhill`, `kingswood`, `pirates`, `rootways` (211) | attack, hit, die and a boss's surge for 58 creatures |
+
+They are not in `fetch-common-sounds.mjs`: find the sound on `library\sounds.html`, copy its file, re-level the copy.
+
 ## Not in the library
 
-Dice, taps and chips, grass and road steps, bells and tills and chimes, chests' shimmer, coins, fanfares (level up, victory,
-defeat), stings, spell ticks (chill, poison, heal, barrier), potions, creature voices beyond the four beasts, and all music:
-the Survival game's music is Viking and its own (`C:\dev\SG\Sound Director\out\music\`); its studies and Robin's rules
-carry over, not the tracks.
+Not in the Survival game's sets (Zite's sets above have many of them: dice, taps, chips, steps, chests, gold, level up,
+victory and defeat, potions, spell effects, creature voices): dice, taps and chips, grass and road steps, bells and
+tills and chimes, chests' shimmer, coins, fanfares (level up, victory, defeat), stings, spell ticks (chill, poison,
+heal, barrier), potions, creature voices beyond the four beasts, and all music: the Survival game's music is Viking and
+its own (`C:\dev\SG\Sound Director\out\music\`); its studies and Robin's rules carry over, not the tracks.
 
 ## How to take sounds
 

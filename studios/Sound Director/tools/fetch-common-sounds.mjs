@@ -7,7 +7,10 @@
 // Each sound's variations (<name>_N.wav or .ogg or .mp3) and its <name>.json are copied flat, under their original names
 // (never rename the original: the Survival game's assets/sfx/keep.txt names it), and DIR/manifest.json is written or
 // updated: where each came from, its gain and use, and the NOTES and credits to read. The library's list is
-// library/INDEX.md; the names here are the same. Nothing is downloaded; the sources are folders on this machine.
+// library/INDEX.md; the names here are the same. Nothing is downloaded; the sources are folders on this machine:
+// the Survival game's own, or the template's copies in C:\dev\2D game template\library\sounds\survival\ where it is absent.
+// Zite's sounds (menus, dice, steps, creatures) are not named here: find them in the template's library\sounds.html or
+// library\sounds\index.json and copy the file.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -18,6 +21,10 @@ const SETS = {
   free: SG_GAME + '/free', bow: SG_GAME + '/bow', ships: SG_GAME + '/ships', weather: SG_GAME + '/weather',
   fishing: SG_GAME + '/fishing', runes: SG_GAME + '/runes', robin: SG_GAME + '/robin',
 };
+// Where the Survival game's own folder is not on this machine, the template's copy of the set is used instead
+// (2026-12-22: library\ in the template, filled by library\tools\collect-library.mjs; the laptop has no studio folder).
+const TEMPLATE_LIBRARY = 'C:/dev/2D game template/library/sounds/survival';
+for (const set of Object.keys(SETS)) if (!fs.existsSync(SETS[set]) && fs.existsSync(TEMPLATE_LIBRARY + '/' + set)) SETS[set] = TEMPLATE_LIBRARY + '/' + set;
 // name -> [set, what it is for]
 const LIB = {
   fight: {

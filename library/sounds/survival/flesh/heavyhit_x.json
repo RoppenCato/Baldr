@@ -1,0 +1,21 @@
+{
+  "name": "heavyhit_x",
+  "category": "flesh",
+  "gain": 0.772,
+  "use": "a heavy hit on flesh (Robin's pick)",
+  "variations": [
+    {
+      "file": "heavyhit_x_1.wav"
+    },
+    {
+      "file": "heavyhit_x_2.wav"
+    },
+    {
+      "file": "heavyhit_x_3.wav"
+    },
+    {
+      "file": "heavyhit_x_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

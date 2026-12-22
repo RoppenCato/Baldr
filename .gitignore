@@ -1,4 +1,4 @@
-# The template holds docs, scripts and small starters; nothing installed or built.
+# The template holds docs, scripts, small starters and the library of sounds and rigs; nothing installed or built.
 node_modules/
 dist/
 dev-dist/
@@ -6,3 +6,7 @@ dev-dist/
 *.log
 Thumbs.db
 .DS_Store
+
+# The Mixamo clips and the Blender files that hold them stay on this machine (never in a public repository).
+library/rigs/survival/mixamo/
+__pycache__/

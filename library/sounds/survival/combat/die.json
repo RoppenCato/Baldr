@@ -1,0 +1,18 @@
+{
+  "name": "die",
+  "category": "combat",
+  "gain": 0.372,
+  "use": "a man or a beast falls",
+  "variations": [
+    {
+      "file": "die_1.wav"
+    },
+    {
+      "file": "die_2.wav"
+    },
+    {
+      "file": "die_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

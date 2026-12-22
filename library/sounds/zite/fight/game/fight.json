@@ -1,0 +1,504 @@
+{
+  "spritemap": {
+    "fight/swing-1": {
+      "start": 0,
+      "end": 0.5335,
+      "loop": false
+    },
+    "fight/swing-2": {
+      "start": 0.5835,
+      "end": 1.1013,
+      "loop": false
+    },
+    "fight/swing-3": {
+      "start": 1.1513,
+      "end": 1.6544,
+      "loop": false
+    },
+    "fight/hit-light-1": {
+      "start": 1.7044,
+      "end": 1.8426,
+      "loop": false
+    },
+    "fight/hit-light-2": {
+      "start": 1.8926,
+      "end": 2.023,
+      "loop": false
+    },
+    "fight/hit-light-3": {
+      "start": 2.073,
+      "end": 2.2088,
+      "loop": false
+    },
+    "fight/hit-heavy-1": {
+      "start": 2.2588,
+      "end": 2.417,
+      "loop": false
+    },
+    "fight/hit-heavy-2": {
+      "start": 2.467,
+      "end": 2.6477,
+      "loop": false
+    },
+    "fight/hit-heavy-3": {
+      "start": 2.6977,
+      "end": 2.8454,
+      "loop": false
+    },
+    "fight/crit-1": {
+      "start": 2.8954,
+      "end": 3.0519,
+      "loop": false
+    },
+    "fight/crit-2": {
+      "start": 3.1019,
+      "end": 3.3085,
+      "loop": false
+    },
+    "fight/crit-3": {
+      "start": 3.3585,
+      "end": 3.5168,
+      "loop": false
+    },
+    "fight/miss-1": {
+      "start": 3.5668,
+      "end": 3.9852,
+      "loop": false
+    },
+    "fight/miss-2": {
+      "start": 4.0352,
+      "end": 4.4414,
+      "loop": false
+    },
+    "fight/miss-3": {
+      "start": 4.4914,
+      "end": 4.886,
+      "loop": false
+    },
+    "fight/enemy-hit-light-1": {
+      "start": 4.936,
+      "end": 5.0899,
+      "loop": false
+    },
+    "fight/enemy-hit-light-2": {
+      "start": 5.1399,
+      "end": 5.2875,
+      "loop": false
+    },
+    "fight/enemy-hit-light-3": {
+      "start": 5.3375,
+      "end": 5.4679,
+      "loop": false
+    },
+    "fight/enemy-hit-heavy-1": {
+      "start": 5.5179,
+      "end": 5.6819,
+      "loop": false
+    },
+    "fight/enemy-hit-heavy-2": {
+      "start": 5.7319,
+      "end": 5.9233,
+      "loop": false
+    },
+    "fight/enemy-hit-heavy-3": {
+      "start": 5.9733,
+      "end": 6.1307,
+      "loop": false
+    },
+    "fight/guard-block": {
+      "start": 6.1807,
+      "end": 6.4691,
+      "loop": false
+    },
+    "fight/guard-dodge": {
+      "start": 6.5191,
+      "end": 6.7592,
+      "loop": false
+    },
+    "fight/guard-brace": {
+      "start": 6.8092,
+      "end": 7.1529,
+      "loop": false
+    },
+    "fight/guard-counter": {
+      "start": 7.2029,
+      "end": 7.5009,
+      "loop": false
+    },
+    "fight/enemy-windup": {
+      "start": 7.5509,
+      "end": 8.1706,
+      "loop": false
+    },
+    "fight/meter-pip": {
+      "start": 8.2206,
+      "end": 8.3469,
+      "loop": false
+    },
+    "fight/begin": {
+      "start": 8.3969,
+      "end": 9.3969,
+      "loop": false
+    },
+    "fight/victory": {
+      "start": 9.4469,
+      "end": 10.8508,
+      "loop": false
+    },
+    "fight/defeat": {
+      "start": 10.9008,
+      "end": 12.8574,
+      "loop": false
+    },
+    "fight/drop": {
+      "start": 12.9074,
+      "end": 13.3716,
+      "loop": false
+    },
+    "fight/flee": {
+      "start": 13.4216,
+      "end": 13.8762,
+      "loop": false
+    },
+    "fight/caught": {
+      "start": 13.9262,
+      "end": 14.2693,
+      "loop": false
+    },
+    "fight/phase": {
+      "start": 14.3193,
+      "end": 15.7938,
+      "loop": false
+    },
+    "fight/charge": {
+      "start": 15.8438,
+      "end": 16.9281,
+      "loop": false
+    },
+    "fight/potion": {
+      "start": 16.9781,
+      "end": 17.851,
+      "loop": false
+    },
+    "fight/mana-potion": {
+      "start": 17.901,
+      "end": 18.6298,
+      "loop": false
+    },
+    "fight/ability-heavy-blow": {
+      "start": 18.6798,
+      "end": 19.2809,
+      "loop": false
+    },
+    "fight/ability-shield-bash": {
+      "start": 19.3309,
+      "end": 19.6575,
+      "loop": false
+    },
+    "fight/ability-war-cry": {
+      "start": 19.7075,
+      "end": 20.9075,
+      "loop": false
+    },
+    "fight/ability-execute": {
+      "start": 20.9575,
+      "end": 21.5766,
+      "loop": false
+    },
+    "fight/ability-rally": {
+      "start": 21.6266,
+      "end": 22.6363,
+      "loop": false
+    },
+    "fight/ability-shield-wall": {
+      "start": 22.6863,
+      "end": 23.3581,
+      "loop": false
+    },
+    "fight/effect-stunned": {
+      "start": 23.4081,
+      "end": 24.0952,
+      "loop": false
+    },
+    "fight/effect-weakened": {
+      "start": 24.1452,
+      "end": 24.6722,
+      "loop": false
+    },
+    "fight/effect-poison": {
+      "start": 24.7222,
+      "end": 25.0711,
+      "loop": false
+    },
+    "fight/effect-poison-tick": {
+      "start": 25.1211,
+      "end": 25.258,
+      "loop": false
+    },
+    "fight/effect-armoured": {
+      "start": 25.308,
+      "end": 25.5141,
+      "loop": false
+    },
+    "fight/effect-evade": {
+      "start": 25.5641,
+      "end": 25.8457,
+      "loop": false
+    },
+    "fight/effect-mark": {
+      "start": 25.8957,
+      "end": 26.3389,
+      "loop": false
+    },
+    "fight/effect-trap": {
+      "start": 26.3889,
+      "end": 26.4973,
+      "loop": false
+    },
+    "fight/effect-skip": {
+      "start": 26.5473,
+      "end": 26.9082,
+      "loop": false
+    },
+    "fight/effect-attackUp": {
+      "start": 26.9582,
+      "end": 27.4582,
+      "loop": false
+    },
+    "fight/effect-barrier": {
+      "start": 27.5083,
+      "end": 28.0898,
+      "loop": false
+    },
+    "fight/effect-sureCrit": {
+      "start": 28.1398,
+      "end": 28.1981,
+      "loop": false
+    },
+    "fight/effect-companion": {
+      "start": 28.2481,
+      "end": 28.6439,
+      "loop": false
+    },
+    "fight/effect-windup": {
+      "start": 28.6939,
+      "end": 29.1395,
+      "loop": false
+    },
+    "fight/effect-drained": {
+      "start": 29.1895,
+      "end": 29.6849,
+      "loop": false
+    },
+    "fight/heal": {
+      "start": 29.7349,
+      "end": 30.2977,
+      "loop": false
+    },
+    "fight/revive": {
+      "start": 30.3477,
+      "end": 31.4609,
+      "loop": false
+    },
+    "fight/dodge": {
+      "start": 31.5109,
+      "end": 31.7279,
+      "loop": false
+    },
+    "fight/storm-bite": {
+      "start": 31.7779,
+      "end": 32.1359,
+      "loop": false
+    },
+    "fight/ending-sting": {
+      "start": 32.1859,
+      "end": 34.725,
+      "loop": false
+    },
+    "fight/effect-bleed-tick": {
+      "start": 34.775,
+      "end": 34.9035,
+      "loop": false
+    },
+    "fight/lightning": {
+      "start": 34.9535,
+      "end": 35.4989,
+      "loop": false
+    },
+    "fight/impact-arcane": {
+      "start": 35.5489,
+      "end": 35.8531,
+      "loop": false
+    },
+    "fight/impact-fire": {
+      "start": 35.9031,
+      "end": 36.2073,
+      "loop": false
+    },
+    "fight/impact-holy": {
+      "start": 36.2573,
+      "end": 36.6671,
+      "loop": false
+    },
+    "fight/effect-burn": {
+      "start": 36.7171,
+      "end": 37.0354,
+      "loop": false
+    },
+    "fight/effect-bleed": {
+      "start": 37.0854,
+      "end": 37.3035,
+      "loop": false
+    },
+    "fight/effect-sunder": {
+      "start": 37.3535,
+      "end": 37.8026,
+      "loop": false
+    },
+    "fight/effect-interrupt": {
+      "start": 37.8526,
+      "end": 38.1713,
+      "loop": false
+    },
+    "fight/effect-guardian": {
+      "start": 38.2213,
+      "end": 38.7406,
+      "loop": false
+    },
+    "fight/effect-clone": {
+      "start": 38.7906,
+      "end": 39.303,
+      "loop": false
+    },
+    "fight/effect-banner": {
+      "start": 39.353,
+      "end": 39.6637,
+      "loop": false
+    },
+    "fight/effect-banners": {
+      "start": 39.7137,
+      "end": 40.1347,
+      "loop": false
+    },
+    "fight/effect-valorUp": {
+      "start": 40.1847,
+      "end": 40.6847,
+      "loop": false
+    },
+    "fight/effect-stance": {
+      "start": 40.7347,
+      "end": 41.2174,
+      "loop": false
+    },
+    "fight/effect-both": {
+      "start": 41.2674,
+      "end": 41.9674,
+      "loop": false
+    },
+    "fight/effect-light": {
+      "start": 42.0174,
+      "end": 42.314,
+      "loop": false
+    },
+    "fight/effect-dark": {
+      "start": 42.364,
+      "end": 42.764,
+      "loop": false
+    },
+    "fight/effect-reaction": {
+      "start": 42.814,
+      "end": 43.3154,
+      "loop": false
+    },
+    "fight/effect-pet-owl": {
+      "start": 43.3654,
+      "end": 43.8654,
+      "loop": false
+    },
+    "fight/effect-pet-wolf": {
+      "start": 43.9154,
+      "end": 44.5154,
+      "loop": false
+    },
+    "fight/effect-pet-bear": {
+      "start": 44.5654,
+      "end": 45.1431,
+      "loop": false
+    },
+    "fight/effect-pet-viper": {
+      "start": 45.1931,
+      "end": 45.6931,
+      "loop": false
+    },
+    "fight/effect-sprung": {
+      "start": 45.7431,
+      "end": 46.0817,
+      "loop": false
+    },
+    "fight/effect-stampede": {
+      "start": 46.1317,
+      "end": 46.9317,
+      "loop": false
+    },
+    "fight/pet-wolf-1": {
+      "start": 46.9817,
+      "end": 47.1389,
+      "loop": false
+    },
+    "fight/pet-wolf-2": {
+      "start": 47.1889,
+      "end": 47.3226,
+      "loop": false
+    },
+    "fight/pet-wolf-3": {
+      "start": 47.3726,
+      "end": 47.522,
+      "loop": false
+    },
+    "fight/pet-bear-1": {
+      "start": 47.572,
+      "end": 47.9967,
+      "loop": false
+    },
+    "fight/pet-bear-2": {
+      "start": 48.0467,
+      "end": 48.4716,
+      "loop": false
+    },
+    "fight/pet-bear-3": {
+      "start": 48.5216,
+      "end": 48.9293,
+      "loop": false
+    },
+    "fight/pet-viper-1": {
+      "start": 48.9793,
+      "end": 49.1707,
+      "loop": false
+    },
+    "fight/pet-viper-2": {
+      "start": 49.2207,
+      "end": 49.3857,
+      "loop": false
+    },
+    "fight/pet-viper-3": {
+      "start": 49.4357,
+      "end": 49.6223,
+      "loop": false
+    },
+    "fight/pet-owl-1": {
+      "start": 49.6723,
+      "end": 49.8468,
+      "loop": false
+    },
+    "fight/pet-owl-2": {
+      "start": 49.8967,
+      "end": 50.0376,
+      "loop": false
+    },
+    "fight/pet-owl-3": {
+      "start": 50.0876,
+      "end": 50.2388,
+      "loop": false
+    }
+  }
+}

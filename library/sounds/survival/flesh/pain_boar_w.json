@@ -1,0 +1,21 @@
+{
+  "name": "pain_boar_w",
+  "category": "flesh",
+  "gain": 0.434,
+  "use": "a boar struck (pick)",
+  "variations": [
+    {
+      "file": "pain_boar_w_1.wav"
+    },
+    {
+      "file": "pain_boar_w_2.wav"
+    },
+    {
+      "file": "pain_boar_w_3.wav"
+    },
+    {
+      "file": "pain_boar_w_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

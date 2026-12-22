@@ -1,0 +1,18 @@
+{
+  "name": "dash",
+  "category": "combat",
+  "gain": 0.204,
+  "use": "a dash, a dodge",
+  "variations": [
+    {
+      "file": "dash_1.wav"
+    },
+    {
+      "file": "dash_2.wav"
+    },
+    {
+      "file": "dash_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

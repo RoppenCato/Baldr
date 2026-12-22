@@ -1,0 +1,18 @@
+{
+  "name": "swish_greataxe",
+  "category": "combat",
+  "gain": 0.265,
+  "use": "a great axe's swish",
+  "variations": [
+    {
+      "file": "swish_greataxe_1.wav"
+    },
+    {
+      "file": "swish_greataxe_2.wav"
+    },
+    {
+      "file": "swish_greataxe_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "crit",
+  "category": "combat",
+  "gain": 0.741,
+  "use": "a critical hit",
+  "variations": [
+    {
+      "file": "crit_1.wav"
+    },
+    {
+      "file": "crit_2.wav"
+    },
+    {
+      "file": "crit_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

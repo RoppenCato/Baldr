@@ -1,0 +1,18 @@
+{
+  "name": "boxbreak_v",
+  "category": "chapter1",
+  "gain": 0.419,
+  "use": "a box breaking: \"a nice snappy comforting sound\" (pick)",
+  "variations": [
+    {
+      "file": "boxbreak_v_1.wav"
+    },
+    {
+      "file": "boxbreak_v_2.wav"
+    },
+    {
+      "file": "boxbreak_v_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

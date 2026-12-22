@@ -1,0 +1,174 @@
+{
+  "spritemap": {
+    "fight/talent-holy-hit": {
+      "start": 0,
+      "end": 0.5062,
+      "loop": false
+    },
+    "fight/talent-holy-blast": {
+      "start": 0.5562,
+      "end": 1.441,
+      "loop": false
+    },
+    "fight/talent-roar": {
+      "start": 1.491,
+      "end": 2.0652,
+      "loop": false
+    },
+    "fight/talent-cleave": {
+      "start": 2.1153,
+      "end": 2.6033,
+      "loop": false
+    },
+    "fight/talent-arcane-bolt": {
+      "start": 2.6533,
+      "end": 3.1576,
+      "loop": false
+    },
+    "fight/talent-fire-small": {
+      "start": 3.2076,
+      "end": 3.71,
+      "loop": false
+    },
+    "fight/talent-blade-charge": {
+      "start": 3.76,
+      "end": 4.3817,
+      "loop": false
+    },
+    "fight/talent-triple-cut": {
+      "start": 4.4317,
+      "end": 4.7964,
+      "loop": false
+    },
+    "fight/talent-thrown": {
+      "start": 4.8464,
+      "end": 5.2304,
+      "loop": false
+    },
+    "fight/talent-clone": {
+      "start": 5.2804,
+      "end": 5.9167,
+      "loop": false
+    },
+    "fight/talent-dark-cut": {
+      "start": 5.9667,
+      "end": 6.2636,
+      "loop": false
+    },
+    "fight/talent-flask": {
+      "start": 6.3136,
+      "end": 7.0049,
+      "loop": false
+    },
+    "fight/talent-arrow-rain": {
+      "start": 7.0549,
+      "end": 7.7656,
+      "loop": false
+    },
+    "fight/talent-bow-ready": {
+      "start": 7.8156,
+      "end": 7.9796,
+      "loop": false
+    },
+    "fight/talent-owl-swoop": {
+      "start": 8.0296,
+      "end": 8.6279,
+      "loop": false
+    },
+    "fight/talent-blood": {
+      "start": 8.6779,
+      "end": 9.3626,
+      "loop": false
+    },
+    "fight/talent-magic-power": {
+      "start": 9.4126,
+      "end": 10.8126,
+      "loop": false
+    },
+    "fight/talent-banner-valor": {
+      "start": 10.8626,
+      "end": 11.5101,
+      "loop": false
+    },
+    "fight/talent-banner-dread": {
+      "start": 11.5601,
+      "end": 12.3099,
+      "loop": false
+    },
+    "fight/talent-banner-war": {
+      "start": 12.3599,
+      "end": 12.9589,
+      "loop": false
+    },
+    "fight/talent-banner-all": {
+      "start": 13.0089,
+      "end": 14.3116,
+      "loop": false
+    },
+    "fight/talent-war-cry": {
+      "start": 14.3616,
+      "end": 15.1188,
+      "loop": false
+    },
+    "fight/talent-hold": {
+      "start": 15.1688,
+      "end": 15.5264,
+      "loop": false
+    },
+    "fight/talent-flare": {
+      "start": 15.5764,
+      "end": 16.03,
+      "loop": false
+    },
+    "fight/talent-shift": {
+      "start": 16.08,
+      "end": 16.6456,
+      "loop": false
+    },
+    "fight/talent-night-cut": {
+      "start": 16.6956,
+      "end": 16.9312,
+      "loop": false
+    },
+    "fight/talent-rend": {
+      "start": 16.9812,
+      "end": 17.8148,
+      "loop": false
+    },
+    "fight/talent-bleed-dry": {
+      "start": 17.8648,
+      "end": 18.7219,
+      "loop": false
+    },
+    "fight/talent-call": {
+      "start": 18.7719,
+      "end": 19.314,
+      "loop": false
+    },
+    "fight/talent-kill-command": {
+      "start": 19.364,
+      "end": 19.9768,
+      "loop": false
+    },
+    "fight/talent-snare-set": {
+      "start": 20.0268,
+      "end": 20.2612,
+      "loop": false
+    },
+    "fight/talent-fire-pot": {
+      "start": 20.3112,
+      "end": 20.8611,
+      "loop": false
+    },
+    "fight/talent-venom-trap": {
+      "start": 20.9111,
+      "end": 21.3004,
+      "loop": false
+    },
+    "fight/talent-traps-all": {
+      "start": 21.3504,
+      "end": 22.0394,
+      "loop": false
+    }
+  }
+}

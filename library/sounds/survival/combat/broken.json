@@ -1,0 +1,18 @@
+{
+  "name": "broken",
+  "category": "combat",
+  "gain": 0.646,
+  "use": "a guard broken",
+  "variations": [
+    {
+      "file": "broken_1.wav"
+    },
+    {
+      "file": "broken_2.wav"
+    },
+    {
+      "file": "broken_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

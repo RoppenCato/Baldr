@@ -1,0 +1,21 @@
+{
+  "name": "book_page_b",
+  "category": "ui",
+  "gain": 0.127,
+  "use": "a page turned (pick; Kenney's RPG Audio, CC0)",
+  "variations": [
+    {
+      "file": "book_page_b_1.wav"
+    },
+    {
+      "file": "book_page_b_2.wav"
+    },
+    {
+      "file": "book_page_b_3.wav"
+    },
+    {
+      "file": "book_page_b_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

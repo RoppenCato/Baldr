@@ -1,0 +1,21 @@
+{
+  "name": "book_close_c",
+  "category": "ui",
+  "gain": 0.754,
+  "use": "a book or a window closing (pick; Kenney's RPG Audio, CC0)",
+  "variations": [
+    {
+      "file": "book_close_c_1.wav"
+    },
+    {
+      "file": "book_close_c_2.wav"
+    },
+    {
+      "file": "book_close_c_3.wav"
+    },
+    {
+      "file": "book_close_c_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

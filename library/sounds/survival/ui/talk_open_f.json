@@ -1,0 +1,21 @@
+{
+  "name": "talk_open_f",
+  "category": "ui",
+  "gain": 0.075,
+  "use": "a talk window opening (pick; Kenney's RPG Audio, CC0)",
+  "variations": [
+    {
+      "file": "talk_open_f_1.wav"
+    },
+    {
+      "file": "talk_open_f_2.wav"
+    },
+    {
+      "file": "talk_open_f_3.wav"
+    },
+    {
+      "file": "talk_open_f_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

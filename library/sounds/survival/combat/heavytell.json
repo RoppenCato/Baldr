@@ -1,0 +1,18 @@
+{
+  "name": "heavytell",
+  "category": "combat",
+  "gain": 0.186,
+  "use": "a heavy blow's warning, winding up",
+  "variations": [
+    {
+      "file": "heavytell_1.wav"
+    },
+    {
+      "file": "heavytell_2.wav"
+    },
+    {
+      "file": "heavytell_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

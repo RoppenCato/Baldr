@@ -1,0 +1,18 @@
+{
+  "name": "chain_4",
+  "category": "combat",
+  "gain": 0.359,
+  "use": "combo step 4",
+  "variations": [
+    {
+      "file": "chain_4_1.wav"
+    },
+    {
+      "file": "chain_4_2.wav"
+    },
+    {
+      "file": "chain_4_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

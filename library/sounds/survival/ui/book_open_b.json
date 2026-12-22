@@ -1,0 +1,21 @@
+{
+  "name": "book_open_b",
+  "category": "ui",
+  "gain": 0.68,
+  "use": "a book or a window opening (pick; Kenney's RPG Audio, CC0)",
+  "variations": [
+    {
+      "file": "book_open_b_1.wav"
+    },
+    {
+      "file": "book_open_b_2.wav"
+    },
+    {
+      "file": "book_open_b_3.wav"
+    },
+    {
+      "file": "book_open_b_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

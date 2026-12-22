@@ -1,0 +1,18 @@
+{
+  "name": "finish",
+  "category": "combat",
+  "gain": 1,
+  "use": "a finishing blow",
+  "variations": [
+    {
+      "file": "finish_1.wav"
+    },
+    {
+      "file": "finish_2.wav"
+    },
+    {
+      "file": "finish_3.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

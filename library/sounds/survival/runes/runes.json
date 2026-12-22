@@ -1,0 +1,1153 @@
+{
+  "about": "The runes sounds: 48 kHz 16-bit mono WAVs, every file's peak at -1 dBFS. Play a sound at its \"gain\" (multiply) so the set is levelled against itself: swings under hits, hits under heavy hits, the finishing blow the loudest. Pick one of the files at random each time. loud_db: the loudest 50 ms of the file before the gain; target_db: where it should sit (the sword's hit = about 0).",
+  "sample_rate": 48000,
+  "channels": 1,
+  "peak_dbfs": -1,
+  "made": "2026-10-24T12:46:45.576Z",
+  "sounds": {
+    "storm_rise_v": {
+      "files": [
+        "storm_rise_v_1.wav",
+        "storm_rise_v_2.wav",
+        "storm_rise_v_3.wav"
+      ],
+      "seconds": [
+        3.434,
+        3.406,
+        3.443
+      ],
+      "loud_db": -12.9,
+      "target_db": -6,
+      "use": "the storm rising over the altar as the stones turn, once, about 3.5 s (the studio's, layered)",
+      "gain": 0.247
+    },
+    "storm_rise_a": {
+      "files": [
+        "storm_rise_a_1.wav",
+        "storm_rise_a_2.wav",
+        "storm_rise_a_3.wav"
+      ],
+      "seconds": [
+        3.435,
+        3.374,
+        2.499
+      ],
+      "loud_db": -9.8,
+      "target_db": -6,
+      "use": "the storm rising over the altar as the stones turn, once, about 3.5 s (plain, as recorded)",
+      "gain": 0.173
+    },
+    "rune_carve_v": {
+      "files": [
+        "rune_carve_v_1.wav",
+        "rune_carve_v_2.wav",
+        "rune_carve_v_3.wav"
+      ],
+      "seconds": [
+        1.904,
+        1.927,
+        1.9
+      ],
+      "loud_db": -11.1,
+      "target_db": -10,
+      "use": "the chosen stones showing their carvings, about 2 s (the studio's, layered)",
+      "gain": 0.127
+    },
+    "rune_carve_a": {
+      "files": [
+        "rune_carve_a_1.wav",
+        "rune_carve_a_2.wav",
+        "rune_carve_a_3.wav"
+      ],
+      "seconds": [
+        1.19,
+        1.343,
+        1.193
+      ],
+      "loud_db": -9.9,
+      "target_db": -10,
+      "use": "the chosen stones showing their carvings, about 2 s (plain, as recorded)",
+      "gain": 0.11
+    },
+    "lightning_strike_v": {
+      "files": [
+        "lightning_strike_v_1.wav",
+        "lightning_strike_v_2.wav",
+        "lightning_strike_v_3.wav"
+      ],
+      "seconds": [
+        2.31,
+        2.157,
+        2.237
+      ],
+      "loud_db": -10.5,
+      "target_db": 0,
+      "use": "the bolt on the altar with the white flash: the loudest of the ceremony (the studio's, layered)",
+      "gain": 0.374
+    },
+    "lightning_strike_a": {
+      "files": [
+        "lightning_strike_a_1.wav",
+        "lightning_strike_a_2.wav",
+        "lightning_strike_a_3.wav"
+      ],
+      "seconds": [
+        2.439,
+        2.302,
+        2.205
+      ],
+      "loud_db": -9.7,
+      "target_db": 0,
+      "use": "the bolt on the altar with the white flash: the loudest of the ceremony (plain, as recorded)",
+      "gain": 0.341
+    },
+    "stone_break_a": {
+      "files": [
+        "stone_break_a_1.wav",
+        "stone_break_a_2.wav",
+        "stone_break_a_3.wav"
+      ],
+      "seconds": [
+        0.54,
+        0.941,
+        0.615
+      ],
+      "loud_db": -15.4,
+      "target_db": -4,
+      "use": "the two other stones breaking just after the strike (plain, as recorded)",
+      "gain": 0.414
+    },
+    "blood_drip_v": {
+      "files": [
+        "blood_drip_v_1.wav",
+        "blood_drip_v_2.wav",
+        "blood_drip_v_3.wav"
+      ],
+      "seconds": [
+        1.026,
+        1.067,
+        1.044
+      ],
+      "loud_db": -9.2,
+      "target_db": -12,
+      "use": "the blood dripping into a carving, 1.2 s (the studio's, layered)",
+      "gain": 0.081
+    },
+    "blood_drip_a": {
+      "files": [
+        "blood_drip_a_1.wav",
+        "blood_drip_a_2.wav",
+        "blood_drip_a_3.wav"
+      ],
+      "seconds": [
+        0.959,
+        1.038,
+        1.106
+      ],
+      "loud_db": -10.1,
+      "target_db": -12,
+      "use": "the blood dripping into a carving, 1.2 s (plain, as recorded)",
+      "gain": 0.09
+    },
+    "rune_wake_v": {
+      "files": [
+        "rune_wake_v_1.wav",
+        "rune_wake_v_2.wav",
+        "rune_wake_v_3.wav"
+      ],
+      "seconds": [
+        1.395,
+        1.436,
+        1.451
+      ],
+      "loud_db": -9.2,
+      "target_db": -8,
+      "use": "a rune bound, about 1.5 s (the studio's, layered)",
+      "gain": 0.128
+    },
+    "rune_wake_a": {
+      "files": [
+        "rune_wake_a_1.wav",
+        "rune_wake_a_2.wav",
+        "rune_wake_a_3.wav"
+      ],
+      "seconds": [
+        1.483,
+        1.476,
+        1.47
+      ],
+      "loud_db": -5.8,
+      "target_db": -8,
+      "use": "a rune bound, about 1.5 s (plain, as recorded)",
+      "gain": 0.087
+    },
+    "rune_ready_a": {
+      "files": [
+        "rune_ready_a_1.wav",
+        "rune_ready_a_2.wav",
+        "rune_ready_a_3.wav"
+      ],
+      "seconds": [
+        0.596,
+        0.599,
+        0.602
+      ],
+      "loud_db": -5.5,
+      "target_db": -16,
+      "use": "an active rune ready, by the toolbar, in a fight: noticed, never in the way (plain, as recorded)",
+      "gain": 0.033
+    },
+    "lightning_small_a": {
+      "files": [
+        "lightning_small_a_1.wav",
+        "lightning_small_a_2.wav",
+        "lightning_small_a_3.wav"
+      ],
+      "seconds": [
+        0.669,
+        0.669,
+        0.67
+      ],
+      "loud_db": -10.9,
+      "target_db": -3,
+      "use": "Thor's wrath in a fight, shorter and lighter than the altar's (plain, as recorded)",
+      "gain": 0.277
+    },
+    "cudgel_thud_v": {
+      "files": [
+        "cudgel_thud_v_1.wav",
+        "cudgel_thud_v_2.wav",
+        "cudgel_thud_v_3.wav"
+      ],
+      "seconds": [
+        0.186,
+        0.186,
+        0.182
+      ],
+      "loud_db": -13.3,
+      "target_db": -2,
+      "use": "the cudgel knocking a beast out, as loud as a hit (the studio's, layered)",
+      "gain": 0.41
+    },
+    "cudgel_thud_a": {
+      "files": [
+        "cudgel_thud_a_1.wav",
+        "cudgel_thud_a_2.wav",
+        "cudgel_thud_a_3.wav"
+      ],
+      "seconds": [
+        0.303,
+        0.27,
+        0.275
+      ],
+      "loud_db": -14.1,
+      "target_db": -2,
+      "use": "the cudgel knocking a beast out, as loud as a hit (plain, as recorded)",
+      "gain": 0.449
+    },
+    "altar_lay_a": {
+      "files": [
+        "altar_lay_a_1.wav",
+        "altar_lay_a_2.wav",
+        "altar_lay_a_3.wav"
+      ],
+      "seconds": [
+        0.447,
+        0.8,
+        0.641
+      ],
+      "loud_db": -12.4,
+      "target_db": -6,
+      "use": "a beast laid on the altar stone (plain, as recorded)",
+      "gain": 0.233
+    },
+    "sacrifice_stab_v": {
+      "files": [
+        "sacrifice_stab_v_1.wav",
+        "sacrifice_stab_v_2.wav",
+        "sacrifice_stab_v_3.wav"
+      ],
+      "seconds": [
+        0.59,
+        0.419,
+        0.466
+      ],
+      "loud_db": -14,
+      "target_db": -2,
+      "use": "the knife driven into the beast on the slab, at the stab (the studio's, layered)",
+      "gain": 0.444
+    },
+    "sacrifice_stab_a": {
+      "files": [
+        "sacrifice_stab_a_1.wav",
+        "sacrifice_stab_a_2.wav",
+        "sacrifice_stab_a_3.wav"
+      ],
+      "seconds": [
+        0.334,
+        0.341,
+        0.334
+      ],
+      "loud_db": -12.6,
+      "target_db": -2,
+      "use": "the knife driven into the beast on the slab, at the stab (plain, as recorded)",
+      "gain": 0.378
+    },
+    "storm_gather_v": {
+      "files": [
+        "storm_gather_v_1.wav",
+        "storm_gather_v_2.wav",
+        "storm_gather_v_3.wav"
+      ],
+      "seconds": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "loud_db": -10.8,
+      "target_db": -6,
+      "use": "the power gathering before the bolt, 2.6 s exactly, once; lightning_strike at its end (the studio's, layered)",
+      "gain": 0.194
+    },
+    "storm_gather_a": {
+      "files": [
+        "storm_gather_a_1.wav",
+        "storm_gather_a_2.wav",
+        "storm_gather_a_3.wav"
+      ],
+      "seconds": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "loud_db": -9.8,
+      "target_db": -6,
+      "use": "the power gathering before the bolt, 2.6 s exactly, once; lightning_strike at its end (plain, as recorded)",
+      "gain": 0.173
+    },
+    "war_cry_a": {
+      "files": [
+        "war_cry_a_1.wav",
+        "war_cry_a_2.wav",
+        "war_cry_a_3.wav"
+      ],
+      "seconds": [
+        0.775,
+        0.789,
+        0.785
+      ],
+      "loud_db": -8.9,
+      "target_db": -2,
+      "use": "the War-cry: the hero's shout (plain, as recorded)",
+      "gain": 0.247
+    },
+    "berserk_roar_v": {
+      "files": [
+        "berserk_roar_v_1.wav",
+        "berserk_roar_v_2.wav",
+        "berserk_roar_v_3.wav"
+      ],
+      "seconds": [
+        0.622,
+        0.603,
+        0.638
+      ],
+      "loud_db": -9.5,
+      "target_db": -2,
+      "use": "Berserk waking under half health: the hero's roar (the studio's, layered)",
+      "gain": 0.265
+    },
+    "berserk_roar_a": {
+      "files": [
+        "berserk_roar_a_1.wav",
+        "berserk_roar_a_2.wav",
+        "berserk_roar_a_3.wav"
+      ],
+      "seconds": [
+        0.576,
+        0.597,
+        0.589
+      ],
+      "loud_db": -9.9,
+      "target_db": -2,
+      "use": "Berserk waking under half health: the hero's roar (plain, as recorded)",
+      "gain": 0.277
+    },
+    "last_stand_v": {
+      "files": [
+        "last_stand_v_1.wav",
+        "last_stand_v_2.wav",
+        "last_stand_v_3.wav"
+      ],
+      "seconds": [
+        0.546,
+        0.557,
+        0.545
+      ],
+      "loud_db": -11.3,
+      "target_db": -4,
+      "use": "the Last stand: a heartbeat and a gasp as death is cheated (the studio's, layered)",
+      "gain": 0.259
+    },
+    "last_stand_a": {
+      "files": [
+        "last_stand_a_1.wav",
+        "last_stand_a_2.wav",
+        "last_stand_a_3.wav"
+      ],
+      "seconds": [
+        0.449,
+        0.414,
+        0.46
+      ],
+      "loud_db": -11.8,
+      "target_db": -4,
+      "use": "the Last stand: a heartbeat and a gasp as death is cheated (plain, as recorded)",
+      "gain": 0.274
+    },
+    "riposte_a": {
+      "files": [
+        "riposte_a_1.wav",
+        "riposte_a_2.wav",
+        "riposte_a_3.wav"
+      ],
+      "seconds": [
+        0.097,
+        0.109,
+        0.078
+      ],
+      "loud_db": -15,
+      "target_db": -3,
+      "use": "the Riposte: a flick of steel out of a parry (plain, as recorded)",
+      "gain": 0.444
+    },
+    "guard_break_v": {
+      "files": [
+        "guard_break_v_1.wav",
+        "guard_break_v_2.wav",
+        "guard_break_v_3.wav"
+      ],
+      "seconds": [
+        0.348,
+        0.368,
+        0.335
+      ],
+      "loud_db": -8.9,
+      "target_db": -1,
+      "use": "the Axe-breaker: a shield guard splitting (the studio's, layered)",
+      "gain": 0.277
+    },
+    "guard_break_a": {
+      "files": [
+        "guard_break_a_1.wav",
+        "guard_break_a_2.wav",
+        "guard_break_a_3.wav"
+      ],
+      "seconds": [
+        0.397,
+        0.35,
+        0.397
+      ],
+      "loud_db": -10.3,
+      "target_db": -1,
+      "use": "the Axe-breaker: a shield guard splitting (plain, as recorded)",
+      "gain": 0.325
+    },
+    "blink_step_a": {
+      "files": [
+        "blink_step_a_1.wav",
+        "blink_step_a_2.wav",
+        "blink_step_a_3.wav"
+      ],
+      "seconds": [
+        0.257,
+        0.257,
+        0.241
+      ],
+      "loud_db": -10.6,
+      "target_db": -8,
+      "use": "the Blink-step: a soft whip of air (plain, as recorded)",
+      "gain": 0.15
+    },
+    "leap_land_a": {
+      "files": [
+        "leap_land_a_1.wav",
+        "leap_land_a_2.wav",
+        "leap_land_a_3.wav"
+      ],
+      "seconds": [
+        0.133,
+        0.136,
+        0.138
+      ],
+      "loud_db": -12.8,
+      "target_db": -8,
+      "use": "the Long leap's landing on turf (plain, as recorded)",
+      "gain": 0.194
+    },
+    "lunge_v": {
+      "files": [
+        "lunge_v_1.wav",
+        "lunge_v_2.wav",
+        "lunge_v_3.wav"
+      ],
+      "seconds": [
+        0.335,
+        0.331,
+        0.332
+      ],
+      "loud_db": -9.9,
+      "target_db": -4,
+      "use": "the Lunge: a step and a heavy swish, at the blow (the studio's, layered)",
+      "gain": 0.22
+    },
+    "lunge_a": {
+      "files": [
+        "lunge_a_1.wav",
+        "lunge_a_2.wav",
+        "lunge_a_3.wav"
+      ],
+      "seconds": [
+        0.311,
+        0.329,
+        0.324
+      ],
+      "loud_db": -10.3,
+      "target_db": -4,
+      "use": "the Lunge: a step and a heavy swish, at the blow (plain, as recorded)",
+      "gain": 0.23
+    },
+    "whirl_v": {
+      "files": [
+        "whirl_v_1.wav",
+        "whirl_v_2.wav",
+        "whirl_v_3.wav"
+      ],
+      "seconds": [
+        0.549,
+        0.549,
+        0.552
+      ],
+      "loud_db": -10,
+      "target_db": -4,
+      "use": "the Whirl: a two-handed weapon swung full round (the studio's, layered)",
+      "gain": 0.223
+    },
+    "whirl_a": {
+      "files": [
+        "whirl_a_1.wav",
+        "whirl_a_2.wav",
+        "whirl_a_3.wav"
+      ],
+      "seconds": [
+        0.555,
+        0.549,
+        0.53
+      ],
+      "loud_db": -9.8,
+      "target_db": -4,
+      "use": "the Whirl: a two-handed weapon swung full round (plain, as recorded)",
+      "gain": 0.218
+    },
+    "overhead_a": {
+      "files": [
+        "overhead_a_1.wav",
+        "overhead_a_2.wav",
+        "overhead_a_3.wav"
+      ],
+      "seconds": [
+        0.418,
+        0.438,
+        0.388
+      ],
+      "loud_db": -10.3,
+      "target_db": -1,
+      "use": "the Overhead: a heavy blow from above, the crack (plain, as recorded)",
+      "gain": 0.325
+    },
+    "sweep_v": {
+      "files": [
+        "sweep_v_1.wav",
+        "sweep_v_2.wav",
+        "sweep_v_3.wav"
+      ],
+      "seconds": [
+        0.384,
+        0.398,
+        0.398
+      ],
+      "loud_db": -10.6,
+      "target_db": -4,
+      "use": "the Sweep: a low spear sweep (the studio's, layered)",
+      "gain": 0.239
+    },
+    "sweep_a": {
+      "files": [
+        "sweep_a_1.wav",
+        "sweep_a_2.wav",
+        "sweep_a_3.wav"
+      ],
+      "seconds": [
+        0.402,
+        0.408,
+        0.418
+      ],
+      "loud_db": -10.1,
+      "target_db": -4,
+      "use": "the Sweep: a low spear sweep (plain, as recorded)",
+      "gain": 0.225
+    },
+    "twin_shot_v": {
+      "files": [
+        "twin_shot_v_1.wav",
+        "twin_shot_v_2.wav",
+        "twin_shot_v_3.wav"
+      ],
+      "seconds": [
+        0.104,
+        0.105,
+        0.089
+      ],
+      "loud_db": -14.4,
+      "target_db": 0,
+      "use": "the Twin shot: arrows loosed together, as loud as the bow (the studio's, layered)",
+      "gain": 0.585
+    },
+    "twin_shot_a": {
+      "files": [
+        "twin_shot_a_1.wav",
+        "twin_shot_a_2.wav",
+        "twin_shot_a_3.wav"
+      ],
+      "seconds": [
+        0.098,
+        0.105,
+        0.091
+      ],
+      "loud_db": -14.7,
+      "target_db": 0,
+      "use": "the Twin shot: arrows loosed together, as loud as the bow (plain, as recorded)",
+      "gain": 0.606
+    },
+    "pin_shot_v": {
+      "files": [
+        "pin_shot_v_1.wav",
+        "pin_shot_v_2.wav",
+        "pin_shot_v_3.wav"
+      ],
+      "seconds": [
+        0.272,
+        0.312,
+        0.273
+      ],
+      "loud_db": -11.4,
+      "target_db": -2,
+      "use": "the Pinning shot: an arrow into a man and the earth (the studio's, layered)",
+      "gain": 0.329
+    },
+    "pin_shot_a": {
+      "files": [
+        "pin_shot_a_1.wav",
+        "pin_shot_a_2.wav",
+        "pin_shot_a_3.wav"
+      ],
+      "seconds": [
+        0.318,
+        0.354,
+        0.317
+      ],
+      "loud_db": -10.3,
+      "target_db": -2,
+      "use": "the Pinning shot: an arrow into a man and the earth (plain, as recorded)",
+      "gain": 0.29
+    },
+    "fire_arrow_v": {
+      "files": [
+        "fire_arrow_v_1.wav",
+        "fire_arrow_v_2.wav",
+        "fire_arrow_v_3.wav"
+      ],
+      "seconds": [
+        0.376,
+        0.438,
+        0.387
+      ],
+      "loud_db": -15.4,
+      "target_db": 0,
+      "use": "the Fire-arrow: the snap and the flame (the studio's, layered)",
+      "gain": 0.657
+    },
+    "fire_arrow_a": {
+      "files": [
+        "fire_arrow_a_1.wav",
+        "fire_arrow_a_2.wav",
+        "fire_arrow_a_3.wav"
+      ],
+      "seconds": [
+        0.341,
+        0.342,
+        0.341
+      ],
+      "loud_db": -14.9,
+      "target_db": 0,
+      "use": "the Fire-arrow: the snap and the flame (plain, as recorded)",
+      "gain": 0.62
+    },
+    "rock_split_v": {
+      "files": [
+        "rock_split_v_1.wav",
+        "rock_split_v_2.wav",
+        "rock_split_v_3.wav"
+      ],
+      "seconds": [
+        0.43,
+        0.43,
+        0.386
+      ],
+      "loud_db": -15.2,
+      "target_db": -4,
+      "use": "the Stone-biter: a rock cracking whole (the studio's, layered)",
+      "gain": 0.405
+    },
+    "rock_split_a": {
+      "files": [
+        "rock_split_a_1.wav",
+        "rock_split_a_2.wav",
+        "rock_split_a_3.wav"
+      ],
+      "seconds": [
+        0.411,
+        0.381,
+        0.294
+      ],
+      "loud_db": -14.6,
+      "target_db": -4,
+      "use": "the Stone-biter: a rock cracking whole (plain, as recorded)",
+      "gain": 0.378
+    },
+    "fire_burn_man_a": {
+      "files": [
+        "fire_burn_man_a_1.wav",
+        "fire_burn_man_a_2.wav"
+      ],
+      "seconds": [
+        2,
+        2
+      ],
+      "loud_db": -24.3,
+      "target_db": -16,
+      "use": "a man burning (the Fire-arrow's fire on him): a soft crackle, a seamless 2 s loop (two), optional",
+      "gain": 0.29
+    },
+    "slide_v": {
+      "files": [
+        "slide_v_1.wav",
+        "slide_v_2.wav",
+        "slide_v_3.wav"
+      ],
+      "seconds": [
+        0.399,
+        0.406,
+        0.419
+      ],
+      "loud_db": -12,
+      "target_db": -5,
+      "use": "the Slide (dash slot): a body sliding low over turf, at the push-off; as loud as the dash (the dash measured as the ear does sits 5 dB under the hit) (the studio's, layered)",
+      "gain": 0.25
+    },
+    "slide_a": {
+      "files": [
+        "slide_a_1.wav",
+        "slide_a_2.wav",
+        "slide_a_3.wav"
+      ],
+      "seconds": [
+        0.42,
+        0.424,
+        0.422
+      ],
+      "loud_db": -12.8,
+      "target_db": -5,
+      "use": "the Slide (dash slot): a body sliding low over turf, at the push-off; as loud as the dash (the dash measured as the ear does sits 5 dB under the hit) (plain, as recorded)",
+      "gain": 0.274
+    },
+    "shield_break_v": {
+      "files": [
+        "shield_break_v_1.wav",
+        "shield_break_v_2.wav",
+        "shield_break_v_3.wav"
+      ],
+      "seconds": [
+        0.405,
+        0.399,
+        0.336
+      ],
+      "loud_db": -9.4,
+      "target_db": 0,
+      "use": "the Hammer: a raised shield shattered, at the man struck (the studio's, layered)",
+      "gain": 0.329,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target 0 dB relative to it"
+    },
+    "shield_break_a": {
+      "files": [
+        "shield_break_a_1.wav",
+        "shield_break_a_2.wav",
+        "shield_break_a_3.wav"
+      ],
+      "seconds": [
+        0.413,
+        0.451,
+        0.342
+      ],
+      "loud_db": -9.6,
+      "target_db": 0,
+      "use": "the Hammer: a raised shield shattered, at the man struck (plain, as recorded)",
+      "gain": 0.337,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target 0 dB relative to it"
+    },
+    "shield_break_b": {
+      "files": [
+        "shield_break_b_1.wav",
+        "shield_break_b_2.wav",
+        "shield_break_b_3.wav"
+      ],
+      "seconds": [
+        0.413,
+        0.452,
+        0.343
+      ],
+      "loud_db": -9.8,
+      "target_db": 0,
+      "use": "the Hammer: a raised shield shattered, at the man struck (plain, another recording)",
+      "gain": 0.345,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target 0 dB relative to it"
+    },
+    "axe_throw_v": {
+      "files": [
+        "axe_throw_v_1.wav",
+        "axe_throw_v_2.wav",
+        "axe_throw_v_3.wav"
+      ],
+      "seconds": [
+        0.209,
+        0.161,
+        0.227
+      ],
+      "loud_db": -13.5,
+      "target_db": -5,
+      "use": "the Throwing axe leaving the hand, spinning (the studio's, layered)",
+      "gain": 0.297,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -5 dB relative to it"
+    },
+    "axe_throw_a": {
+      "files": [
+        "axe_throw_a_1.wav",
+        "axe_throw_a_2.wav",
+        "axe_throw_a_3.wav"
+      ],
+      "seconds": [
+        0.19,
+        0.383,
+        0.216
+      ],
+      "loud_db": -14.6,
+      "target_db": -5,
+      "use": "the Throwing axe leaving the hand, spinning (plain, as recorded)",
+      "gain": 0.337,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -5 dB relative to it"
+    },
+    "axe_catch_v": {
+      "files": [
+        "axe_catch_v_1.wav",
+        "axe_catch_v_2.wav",
+        "axe_catch_v_3.wav"
+      ],
+      "seconds": [
+        0.091,
+        0.104,
+        0.097
+      ],
+      "loud_db": -17.9,
+      "target_db": -8,
+      "use": "the Throwing axe caught again (the studio's, layered)",
+      "gain": 0.349,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -8 dB relative to it"
+    },
+    "axe_catch_a": {
+      "files": [
+        "axe_catch_a_1.wav",
+        "axe_catch_a_2.wav",
+        "axe_catch_a_3.wav"
+      ],
+      "seconds": [
+        0.035,
+        0.033,
+        0.032
+      ],
+      "loud_db": -23.2,
+      "target_db": -8,
+      "use": "the Throwing axe caught again (plain, as recorded)",
+      "gain": 0.642,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -8 dB relative to it"
+    },
+    "axe_catch_b": {
+      "files": [
+        "axe_catch_b_1.wav",
+        "axe_catch_b_2.wav",
+        "axe_catch_b_3.wav"
+      ],
+      "seconds": [
+        0.071,
+        0.122,
+        0.128
+      ],
+      "loud_db": -14.4,
+      "target_db": -8,
+      "use": "the Throwing axe caught again (plain, another recording)",
+      "gain": 0.233,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -8 dB relative to it"
+    },
+    "trap_throw_v": {
+      "files": [
+        "trap_throw_v_1.wav",
+        "trap_throw_v_2.wav",
+        "trap_throw_v_3.wav"
+      ],
+      "seconds": [
+        0.38,
+        0.385,
+        0.38
+      ],
+      "loud_db": -12.3,
+      "target_db": -10,
+      "use": "a trap tossed underhand, where it is (the studio's, layered)",
+      "gain": 0.145,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -10 dB relative to it"
+    },
+    "trap_throw_a": {
+      "files": [
+        "trap_throw_a_1.wav",
+        "trap_throw_a_2.wav",
+        "trap_throw_a_3.wav"
+      ],
+      "seconds": [
+        0.417,
+        0.389,
+        0.402
+      ],
+      "loud_db": -7.9,
+      "target_db": -10,
+      "use": "a trap tossed underhand, where it is (plain, as recorded)",
+      "gain": 0.088,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -10 dB relative to it"
+    },
+    "trap_land_v": {
+      "files": [
+        "trap_land_v_1.wav",
+        "trap_land_v_2.wav",
+        "trap_land_v_3.wav"
+      ],
+      "seconds": [
+        0.128,
+        0.204,
+        0.118
+      ],
+      "loud_db": -10.7,
+      "target_db": -8,
+      "use": "the trap landing with a clink, where it lies (the studio's, layered)",
+      "gain": 0.152,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -8 dB relative to it"
+    },
+    "trap_land_a": {
+      "files": [
+        "trap_land_a_1.wav",
+        "trap_land_a_2.wav",
+        "trap_land_a_3.wav"
+      ],
+      "seconds": [
+        0.13,
+        0.231,
+        0.107
+      ],
+      "loud_db": -9.4,
+      "target_db": -8,
+      "use": "the trap landing with a clink, where it lies (plain, as recorded)",
+      "gain": 0.131,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -8 dB relative to it"
+    },
+    "trap_arm_v": {
+      "files": [
+        "trap_arm_v_1.wav",
+        "trap_arm_v_2.wav",
+        "trap_arm_v_3.wav"
+      ],
+      "seconds": [
+        0.098,
+        0.096,
+        0.118
+      ],
+      "loud_db": -14.1,
+      "target_db": -14,
+      "use": "the trap setting, a soft click, three seconds after it lands (the studio's, layered)",
+      "gain": 0.113,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -14 dB relative to it"
+    },
+    "trap_arm_a": {
+      "files": [
+        "trap_arm_a_1.wav",
+        "trap_arm_a_2.wav",
+        "trap_arm_a_3.wav"
+      ],
+      "seconds": [
+        0.108,
+        0.106,
+        0.118
+      ],
+      "loud_db": -14.2,
+      "target_db": -14,
+      "use": "the trap setting, a soft click, three seconds after it lands (plain, as recorded)",
+      "gain": 0.114,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -14 dB relative to it"
+    },
+    "trap_snap_v": {
+      "files": [
+        "trap_snap_v_1.wav",
+        "trap_snap_v_2.wav",
+        "trap_snap_v_3.wav"
+      ],
+      "seconds": [
+        0.123,
+        0.108,
+        0.125
+      ],
+      "loud_db": -15.5,
+      "target_db": -2,
+      "use": "the Tripper's jaws on a foot: iron, short, mean (the studio's, layered)",
+      "gain": 0.528,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -2 dB relative to it"
+    },
+    "trap_snap_a": {
+      "files": [
+        "trap_snap_a_1.wav",
+        "trap_snap_a_2.wav",
+        "trap_snap_a_3.wav"
+      ],
+      "seconds": [
+        0.105,
+        0.085,
+        0.103
+      ],
+      "loud_db": -14.8,
+      "target_db": -2,
+      "use": "the Tripper's jaws on a foot: iron, short, mean (plain, as recorded)",
+      "gain": 0.487,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -2 dB relative to it"
+    },
+    "trap_snap_b": {
+      "files": [
+        "trap_snap_b_1.wav",
+        "trap_snap_b_2.wav",
+        "trap_snap_b_3.wav"
+      ],
+      "seconds": [
+        0.048,
+        0.05,
+        0.052
+      ],
+      "loud_db": -18.9,
+      "target_db": -2,
+      "use": "the Tripper's jaws on a foot: iron, short, mean (plain, another recording)",
+      "gain": 0.781,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -2 dB relative to it"
+    },
+    "trap_poison_v": {
+      "files": [
+        "trap_poison_v_1.wav",
+        "trap_poison_v_2.wav",
+        "trap_poison_v_3.wav"
+      ],
+      "seconds": [
+        0.799,
+        0.801,
+        0.801
+      ],
+      "loud_db": -13.3,
+      "target_db": -4,
+      "use": "a clay pot of poison breaking with a wet hiss (the studio's, layered)",
+      "gain": 0.325,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -4 dB relative to it"
+    },
+    "trap_poison_a": {
+      "files": [
+        "trap_poison_a_1.wav",
+        "trap_poison_a_2.wav",
+        "trap_poison_a_3.wav"
+      ],
+      "seconds": [
+        0.759,
+        0.746,
+        0.682
+      ],
+      "loud_db": -12.1,
+      "target_db": -4,
+      "use": "a clay pot of poison breaking with a wet hiss (plain, as recorded)",
+      "gain": 0.283,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -4 dB relative to it"
+    },
+    "shadowstep_v": {
+      "files": [
+        "shadowstep_v_1.wav",
+        "shadowstep_v_2.wav",
+        "shadowstep_v_3.wav"
+      ],
+      "seconds": [
+        0.286,
+        0.293,
+        0.286
+      ],
+      "loud_db": -10.8,
+      "target_db": -5,
+      "use": "the Shadowstep: a dash in a puff of smoke, darker than the dash (the studio's, layered)",
+      "gain": 0.218,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -5 dB relative to it"
+    },
+    "shadowstep_a": {
+      "files": [
+        "shadowstep_a_1.wav",
+        "shadowstep_a_2.wav",
+        "shadowstep_a_3.wav"
+      ],
+      "seconds": [
+        0.383,
+        0.377,
+        0.377
+      ],
+      "loud_db": -10.6,
+      "target_db": -5,
+      "use": "the Shadowstep: a dash in a puff of smoke, darker than the dash (plain, as recorded)",
+      "gain": 0.213,
+      "loudness": "weighted",
+      "anchor": "hit_1.wav at gain 0.417; target -5 dB relative to it"
+    }
+  }
+}

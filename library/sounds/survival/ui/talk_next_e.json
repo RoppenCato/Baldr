@@ -1,0 +1,21 @@
+{
+  "name": "talk_next_e",
+  "category": "ui",
+  "gain": 0.041,
+  "use": "the next line, a button's tap (pick; Kenney's RPG Audio, CC0)",
+  "variations": [
+    {
+      "file": "talk_next_e_1.wav"
+    },
+    {
+      "file": "talk_next_e_2.wav"
+    },
+    {
+      "file": "talk_next_e_3.wav"
+    },
+    {
+      "file": "talk_next_e_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

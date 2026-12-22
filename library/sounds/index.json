@@ -1,0 +1,6954 @@
+{
+ "about": "Every sound in the template's library, written by library/tools/build-sound-board.mjs. A path is from the template's folder (C:\\dev\\2D game template). Copy a sound, never move or rename it; re-level the copy in the new game.",
+ "built": "2026-12-22",
+ "sounds": [
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "altar_lay_a",
+   "use": "a beast laid on the altar stone (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\altar_lay_a_1.wav",
+    "library\\sounds\\survival\\runes\\altar_lay_a_2.wav",
+    "library\\sounds\\survival\\runes\\altar_lay_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "axe_catch_a",
+   "use": "the Throwing axe caught again (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\axe_catch_a_1.wav",
+    "library\\sounds\\survival\\runes\\axe_catch_a_2.wav",
+    "library\\sounds\\survival\\runes\\axe_catch_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "axe_catch_b",
+   "use": "the Throwing axe caught again (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\runes\\axe_catch_b_1.wav",
+    "library\\sounds\\survival\\runes\\axe_catch_b_2.wav",
+    "library\\sounds\\survival\\runes\\axe_catch_b_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "axe_catch_v",
+   "use": "the Throwing axe caught again (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\axe_catch_v_1.wav",
+    "library\\sounds\\survival\\runes\\axe_catch_v_2.wav",
+    "library\\sounds\\survival\\runes\\axe_catch_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "axe_throw_a",
+   "use": "the Throwing axe leaving the hand, spinning (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\axe_throw_a_1.wav",
+    "library\\sounds\\survival\\runes\\axe_throw_a_2.wav",
+    "library\\sounds\\survival\\runes\\axe_throw_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "axe_throw_v",
+   "use": "the Throwing axe leaving the hand, spinning (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\axe_throw_v_1.wav",
+    "library\\sounds\\survival\\runes\\axe_throw_v_2.wav",
+    "library\\sounds\\survival\\runes\\axe_throw_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "berserk_roar_a",
+   "use": "Berserk waking under half health: the hero's roar (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\berserk_roar_a_1.wav",
+    "library\\sounds\\survival\\runes\\berserk_roar_a_2.wav",
+    "library\\sounds\\survival\\runes\\berserk_roar_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "berserk_roar_v",
+   "use": "Berserk waking under half health: the hero's roar (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\berserk_roar_v_1.wav",
+    "library\\sounds\\survival\\runes\\berserk_roar_v_2.wav",
+    "library\\sounds\\survival\\runes\\berserk_roar_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "blink_step_a",
+   "use": "the Blink-step: a soft whip of air (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\blink_step_a_1.wav",
+    "library\\sounds\\survival\\runes\\blink_step_a_2.wav",
+    "library\\sounds\\survival\\runes\\blink_step_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "blink_step_v",
+   "use": "the Blink-step: a soft whip of air (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\blink_step_v_1.wav",
+    "library\\sounds\\survival\\runes\\blink_step_v_2.wav",
+    "library\\sounds\\survival\\runes\\blink_step_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "blood_drip_a",
+   "use": "the blood dripping into a carving, 1.2 s (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\blood_drip_a_1.wav",
+    "library\\sounds\\survival\\runes\\blood_drip_a_2.wav",
+    "library\\sounds\\survival\\runes\\blood_drip_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "blood_drip_v",
+   "use": "the blood dripping into a carving, 1.2 s (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\blood_drip_v_1.wav",
+    "library\\sounds\\survival\\runes\\blood_drip_v_2.wav",
+    "library\\sounds\\survival\\runes\\blood_drip_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "cudgel_thud_a",
+   "use": "the cudgel knocking a beast out, as loud as a hit (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\cudgel_thud_a_1.wav",
+    "library\\sounds\\survival\\runes\\cudgel_thud_a_2.wav",
+    "library\\sounds\\survival\\runes\\cudgel_thud_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "cudgel_thud_v",
+   "use": "the cudgel knocking a beast out, as loud as a hit (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\cudgel_thud_v_1.wav",
+    "library\\sounds\\survival\\runes\\cudgel_thud_v_2.wav",
+    "library\\sounds\\survival\\runes\\cudgel_thud_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "fire_arrow_a",
+   "use": "the Fire-arrow: the snap and the flame (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\fire_arrow_a_1.wav",
+    "library\\sounds\\survival\\runes\\fire_arrow_a_2.wav",
+    "library\\sounds\\survival\\runes\\fire_arrow_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "fire_arrow_v",
+   "use": "the Fire-arrow: the snap and the flame (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\fire_arrow_v_1.wav",
+    "library\\sounds\\survival\\runes\\fire_arrow_v_2.wav",
+    "library\\sounds\\survival\\runes\\fire_arrow_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "fire_burn_man_a",
+   "use": "a man burning (the Fire-arrow's fire on him): a soft crackle, a seamless 2 s loop (two), optional",
+   "files": [
+    "library\\sounds\\survival\\runes\\fire_burn_man_a_1.wav",
+    "library\\sounds\\survival\\runes\\fire_burn_man_a_2.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "guard_break_a",
+   "use": "the Axe-breaker: a shield guard splitting (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\guard_break_a_1.wav",
+    "library\\sounds\\survival\\runes\\guard_break_a_2.wav",
+    "library\\sounds\\survival\\runes\\guard_break_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "guard_break_v",
+   "use": "the Axe-breaker: a shield guard splitting (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\guard_break_v_1.wav",
+    "library\\sounds\\survival\\runes\\guard_break_v_2.wav",
+    "library\\sounds\\survival\\runes\\guard_break_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "last_stand_a",
+   "use": "the Last stand: a heartbeat and a gasp as death is cheated (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\last_stand_a_1.wav",
+    "library\\sounds\\survival\\runes\\last_stand_a_2.wav",
+    "library\\sounds\\survival\\runes\\last_stand_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "last_stand_v",
+   "use": "the Last stand: a heartbeat and a gasp as death is cheated (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\last_stand_v_1.wav",
+    "library\\sounds\\survival\\runes\\last_stand_v_2.wav",
+    "library\\sounds\\survival\\runes\\last_stand_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "leap_land_a",
+   "use": "the Long leap's landing on turf (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\leap_land_a_1.wav",
+    "library\\sounds\\survival\\runes\\leap_land_a_2.wav",
+    "library\\sounds\\survival\\runes\\leap_land_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "leap_land_v",
+   "use": "the Long leap's landing on turf (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\leap_land_v_1.wav",
+    "library\\sounds\\survival\\runes\\leap_land_v_2.wav",
+    "library\\sounds\\survival\\runes\\leap_land_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "lightning_small_a",
+   "use": "Thor's wrath in a fight, shorter and lighter than the altar's (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\lightning_small_a_1.wav",
+    "library\\sounds\\survival\\runes\\lightning_small_a_2.wav",
+    "library\\sounds\\survival\\runes\\lightning_small_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "lightning_strike_a",
+   "use": "the bolt on the altar with the white flash: the loudest of the ceremony (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\lightning_strike_a_1.wav",
+    "library\\sounds\\survival\\runes\\lightning_strike_a_2.wav",
+    "library\\sounds\\survival\\runes\\lightning_strike_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "lightning_strike_v",
+   "use": "the bolt on the altar with the white flash: the loudest of the ceremony (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\lightning_strike_v_1.wav",
+    "library\\sounds\\survival\\runes\\lightning_strike_v_2.wav",
+    "library\\sounds\\survival\\runes\\lightning_strike_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "lunge_a",
+   "use": "the Lunge: a step and a heavy swish, at the blow (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\lunge_a_1.wav",
+    "library\\sounds\\survival\\runes\\lunge_a_2.wav",
+    "library\\sounds\\survival\\runes\\lunge_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "lunge_v",
+   "use": "the Lunge: a step and a heavy swish, at the blow (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\lunge_v_1.wav",
+    "library\\sounds\\survival\\runes\\lunge_v_2.wav",
+    "library\\sounds\\survival\\runes\\lunge_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "overhead_a",
+   "use": "the Overhead: a heavy blow from above, the crack (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\overhead_a_1.wav",
+    "library\\sounds\\survival\\runes\\overhead_a_2.wav",
+    "library\\sounds\\survival\\runes\\overhead_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "overhead_v",
+   "use": "the Overhead: a heavy blow from above, the crack (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\overhead_v_1.wav",
+    "library\\sounds\\survival\\runes\\overhead_v_2.wav",
+    "library\\sounds\\survival\\runes\\overhead_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "pin_shot_a",
+   "use": "the Pinning shot: an arrow into a man and the earth (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\pin_shot_a_1.wav",
+    "library\\sounds\\survival\\runes\\pin_shot_a_2.wav",
+    "library\\sounds\\survival\\runes\\pin_shot_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "pin_shot_v",
+   "use": "the Pinning shot: an arrow into a man and the earth (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\pin_shot_v_1.wav",
+    "library\\sounds\\survival\\runes\\pin_shot_v_2.wav",
+    "library\\sounds\\survival\\runes\\pin_shot_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_altar_lay",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_altar_lay.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_axe_catch",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_axe_catch.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_axe_throw",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_axe_throw.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_berserk_roar",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_berserk_roar.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_blink_step",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_blink_step.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_blood_drip",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_blood_drip.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_cudgel_thud",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_cudgel_thud.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_fight",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_fight.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_fire_arrow",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_fire_arrow.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_fire_burn_man",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_fire_burn_man.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_guard_break",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_guard_break.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_last_stand",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_last_stand.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_leap_land",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_leap_land.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_lightning_small",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_lightning_small.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_lightning_strike",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_lightning_strike.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_lunge",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_lunge.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_overhead",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_overhead.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_pin_shot",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_pin_shot.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_riposte",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_riposte.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_rock_split",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_rock_split.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_rune_carve",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_rune_carve.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_rune_ready",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_rune_ready.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_rune_wake",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_rune_wake.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_sacrifice_stab",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_sacrifice_stab.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_shadowstep",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_shadowstep.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_shield_break",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_shield_break.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_slide",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_slide.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_stone_break",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_stone_break.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_storm_gather",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_storm_gather.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_storm_rise",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_storm_rise.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_sweep",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_sweep.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_trap_arm",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_trap_arm.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_trap_land",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_trap_land.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_trap_poison",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_trap_poison.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_trap_snap",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_trap_snap.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_trap_throw",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_trap_throw.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_trial",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_trial.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_twin_shot",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_twin_shot.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_war_cry",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_war_cry.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "preview_whirl",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\runes\\preview_whirl.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "riposte_a",
+   "use": "the Riposte: a flick of steel out of a parry (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\riposte_a_1.wav",
+    "library\\sounds\\survival\\runes\\riposte_a_2.wav",
+    "library\\sounds\\survival\\runes\\riposte_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "riposte_v",
+   "use": "the Riposte: a flick of steel out of a parry (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\riposte_v_1.wav",
+    "library\\sounds\\survival\\runes\\riposte_v_2.wav",
+    "library\\sounds\\survival\\runes\\riposte_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "rock_split_a",
+   "use": "the Stone-biter: a rock cracking whole (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\rock_split_a_1.wav",
+    "library\\sounds\\survival\\runes\\rock_split_a_2.wav",
+    "library\\sounds\\survival\\runes\\rock_split_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "rock_split_v",
+   "use": "the Stone-biter: a rock cracking whole (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\rock_split_v_1.wav",
+    "library\\sounds\\survival\\runes\\rock_split_v_2.wav",
+    "library\\sounds\\survival\\runes\\rock_split_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "rune_carve_a",
+   "use": "the chosen stones showing their carvings, about 2 s (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\rune_carve_a_1.wav",
+    "library\\sounds\\survival\\runes\\rune_carve_a_2.wav",
+    "library\\sounds\\survival\\runes\\rune_carve_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "rune_carve_v",
+   "use": "the chosen stones showing their carvings, about 2 s (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\rune_carve_v_1.wav",
+    "library\\sounds\\survival\\runes\\rune_carve_v_2.wav",
+    "library\\sounds\\survival\\runes\\rune_carve_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "rune_ready_a",
+   "use": "an active rune ready, by the toolbar, in a fight: noticed, never in the way (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\rune_ready_a_1.wav",
+    "library\\sounds\\survival\\runes\\rune_ready_a_2.wav",
+    "library\\sounds\\survival\\runes\\rune_ready_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "rune_wake_a",
+   "use": "a rune bound, about 1.5 s (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\rune_wake_a_1.wav",
+    "library\\sounds\\survival\\runes\\rune_wake_a_2.wav",
+    "library\\sounds\\survival\\runes\\rune_wake_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "rune_wake_v",
+   "use": "a rune bound, about 1.5 s (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\rune_wake_v_1.wav",
+    "library\\sounds\\survival\\runes\\rune_wake_v_2.wav",
+    "library\\sounds\\survival\\runes\\rune_wake_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "sacrifice_stab_a",
+   "use": "the knife driven into the beast on the slab, at the stab (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\sacrifice_stab_a_1.wav",
+    "library\\sounds\\survival\\runes\\sacrifice_stab_a_2.wav",
+    "library\\sounds\\survival\\runes\\sacrifice_stab_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "sacrifice_stab_v",
+   "use": "the knife driven into the beast on the slab, at the stab (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\sacrifice_stab_v_1.wav",
+    "library\\sounds\\survival\\runes\\sacrifice_stab_v_2.wav",
+    "library\\sounds\\survival\\runes\\sacrifice_stab_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "shadowstep_a",
+   "use": "the Shadowstep: a dash in a puff of smoke, darker than the dash (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\shadowstep_a_1.wav",
+    "library\\sounds\\survival\\runes\\shadowstep_a_2.wav",
+    "library\\sounds\\survival\\runes\\shadowstep_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "shadowstep_v",
+   "use": "the Shadowstep: a dash in a puff of smoke, darker than the dash (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\shadowstep_v_1.wav",
+    "library\\sounds\\survival\\runes\\shadowstep_v_2.wav",
+    "library\\sounds\\survival\\runes\\shadowstep_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "shield_break_a",
+   "use": "the Hammer: a raised shield shattered, at the man struck (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\shield_break_a_1.wav",
+    "library\\sounds\\survival\\runes\\shield_break_a_2.wav",
+    "library\\sounds\\survival\\runes\\shield_break_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "shield_break_b",
+   "use": "the Hammer: a raised shield shattered, at the man struck (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\runes\\shield_break_b_1.wav",
+    "library\\sounds\\survival\\runes\\shield_break_b_2.wav",
+    "library\\sounds\\survival\\runes\\shield_break_b_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "shield_break_v",
+   "use": "the Hammer: a raised shield shattered, at the man struck (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\shield_break_v_1.wav",
+    "library\\sounds\\survival\\runes\\shield_break_v_2.wav",
+    "library\\sounds\\survival\\runes\\shield_break_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "slide_a",
+   "use": "the Slide (dash slot): a body sliding low over turf, at the push-off; as loud as the dash (the dash measured as the ear does sits 5 dB under the hit) (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\slide_a_1.wav",
+    "library\\sounds\\survival\\runes\\slide_a_2.wav",
+    "library\\sounds\\survival\\runes\\slide_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "slide_v",
+   "use": "the Slide (dash slot): a body sliding low over turf, at the push-off; as loud as the dash (the dash measured as the ear does sits 5 dB under the hit) (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\slide_v_1.wav",
+    "library\\sounds\\survival\\runes\\slide_v_2.wav",
+    "library\\sounds\\survival\\runes\\slide_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "stone_break_a",
+   "use": "the two other stones breaking just after the strike (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\stone_break_a_1.wav",
+    "library\\sounds\\survival\\runes\\stone_break_a_2.wav",
+    "library\\sounds\\survival\\runes\\stone_break_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "stone_break_v",
+   "use": "the two other stones breaking just after the strike (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\stone_break_v_1.wav",
+    "library\\sounds\\survival\\runes\\stone_break_v_2.wav",
+    "library\\sounds\\survival\\runes\\stone_break_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "storm_gather_a",
+   "use": "the power gathering before the bolt, 2.6 s exactly, once; lightning_strike at its end (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\storm_gather_a_1.wav",
+    "library\\sounds\\survival\\runes\\storm_gather_a_2.wav",
+    "library\\sounds\\survival\\runes\\storm_gather_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "storm_gather_v",
+   "use": "the power gathering before the bolt, 2.6 s exactly, once; lightning_strike at its end (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\storm_gather_v_1.wav",
+    "library\\sounds\\survival\\runes\\storm_gather_v_2.wav",
+    "library\\sounds\\survival\\runes\\storm_gather_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "storm_rise_a",
+   "use": "the storm rising over the altar as the stones turn, once, about 3.5 s (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\storm_rise_a_1.wav",
+    "library\\sounds\\survival\\runes\\storm_rise_a_2.wav",
+    "library\\sounds\\survival\\runes\\storm_rise_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "storm_rise_v",
+   "use": "the storm rising over the altar as the stones turn, once, about 3.5 s (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\storm_rise_v_1.wav",
+    "library\\sounds\\survival\\runes\\storm_rise_v_2.wav",
+    "library\\sounds\\survival\\runes\\storm_rise_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "sweep_a",
+   "use": "the Sweep: a low spear sweep (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\sweep_a_1.wav",
+    "library\\sounds\\survival\\runes\\sweep_a_2.wav",
+    "library\\sounds\\survival\\runes\\sweep_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "sweep_v",
+   "use": "the Sweep: a low spear sweep (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\sweep_v_1.wav",
+    "library\\sounds\\survival\\runes\\sweep_v_2.wav",
+    "library\\sounds\\survival\\runes\\sweep_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_arm_a",
+   "use": "the trap setting, a soft click, three seconds after it lands (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_arm_a_1.wav",
+    "library\\sounds\\survival\\runes\\trap_arm_a_2.wav",
+    "library\\sounds\\survival\\runes\\trap_arm_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_arm_v",
+   "use": "the trap setting, a soft click, three seconds after it lands (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_arm_v_1.wav",
+    "library\\sounds\\survival\\runes\\trap_arm_v_2.wav",
+    "library\\sounds\\survival\\runes\\trap_arm_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_land_a",
+   "use": "the trap landing with a clink, where it lies (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_land_a_1.wav",
+    "library\\sounds\\survival\\runes\\trap_land_a_2.wav",
+    "library\\sounds\\survival\\runes\\trap_land_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_land_v",
+   "use": "the trap landing with a clink, where it lies (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_land_v_1.wav",
+    "library\\sounds\\survival\\runes\\trap_land_v_2.wav",
+    "library\\sounds\\survival\\runes\\trap_land_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_poison_a",
+   "use": "a clay pot of poison breaking with a wet hiss (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_poison_a_1.wav",
+    "library\\sounds\\survival\\runes\\trap_poison_a_2.wav",
+    "library\\sounds\\survival\\runes\\trap_poison_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_poison_v",
+   "use": "a clay pot of poison breaking with a wet hiss (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_poison_v_1.wav",
+    "library\\sounds\\survival\\runes\\trap_poison_v_2.wav",
+    "library\\sounds\\survival\\runes\\trap_poison_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_snap_a",
+   "use": "the Tripper's jaws on a foot: iron, short, mean (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_snap_a_1.wav",
+    "library\\sounds\\survival\\runes\\trap_snap_a_2.wav",
+    "library\\sounds\\survival\\runes\\trap_snap_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_snap_b",
+   "use": "the Tripper's jaws on a foot: iron, short, mean (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_snap_b_1.wav",
+    "library\\sounds\\survival\\runes\\trap_snap_b_2.wav",
+    "library\\sounds\\survival\\runes\\trap_snap_b_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_snap_v",
+   "use": "the Tripper's jaws on a foot: iron, short, mean (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_snap_v_1.wav",
+    "library\\sounds\\survival\\runes\\trap_snap_v_2.wav",
+    "library\\sounds\\survival\\runes\\trap_snap_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_throw_a",
+   "use": "a trap tossed underhand, where it is (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_throw_a_1.wav",
+    "library\\sounds\\survival\\runes\\trap_throw_a_2.wav",
+    "library\\sounds\\survival\\runes\\trap_throw_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "trap_throw_v",
+   "use": "a trap tossed underhand, where it is (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\trap_throw_v_1.wav",
+    "library\\sounds\\survival\\runes\\trap_throw_v_2.wav",
+    "library\\sounds\\survival\\runes\\trap_throw_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "twin_shot_a",
+   "use": "the Twin shot: arrows loosed together, as loud as the bow (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\twin_shot_a_1.wav",
+    "library\\sounds\\survival\\runes\\twin_shot_a_2.wav",
+    "library\\sounds\\survival\\runes\\twin_shot_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "twin_shot_v",
+   "use": "the Twin shot: arrows loosed together, as loud as the bow (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\twin_shot_v_1.wav",
+    "library\\sounds\\survival\\runes\\twin_shot_v_2.wav",
+    "library\\sounds\\survival\\runes\\twin_shot_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "war_cry_a",
+   "use": "the War-cry: the hero's shout (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\war_cry_a_1.wav",
+    "library\\sounds\\survival\\runes\\war_cry_a_2.wav",
+    "library\\sounds\\survival\\runes\\war_cry_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "war_cry_v",
+   "use": "the War-cry: the hero's shout (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\war_cry_v_1.wav",
+    "library\\sounds\\survival\\runes\\war_cry_v_2.wav",
+    "library\\sounds\\survival\\runes\\war_cry_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "whirl_a",
+   "use": "the Whirl: a two-handed weapon swung full round (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\runes\\whirl_a_1.wav",
+    "library\\sounds\\survival\\runes\\whirl_a_2.wav",
+    "library\\sounds\\survival\\runes\\whirl_a_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Survival game",
+   "set": "runes",
+   "name": "whirl_v",
+   "use": "the Whirl: a two-handed weapon swung full round (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\runes\\whirl_v_1.wav",
+    "library\\sounds\\survival\\runes\\whirl_v_2.wav",
+    "library\\sounds\\survival\\runes\\whirl_v_3.wav"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-arcane-bolt",
+   "use": "a bolt of magic: a quick run of bells and the recorded rune's front, a knock on arrival.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-arcane-bolt.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-arrow-rain",
+   "use": "arrows from above: Robin's bow shot up, then five small thuds falling around.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-arrow-rain.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-banner-all",
+   "use": "Raise Every Banner, the capstone: three banners planted one after another, the cloth snapping wide, a horn chord rising over them. 1.3 s.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-banner-all.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-banner-dread",
+   "use": "a banner of dread planted: the pole knocked in, the cloth snapping, a dark low string.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-banner-dread.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-banner-valor",
+   "use": "a banner of valor planted: the pole knocked in twice, the cloth snapping open, a bright bell.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-banner-valor.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-banner-war",
+   "use": "a banner of war planted: the pole knocked in, the cloth snapping, a horn stab.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-banner-war.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-blade-charge",
+   "use": "a blade charged with frost or storm: a small recorded lightning under rising bells and a string's edge.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-blade-charge.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-bleed-dry",
+   "use": "Bleed Dry: all the bleeding lands at once, four wet bursts quickening, then the arrow after it.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-bleed-dry.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-blood",
+   "use": "a wet slash, Crimson Arc and Bleed Out: the riposte's edge, Robin's slap and a wet splat, the drip after.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-blood.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-bow-ready",
+   "use": "a bow held ready: the string drawn (the recorded trap's catch, low), a soft hum of the string.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-bow-ready.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-call",
+   "use": "a pet called: the Hunter's two-note whistle, up and then falling. The pet's own cue (effect-pet-<pet>) follows it.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-call.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-cleave",
+   "use": "wild swings: the recorded sweep and two heavy hits close together.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-cleave.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-clone",
+   "use": "a copy of you: the recorded shadowstep twice, a shadow behind itself, a falling pair of bells.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-clone.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-dark-cut",
+   "use": "a hard cut from the dark: a breath drawn, the heavy hit and the edge.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-dark-cut.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-fire-pot",
+   "use": "Fire Pot laid: a clay pot set down, a fuse catching.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-fire-pot.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-fire-small",
+   "use": "a quick flame: a rush, the recorded fire arrow, a crackle.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-fire-small.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-flare",
+   "use": "Combust: the fire on the foe flares up, no hit. The recorded burning swells open, the fire arrow's rush over it.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-flare.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-flask",
+   "use": "a flask thrown and broken: the recorded poison pot, a wet splat, the hiss.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-flask.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-hold",
+   "use": "Hold the Line: a firm short command, a shield knocked once.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-hold.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-holy-blast",
+   "use": "a blast of light: strings opening fast, bells running up, a soft crack.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-holy-blast.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-holy-hit",
+   "use": "a holy blow: Robin's heavy hit with a bright chord of bells on it.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-holy-hit.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-kill-command",
+   "use": "Kill Command: one sharp whistle, then the bite, the swipe and the strike close together.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-kill-command.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-magic-power",
+   "use": "Magic Power: a rising, charging swell: strings climbing from low C, bells running up through two octaves faster and faster, the recorded rune waking at the top, a bright chord held. 1.3 s.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-magic-power.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-night-cut",
+   "use": "Night Cut: a lighter cut than the dark cut, a quick edge and a slap, no crit; the vanish after it is the effect-dark cue.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-night-cut.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-owl-swoop",
+   "use": "the owl dives: wings (Robin's sail flap), a rush, a hard hit and a hoot.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-owl-swoop.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-rend",
+   "use": "Rend: an arrow that surely crits and tears, the blood starting to run.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-rend.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-roar",
+   "use": "Terrifying Roar: the recorded berserk roar over a deeper roar, high-passed so a phone carries it, heavier than the war cry.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-roar.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-shift",
+   "use": "Shift: a blade changes stance with a strike. The frost shatters and falls, the storm lets go, then the blow; it fits both ways round.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-shift.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-snare-set",
+   "use": "Snare laid: the trap set down, the cord whipping taut, the catch.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-snare-set.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-thrown",
+   "use": "thrown stars: four thin whooshes and little metal ticks.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-thrown.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-traps-all",
+   "use": "Master of Snares: every trap laid at once, three set down and caught in a run, then two bells.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-traps-all.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-triple-cut",
+   "use": "three quick cuts: the recorded riposte three times, a bright hit on the last; under 7 kHz (the first render centred at 5 kHz).",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-triple-cut.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-venom-trap",
+   "use": "Venom Trap laid: the trap set, the catch, the venom's hiss and a drip.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-venom-trap.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talent-war-cry",
+   "use": "War Cry: Robin's war cry pick from the Survival game, a rallying shout, with a heavy hit under it.",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talent-war-cry.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "fight-talents",
+   "use": "the whole set in one file, for a game to load (the offsets are in fight-talents.json)",
+   "files": [
+    "library\\sounds\\zite\\talents\\game\\fight-talents.ogg"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\talents\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "preview-hunter",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\talents\\preview-hunter.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "preview-magician",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\talents\\preview-magician.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "preview-rogue",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\talents\\preview-rogue.mp3"
+   ]
+  },
+  {
+   "group": "Abilities and magic",
+   "game": "Zite",
+   "set": "talents",
+   "name": "preview-warlord",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\talents\\preview-warlord.mp3"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "creak_b",
+   "use": "the hull and rigging creaking (the tree creak and a wood squeak, slowed)",
+   "files": [
+    "library\\sounds\\survival\\ships\\creak_b_1.wav",
+    "library\\sounds\\survival\\ships\\creak_b_2.wav",
+    "library\\sounds\\survival\\ships\\creak_b_3.wav",
+    "library\\sounds\\survival\\ships\\creak_b_4.wav"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "keel_off_v",
+   "use": "pushing off the sand (built from the studio's own material)",
+   "files": [
+    "library\\sounds\\survival\\ships\\keel_off_v_1.wav",
+    "library\\sounds\\survival\\ships\\keel_off_v_2.wav",
+    "library\\sounds\\survival\\ships\\keel_off_v_3.wav"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "keel_sand_v",
+   "use": "the keel running up onto sand, once on beaching (built from the studio's own material)",
+   "files": [
+    "library\\sounds\\survival\\ships\\keel_sand_v_1.wav",
+    "library\\sounds\\survival\\ships\\keel_sand_v_2.wav",
+    "library\\sounds\\survival\\ships\\keel_sand_v_3.wav"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "oar_a",
+   "use": "one man's oar stroke, slow (raw); every 1.2 to 1.6 s while rowing: well under a blow",
+   "files": [
+    "library\\sounds\\survival\\ships\\oar_a_1.wav",
+    "library\\sounds\\survival\\ships\\oar_a_2.wav",
+    "library\\sounds\\survival\\ships\\oar_a_3.wav",
+    "library\\sounds\\survival\\ships\\oar_a_4.wav"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "oars_v",
+   "use": "a crew's oars together (the studio's)",
+   "files": [
+    "library\\sounds\\survival\\ships\\oars_v_1.wav",
+    "library\\sounds\\survival\\ships\\oars_v_2.wav",
+    "library\\sounds\\survival\\ships\\oars_v_3.wav"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\ships\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "sail_fill_a",
+   "use": "the sail catching the wind as it is set (raw flag snaps); once",
+   "files": [
+    "library\\sounds\\survival\\ships\\sail_fill_a_1.wav",
+    "library\\sounds\\survival\\ships\\sail_fill_a_2.wav",
+    "library\\sounds\\survival\\ships\\sail_fill_a_3.wav",
+    "library\\sounds\\survival\\ships\\sail_fill_a_4.wav"
+   ]
+  },
+  {
+   "group": "Boats",
+   "game": "Survival game",
+   "set": "ships",
+   "name": "sail_flap_b",
+   "use": "the sail luffing (raw, shortest)",
+   "files": [
+    "library\\sounds\\survival\\ships\\sail_flap_b_1.wav",
+    "library\\sounds\\survival\\ships\\sail_flap_b_2.wav",
+    "library\\sounds\\survival\\ships\\sail_flap_b_3.wav",
+    "library\\sounds\\survival\\ships\\sail_flap_b_4.wav"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Survival game",
+   "set": "flesh",
+   "name": "pain_boar_w",
+   "use": "a boar struck (pick)",
+   "files": [
+    "library\\sounds\\survival\\flesh\\pain_boar_w_1.wav",
+    "library\\sounds\\survival\\flesh\\pain_boar_w_2.wav",
+    "library\\sounds\\survival\\flesh\\pain_boar_w_3.wav",
+    "library\\sounds\\survival\\flesh\\pain_boar_w_4.wav"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Survival game",
+   "set": "flesh",
+   "name": "pain_deer_w",
+   "use": "a deer struck (pick)",
+   "files": [
+    "library\\sounds\\survival\\flesh\\pain_deer_w_1.wav",
+    "library\\sounds\\survival\\flesh\\pain_deer_w_2.wav",
+    "library\\sounds\\survival\\flesh\\pain_deer_w_3.wav",
+    "library\\sounds\\survival\\flesh\\pain_deer_w_4.wav"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Survival game",
+   "set": "flesh",
+   "name": "pain_snake_w",
+   "use": "a snake struck (pick)",
+   "files": [
+    "library\\sounds\\survival\\flesh\\pain_snake_w_1.wav",
+    "library\\sounds\\survival\\flesh\\pain_snake_w_2.wav",
+    "library\\sounds\\survival\\flesh\\pain_snake_w_3.wav",
+    "library\\sounds\\survival\\flesh\\pain_snake_w_4.wav"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Survival game",
+   "set": "flesh",
+   "name": "pain_wolf_w",
+   "use": "a wolf struck (pick)",
+   "files": [
+    "library\\sounds\\survival\\flesh\\pain_wolf_w_1.wav",
+    "library\\sounds\\survival\\flesh\\pain_wolf_w_2.wav",
+    "library\\sounds\\survival\\flesh\\pain_wolf_w_3.wav",
+    "library\\sounds\\survival\\flesh\\pain_wolf_w_4.wav"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-bog-toad-attack",
+   "use": "bog-toad, attack (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-bog-toad-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-bog-toad-die",
+   "use": "bog-toad, die (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-bog-toad-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-bog-toad-hit",
+   "use": "bog-toad, hit (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-bog-toad-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-bogsnapper-attack",
+   "use": "bogsnapper, attack (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-bogsnapper-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-bogsnapper-die",
+   "use": "bogsnapper, die (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-bogsnapper-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-bogsnapper-hit",
+   "use": "bogsnapper, hit (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-bogsnapper-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-lantern-wisp-attack",
+   "use": "lantern-wisp, attack (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-lantern-wisp-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-lantern-wisp-die",
+   "use": "lantern-wisp, die (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-lantern-wisp-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-lantern-wisp-hit",
+   "use": "lantern-wisp, hit (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-lantern-wisp-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-mother-murk-attack",
+   "use": "mother-murk, attack (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-mother-murk-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-mother-murk-die",
+   "use": "mother-murk, die (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-mother-murk-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-mother-murk-hit",
+   "use": "mother-murk, hit (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-mother-murk-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-mother-murk-surge",
+   "use": "the bog boils around Old Mother Murk: bubbles rising faster and a groan under them.",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-mother-murk-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-mudling-attack",
+   "use": "mudling, attack (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-mudling-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-mudling-die",
+   "use": "mudling, die (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-mudling-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-mudling-hit",
+   "use": "mudling, hit (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-mudling-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-reed-witch-attack",
+   "use": "reed-witch, attack (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-reed-witch-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-reed-witch-die",
+   "use": "reed-witch, die (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-reed-witch-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creature-reed-witch-hit",
+   "use": "reed-witch, hit (bogglemire).",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creature-reed-witch-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "creatures-bogglemire",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-bogglemire.json)",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\game\\creatures-bogglemire.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "bogglemire",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\bogglemire\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-bandit-attack",
+   "use": "the Meadow Bandit: a yah.",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-bandit-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-bandit-die",
+   "use": "the Meadow Bandit runs out of luck: a yelp.",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-bandit-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-bandit-hit",
+   "use": "the Meadow Bandit struck: an oof.",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-bandit-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-slime-attack",
+   "use": "the Jelly Slime lunges: a squelch.",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-slime-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-slime-die",
+   "use": "the Jelly Slime bursts: a squish and a splat falling apart.",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-slime-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-slime-hit",
+   "use": "the Jelly Slime struck: a squish.",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-slime-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-thornwood-warden-attack",
+   "use": "thornwood warden attack",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-thornwood-warden-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-thornwood-warden-die",
+   "use": "thornwood warden die",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-thornwood-warden-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-thornwood-warden-hit",
+   "use": "thornwood warden hit",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-thornwood-warden-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-thornwood-warden-surge",
+   "use": "thornwood warden surge",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-thornwood-warden-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wisp-attack",
+   "use": "wisp attack",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wisp-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wisp-die",
+   "use": "wisp die",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wisp-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wisp-hit",
+   "use": "wisp hit",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wisp-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wolf-alpha-attack",
+   "use": "wolf alpha attack",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wolf-alpha-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wolf-alpha-die",
+   "use": "wolf alpha die",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wolf-alpha-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wolf-alpha-hit",
+   "use": "wolf alpha hit",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wolf-alpha-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wolf-attack",
+   "use": "wolf attack",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wolf-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wolf-die",
+   "use": "wolf die",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wolf-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creature-wolf-hit",
+   "use": "wolf hit",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creature-wolf-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "creatures-meadows",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-meadows.json)",
+   "files": [
+    "library\\sounds\\zite\\creatures\\game\\creatures-meadows.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "creatures",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\creatures\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-crypt-guard-attack",
+   "use": "crypt-guard, attack (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-crypt-guard-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-crypt-guard-die",
+   "use": "crypt-guard, die (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-crypt-guard-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-crypt-guard-hit",
+   "use": "crypt-guard, hit (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-crypt-guard-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-gilded-wraith-attack",
+   "use": "gilded-wraith, attack (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-gilded-wraith-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-gilded-wraith-die",
+   "use": "gilded-wraith, die (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-gilded-wraith-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-gilded-wraith-hit",
+   "use": "gilded-wraith, hit (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-gilded-wraith-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-gold-mimic-attack",
+   "use": "gold-mimic, attack (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-gold-mimic-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-gold-mimic-die",
+   "use": "gold-mimic, die (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-gold-mimic-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-gold-mimic-hit",
+   "use": "gold-mimic, hit (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-gold-mimic-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-hollow-king-attack",
+   "use": "hollow-king, attack (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-hollow-king-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-hollow-king-die",
+   "use": "hollow-king, die (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-hollow-king-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-hollow-king-hit",
+   "use": "hollow-king, hit (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-hollow-king-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-hollow-king-surge",
+   "use": "The crown burns, the blue flame turns to gold: the recorded fire swelling, a dark chord opening to gold bells.",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-hollow-king-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-last-steward-attack",
+   "use": "last-steward, attack (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-last-steward-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-last-steward-die",
+   "use": "last-steward, die (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-last-steward-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-last-steward-hit",
+   "use": "last-steward, hit (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-last-steward-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-stone-gargoyle-attack",
+   "use": "stone-gargoyle, attack (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-stone-gargoyle-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-stone-gargoyle-die",
+   "use": "stone-gargoyle, die (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-stone-gargoyle-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creature-stone-gargoyle-hit",
+   "use": "stone-gargoyle, hit (The Buried Crown).",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creature-stone-gargoyle-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "creatures-crown",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-crown.json)",
+   "files": [
+    "library\\sounds\\zite\\crown\\game\\creatures-crown.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "crown",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\crown\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-briar-king-attack",
+   "use": "briar king attack",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-briar-king-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-briar-king-die",
+   "use": "briar king die",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-briar-king-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-briar-king-hit",
+   "use": "briar king hit",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-briar-king-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-briar-king-surge",
+   "use": "briar king surge",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-briar-king-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-outlaw-attack",
+   "use": "outlaw attack",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-outlaw-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-outlaw-die",
+   "use": "outlaw die",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-outlaw-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-outlaw-hit",
+   "use": "outlaw hit",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-outlaw-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-spider-attack",
+   "use": "spider attack",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-spider-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-spider-die",
+   "use": "spider die",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-spider-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-spider-hit",
+   "use": "spider hit",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-spider-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-spider-queen-attack",
+   "use": "spider queen attack",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-spider-queen-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-spider-queen-die",
+   "use": "spider queen die",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-spider-queen-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-spider-queen-hit",
+   "use": "spider queen hit",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-spider-queen-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-treant-attack",
+   "use": "treant attack",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-treant-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-treant-die",
+   "use": "treant die",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-treant-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-treant-hit",
+   "use": "treant hit",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-treant-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-wraith-attack",
+   "use": "wraith attack",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-wraith-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-wraith-die",
+   "use": "wraith die",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-wraith-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creature-wraith-hit",
+   "use": "wraith hit",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creature-wraith-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "creatures-forest",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-forest.json)",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\creatures-forest.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\forest\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "preview-steps",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\forest\\preview-steps.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "ui-step-moss",
+   "use": "a step on moss: Kenney's grass footsteps, slower and dulled, very soft.",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\ui-step-moss-1.ogg",
+    "library\\sounds\\zite\\forest\\game\\ui-step-moss-2.ogg",
+    "library\\sounds\\zite\\forest\\game\\ui-step-moss-3.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "forest",
+   "name": "ui-step-roots",
+   "use": "a step on roots: a recorded wooden knock, dull and light.",
+   "files": [
+    "library\\sounds\\zite\\forest\\game\\ui-step-roots-1.ogg",
+    "library\\sounds\\zite\\forest\\game\\ui-step-roots-2.ogg",
+    "library\\sounds\\zite\\forest\\game\\ui-step-roots-3.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-crag-goblin-attack",
+   "use": "crag-goblin, attack (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-crag-goblin-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-crag-goblin-die",
+   "use": "crag-goblin, die (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-crag-goblin-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-crag-goblin-hit",
+   "use": "crag-goblin, hit (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-crag-goblin-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-frostbeard-attack",
+   "use": "frostbeard, attack (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-frostbeard-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-frostbeard-die",
+   "use": "frostbeard, die (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-frostbeard-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-frostbeard-hit",
+   "use": "frostbeard, hit (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-frostbeard-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-frostbeard-surge",
+   "use": "the blizzard comes, Frostbeard roars: a roar, the gust rising, glass-high bells.",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-frostbeard-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-frostling-attack",
+   "use": "frostling, attack (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-frostling-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-frostling-die",
+   "use": "frostling, die (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-frostling-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-frostling-hit",
+   "use": "frostling, hit (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-frostling-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-old-bighorn-attack",
+   "use": "old-bighorn, attack (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-old-bighorn-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-old-bighorn-die",
+   "use": "old-bighorn, die (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-old-bighorn-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-old-bighorn-hit",
+   "use": "old-bighorn, hit (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-old-bighorn-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-pebble-golem-attack",
+   "use": "pebble-golem, attack (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-pebble-golem-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-pebble-golem-die",
+   "use": "pebble-golem, die (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-pebble-golem-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-pebble-golem-hit",
+   "use": "pebble-golem, hit (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-pebble-golem-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-snow-goat-attack",
+   "use": "snow-goat, attack (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-snow-goat-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-snow-goat-die",
+   "use": "snow-goat, die (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-snow-goat-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creature-snow-goat-hit",
+   "use": "snow-goat, hit (frostcrown).",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creature-snow-goat-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "creatures-frostcrown",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-frostcrown.json)",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\game\\creatures-frostcrown.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "frostcrown",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\frostcrown\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-frost-ogre-attack",
+   "use": "frost-ogre, attack (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-frost-ogre-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-frost-ogre-die",
+   "use": "frost-ogre, die (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-frost-ogre-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-frost-ogre-hit",
+   "use": "frost-ogre, hit (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-frost-ogre-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-icicle-bat-attack",
+   "use": "icicle bat attack",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-icicle-bat-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-icicle-bat-die",
+   "use": "icicle bat die",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-icicle-bat-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-icicle-bat-hit",
+   "use": "icicle bat hit",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-icicle-bat-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-old-snowshoulder-attack",
+   "use": "old-snowshoulder, attack (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-old-snowshoulder-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-old-snowshoulder-die",
+   "use": "old-snowshoulder, die (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-old-snowshoulder-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-old-snowshoulder-hit",
+   "use": "old-snowshoulder, hit (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-old-snowshoulder-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-snow-monster-attack",
+   "use": "snow-monster, attack (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-snow-monster-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-snow-monster-die",
+   "use": "snow-monster, die (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-snow-monster-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-snow-monster-hit",
+   "use": "snow-monster, hit (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-snow-monster-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-yeti-king-attack",
+   "use": "yeti-king, attack (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-yeti-king-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-yeti-king-die",
+   "use": "yeti-king, die (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-yeti-king-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-yeti-king-hit",
+   "use": "yeti-king, hit (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-yeti-king-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-yeti-king-surge",
+   "use": "The Yeti King roars, the storm comes: a roar, the gust rising, far thunder.",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-yeti-king-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-young-yeti-attack",
+   "use": "young-yeti, attack (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-young-yeti-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-young-yeti-die",
+   "use": "young-yeti, die (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-young-yeti-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creature-young-yeti-hit",
+   "use": "young-yeti, hit (The Giants' Land).",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creature-young-yeti-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "creatures-giants",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-giants.json)",
+   "files": [
+    "library\\sounds\\zite\\giants\\game\\creatures-giants.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "giants",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\giants\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-frost-matriarch-attack",
+   "use": "frost matriarch attack",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-frost-matriarch-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-frost-matriarch-die",
+   "use": "frost matriarch die",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-frost-matriarch-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-frost-matriarch-hit",
+   "use": "frost matriarch hit",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-frost-matriarch-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-frost-matriarch-surge",
+   "use": "frost matriarch surge",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-frost-matriarch-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-frost-wisp-attack",
+   "use": "frost wisp attack",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-frost-wisp-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-frost-wisp-die",
+   "use": "frost wisp die",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-frost-wisp-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-frost-wisp-hit",
+   "use": "frost wisp hit",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-frost-wisp-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-ice-golem-attack",
+   "use": "ice golem attack",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-ice-golem-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-ice-golem-die",
+   "use": "ice golem die",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-ice-golem-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-ice-golem-hit",
+   "use": "ice golem hit",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-ice-golem-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-ice-wolf-attack",
+   "use": "ice wolf attack",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-ice-wolf-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-ice-wolf-die",
+   "use": "ice wolf die",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-ice-wolf-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-ice-wolf-hit",
+   "use": "ice wolf hit",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-ice-wolf-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-yeti-attack",
+   "use": "yeti attack",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-yeti-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-yeti-die",
+   "use": "yeti die",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-yeti-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-yeti-elder-attack",
+   "use": "yeti elder attack",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-yeti-elder-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-yeti-elder-die",
+   "use": "yeti elder die",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-yeti-elder-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-yeti-elder-hit",
+   "use": "yeti elder hit",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-yeti-elder-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creature-yeti-hit",
+   "use": "yeti hit",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creature-yeti-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "creatures-honeyhill",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-honeyhill.json)",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\game\\creatures-honeyhill.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "honeyhill",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\honeyhill\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-city-outcast-attack",
+   "use": "city-outcast, attack (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-city-outcast-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-city-outcast-die",
+   "use": "city-outcast, die (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-city-outcast-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-city-outcast-hit",
+   "use": "city-outcast, hit (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-city-outcast-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-hedge-knight-attack",
+   "use": "hedge-knight, attack (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-hedge-knight-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-hedge-knight-die",
+   "use": "hedge-knight, die (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-hedge-knight-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-hedge-knight-hit",
+   "use": "hedge-knight, hit (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-hedge-knight-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-outlaw-king-attack",
+   "use": "outlaw-king, attack (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-outlaw-king-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-outlaw-king-die",
+   "use": "outlaw-king, die (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-outlaw-king-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-outlaw-king-hit",
+   "use": "outlaw-king, hit (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-outlaw-king-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-outlaw-king-surge",
+   "use": "the Outlaw King casts off his cloak, the gold blade is out: a shout, cloth thrown, a blade's long ring.",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-outlaw-king-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-poacher-attack",
+   "use": "poacher, attack (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-poacher-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-poacher-die",
+   "use": "poacher, die (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-poacher-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-poacher-hit",
+   "use": "poacher, hit (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-poacher-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-tusker-attack",
+   "use": "tusker, attack (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-tusker-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-tusker-die",
+   "use": "tusker, die (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-tusker-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creature-tusker-hit",
+   "use": "tusker, hit (kingswood).",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creature-tusker-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "creatures-kingswood",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-kingswood.json)",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\game\\creatures-kingswood.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "kingswood",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\kingswood\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-buccaneer-attack",
+   "use": "buccaneer, attack (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-buccaneer-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-buccaneer-die",
+   "use": "buccaneer, die (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-buccaneer-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-buccaneer-hit",
+   "use": "buccaneer, hit (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-buccaneer-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-captain-saltjaw-attack",
+   "use": "captain-saltjaw, attack (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-captain-saltjaw-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-captain-saltjaw-die",
+   "use": "captain-saltjaw, die (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-captain-saltjaw-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-captain-saltjaw-hit",
+   "use": "captain-saltjaw, hit (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-captain-saltjaw-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-captain-saltjaw-surge",
+   "use": "Saltjaw bellows, all guns: a shout and a far cannon.",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-captain-saltjaw-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-cheeky-parrot-attack",
+   "use": "cheeky-parrot, attack (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-cheeky-parrot-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-cheeky-parrot-die",
+   "use": "cheeky-parrot, die (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-cheeky-parrot-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-cheeky-parrot-hit",
+   "use": "cheeky-parrot, hit (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-cheeky-parrot-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-deck-hand-attack",
+   "use": "deck-hand, attack (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-deck-hand-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-deck-hand-die",
+   "use": "deck-hand, die (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-deck-hand-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-deck-hand-hit",
+   "use": "deck-hand, hit (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-deck-hand-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-first-mate-redwake-attack",
+   "use": "first mate redwake attack",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-first-mate-redwake-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-first-mate-redwake-die",
+   "use": "first mate redwake die",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-first-mate-redwake-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-first-mate-redwake-hit",
+   "use": "first mate redwake hit",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-first-mate-redwake-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-scuttle-crab-attack",
+   "use": "scuttle-crab, attack (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-scuttle-crab-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-scuttle-crab-die",
+   "use": "scuttle-crab, die (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-scuttle-crab-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creature-scuttle-crab-hit",
+   "use": "scuttle-crab, hit (The Pirate Isles).",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creature-scuttle-crab-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "creatures-pirates",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-pirates.json)",
+   "files": [
+    "library\\sounds\\zite\\pirates\\game\\creatures-pirates.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "pirates",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\pirates\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-glowcap-attack",
+   "use": "glowcap, attack (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-glowcap-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-glowcap-die",
+   "use": "glowcap, die (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-glowcap-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-glowcap-hit",
+   "use": "glowcap, hit (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-glowcap-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-mole-miner-attack",
+   "use": "mole-miner, attack (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-mole-miner-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-mole-miner-die",
+   "use": "mole-miner, die (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-mole-miner-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-mole-miner-hit",
+   "use": "mole-miner, hit (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-mole-miner-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-old-digby-attack",
+   "use": "old-digby, attack (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-old-digby-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-old-digby-die",
+   "use": "old-digby, die (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-old-digby-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-old-digby-hit",
+   "use": "old-digby, hit (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-old-digby-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-old-rootbeard-attack",
+   "use": "old-rootbeard, attack (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-old-rootbeard-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-old-rootbeard-die",
+   "use": "old-rootbeard, die (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-old-rootbeard-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-old-rootbeard-hit",
+   "use": "old-rootbeard, hit (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-old-rootbeard-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-old-rootbeard-surge",
+   "use": "the deep roots wake: a long creak, the earth splitting, a low groan.",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-old-rootbeard-surge.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-root-grub-attack",
+   "use": "root-grub, attack (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-root-grub-attack.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-root-grub-die",
+   "use": "root-grub, die (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-root-grub-die.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creature-root-grub-hit",
+   "use": "root-grub, hit (rootways).",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creature-root-grub-hit.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "creatures-rootways",
+   "use": "the whole set in one file, for a game to load (the offsets are in creatures-rootways.json)",
+   "files": [
+    "library\\sounds\\zite\\rootways\\game\\creatures-rootways.ogg"
+   ]
+  },
+  {
+   "group": "Creatures",
+   "game": "Zite",
+   "set": "rootways",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\rootways\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_bite_a",
+   "use": "a bite: the float bobbing under (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_bite_a_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_bite_a_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_bite_a_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_bite_b",
+   "use": "a bite: the float bobbing under (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_bite_b_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_bite_b_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_bite_b_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_bite_v",
+   "use": "a bite: the float bobbing under (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_bite_v_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_bite_v_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_bite_v_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_cast_a",
+   "use": "the cast: a rod's whip and the line hissing out (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_cast_a_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_cast_a_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_cast_a_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_cast_b",
+   "use": "the cast: a rod's whip and the line hissing out (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_cast_b_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_cast_b_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_cast_b_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_cast_v",
+   "use": "the cast: a rod's whip and the line hissing out (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_cast_v_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_cast_v_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_cast_v_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_land_a",
+   "use": "a wet fish landing and flapping (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_land_a_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_land_a_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_land_a_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_land_v",
+   "use": "a wet fish landing and flapping (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_land_v_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_land_v_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_land_v_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_plop_a",
+   "use": "the cork float landing on calm water (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_plop_a_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_plop_a_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_plop_a_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_plop_b",
+   "use": "the cork float landing on calm water (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_plop_b_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_plop_b_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_plop_b_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_plop_v",
+   "use": "the cork float landing on calm water (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_plop_v_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_plop_v_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_plop_v_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_reel_a",
+   "use": "the line drawn in by hand while E is held: a seamless 2 s loop (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_reel_a_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_reel_a_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_reel_a_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_reel_b",
+   "use": "the line drawn in by hand while E is held: a seamless 2 s loop (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_reel_b_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_reel_b_2.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_reel_v",
+   "use": "the line drawn in by hand while E is held: a seamless 2 s loop (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_reel_v_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_reel_v_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_reel_v_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_snap_a",
+   "use": "the line snapping (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_snap_a_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_snap_a_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_snap_a_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_snap_v",
+   "use": "the line snapping (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_snap_v_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_snap_v_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_snap_v_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_splash_a",
+   "use": "the fish breaking the surface: the hook going in, a run, a fish darting off (plain, as recorded)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_splash_a_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_splash_a_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_splash_a_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_splash_b",
+   "use": "the fish breaking the surface: the hook going in, a run, a fish darting off (plain, another recording)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_splash_b_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_splash_b_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_splash_b_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "fish_splash_v",
+   "use": "the fish breaking the surface: the hook going in, a run, a fish darting off (the studio's, layered)",
+   "files": [
+    "library\\sounds\\survival\\fishing\\fish_splash_v_1.wav",
+    "library\\sounds\\survival\\fishing\\fish_splash_v_2.wav",
+    "library\\sounds\\survival\\fishing\\fish_splash_v_3.wav"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview_fish_bite",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview_fish_bite.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview_fish_cast",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview_fish_cast.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview_fish_land",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview_fish_land.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview_fish_plop",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview_fish_plop.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview_fish_reel",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview_fish_reel.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview_fish_snap",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview_fish_snap.mp3"
+   ]
+  },
+  {
+   "group": "Fishing",
+   "game": "Survival game",
+   "set": "fishing",
+   "name": "preview_fish_splash",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\survival\\fishing\\preview_fish_splash.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "bow",
+   "name": "shoot_b",
+   "use": "the bow being shot: a recurve bow's snap (raw)",
+   "files": [
+    "library\\sounds\\survival\\bow\\shoot_b_1.wav",
+    "library\\sounds\\survival\\bow\\shoot_b_2.wav",
+    "library\\sounds\\survival\\bow\\shoot_b_3.wav",
+    "library\\sounds\\survival\\bow\\shoot_b_4.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "chapter1",
+   "name": "heavyhit_club_v",
+   "use": "a heavy club hit (pick)",
+   "files": [
+    "library\\sounds\\survival\\chapter1\\heavyhit_club_v_1.wav",
+    "library\\sounds\\survival\\chapter1\\heavyhit_club_v_2.wav",
+    "library\\sounds\\survival\\chapter1\\heavyhit_club_v_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "chapter1",
+   "name": "hit_club_v",
+   "use": "a club hit, a comic bonk (pick)",
+   "files": [
+    "library\\sounds\\survival\\chapter1\\hit_club_v_1.wav",
+    "library\\sounds\\survival\\chapter1\\hit_club_v_2.wav",
+    "library\\sounds\\survival\\chapter1\\hit_club_v_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "broken",
+   "use": "a guard broken",
+   "files": [
+    "library\\sounds\\survival\\combat\\broken_1.wav",
+    "library\\sounds\\survival\\combat\\broken_2.wav",
+    "library\\sounds\\survival\\combat\\broken_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "chain_2",
+   "use": "combo step 2",
+   "files": [
+    "library\\sounds\\survival\\combat\\chain_2_1.wav",
+    "library\\sounds\\survival\\combat\\chain_2_2.wav",
+    "library\\sounds\\survival\\combat\\chain_2_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "chain_3",
+   "use": "combo step 3",
+   "files": [
+    "library\\sounds\\survival\\combat\\chain_3_1.wav",
+    "library\\sounds\\survival\\combat\\chain_3_2.wav",
+    "library\\sounds\\survival\\combat\\chain_3_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "chain_4",
+   "use": "combo step 4",
+   "files": [
+    "library\\sounds\\survival\\combat\\chain_4_1.wav",
+    "library\\sounds\\survival\\combat\\chain_4_2.wav",
+    "library\\sounds\\survival\\combat\\chain_4_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "crit",
+   "use": "a critical hit",
+   "files": [
+    "library\\sounds\\survival\\combat\\crit_1.wav",
+    "library\\sounds\\survival\\combat\\crit_2.wav",
+    "library\\sounds\\survival\\combat\\crit_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "dash",
+   "use": "a dash, a dodge",
+   "files": [
+    "library\\sounds\\survival\\combat\\dash_1.wav",
+    "library\\sounds\\survival\\combat\\dash_2.wav",
+    "library\\sounds\\survival\\combat\\dash_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "die",
+   "use": "a man or a beast falls",
+   "files": [
+    "library\\sounds\\survival\\combat\\die_1.wav",
+    "library\\sounds\\survival\\combat\\die_2.wav",
+    "library\\sounds\\survival\\combat\\die_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "finish",
+   "use": "a finishing blow",
+   "files": [
+    "library\\sounds\\survival\\combat\\finish_1.wav",
+    "library\\sounds\\survival\\combat\\finish_2.wav",
+    "library\\sounds\\survival\\combat\\finish_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "heavytell",
+   "use": "a heavy blow's warning, winding up",
+   "files": [
+    "library\\sounds\\survival\\combat\\heavytell_1.wav",
+    "library\\sounds\\survival\\combat\\heavytell_2.wav",
+    "library\\sounds\\survival\\combat\\heavytell_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "hurt",
+   "use": "the hero hurt, a grunt",
+   "files": [
+    "library\\sounds\\survival\\combat\\hurt_1.wav",
+    "library\\sounds\\survival\\combat\\hurt_2.wav",
+    "library\\sounds\\survival\\combat\\hurt_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "parry",
+   "use": "a parry (Robin: \"parry and block are good\")",
+   "files": [
+    "library\\sounds\\survival\\combat\\parry_1.wav",
+    "library\\sounds\\survival\\combat\\parry_2.wav",
+    "library\\sounds\\survival\\combat\\parry_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "perfect",
+   "use": "a perfect parry",
+   "files": [
+    "library\\sounds\\survival\\combat\\perfect_1.wav",
+    "library\\sounds\\survival\\combat\\perfect_2.wav",
+    "library\\sounds\\survival\\combat\\perfect_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "slam",
+   "use": "a slam",
+   "files": [
+    "library\\sounds\\survival\\combat\\slam_1.wav",
+    "library\\sounds\\survival\\combat\\slam_2.wav",
+    "library\\sounds\\survival\\combat\\slam_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "stagger",
+   "use": "a stagger",
+   "files": [
+    "library\\sounds\\survival\\combat\\stagger_1.wav",
+    "library\\sounds\\survival\\combat\\stagger_2.wav",
+    "library\\sounds\\survival\\combat\\stagger_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "swish_axe",
+   "use": "an axe's swish",
+   "files": [
+    "library\\sounds\\survival\\combat\\swish_axe_1.wav",
+    "library\\sounds\\survival\\combat\\swish_axe_2.wav",
+    "library\\sounds\\survival\\combat\\swish_axe_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "swish_club",
+   "use": "a club's swish",
+   "files": [
+    "library\\sounds\\survival\\combat\\swish_club_1.wav",
+    "library\\sounds\\survival\\combat\\swish_club_2.wav",
+    "library\\sounds\\survival\\combat\\swish_club_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "swish_greataxe",
+   "use": "a great axe's swish",
+   "files": [
+    "library\\sounds\\survival\\combat\\swish_greataxe_1.wav",
+    "library\\sounds\\survival\\combat\\swish_greataxe_2.wav",
+    "library\\sounds\\survival\\combat\\swish_greataxe_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "swish_seax",
+   "use": "a short blade's swish",
+   "files": [
+    "library\\sounds\\survival\\combat\\swish_seax_1.wav",
+    "library\\sounds\\survival\\combat\\swish_seax_2.wav",
+    "library\\sounds\\survival\\combat\\swish_seax_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "swish_spear",
+   "use": "a spear's swish",
+   "files": [
+    "library\\sounds\\survival\\combat\\swish_spear_1.wav",
+    "library\\sounds\\survival\\combat\\swish_spear_2.wav",
+    "library\\sounds\\survival\\combat\\swish_spear_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "combat",
+   "name": "tele",
+   "use": "an enemy's blow telegraphed",
+   "files": [
+    "library\\sounds\\survival\\combat\\tele_1.wav",
+    "library\\sounds\\survival\\combat\\tele_2.wav",
+    "library\\sounds\\survival\\combat\\tele_3.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "flesh",
+   "name": "heavyhit_x",
+   "use": "a heavy hit on flesh (Robin's pick)",
+   "files": [
+    "library\\sounds\\survival\\flesh\\heavyhit_x_1.wav",
+    "library\\sounds\\survival\\flesh\\heavyhit_x_2.wav",
+    "library\\sounds\\survival\\flesh\\heavyhit_x_3.wav",
+    "library\\sounds\\survival\\flesh\\heavyhit_x_4.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "flesh",
+   "name": "hit_w",
+   "use": "a light hit on flesh, the slap (Robin's pick)",
+   "files": [
+    "library\\sounds\\survival\\flesh\\hit_w_1.wav",
+    "library\\sounds\\survival\\flesh\\hit_w_2.wav",
+    "library\\sounds\\survival\\flesh\\hit_w_3.wav",
+    "library\\sounds\\survival\\flesh\\hit_w_4.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "free",
+   "name": "block_a",
+   "use": "rubberduck: a knock, a slam, a hammer on wood",
+   "files": [
+    "library\\sounds\\survival\\free\\block_a_1.ogg",
+    "library\\sounds\\survival\\free\\block_a_2.ogg",
+    "library\\sounds\\survival\\free\\block_a_3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "free",
+   "name": "raise_e",
+   "use": "Kenney: a light knock of wood (the boards)",
+   "files": [
+    "library\\sounds\\survival\\free\\raise_e_1.ogg",
+    "library\\sounds\\survival\\free\\raise_e_2.ogg",
+    "library\\sounds\\survival\\free\\raise_e_3.ogg",
+    "library\\sounds\\survival\\free\\raise_e_4.ogg",
+    "library\\sounds\\survival\\free\\raise_e_5.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "free",
+   "name": "raise_f",
+   "use": "Kenney: leather handled (the straps)",
+   "files": [
+    "library\\sounds\\survival\\free\\raise_f_1.ogg",
+    "library\\sounds\\survival\\free\\raise_f_2.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "free",
+   "name": "swing_e",
+   "use": "OpenGameArt: a swish (like Robin's light)",
+   "files": [
+    "library\\sounds\\survival\\free\\swing_e_1.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "free",
+   "name": "swing_f",
+   "use": "OpenGameArt: a heavier swish",
+   "files": [
+    "library\\sounds\\survival\\free\\swing_f_1.wav"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "robin",
+   "name": "swing_heavy",
+   "use": "swing heavy",
+   "files": [
+    "library\\sounds\\survival\\robin\\swing_heavy_1.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Survival game",
+   "set": "robin",
+   "name": "swing_light",
+   "use": "swing light",
+   "files": [
+    "library\\sounds\\survival\\robin\\swing_light_1.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight",
+   "use": "the whole set in one file, for a game to load (the offsets are in fight.json)",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-ability-execute",
+   "use": "sweep, two ripostes (his pick), a parry and a slap",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-ability-execute.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-ability-heavy-blow",
+   "use": "`overhead_a` (his pick), swing F slowed, heavy hit and guard break at 0.3 s",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-ability-heavy-blow.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-ability-rally",
+   "use": "Second Wind",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-ability-rally.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-ability-shield-bash",
+   "use": "the club's hit, a tom pitched up, the shield's wood bouncing twice",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-ability-shield-bash.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-ability-shield-wall",
+   "use": "stone break (his pick), slowed, rock split, grit",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-ability-shield-wall.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-ability-war-cry",
+   "use": "Battle Hymn",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-ability-war-cry.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-begin",
+   "use": "the fight opens (toned down, Robin 2026-11-03)",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-begin.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-caught",
+   "use": "a flee that failed",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-caught.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-charge",
+   "use": "the power gathering",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-charge.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-crit",
+   "use": "a crit: bigger, a crack",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-crit-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-crit-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-crit-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-defeat",
+   "use": "a fight lost",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-defeat.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-dodge",
+   "use": "a dodge pops on screen: a clear whoosh, louder than the guard row's",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-dodge.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-drop",
+   "use": "a drop rolling onto the card",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-drop.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-armoured",
+   "use": "armoured",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-armoured.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-attackUp",
+   "use": "attack raised",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-attackUp.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-banner",
+   "use": "a banner standing: a small cloth flap and one bell.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-banner.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-banners",
+   "use": "banners standing: two flaps and two bells.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-banners.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-barrier",
+   "use": "a barrier up",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-barrier.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-bleed",
+   "use": "bleeding: a thin wet cut and a drip, 0.35 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-bleed.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-bleed-tick",
+   "use": "a bleed tick: one small wet drip, under 0.2 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-bleed-tick.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-both",
+   "use": "both blades at once, the Spellsword's once-a-fight moment: frost falling in bells while the storm rises, a wide chord.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-both.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-burn",
+   "use": "burning: a flame catching, the recorded fire's crackle, 0.4 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-burn.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-clone",
+   "use": "a copy appears: the recorded shadowstep, its echo, a falling pair of bells, 0.5 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-clone.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-companion",
+   "use": "a companion joins",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-companion.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-dark",
+   "use": "in the dark for a round: the recorded shadowstep slowed and dulled, a soft low minor third under it. Short and quiet, no bell (the evade and the clone have one).",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-dark.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-drained",
+   "use": "mana drained",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-drained.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-evade",
+   "use": "ready to evade",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-evade.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-guardian",
+   "use": "a guardian steps in: a shield's wooden knock, an open chord of bells, a breath of strings, 0.6 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-guardian.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-interrupt",
+   "use": "a wind-up broken: the Survival game's broken (a crack and a reel), quicker, 0.4 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-interrupt.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-light",
+   "use": "a charge of Light gained by the Cleric: two soft bells, 0.3 s, so three in a row stay light.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-light.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-mark",
+   "use": "marked",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-mark.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-pet-bear",
+   "use": "the bear comes: two heavy steps and a roar, high-passed so a phone carries it.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-pet-bear.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-pet-owl",
+   "use": "the owl comes: wings, then a soft two-note hoot.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-pet-owl.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-pet-viper",
+   "use": "the viper comes: Robin's snake cry as a hiss, then a dry rattle.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-pet-viper.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-pet-wolf",
+   "use": "the wolf comes: a short howl and one bark.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-pet-wolf.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-poison",
+   "use": "poisoned",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-poison.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-poison-tick",
+   "use": "a poison tick, each round",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-poison-tick.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-reaction",
+   "use": "two flasks react on the foe: the poison's hiss, then the fire catching it with a rush and a crackle.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-reaction.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-skip",
+   "use": "a turn lost",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-skip.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-sprung",
+   "use": "a trap springs on the foe: the jaws snapping shut, a chain, a hit.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-sprung.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-stampede",
+   "use": "Stampede, once a fight: running feet quickening, the howl, the roar and the hiss over them, then the blows land together.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-stampede.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-stance",
+   "use": "a stance taken up (Frost Blade or Storm Blade): the Wizard's charge, an open fifth under it, one bell.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-stance.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-stunned",
+   "use": "stunned",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-stunned.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-sunder",
+   "use": "armour sundered: iron cracking, a plate knocked loose, 0.5 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-sunder.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-sureCrit",
+   "use": "the next blow sure to crit: a glint of iron",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-sureCrit.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-trap",
+   "use": "`trap_arm_a`, as it is",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-trap.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-valorUp",
+   "use": "Valor up: a drum tap and two horn notes rising.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-valorUp.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-weakened",
+   "use": "weakened",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-weakened.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-effect-windup",
+   "use": "winding up for next turn",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-effect-windup.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-ending-sting",
+   "use": "the Hollow King falls, the ending: a low chord that does not resolve, then a slow horn-less rise of bells to a clean D major, 2.5 s: an old thing laid down, sorrow and light.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-ending-sting.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-enemy-hit-heavy",
+   "use": "the enemy's heavy blow",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-enemy-hit-heavy-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-enemy-hit-heavy-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-enemy-hit-heavy-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-enemy-hit-light",
+   "use": "the enemy's blow: blunt, a step under the hero's",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-enemy-hit-light-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-enemy-hit-light-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-enemy-hit-light-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-enemy-windup",
+   "use": "Guard well",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-enemy-windup.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-flee",
+   "use": "hurried steps",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-flee.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-guard-block",
+   "use": "`block_a`, as it is (wood, though the brief asked for a clang)",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-guard-block.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-guard-brace",
+   "use": "Brace: a thud and a grunt",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-guard-brace.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-guard-counter",
+   "use": "`parry`, as it is",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-guard-counter.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-guard-dodge",
+   "use": "Dodge",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-guard-dodge.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-heal",
+   "use": "healed",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-heal.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-hit-heavy",
+   "use": "a heavy hit",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-hit-heavy-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-hit-heavy-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-hit-heavy-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-hit-light",
+   "use": "a light hit on the blow's frame: Robin's pick, as loud as the die's land",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-hit-light-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-hit-light-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-hit-light-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-impact-arcane",
+   "use": "an arcane spell lands: a bright cluster of bells, the rune's front, a soft knock. 0.35 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-impact-arcane.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-impact-fire",
+   "use": "a fire spell lands: a whoomp of air, the recorded fire's crackle, a dull knock. 0.45 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-impact-fire.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-impact-holy",
+   "use": "a holy spell lands: a bright major chord of bells, strings flaring for a moment, a clean crack. 0.5 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-impact-holy.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-lightning",
+   "use": "a trinket's lightning striking the enemy (Miles, GD, 2026-11-03)",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-lightning.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-mana-potion",
+   "use": "Moon Dew",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-mana-potion.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-meter-pip",
+   "use": "a pip of the meter",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-meter-pip.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-miss",
+   "use": "a whiff",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-miss-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-miss-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-miss-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-pet-bear",
+   "use": "the bear swipes: a heavy rush of air, a grunt and the heavy hit.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-pet-bear-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-bear-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-bear-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-pet-owl",
+   "use": "the owl strikes (added 2026-11-13, mine, on Miles, GD's offer): a quick wingbeat, the talons' scratch, a light hit.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-pet-owl-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-owl-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-owl-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-pet-viper",
+   "use": "the viper strikes: a quick hiss and a fast, light hit.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-pet-viper-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-viper-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-viper-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-pet-wolf",
+   "use": "the wolf bites: a snarl, the jaws snapping, a slap. Short, it sounds most turns.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-pet-wolf-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-wolf-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-pet-wolf-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-phase",
+   "use": "the enemy's second phase: a dark swell",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-phase.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-potion",
+   "use": "Honey Tonic",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-potion.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-revive",
+   "use": "revived",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-revive.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-storm-bite",
+   "use": "the storm biting: a short cold gust and glass-high bells, a bite, 0.5 s.",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-storm-bite.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-swing",
+   "use": "the Knight's swing, sent with the round",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-swing-1.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-swing-2.ogg",
+    "library\\sounds\\zite\\fight\\game\\fight-swing-3.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "fight-victory",
+   "use": "a fight won (toned down, Robin 2026-11-03)",
+   "files": [
+    "library\\sounds\\zite\\fight\\game\\fight-victory.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-abilities",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-abilities.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-begin-victory",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-begin-victory.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-effects",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-effects.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-fight",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-fight.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-holes",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-holes.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-lightning",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-lightning.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-magic",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-magic.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight",
+   "name": "preview-moments",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight\\preview-moments.mp3"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-aimed-shot",
+   "use": "Bullseye: a long breath of the string, the recorded pinning shot, a glint.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-aimed-shot.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-arcane-shield",
+   "use": "Bubble Shield: recorded drops rising as bubbles, a string swell closing round.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-arcane-shield.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-backstab",
+   "use": "Sneak Jab: a quick thin cut and the slap.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-backstab.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-eviscerate",
+   "use": "Grand Finale: a whirl of three cuts and the heavy hit, a bell's flourish on top.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-eviscerate.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-fireball",
+   "use": "Firework: the recorded fire arrow goes up, a crack, a burst of sparks in small bells.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-fireball.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-frost-bolt",
+   "use": "Snowball Hex: a soft crunch of recorded snow and glassy bells.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-frost-bolt.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-hawk",
+   "use": "Owl Friend: a soft hoot, two notes, and wings (Robin's sail flap, quick).",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-hawk.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-mana-shield",
+   "use": "Moonlight Veil: high strings opening, slow bells, a pale chord.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-mana-shield.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-mark",
+   "use": "Painted Target: a brush's stroke of breath, a knock and a thin note.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-mark.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-meteor",
+   "use": "Falling Star, the casting: bells falling from the top, a deep whoosh; the star lands two rounds later (a second name if the game wants one).",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-meteor.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-pickpocket",
+   "use": "Sticky Fingers: a quick cut and coins lifted.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-pickpocket.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-poison-blade",
+   "use": "Nettle Knife: the cut, a drip and a thin hiss.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-poison-blade.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-shadowstep",
+   "use": "Vanishing Act: the recorded shadowstep and three small bells falling away.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-shadowstep.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-smoke-bomb",
+   "use": "Puff of Smoke: a small pop on wood and a rush of smoke.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-smoke-bomb.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-snare",
+   "use": "Net Toss: a rush of air, the net's small weights landing.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-snare.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-time-warp",
+   "use": "Pocket Watch: four ticks of a small clock slowing to a stop, one long bell.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-time-warp.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-trap",
+   "use": "Tripwire: a small chain's jingle and the catch setting.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-trap.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-ability-volley",
+   "use": "Triple Shot: Robin's bow shot, three times, quick.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-ability-volley.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-classes",
+   "use": "the whole set in one file, for a game to load (the offsets are in fight-classes.json)",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-classes.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-meteor-land",
+   "use": "Falling Star lands, two rounds after the cast (fight/meteor-land): a rush down, a crack and the heavy split, bells scattering. The biggest of the Wizard's.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-meteor-land.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-meter-pip-archer",
+   "use": "Aim's pip: a tick of the bowstring.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-meter-pip-archer.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-meter-pip-trickster",
+   "use": "Mischief's pip: a finger's snap.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-meter-pip-trickster.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "fight-meter-pip-wizard",
+   "use": "Arcana's pip: one small bell.",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\game\\fight-meter-pip-wizard.ogg"
+   ]
+  },
+  {
+   "group": "Hits and fighting",
+   "game": "Zite",
+   "set": "fight-classes",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\fight-classes\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Survival game",
+   "set": "ui",
+   "name": "book_close_c",
+   "use": "a book or a window closing (pick; Kenney's RPG Audio, CC0)",
+   "files": [
+    "library\\sounds\\survival\\ui\\book_close_c_1.wav",
+    "library\\sounds\\survival\\ui\\book_close_c_2.wav",
+    "library\\sounds\\survival\\ui\\book_close_c_3.wav",
+    "library\\sounds\\survival\\ui\\book_close_c_4.wav"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Survival game",
+   "set": "ui",
+   "name": "book_open_b",
+   "use": "a book or a window opening (pick; Kenney's RPG Audio, CC0)",
+   "files": [
+    "library\\sounds\\survival\\ui\\book_open_b_1.wav",
+    "library\\sounds\\survival\\ui\\book_open_b_2.wav",
+    "library\\sounds\\survival\\ui\\book_open_b_3.wav",
+    "library\\sounds\\survival\\ui\\book_open_b_4.wav"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Survival game",
+   "set": "ui",
+   "name": "book_page_b",
+   "use": "a page turned (pick; Kenney's RPG Audio, CC0)",
+   "files": [
+    "library\\sounds\\survival\\ui\\book_page_b_1.wav",
+    "library\\sounds\\survival\\ui\\book_page_b_2.wav",
+    "library\\sounds\\survival\\ui\\book_page_b_3.wav",
+    "library\\sounds\\survival\\ui\\book_page_b_4.wav"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Survival game",
+   "set": "ui",
+   "name": "talk_next_e",
+   "use": "the next line, a button's tap (pick; Kenney's RPG Audio, CC0)",
+   "files": [
+    "library\\sounds\\survival\\ui\\talk_next_e_1.wav",
+    "library\\sounds\\survival\\ui\\talk_next_e_2.wav",
+    "library\\sounds\\survival\\ui\\talk_next_e_3.wav",
+    "library\\sounds\\survival\\ui\\talk_next_e_4.wav"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Survival game",
+   "set": "ui",
+   "name": "talk_open_f",
+   "use": "a talk window opening (pick; Kenney's RPG Audio, CC0)",
+   "files": [
+    "library\\sounds\\survival\\ui\\talk_open_f_1.wav",
+    "library\\sounds\\survival\\ui\\talk_open_f_2.wav",
+    "library\\sounds\\survival\\ui\\talk_open_f_3.wav",
+    "library\\sounds\\survival\\ui\\talk_open_f_4.wav"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-banners",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-banners.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-chest",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-chest.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-chest-z",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-chest-z.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-notes",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-notes.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-rest",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-rest.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-rogue-day",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-rogue-day.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-roll",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-roll.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-spots",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-spots.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "preview-turn",
+   "use": "a tour of this set, every sound in a row",
+   "files": [
+    "library\\sounds\\zite\\ui\\preview-turn.mp3"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui",
+   "use": "the whole set in one file, for a game to load (the offsets are in ui.json)",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-area-opened",
+   "use": "a new area opens: a swell, softer",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-area-opened.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-board",
+   "use": "arriving at a quest board: paper rustling, a pin's knock, one small bell.",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-board.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-boss",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-boss.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-chest",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-chest.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-church",
+   "use": "arriving at a church",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-church.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-shop",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-shop.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-shrine",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-shrine.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-spring",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-spring.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-town",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-town.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-arrive-wild",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-arrive-wild.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-begin",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-begin.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-board-open",
+   "use": "the pin-board opens",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-board-open.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-boss-down",
+   "use": "a boss falls: the biggest UI sound",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-boss-down.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-buy",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-buy.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-card",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-card.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-card-archer",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-card-archer.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-card-knight",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-card-knight.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-card-trickster",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-card-trickster.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-card-wizard",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-card-wizard.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-burst-common",
+   "use": "a common chest's lid",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-burst-common.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-burst-epic",
+   "use": "an epic chest: Z's reveal, a touch louder",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-burst-epic.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-burst-legendary",
+   "use": "a legendary chest: the loudest UI sound",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-burst-legendary.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-burst-rare",
+   "use": "a rare chest: Z's reveal, a G major chord on horn, strings and bells",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-burst-rare.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-burst-uncommon",
+   "use": "an uncommon chest",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-burst-uncommon.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-burst-unique",
+   "use": "a unique chest",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-burst-unique.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-card",
+   "use": "a card slides out",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-card-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-chest-card-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-chest-card-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-ding",
+   "use": "the card rests",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-ding.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chest-shimmer",
+   "use": "the chest building, Z (Robin, 2026-11-03: \"Yes Z!\"): rising tremolo strings, a timpani roll, a harp into the lid",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chest-shimmer.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-chip",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-chip.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-choice",
+   "use": "a lit spot tapped after a roll",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-choice-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-choice-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-choice-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-die-land",
+   "use": "die land",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-die-land-a",
+   "use": "the die landing, candidate A: a plain clack and one bounce",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-a-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-a-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-a-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-die-land-b",
+   "use": "the die landing, candidate B: the clack, the board's body, two bounces, a settle",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-b-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-b-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-b-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-die-land-c",
+   "use": "the die landing, candidate C: B with a small chime",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-c-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-c-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-land-c-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-die-shake",
+   "use": "the die shaken in the hand before the throw: inside a hand, well under the land",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-die-shake-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-shake-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-shake-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-die-tumble",
+   "use": "the die tumbling over the board, a 0.6 s loop: smaller knocks than the land",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-die-tumble-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-tumble-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-die-tumble-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-dreamdust",
+   "use": "dreamdust",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-dreamdust.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-dreamdust-buy",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-dreamdust-buy.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-dreamgate",
+   "use": "dreamgate",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-dreamgate.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-drop-item",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-drop-item.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-errand-done",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-errand-done.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-errand-take",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-errand-take.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-ferry",
+   "use": "ferry",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-ferry.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-gold-gain",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-gold-gain.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-gold-lost",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-gold-lost.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-gold-small",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-gold-small.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-hint",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-hint.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-level-up",
+   "use": "a level gained: one of the four big moments",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-level-up.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-log-open",
+   "use": "the log opens",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-log-open.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-message-tick",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-message-tick.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-morning",
+   "use": "morning: bells rising (D5 F#5 A5 D6), a bright string chord opening, a wooden knock of a shutter. 1.6 s.",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-morning.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-night-falls",
+   "use": "night falls: a slow falling of soft bells (A5 F5 D5), a low warm string chord, a single far owl's hoot. 1.8 s.",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-night-falls.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-online-join",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-online-join.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-online-leave",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-online-leave.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-online-note",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-online-note.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-online-reconnect",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-online-reconnect.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-person-found",
+   "use": "a person found",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-person-found.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-pick-appear",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-pick-appear.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-quest-done",
+   "use": "a quest done: under the level up (+1)",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-quest-done.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-sell",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-sell.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-sheet-close",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-sheet-close.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-sheet-open",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-sheet-open.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-shrine-teach",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-shrine-teach.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-sleep",
+   "use": "the inn, a night's sleep: a sigh, then a music box's three falling notes and a soft low chord. 1.6 s.",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-sleep.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-spot-empty",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-spot-empty.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-spots",
+   "use": "the whole set in one file, for a game to load (the offsets are in ui-spots.json)",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-spots.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-spring-fill",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-spring-fill.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-step-grass",
+   "use": "a step on grass, one per step of a walk: soft, constant",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-step-grass-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-grass-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-grass-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-step-mud",
+   "use": "a step: mud",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-step-mud-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-mud-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-mud-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-step-sand",
+   "use": "a step: sand",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-step-sand-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-sand-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-sand-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-step-snow",
+   "use": "a step: snow",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-step-snow-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-snow-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-snow-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-step-stone",
+   "use": "a step: stone",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-step-stone-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-stone-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-stone-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-step-wood",
+   "use": "a step: wood",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-step-wood-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-wood-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-step-wood-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-stung",
+   "use": "poison stinging on a roll",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-stung.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-take-off",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-take-off.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-tap",
+   "use": "every button: heard constantly, so quiet",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-tap-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-tap-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-tap-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-tap-denied",
+   "use": "a dim button: softer than the tap",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-tap-denied-1.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-tap-denied-2.ogg",
+    "library\\sounds\\zite\\ui\\game\\ui-tap-denied-3.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-trainer",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-trainer.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-wake",
+   "use": "wake",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-wake.ogg"
+   ]
+  },
+  {
+   "group": "Menus and interface",
+   "game": "Zite",
+   "set": "ui",
+   "name": "ui-wear",
+   "use": "wave 1, the second half",
+   "files": [
+    "library\\sounds\\zite\\ui\\game\\ui-wear.ogg"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "gust_a",
+   "use": "a gust over the game's own wind in the storm or the blizzard, only if needed",
+   "files": [
+    "library\\sounds\\survival\\weather\\gust_a_1.wav",
+    "library\\sounds\\survival\\weather\\gust_a_2.wav",
+    "library\\sounds\\survival\\weather\\gust_a_3.wav",
+    "library\\sounds\\survival\\weather\\gust_a_4.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "rain_a",
+   "use": "steady rain on the ground: a seamless 16 s loop",
+   "files": [
+    "library\\sounds\\survival\\weather\\rain_a_1.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "rain_heavy_v",
+   "use": "the storm's driven rain: a seamless 16 s loop (the studio's, layered from the others)",
+   "files": [
+    "library\\sounds\\survival\\weather\\rain_heavy_v_1.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "rain_light_a",
+   "use": "the shower and light rain: a seamless 16 s loop (two takes); the game crossfades the beds by the weather's strength",
+   "files": [
+    "library\\sounds\\survival\\weather\\rain_light_a_1.wav",
+    "library\\sounds\\survival\\weather\\rain_light_a_2.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "rain_water_a",
+   "use": "rain on water near the shore: a seamless 16 s loop",
+   "files": [
+    "library\\sounds\\survival\\weather\\rain_water_a_1.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "splash_a",
+   "use": "walking through a puddle",
+   "files": [
+    "library\\sounds\\survival\\weather\\splash_a_1.wav",
+    "library\\sounds\\survival\\weather\\splash_a_2.wav",
+    "library\\sounds\\survival\\weather\\splash_a_3.wav",
+    "library\\sounds\\survival\\weather\\splash_a_4.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "step_mud_a",
+   "use": "a footstep on a muddy path",
+   "files": [
+    "library\\sounds\\survival\\weather\\step_mud_a_1.wav",
+    "library\\sounds\\survival\\weather\\step_mud_a_2.wav",
+    "library\\sounds\\survival\\weather\\step_mud_a_3.wav",
+    "library\\sounds\\survival\\weather\\step_mud_a_4.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "step_snow_b",
+   "use": "a footstep in snow, a longer crunch",
+   "files": [
+    "library\\sounds\\survival\\weather\\step_snow_b_1.wav",
+    "library\\sounds\\survival\\weather\\step_snow_b_2.wav",
+    "library\\sounds\\survival\\weather\\step_snow_b_3.wav",
+    "library\\sounds\\survival\\weather\\step_snow_b_4.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "step_wetsand_v",
+   "use": "a footstep in wet sand (the studio's)",
+   "files": [
+    "library\\sounds\\survival\\weather\\step_wetsand_v_1.wav",
+    "library\\sounds\\survival\\weather\\step_wetsand_v_2.wav",
+    "library\\sounds\\survival\\weather\\step_wetsand_v_3.wav",
+    "library\\sounds\\survival\\weather\\step_wetsand_v_4.wav"
+   ]
+  },
+  {
+   "group": "Weather and water",
+   "game": "Survival game",
+   "set": "weather",
+   "name": "thunder_a",
+   "use": "far thunder after a flash, broad long rolls; the game lowers it with the delay",
+   "files": [
+    "library\\sounds\\survival\\weather\\thunder_a_1.wav",
+    "library\\sounds\\survival\\weather\\thunder_a_2.wav",
+    "library\\sounds\\survival\\weather\\thunder_a_3.wav",
+    "library\\sounds\\survival\\weather\\thunder_a_4.wav"
+   ]
+  },
+  {
+   "group": "World, tools and pickups",
+   "game": "Survival game",
+   "set": "chapter1",
+   "name": "boxbreak_v",
+   "use": "a box breaking: \"a nice snappy comforting sound\" (pick)",
+   "files": [
+    "library\\sounds\\survival\\chapter1\\boxbreak_v_1.wav",
+    "library\\sounds\\survival\\chapter1\\boxbreak_v_2.wav",
+    "library\\sounds\\survival\\chapter1\\boxbreak_v_3.wav"
+   ]
+  },
+  {
+   "group": "World, tools and pickups",
+   "game": "Survival game",
+   "set": "chapter1",
+   "name": "logthud_v",
+   "use": "a log's thud (pick)",
+   "files": [
+    "library\\sounds\\survival\\chapter1\\logthud_v_1.wav",
+    "library\\sounds\\survival\\chapter1\\logthud_v_2.wav",
+    "library\\sounds\\survival\\chapter1\\logthud_v_3.wav"
+   ]
+  },
+  {
+   "group": "World, tools and pickups",
+   "game": "Survival game",
+   "set": "chapter1",
+   "name": "wave_v",
+   "use": "a wave (pick)",
+   "files": [
+    "library\\sounds\\survival\\chapter1\\wave_v_1.wav",
+    "library\\sounds\\survival\\chapter1\\wave_v_2.wav",
+    "library\\sounds\\survival\\chapter1\\wave_v_3.wav"
+   ]
+  },
+  {
+   "group": "World, tools and pickups",
+   "game": "Survival game",
+   "set": "free",
+   "name": "chop_a",
+   "use": "Wood pack: an axe in a tree",
+   "files": [
+    "library\\sounds\\survival\\free\\chop_a_1.wav",
+    "library\\sounds\\survival\\free\\chop_a_2.wav",
+    "library\\sounds\\survival\\free\\chop_a_3.wav"
+   ]
+  },
+  {
+   "group": "World, tools and pickups",
+   "game": "Survival game",
+   "set": "free",
+   "name": "clink_a",
+   "use": "Kenney: a pick on rock",
+   "files": [
+    "library\\sounds\\survival\\free\\clink_a_1.ogg",
+    "library\\sounds\\survival\\free\\clink_a_2.ogg",
+    "library\\sounds\\survival\\free\\clink_a_3.ogg"
+   ]
+  },
+  {
+   "group": "World, tools and pickups",
+   "game": "Survival game",
+   "set": "free",
+   "name": "treefall_a",
+   "use": "Wood pack: a tree felled",
+   "files": [
+    "library\\sounds\\survival\\free\\treefall_a_1.wav"
+   ]
+  }
+ ]
+}

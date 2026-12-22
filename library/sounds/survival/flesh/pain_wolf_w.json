@@ -1,0 +1,21 @@
+{
+  "name": "pain_wolf_w",
+  "category": "flesh",
+  "gain": 0.241,
+  "use": "a wolf struck (pick)",
+  "variations": [
+    {
+      "file": "pain_wolf_w_1.wav"
+    },
+    {
+      "file": "pain_wolf_w_2.wav"
+    },
+    {
+      "file": "pain_wolf_w_3.wav"
+    },
+    {
+      "file": "pain_wolf_w_4.wav"
+    }
+  ],
+  "from": "unpacked from the Survival game's bundle assets/sfx/combat.js"
+}

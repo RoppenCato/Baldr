@@ -21,6 +21,21 @@ The packer is `../tools/sprites.js` (one crop box round the anchor for every fra
 per clip and layer, a row per facing, a column per frame, `<name>.json`). It finds `@napi-rs/canvas` through
 `tools/paths.json` (`"canvas"`), else an install in the studio, else the game's `node_modules`.
 
+## Ready rigs to open and learn from (added 2026-12-22)
+
+Robin, 2026-12-22: "there should be easy accessible rigs, sounds, animations etc there." The Survival game's rigged models
+are copied into `C:\dev\2D game template\library\rigs\`; `library\README.md` lists each file with its skeleton and clips.
+
+- `library\rigs\survival\`: the beasts (boar, bear, moose, wolf, deer, snake), the trolls, the draugr, the huldra, the
+  nacken, the bysen and the first hero, each a `.blend` with its rig and its clips, ready for `render.py`.
+- `library\rigs\survival\mixamo\`: the hero and the people bound to Mixamo's skeleton with 20 and 25 clips, and the 18
+  clips as downloaded. On this machine only: git ignores the folder (never put raw Mixamo files in a public repository).
+- `library\rigs\builders\`: the Survival game's and Drok's builder scripts, the worked examples beyond `quad_build.py`.
+- Blender's own Rigify add-on gives ready skeletons with controls (human, quadruped, wolf, cat, horse, bird, shark) and
+  no motion.
+
+Copy a file into the new game's `source\` before changing it; never change the library's copy.
+
 ## Running it
 
 ```
