@@ -25,5 +25,6 @@ One line and the command for each. `tools\paths.json` says where Sonic Pi and ff
 | `transcribe-all.cmd` | transcribes and studies every track in `Inspiration\` not yet done | `tools\transcribe-all.cmd` |
 | `test-hello.rb` | four bell notes: the smallest test that the engine works | `tools\sonicpi-play.cmd tools\test-hello.rb 3` |
 | `fetch-common-sounds.mjs` | fetches sounds from the common library (`library\INDEX.md`); written by Clive, GD | see its header |
+| soundbox (now Mirli), not in this folder | makes a sound or a song from a sentence, on the own graphics card; https://github.com/mirli-ai/soundbox | `docs\soundbox.md` |
 
 Not in this folder: `work\queue.sh` (made per game, `docs\pipeline.md`) runs renders one after another, since only one engine can run at a time.

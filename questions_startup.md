@@ -166,7 +166,8 @@ this answer is a direction, not a verdict.
 - Leave till later / your own answer. Robin's ear rules from the earlier games carry over (the SD's `docs\rules.md`).
 
 ### 21. The sound effects
-- (a) The common library first (the Survival game's recorded sounds, fetched by name), Sonic Pi for what it lacks.
+- (a) The common library first (the Survival game's recorded sounds, fetched by name), Sonic Pi for what it lacks, soundbox for
+  animals (a free program that makes a sound from a sentence: the SD's `docs\soundbox.md`).
 - (b) Synthesized stand-ins until the look settles.
 - (c) None in chapter 1.
 - Leave till later / your own answer.

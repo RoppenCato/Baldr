@@ -29,6 +29,9 @@ on to step 1. Measure a library sound's band shares before it ships for a phone 
   yes.** Each pack goes into its own new folder under `sfx\<category>\ref\`, unchanged, with a credits README. Never a
   site that needs a sign-in or a terms click.
 
+- If no recording has it either and it is an animal or water, soundbox makes candidates from a sentence
+  (`docs\soundbox.md`). Its clips are treated like recordings: measured, cut, levelled, their model and licence in the notes.
+
 ## 2. Get the recordings ready
 
 - **Sonic Pi plays WAV, FLAC and OGG** as samples; **not MP3** on this machine. Windows' own `tar` opens `.7z`.
