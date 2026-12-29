@@ -102,6 +102,14 @@ Then try to break it: leave in the middle of everything, full bag, wrong order, 
 Change nothing. Give me the table of testing/faults.md: what a player meets, how to get it, where, tried or only read; worst first; and what you looked at and found right, and what you did not look at.
 ```
 
+**One who rehearses a page**
+
+```
+Your folder is <an empty folder>. All you have is <the page>, and what it points to. The user writes: "<a wish, in a user's words>". Do it by the page, and by nothing you happen to know of this project.
+Keep a list as you go: each place where you had to guess, each thing named and not found, each command that failed (with its output), what you read and did not need, and when the first thing could be seen.
+Do not mend the page and do not ask me. Stop at <the point>. Give me the list in the order it happened, worst marked, under 300 words, and what stands in the folder.
+```
+
 **A reader**
 
 ```

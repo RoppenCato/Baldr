@@ -55,6 +55,7 @@ Each step finds what the one before cannot. Run 1 to 3 after every change, 4 and
 | a button that does nothing | a real press at its place on the screen | `starters/driving-3d/tools/dev/headless.mjs` |
 | a sound that is missing, too loud, not the right one | the names and loudness of all that plays, in silence | Skargard `studios/sound/tools/heard.sh` |
 | slow, uneven | real frames at his size; what the picture costs by name | `starters/driving-3d/tools/dev/headless.mjs`, `weigh.mjs`, `test/budget.test.js` |
+| a page of instructions with a gap | a fresh agent with nothing but the page | `testing/playing.md`, 9 |
 | the wrong version, an old script | the page says its version; look on the second load | `platforms/online.md` |
 
 ## A test worth having

@@ -24,7 +24,7 @@ The rule first, then what happened (the game). Newest mistakes go to the end of 
 - **What runs at load reads nothing that is declared later.** The page stopped at "Cannot access before initialization" (MrDriver). After moving code, load the game, not only the build.
 - **A table made at load out of another script's table may be empty** when the two scripts know each other: which is read first changes when somebody adds a third (Skargard: the villagers forgot how to stand). Look it up at first use, or fill it when the game begins.
 - **What outlives a new game in the same run is set back when a game starts.** Trees half cut in the last game stood half cut in the next; its season, its cracking ice, its ship at the helm and its arrows' streaks came along too (Skargard). One `start()` for each part, and a test that begins a second game.
-- **What happens later belongs to the game's own time**, and is dropped with the game. A timer of the engine called something that was gone a second later (Skargard).
+- **What happens later belongs to the game's own time**, and is dropped with the game. A timer of the engine called something that was gone a second later (Skargard). Moving pictures too are set from the rules' clock, not their own (Drok).
 - **A setting that does nothing is overwritten somewhere.** "Field of view" was written back to 62 every frame (Skargard). Try each setting once by its effect.
 - **What two parts need is found out once, when it happens, and kept with the event.** The picture learnt that a wall was brick, a frame after the sound had played as wood (Shooter).
 - **A touch starts a timer once, when it begins.** Each step of the touch began the wait anew, so a bumped car never drove off (MrDriver).
@@ -64,6 +64,7 @@ The rule first, then what happened (the game). Newest mistakes go to the end of 
 
 - **The message goes in a file, `git commit -F`.** A quotation mark cut it into arguments, nothing was committed, and the push after it looked fine (Drok).
 - **Commit as a command of its own.** `test | grep && git commit` went in with a failing test: the filter had ended well (MrDriver).
+- **Read the diff before you write the message.** Two messages told of edits that had failed (Survival).
 - **Commit by path.** `git add -A` took another studio's half-finished files (FapleGlory).
 - **`git -C "<root>"` and `git rev-parse --show-toplevel` before the first commit.** A repo was begun in a subfolder (Zite2).
 - **A patch goes in from the root, and `git status` is read after it.** From a subfolder `git apply` said nothing and skipped every file (Shooter): `git apply --directory="<folder>"`.

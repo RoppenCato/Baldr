@@ -11,6 +11,7 @@ A chapter is a piece of the game that ends in something playable. "What's next" 
 
 1. Read its lines in `docs/chapters.md`, the brief, the idea bank, what the last plan left open, the state files it touches, and the page of its kind in `C:\dev\Baldr\genres\`: that has the order that works.
 2. Write `docs/plan-chapter-N.md` in chapter 1's form: items in the order they are built, each with who, its files, what it waits on, how it is tried, `Built` and `Checked`. **Put together what can be done at the same time** (the skill `split-work`): items with files of their own that wait for the same thing.
+   Is the way of playing itself the open question (from above or behind, taps or a stick)? Then chapter 1 is two or three playable mock-ups on one link, each the smallest version of one way, and he picks after playing.
 3. A big system goes up a ladder: the smallest case that can be tried, then the next, each an item.
 4. Art and sound: their waves in `docs/art-demands.md` and `docs/sound-demands.md` with budgets, and the first requests sent. Three ideas for a hero, a look, a main creature, any song.
 5. Mark in `docs/autonomous.md` what needs no decision of his.

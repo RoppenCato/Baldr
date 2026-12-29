@@ -21,6 +21,7 @@ The rule first, then what happened (the game). How work is split: `communication
 - **The setting is settled before the first asset.** When it changes, write "nothing of the old comes back" where every chat reads it, or it drifts back (Survival).
 - **A big system goes up a ladder**: one man in a doorway, then five, then a yard, then the town. Each rung is mended before the next.
 - **Editors stay thin and run the game's own code**, or two truths grow apart (Survival).
+- **When the way of playing is the open question, chapter 1 is a few playable mock-ups on one link**, each the smallest version of one way, and he picks after playing, not from words (Zite2: of three, "1 and 2 are interesting", Robin).
 - **Ideas have a file of their own.** In the plan they are built by accident.
 - **A new kind of game without a starter**: one room on the screen first, then a starter made of it.
 - **A game that begins from another is copied, then set up, then its paths are changed, in that order**; its brief says what stays and what is replaced (Zite2).
@@ -29,6 +30,7 @@ The rule first, then what happened (the game). How work is split: `communication
 
 - **`CLAUDE.md` says what is true now, and is short.** One had grown to 253,000 letters (Survival). No dated paragraphs under old ones: change the old one. How a system stands: `docs/state/<system>.md`, read before, mended after.
 - **The story of a change is its commit message.**
+- **A page of instructions holds only after one who has nothing but the page has gone by it.** Every such rehearsal found gaps, in papers their writer thought finished. How: `testing/playing.md`, 9.
 - **What touches what** has a place in the docs. A flag set in three places cost half a day (Survival).
 - **A list of whose task it is, and its state**, beats messages: two chats mended the same thing.
 - **Before a long job is handed on or the memory is cut**, write: what stands, what is half done, the next step, what was ruled out.

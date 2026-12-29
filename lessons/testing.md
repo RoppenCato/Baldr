@@ -22,20 +22,20 @@ The rule first, then what happened (the game). How to test: `testing/README.md`.
 - **Two goals, one over the other**: keep to one until it is reached (Shooter).
 - **Each part begins at a place made for it.** What earlier parts left standing changed the later ones (Skargard).
 - **Tests of feel run on a plain field of their own**; what must hold in a real place is tested there (Drok: a new island broke every test of moving).
-- **A test world is larger than anything the test drives through** (MrDriver), and holds the case of being deep inside a wall.
-- **A test names what it needs from a new game**, not the third thing of a list (MrDriver: a bicycle broke the car's tests).
+- **A test world is larger than anything the test drives through** (MrDriver), everything a test puts in it stands inside it (Drok: a monster set down beyond the edge jumped), and it holds the case of being deep inside a wall.
+- **A test names what it needs from a new game**, not the third thing of a list (MrDriver: a bicycle broke the car's tests). So does each test scene: when the making of the world changed, some stood there without their town (Survival).
 - **Many games are shared out to workers from the first level on**, or the test grows past ten minutes and is skipped (Shooter).
 
 ## The browser pane
 
 - **A hidden pane draws nothing, or one picture a second.** Step the game by a call (`?drive=1`, `Loop.step(n)` in `starters/browser-2.5d`; `window.dev` in the other web starters), inside one call, never by waiting.
 - **Step until the scene the test needs is there**, then begin: with pictures to load it is not there at the first step (Drok).
-- **A step gets a clock that goes on** (`now += 16.7`), or no time passes in the game (Zite2).
+- **A step gets a clock that goes on** (`now += 16.7`), or no time passes in the game (Zite2). The engine's own glides (tweens) hardly move in a stepped page: time a sequence by the clock (Drok).
 - **Held keys are dropped when a tool runs**: the window loses the keyboard (FapleGlory). Hold them by the drive mode.
 - **Never wait for an animation frame in it, and no call over 45 seconds.** Big results go to a file.
 - **A picture shows the frame before, or times out**: set the size, send `resize`, step once, take it, take it again (Drok, FapleGlory).
 - **It cannot take the mouse, and gives no true frame time or feel.** Say what was not checked. To see the real loop run: a headless Chrome with real keys (`starters/driving-3d/tools/dev/headless.mjs`).
-- **Its errors may be from files half saved.** Load fresh, read the page's own error count (Drok). It keeps old scripts, too: ask the page for its version before you compare old and new (Shooter: new was compared with new).
+- **Its errors may be from files half saved.** Load fresh, read the page's own error count (Drok). It keeps old scripts, too: ask the page for its version before you compare old and new (Shooter: new was compared with new). The dev server may hand out old data after a JSON was changed: start it again (Drok).
 - **It reads `.claude/launch.json` in the chat's own folder**, and the port in it may be another than the server took: read the log (FapleGlory, MrDriver).
 
 ## On Robin's computer

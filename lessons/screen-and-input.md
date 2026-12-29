@@ -24,6 +24,7 @@ The rule first, then what happened (the game). How a good interface is made: `cr
 - **Never on a face or on him.** Prompts stood on people's chests and on his own back (Skargard). Low by the hand's slots, or above the head.
 - **Nothing behind the eye gets a sign** (`Camera3D.is_position_behind` in Godot).
 - **Look at a thing hung on a figure with another figure close by**: a monster's bar lay across his face (Drok). Two bars that mean different things never share a colour and a size.
+- **A place's name does not lie over the place.** The banner covered what it named: high in the picture, under the buttons (Drok).
 - **Nine "!" at once are none.** Small quests call only from near by (Skargard).
 
 ## Boards and pages

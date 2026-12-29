@@ -12,9 +12,9 @@ The rule first, then what happened (the game). How to put a game online: `platfo
 
 ## After a publish
 
-- **It is out when two things are true**: the live page names the new build's script, and that script, fetched, answers as JavaScript and is the same as the one in `dist`. The page alone is not enough: a host may answer for a file it does not have yet with the start page and "200". Ask again until both hold, then tell him (MrDriver).
+- **It is out when the live page names the new script and that script, fetched, is the one in `dist`.** For a file it has not, the host answers with the start page and "200" (Cloudflare Pages: MrDriver, Zite). `tools/publish.mjs` waits for it (`platforms/online.md`).
 - **Look at the second load.** The first one ran the old script with the new data (MrDriver). Data a new build reads must be readable by the build before it, and the page says its version.
-- **An installed page keeps the old build** until its service worker has been told: compare the live file's name with the one in `dist` (Zite).
+- **An installed page keeps the old build** and asks for its old pictures, which are gone: art stayed empty (Zite). Ask for the newer build before the game starts (`platforms/online.md`, "Updating").
 - **After a new kind of file, read the list of what the offline store keeps.** Pictures were kept, their data files not (Drok).
 - **What the host must do is asked of the live host once, early.** The radio began in the middle of a song at home and at the start online: the host sends whole files whatever part is asked for (MrDriver). A long sound that begins anywhere is fetched whole.
 - **Publishing needs his own words, each time.** Say who published only when you know (Zite).

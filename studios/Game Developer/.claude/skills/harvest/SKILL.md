@@ -24,7 +24,7 @@ Baldr gets better with every game (Robin, 2026-11-04). Its repo is **public**.
 
 3. **A kind of game Baldr has no starter for**: propose one, with what it would hold: the bones cut out clean, this game's names gone, its tests kept. Build it on his yes.
 4. **Write as Baldr does**: the rule first, why, the number, the game in brackets. His words in quotation marks with the date. A page stays under 250 lines: something weaker goes out.
-5. **Try what you changed there**: the starter still starts, its tests are green, the script runs.
+5. **Try what you changed there**: the starter still starts, its tests are green, the script runs. A page of instructions made new or much changed is rehearsed by a fresh agent (`testing/playing.md`, 9). A number goes over as what it is: felt by Robin, or "mine".
 6. **Nothing private, nothing that is not ours to give**: no names of people, homes, addresses, accounts; no saves or voice. From outside only with its origin and licence written (Mixamo is allowed: Robin, 2026-12-29); very large raw files stay out for their size. Nothing undecided, and nothing of this game's story.
 7. One line in Baldr's `CHANGELOG.md`; commit there by path. Look first whether another chat works in it (`git status`, `git log -3`). **Pushing it is his to say.**
 8. "Harvested: <date>, <what>" at the foot of `docs/lessons.md`. Tell him in a short list what the next game now has.

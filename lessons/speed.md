@@ -38,5 +38,7 @@ The rule first, then what happened (the game). How it is measured: `testing/look
 
 ## In a 2D page
 
+- **A store of made pictures is larger than the largest crowd needs in one round**, or it empties itself every round: thirty figures needed 960, it held 700 (Survival).
+- **What is out of sight is judged by its whole box, not by the point it stands on.** A castle's shadow, one large picture on the ground, vanished (Survival).
 - **Never read the canvas back in the loop, no `filter`, no pattern made from a picture**: each drops the browser to slow drawing or costs a pass of the whole canvas. Blur once into a kept picture (Survival).
 - **A picture from disk may not be read on `file://`**: the whole frame died and only the ground was seen (Survival). One guarded function for reading points, with a way out.

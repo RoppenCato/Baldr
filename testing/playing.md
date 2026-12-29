@@ -71,3 +71,14 @@ Then **again and again**: in and out of cave, house, boat, board, load, up to 80
 ## 8. After a studio's or a helper's change
 
 Its part, then the parts beside it, then the chapter in one go. A change to the ways or to what blocks: every level, every door. A change to sky, light or a shared shape: every level looked at.
+
+## 9. The papers are tested too
+
+A page of instructions (a guide, a skill, a starter's README, a brief) is a program run by a reader. Its writer cannot test it: he fills the gaps without seeing them. Each rehearsal so far has found some.
+
+1. A new agent, an empty folder outside the game, **nothing but the page** and the wish a user would write ("make me a concept of ..."). Not told what is being tested, nor what you know is weak.
+2. It does what the page says, as far as it goes, and writes down as it goes: where it had to guess, what it looked for and did not find, which command failed, what it read in vain, how long until something could be seen.
+3. Mend the page, not the agent: no answers on the way. Then a **new** agent; the first one knows too much now.
+4. Done when one comes through without a guess that mattered. Again after a larger change, and before Baldr or a game is handed to a new chat.
+
+The brief to copy: `communication/agents.md`, 5.

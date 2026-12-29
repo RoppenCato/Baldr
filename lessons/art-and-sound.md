@@ -19,7 +19,8 @@ The rule first, then what happened (the game). How it is done well: `craft/art.m
 - **What he finds early leaves room above it.** The first shield looked like the best one in the game (Skargard).
 - **A creature is one thing.** A land's gate boss came back as its world boss: "weird" (Robin, 2026-11-04, Zite).
 - **Set pieces on painted ground look like stickers** (Robin, 2026-10-21): a thinner line on them than on figures, a shadow, grass over the foot.
-- **A picture is placed by its own point on the ground**; a packed set keeps that point as a pivot, and in a window it then sits too high (Drok). Set its origin by hand there.
+- **A picture is placed by its own point on the ground**; a packed set keeps that point as a pivot, and in a window it then sits too high (Drok). Set its origin by hand there. A flipped picture turns about its own origin: do not turn the origin as well (Drok).
+- **A figure drawn in eight headings that aims freely looks as if it had eight aims.** Show the true angle for a moment. And two headings are never faded into each other, or there are two boats: draw more of them, 96 for a ship (Survival).
 - **Every kind of vehicle has a rider, a beat and an eye of its own.** A skateboard made as a small car "looks and feels bad" (Robin, 2026-11-21, MrDriver).
 
 ## Taking in a delivery
@@ -42,6 +43,7 @@ The rule first, then what happened (the game). How it is done well: `craft/art.m
 - **A sound that belongs to a place is heard from the place.** When the place was gone the fire was laid at his ear, 15 dB louder: "the sound crackles kinda" (Robin's report, Skargard).
 - **Loops tick at the seam and filters tick when switched.** Let both glide (Skargard). An MP3 is no loop: a decoder may put silence at its start. Leave a tenth of a second of the loop before and after it in the file, and loop the stretch inside by points kept as data (MrDriver).
 - **Warnings and rewards are quieter than they seem in the list.** The foes' warning was too loud in a fight (Robin, 2026-12-28, Skargard).
+- **Picked by ear, never by the file's name.** A whip's crack was heard as a shot, and a whoosh as the whip (FapleGlory).
 - **A sound is known by its spectrum, not by its name.** Three engines called "idle" ran at 2,100 turns a minute. For a four-stroke engine: 120 times the lowest step its notes share, in Hz. Write the note that proves it beside the file (MrDriver).
 - **A check writes down the file names that really play.** Two levels played a stand-in for wading for a day, with no error (Shooter). What a place needs is asked by what is in it (water, stone), not by a list each level keeps by hand.
 - **New beside old, chosen in the settings**, when a whole set is changed: he can go back (Skargard).

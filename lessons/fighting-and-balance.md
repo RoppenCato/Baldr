@@ -8,6 +8,7 @@ The rule first, then what happened (the game). How it is done well, with the num
 - **A blow that carries him forward stops at the foe's skin.** A charge ended inside the boar (Skargard).
 - **What is shown is what counts.** A foe's blade went through a raised shield, and a fence stopped a blow that the picture let pass (Skargard).
 - **An arrow flies to where the cross is, from where the hand is.** Aimed at a point 90 m off, near shots went over and beside (Skargard): aim at what the eye's line meets first.
+- **A shot is tried against the smallest foe.** Fired at the shoulder it passed over a beetle: give it a taller band, and test its whole way in the step, or a fast one skips what is small (FapleGlory).
 - **A warning is read at the distance it matters**: at 8 m the raised arm could not be seen (Skargard). A larger movement and a gleam, not a louder sound.
 - **The next foe becomes the target when the target falls**, and one who strikes him while he stands idle becomes it too (Zite2).
 - **A blow meant for one who fell is not passed on to the next man by itself** (Skargard).
@@ -17,6 +18,7 @@ The rule first, then what happened (the game). How it is done well, with the num
 
 - **At most two strike at once, 0.75 s or more apart**; the rest circle or shout (Skargard). "Enemies are too many and attack you too fast. You get swarmed" (Robin, 2026-12-24, Shooter): one shot had woken nearly the whole street.
 - **Who hears, who sees and who is called are three numbers with three limits**, and a leash counts a floor three times its height (Shooter).
+- **One he has hurt fights on, also when he stands in the safe place.** Struck from inside it, monsters went home and healed for ever (Drok).
 - **A pause after a fight.** A new pack of wolves came nine seconds after the last; now two minutes of peace (Skargard).
 - **Ways mended for foes make a level harder**: they come from every side (Shooter). Weigh a change to way-finding like a change to a weapon.
 

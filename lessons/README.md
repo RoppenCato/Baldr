@@ -30,6 +30,7 @@ When something has gone wrong twice, or cost more than an hour, or Robin had to 
 3. **The form**, at the end of its section, two or three lines:
    `- **The rule, as something to do.** What happened, with the number that shows it (Game).`
    Robin's own words in quotation marks: ("...", Robin, date, Game). A rule nobody could follow tomorrow is no rule.
+   A number says whose it is: **"felt by Robin" only when he has said so after playing**; else "mine", "measured" or "by the bot". Whole games stand here whose numbers he never judged (Zite2: none; Drok: almost none).
 4. **Only what another game can meet.** What only yours can stays in its own `docs/lessons.md`.
 5. **An engine's own trap** goes to its page in `engines/`; a number that felt right to its page in `craft/`.
 6. **Nothing private**: no family, no home, no address, no account, nothing said in a voice report beyond the words about the game. This repo is public.
