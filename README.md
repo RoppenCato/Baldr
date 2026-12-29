@@ -6,6 +6,8 @@ game template (2026-11-04) and became Baldr on 2026-12-29, when nine games had t
 It is not a program you open. It is a folder a Claude chat reads: working starters to begin from, pages that say how good art, light, movement,
 fighting and sound are made, a library of sounds and models, tools, and the mistakes that need not be made again.
 
+**An AI that comes here to make something begins in `GUIDE.md`.**
+
 ## What you can ask for
 
 | Say in a new chat, in the game's folder | What happens |
