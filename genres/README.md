@@ -23,6 +23,7 @@ One page a kind: what makes it good, the smallest loop to build first, the order
 | [Board, cards, dice](board-card-dice.md) | flat | `phone-pwa` | twelve squares, one fight | a choice between any two rolls |
 | [Puzzle](puzzle.md) | flat | `phone-pwa` | ten boards | the moment of seeing |
 | [Grinder and idle, on a phone](idle-and-grinder-phone.md) | above | `phone-pwa` | one beach, five levels | three minutes that leave something behind |
+| Two minutes, one thumb, alone (on the bus) | flat, or side | `small-2d` | one round of ninety seconds, the next one tap away | the one press, and when *not* to press |
 | [Strategy, towns](strategy-and-building.md) | above | `web-3d`, `browser-2.5d` | five houses and one lack | what is wrong can be seen |
 | [Party, short rounds](party-and-short-rounds.md) | one screen, or phones | `small-2d`, then `web-3d` or `phone-pwa` | ninety seconds, one rule | the people on the sofa |
 

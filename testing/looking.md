@@ -21,7 +21,7 @@ Say of a movement "seen in strips, not felt". No films unless Robin asks (Robin,
 
 1. Real time, his size, everything else off the card (`nvidia-smi` shows a few per cent), the game's own window shown. Else only old against new, in turn, three times each.
 2. The heaviest places by name (the thickest wood, the village square, twenty foes, rain at night), the same ones each time, in a table that is kept.
-3. **Three numbers**: pictures a second in the middle; the slowest hundredth; the count of single frames over 25 ms, each with what happened in it (a level part made, a sound opened, a first drawing).
+3. **Three numbers**: pictures a second in the middle; the slowest hundredth; the count of single frames over 25 ms, each with what happened in it (a level part made, a sound opened, a first drawing). Counted in a run nothing talks to, on a computer that is not busy, and beside an empty page's own count: a tool that asks the page things makes the hitches it counts.
 4. How much is the game's own code, how much the card. Turn things off one at a time (shadows, grass, trees, people) and write down what each costs before anything is changed.
 5. Memory now, after an hour, after ten loads.
 

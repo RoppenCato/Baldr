@@ -23,6 +23,7 @@ In the starters: Godot `bot=<name>` runs `game/tests/<name>.gd` (`want(cond, wor
 6. **At the end** everything the game wrote is compared with what a load gives back.
 
 **A middling hand.** For a balance the bot sees no more than a player (no man through a wall), answers after 0.25 to 0.35 s, aims a little off, drinks when low, wanders now and then. One that dies never or always has a fault of its own: read one of its runs line by line before the game is changed.
+**Three stupid ones.** Beside the good bot play one that does nothing, one that does only the first thing, one that does only the second. A stupid one that wins shows what the good one hides: in a trial of Baldr blind roaring won every day, 261 coins of the 60 asked for, and every test was green (2026-12-29).
 
 ## 3. Many seeds
 

@@ -8,6 +8,7 @@
 // Several at once: one folder and one port each.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { connect } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,6 +38,7 @@ if (inTheWay.length && !args.force) fail(`${folder} holds ${inTheWay.slice(0, 5)
 const port = args.port === undefined ? null : Number(args.port); // looked at before anything is copied
 if (port !== null && !(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
 if (port !== null && !['vite.config.js', 'vite.config.ts', 'tools/serve.mjs'].some((f) => existsSync(join(from, f)))) fail(`--port is for the starters that run in a browser with a server of their own, not for ${starter}`);
+if (port !== null && await taken(port)) fail(`something answers on port ${port} already (another concept, another game): take another`);
 mkdirSync(folder, { recursive: true });
 let n = 0;
 copy(from, folder);
@@ -91,6 +93,7 @@ const steps = web ? ['npm install', 'npm test', `npm run dev   (its address with
 for (const s of steps) console.log(`  ${s}`);
 
 function fail(m) { console.error(m); process.exit(1); }
+function taken(p) { return new Promise((ok) => { const c = connect({ port: p, host: 'localhost' }); c.on('connect', () => { c.destroy(); ok(true); }); c.on('error', () => ok(false)); setTimeout(() => { c.destroy(); ok(false); }, 700); }); }
 function skip(name) { return ['node_modules', '.git', 'dist', '.godot', 'reports', 'engine', 'standin'].includes(name); }
 function copy(a, b) {
   mkdirSync(b, { recursive: true });
