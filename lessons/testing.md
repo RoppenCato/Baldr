@@ -1,0 +1,53 @@
+# Mistakes: tests that lie, tools that mislead
+
+The rule first, then what happened (the game). How to test: `testing/README.md`.
+
+## Green, and broken
+
+- **A test that finds nothing is first shown something it must find** (an old version, a fault put in on purpose). 843 pictures of an unseen change were the same (Shooter).
+- **It says how much it looked at.** "No faults in the walls" stood there for a day; no wall had been marked as one (Skargard).
+- **An error in a script is a fault, whatever the last line says.** A run ended "no faults" with a dead script behind it (Skargard). Look for the fault marks in the whole output.
+- **A run that did not come to its end is a fault.** So is one that forgot its faults when it loaded a save (Skargard).
+- **A stand-in that works hides what is missing**: a noise in place of wading, an empty shape in place of a door. Stand-ins write a line in the log.
+- **Both sides of a rule are measured from where the rule holds them.** A test compared a thing with a copy of itself (FapleGlory).
+- **The test stands in the world the player has.** Its sky stood at nine in the morning, so every night raid was tested in daylight (Skargard).
+- **The build is not a start.** It packs the data and does not run it (Shooter): start the game and load every level.
+- **Numbers printed with their names are read by somebody.** Vitest hides what a passing test prints: `silent: false` (Drok).
+
+## The bot
+
+- **It asks the code where things are.** It cleared every level that Robin got lost in (Shooter). Beside it: one who wanders, and one agent who reads only the screen.
+- **A thing it never does is a fault of the bot.** It hardly ever saw a foe wind up and so did not guard; the numbers of that run said nothing (Skargard).
+- **It waits until he can act**: got up, talk over, board open. Else it presses into nothing (Skargard).
+- **Two goals, one over the other**: keep to one until it is reached (Shooter).
+- **Each part begins at a place made for it.** What earlier parts left standing changed the later ones (Skargard).
+- **Tests of feel run on a plain field of their own**; what must hold in a real place is tested there (Drok: a new island broke every test of moving).
+- **A test world is larger than anything the test drives through** (MrDriver), and holds the case of being deep inside a wall.
+- **A test names what it needs from a new game**, not the third thing of a list (MrDriver: a bicycle broke the car's tests).
+- **Many games are shared out to workers from the first level on**, or the test grows past ten minutes and is skipped (Shooter).
+
+## The browser pane
+
+- **A hidden pane draws nothing, or one picture a second.** Step the game by a call (`?drive=1`, `Loop.step(n)` in `starters/browser-2.5d`; `window.dev` in the other web starters), inside one call, never by waiting.
+- **Step until the scene the test needs is there**, then begin: with pictures to load it is not there at the first step (Drok).
+- **A step gets a clock that goes on** (`now += 16.7`), or no time passes in the game (Zite2).
+- **Held keys are dropped when a tool runs**: the window loses the keyboard (FapleGlory). Hold them by the drive mode.
+- **Never wait for an animation frame in it, and no call over 45 seconds.** Big results go to a file.
+- **A picture shows the frame before, or times out**: set the size, send `resize`, step once, take it, take it again (Drok, FapleGlory).
+- **It cannot take the mouse, and gives no true frame time or feel.** Say what was not checked. To see the real loop run: a headless Chrome with real keys (`starters/driving-3d/tools/dev/headless.mjs`).
+- **Its errors may be from files half saved.** Load fresh, read the page's own error count (Drok). It keeps old scripts, too: ask the page for its version before you compare old and new (Shooter: new was compared with new).
+- **It reads `.claude/launch.json` in the chat's own folder**, and the port in it may be another than the server took: read the log (FapleGlory, MrDriver).
+
+## On Robin's computer
+
+- **What a script starts, it stops, however it ends.** A browser starts itself again under another number: stop all that hold its profile, and count what is left (MrDriver). Never stop what you did not start.
+- **Sound off, windows out of his way.** Godot moves a window back that lies beyond the screen, and draws nothing when minimized (Skargard: `aside.gd`).
+- **Tests wait or go gently while he plays**: they took a third of his pictures (Skargard).
+- **Runs at once have a folder of their own each** for saves and pictures.
+- **A failed run on a busy computer is run once more alone** before it is believed.
+
+## His reports
+
+- **"It doesn't work": ask which link and what he sees, and try both links yourself first** (Zite).
+- **He asks for something the game has: look at it in the running game first.** Something hides it (Shooter).
+- **Answer what he asked.** "very laggy" was answered with a cure for something else (MrDriver).

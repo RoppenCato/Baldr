@@ -1,21 +1,15 @@
-# The idea bank: undecided ideas and open questions
+# The idea bank
 
-Robin, 2026-11-04: an ideas section in the docs. Everything not decided lives here, with who raised it and when;
-nothing here is in the brief until Robin decides it, and then it moves there with the date. "Leave till later" from the
-startup questions lands here too. Numbered, so Robin can say "do 4".
+Everything undecided, with who raised it and when, numbered, so that Robin can say "do 4". What he decides moves to the brief with the date.
 
 ## Open questions (need Robin)
 
-1. _(the startup question left till later; the date)_
+1. _the question, my recommendation, the date it came up; "left till later" of the first questions lands here_
 
-## Ideas (anyone's; marked whose)
+## Ideas
 
-1. _(an idea; who; when; one line on why it might be good and what it would cost)_
+1. _the idea; whose; why it might be good; what it would cost_
 
-## Decided (moved to the brief; kept here as a record)
+## Turned down (so that it is not raised twice)
 
-- _(date: the question, the decision in Robin's words)_
-
-## Turned down (so it is not raised twice)
-
-- _(date: the idea, Robin's words)_
+- _the idea, his words, the date_

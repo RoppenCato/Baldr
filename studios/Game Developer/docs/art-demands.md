@@ -1,34 +1,29 @@
 # What art the game needs, in what order, for {{AD_NAME}}, AD
 
-The Game Developer's list of what to draw, in waves, each wave tagged with its chapter; the budgets at the top are the
-Game Developer's to set and confirm, and the studio delivers inside them (or asks first). The atlas or sheet form the
-game reads is in `docs\state\art.md` once it exists; the studio's own direction sheet is `..\..\Art Director\docs\direction.md`.
+The budgets are the Game Developer's, taken from the weakest device (`{{PLATFORM_PAGE}}`) and the engine (`{{ENGINE_PAGE}}`); the studio delivers inside them or asks first. **First look in `C:\dev\Baldr\library\models\`** for a body or a thing that can be dressed anew.
 
-## The budgets (GD, {{DATE}}; mine until felt)
+## The budgets (mine until measured)
 
-- **The judging size**: _412 by 915 portrait (phone) or the size in `docs\platform.md` (computer)_.
-- **File form**: _one atlas (json + png) per creature or kit, trimmed frames, origin at the feet, a delay per frame_
-  (phone: the atlas form of `tools\pack.js`; computer: the sheet form of `tools\sprites.js`).
-- **Sizes**: _a figure about N px tall on screen; an atlas under N KB; a backdrop under N KB; the first load under N MB_.
-- **Memory**: _decoded pixels per scene under N MB; few atlases loaded at once_.
-- **Motion**: _the action set and frame counts from the studio's direction sheet; delays in ms per frame_.
+| | |
+| --- | --- |
+| Judged at | _3440 by 1440, or 412 by 915; from the player's eye_ |
+| A figure (3D) | _triangles near and far, bones, materials, one picture of so many points_ |
+| A figure (2D) | _height in points, sheet or parts, headings, frames, delays in data_ |
+| A house, a tree, a small thing | _triangles near and far; how many stand in sight_ |
+| Memory | _in use for one place, not the size of files_ |
+| First load | _MB, for the web or a phone_ |
+| Form | _file kinds, one metre is one unit, y up, facing, origin at the foot, names of parts and movements_ |
 
-## Wave 1 (chapter 1): the look and the first screen
+## Wave 1 (chapter 1)
 
-| Piece | What | Size on screen | Big work? |
+| What | Where it shows, how large | Stand-in now | Three ideas? |
 | --- | --- | --- | --- |
-| The look | three stills of the first screen with the player and one thing, at the judging size | full screen | yes: three concepts |
-| The player | the figure the player is, with its action set | _N px_ | yes if it is the hero |
-| The first ground | the ground or board of the first place, as a kit (tiles, edges, props) | _…_ | no |
-| The first thing | the first creature or object to act on, with its action set | _N px_ | no |
-| The UI kit | buttons, bars, a panel, a card, the font's look | _…_ | no |
+| The look: the first place with the hero in it | the whole picture | the starter's | yes |
+| The hero, with his movements | _…_ | the starter's | yes |
+| The first foe | _…_ | the starter's | yes, if it is a main creature |
+| The first place's things | _…_ | the starter's | no |
+| Boards, icons, letters | _…_ | the starter's | yes, one of them made of what he already likes |
 
-## Wave 2 (chapter 2): _headline_
+## Wave 2: _headline_
 
-_…_
-
-## Rules for every piece
-
-Data with every piece (origin, delay, hit box, head, facings); judged at the judging size in the real scene; whole
-folders delivered into `out\<name>\` with a NOTES.md and a picture into the chat; small files; nothing from other games
-without its origin written down.
+Delivered as `docs/requests.md` says: a whole folder, data beside it, looked at in the real scene, origin and licence written.

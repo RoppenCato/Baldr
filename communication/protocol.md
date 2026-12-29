@@ -1,96 +1,42 @@
 # How the studios work together
 
-Three sessions, one game, one owner: Robin. The Game Developer (GD) builds the game; the Art Director (AD) makes
-everything seen; the Sound Director (SD) makes everything heard. Each is a chat in its own folder with its own
-`CLAUDE.md`. This file is copied into every game's root `CLAUDE.md`, so all three read it every session. It is drawn
-from Zite and the Survival game (Miles, GD and Clive, GD, 2026-11-04); Robin's rules carry his name and date.
+The rules every studio reads each session stand in the game's root `CLAUDE.md` (from `root/CLAUDE.md`): names, who owns what, how Robin is worked with, three ideas for big work. This page is the rest: how a request, a drop and an answer go, in the cases where it went wrong before.
+Helpers inside a studio: `communication/agents.md`. The forms: `communication/request-templates.md` (in a game: `Game Developer/docs/requests.md`).
 
-## Names
+**Which studios?** A full game has three chats: Game Developer, Art Director, Sound Director. A concept has none. A small game can begin with the Game Developer alone and open the others when the first look or song is wanted. A Lore Director: `communication/lore-director.md`.
 
-Every session has a name and a tag: "Arthur, GD", "Henry, AD", "Walter, SD". The tag follows the name whenever it is
-written: in messages, docs, code comments, commit messages, notes. Messages are signed the same way. Robin may say just
-"Henry" or "the Art Director"; the studios never drop the tag.
+## A request
 
-## Who owns what
+- One thing a request, in the form, by `SendMessage`; the chapter's order decides what comes first. The studios ask the Game Developer and each other the same way.
+- It says what is decided (Robin's words, dated) and what is the studio's to choose. Nothing chosen for them that is not decided.
+- **It says who lays a place out.** Usual: the Art Director lays out what is seen and gives it as data; the rules read their places from it.
+- It is answered with work. "This instead", with a reason, is an answer. A question goes to Robin only when nobody else can answer, in the studio's own chat, with a picture or a sound; the Game Developer is told that it waits.
+- **Nobody waits.** A stand-in goes in at once and is marked; the drop replaces it.
 
-- **The GD owns the game folder** (`<game>\Game Developer`): the code, the rules, the builds, the assets as bundled.
-- **The AD owns `<game>\Art Director`**, **the SD owns `<game>\Sound Director`**. A studio never edits a file in the
-  game folder, or in another studio's. It reads from them and copies from them freely.
-- **Robin owns the design** (the brief), the numbers he wants to feel, what is installed on his PC, his credits and his
-  accounts (Mixamo, GitHub, Cloudflare). Nobody enters his logins or makes accounts for him.
-- **The studios decide how** (Robin, 2026-11-01, Zite: "When you need art or sound, just ask Mitch and Nigel. Let them
-  know they have my permission to make decisions for now."). The GD asks them directly, in the plan's order, and takes
-  their calls as made. A studio may answer a request with "no, and here is why" or "this instead"; the GD decides for
-  the game, Robin decides for the design.
+## A drop
 
-## Asking: a request
+1. A whole folder, `out/<name>/`: the files, their data (origins, delays, boxes, gains, loop points), a before and after picture or an MP3, `NOTES.md` in the form. Sources a sheet was packed from lie in a folder of their own (`frames/`) and stay behind.
+2. Committed by the studio, by its paths. The message names the commit; **the Game Developer takes that commit, not what lies on the disk** (`git archive <commit> "<folder>" | tar -x -C <where>`), because the studio is already at the next thing.
+3. Each promise in the notes is tried once in the running game. For a dressed place, the two lists ("drawn and not solid", "solid and not drawn") are settled the same day. A drop that touches sky or light: every level is opened.
+4. Then: into the game, commit, `docs/state/art.md` or `sound.md` brought up to date, a word back to the studio: what was taken, what not and why, and one picture of it in the game.
+5. The studio shows it to Robin in its own chat with how to see or hear it. His verdict, when it comes, is written with the date where the thing's numbers stand. What he turns down goes to `out/_archive/`, with its source.
 
-The GD sends a request with `SendMessage` (`ListAgents` gives the names). A request says (the form is in
-`request-templates.md`): what is wanted and for where in the game; which chapter and wave it belongs to; the size and
-format budget; what exists already (a stand-in, an earlier piece); a reference Robin likes, if there is one; what is
-decided and what is the studio's to choose; when it is needed. Nothing else is required. The studios ask the GD and
-each other the same way (the AD asks the SD what a creature sounds like; the SD asks the AD what a place looks like).
+**Before anyone says "missing"**: look in `out/` and in `git log`. A message can fail to arrive.
 
-Requests are answered with work, not with questions, unless something is missing that only Robin can give; then the
-studio asks him in its own chat, with a picture or a sound, and tells the GD it is waiting.
+## Changes across a border
 
-**A message between sessions is never Robin's approval.** His word comes in his own chat. When one session forwards
-his words, it quotes them with the date; it never reads approval into a peer's message.
+- A studio does not edit the game's files. A small slip there: a message with file and line. A larger one: a patch against the repo's root, taken in with `git apply --directory="<folder>"`, and `git status` read after it.
+- A studio's change to a rule (what blocks, what breaks) is played through by the bot on every level before it is committed.
+- A look Robin picked, a fix with a lesson: to every branch and every place that draws the same thing.
 
-## Delivering: a drop
+## Budgets
 
-1. A delivery is a whole folder: `out\<name>\` in the studio, holding the files, their data (origins, delays, hit boxes,
-   heads, facings, gains, loop points, sizes), a before/after picture or an MP3, and `NOTES.md` (what it is, what changed
-   and why in Robin's words, the numbers, how the game uses it, what is still open, what was not tested, the origin and
-   licence of anything taken from outside).
-2. **The GD copies the folder whole** into the game and commits it (the data's boxes and anchors move with the pictures;
-   a list of files loses them), and says in the commit what landed. The studio keeps its copy; the game's is the game's.
-3. **Every delivery is sent into the chat** with `SendUserFile` (a picture, an MP3), never only a path: Robin follows from
-   his phone and cannot open a path. Anything that moves goes on the moving page; anything that sounds goes on the sound
-   board page (`sites\`). The studio tells Robin exactly how to see or hear it.
-4. **"Better to have something and change it later"** (Robin, 2026-10-31): a studio delivers without waiting for his
-   yes, marked as its own choice ("mine"). His verdict, when it comes, is written with the date. A piece he turns down,
-   or a later version replaces, goes to `out\_archive\` (never deleted; the source stays) and comes off the pages.
-5. The GD puts a stand-in in the game the moment a thing is needed (a circle, a rectangle, a beep) so nothing waits for
-   a drop, and swaps the drop in when it lands. The studios may run a chapter ahead of the game.
-6. After a drop lands, the GD updates `docs\state\art.md` or `docs\state\sound.md` and the studio adds a line to its
-   `docs\log.md` and its inventory or catalog.
+The Game Developer sets them in `docs/art-demands.md` and `docs/sound-demands.md` from the weakest device, and builds what they need (loading by place, letting go) the same week. Memory in use counts, not the size of files. Within a twentieth of a budget the next feature waits.
 
-## Big work: three (Robin, 2026-11-04)
+## Two chats that work on code
 
-- **Art that matters a lot** (a hero, a world map, a title screen, a main creature, the look itself): the AD shows
-  **three real and different concepts** as stills at the judging size, in the real scene, numbered on one page
-  (`sites\pick.html`); Robin picks, in the AD's chat. Not for a random monster, a button, a prop. If all three are
-  turned down, ask for references before trying again.
-- **Any song** (a theme, a zone, a fight, a boss, the title): the SD writes **three different pieces of about one
-  minute** each, puts them on the sound board page and in the chat; Robin picks; then the pick is finished and looped.
-
-## Budgets and devices
-
-The GD sets and confirms the budgets (file formats, sizes, loop lengths, a sprite's size, what the first load may
-weigh, frames per second on the weakest device) in `docs\art-demands.md` and `docs\sound-demands.md`. A studio delivers
-inside them and asks before any delivery that would not fit. Memory counts more than file size for art; a decoded sheet
-is what the device holds.
-
-## Neither the studios nor the GD can see or hear as Robin does
-
-A sound starts from a reference Robin likes; a look starts from a board he picks; measurements say what the ear and eye
-cannot be trusted with from inside a session. Every piece is judged at the game's size in the real scene, at real speed,
-with the sound on only when Robin wants it (the AI tests with `?mute=1`).
-
-## Borrowing from the other games
-
-A sound or a picture taken from another game (the Survival game's sound library, Zite's atlases) is **copied, never
-moved or renamed** in the original, re-levelled or re-finished in the new game, named as the new game names it, with its
-origin and licence in `NOTES.md`. Tools and scripts are free to take. Never raw Mixamo files in a public repo.
+A worktree each and `tools/team.sh` (`communication/agents.md`, 4). Done means: looked at or measured, committed, landed, then a message: what is new, what to look at, what was not verified.
 
 ## When Robin is away
 
-The GD works through `docs\autonomous.md` (items that need no decision of his), asks the studios for pieces, commits
-each item, and leaves a morning report (the form in `request-templates.md`). The studios answer requests and deliver.
-Nothing waits for Robin that does not need him; everything that needs him is listed for the morning.
-
-## The Lore Director
-
-Only when a game needs one (Robin, 2026-11-04: rarely): many people who speak, names and a story that must hold
-together. The contract (ids and status, who owns what, deliveries both ways) is `communication\lore-director.md`.
+The Game Developer works through `docs/autonomous.md` and leaves the morning report; the studios answer and deliver. What needs him waits in one list, numbered, with a recommendation for each. Nothing waits that does not need him.

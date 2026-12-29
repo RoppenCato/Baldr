@@ -1,31 +1,23 @@
-# What the Game Developer may do alone
+# What may be done alone
 
-Robin, 2026-11-04 (the template): a list the Game Developer works through on his own in a long session, while Robin is
-away or asleep, asking the Art and Sound Directors for what is needed as he goes. The rules first, then the list.
+For a long session while Robin is away (the skill `long-session`). Items come from the plan; only what needs no decision of his.
 
-## The rules of a session alone
+## The list, in order
 
-1. Only items that need no decision of Robin's: a build, a fix, a test, a check, a doc, a request to a studio, a
-   stand-in. Never a design change, a felt number set as final, a pick between concepts or songs, an install, a
-   deploy, a cost, or anything that touches his save or his page.
-2. One item at a time, in the order below. Tests, the typecheck or the parse checks, and the pane at the judging size
-   before the commit. A commit per item, pushed. An item that fails twice is left with a note and the next is taken.
-3. The studios are asked with the form in `requests.md`; a stand-in goes in the game meanwhile; a drop that lands during
-   the session is copied in and committed.
-4. Everything learnt goes where it belongs at once: a bug into a test, an idea into `idea-bank.md`, a mistake into
-   `lessons.md`, a changed system into `docs\state\`.
-5. The session ends with the morning report (the form in `requests.md`): done, asked, checked, waits for Robin, found,
-   next. Robin's usage rule holds: at 90% of the weekly limit, switch to Opus.
+- `[ ]` _what; how it is tried; its files_
 
-## The list (kept current; from `plan-chapter-N.md`, the items marked "alone")
+## Can run beside it, by helpers
 
-- `[ ]` _item from the plan that needs no decision of Robin's, with the test that proves it_
-- `[ ]` _…_
+- `[ ]` _a tester, a reader, a set of models_
 
-## Never alone
+## Never alone here
 
-- _the things Robin said are his in the brief (felt numbers he named, the look, the music picks)_
+_What he said is his in the brief: numbers he named, the look, the songs. Always: installs, costs, publishing, deleting, his saves._
+
+## Where I am
+
+_What stands, what is half done, the next step, what was ruled out. Written before the memory is cut._
 
 ## The last report
 
-_Date, and the report's "waits for Robin" list, so the morning starts from it._
+_Date, and its list for Robin._

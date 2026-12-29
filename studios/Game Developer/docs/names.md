@@ -1,30 +1,14 @@
-# Everything in the game that carries a name
+# Everything that carries a name
 
-All placeholders until Robin names them (or says the placeholders stay). The studios read this for the words they put
-on screen and in files; a change here is a change everywhere, so the Game Developer keeps it current.
+Placeholders until Robin names them or says they stay. The studios take their words from here. The id in the data never changes; the name may. No name of a real game.
 
-## The game
-
-| What | Name now | Whose | Since |
-| --- | --- | --- | --- |
-| The game | {{GAME}} | working title | {{DATE}} |
-
-## Places
-
-| Id (in the data) | Name shown | Whose | Since |
-| --- | --- | --- | --- |
-| _first-place_ | _…_ | mine | {{DATE}} |
-
-## Creatures and things
-
-| Id | Name shown | Whose | Since |
-| --- | --- | --- | --- |
-
-## People (only if the game has any; a Lore Director when they grow)
-
-| Id | Name shown | Lines marked | Whose | Since |
+| Kind | Id | Name shown | Whose | Since |
 | --- | --- | --- | --- | --- |
+| the game | | {{GAME}} | working title | {{DATE}} |
+| the hero | _hero_ | _…_ | | |
+| a place | _first-place_ | _…_ | mine | {{DATE}} |
+| a creature | | | | |
+| a thing | | | | |
+| a person | | | | |
 
-## The screen's own words
-
-Buttons, prompts, the messages the game says: _listed as they are written, so the voice stays one._
+**The game's own words** (prompts, buttons, messages): _listed as they are written, so that the voice stays one._

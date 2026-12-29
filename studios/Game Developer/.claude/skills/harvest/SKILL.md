@@ -1,39 +1,30 @@
 ---
 name: harvest
-description: Move what this game taught into the 2D game template at C:\dev\2D game template, so the next game of its kind starts further along: the lessons, the playtest rules, the felt numbers, the questions missing, the mistakes with their rules, an improved tool or skill, and a starter when the game's bones are worth one. Use at every chapter close, after a long session alone, and whenever Robin says "harvest", "update the guide", "put that in the template", "the next game should know this".
+description: Give what this game has taught back to Baldr (C:\dev\Baldr), so that the next game begins further along. The mistakes with their rules, numbers that felt right, better tools, models and sounds that are ours, missing questions, a new starter. Use at every chapter's close, after a long session, and when Robin says "harvest", "put that in Baldr", "update the template", "the next game should know this".
 ---
 
-# The harvest: this game into the template
+# The harvest: this game into Baldr
 
-Robin, 2026-11-04 (FapleGlory, the first side-scroller): "this project is gonna help build a different type of game
-than I've built before. That needs to go in the 2D game guide as well, so that the game guide easily can create 2D
-sidescrolling games too in the future with all the knowledge we're gonna learn from this project." Every game does the
-same for its kind. The template is `C:\dev\2D game template` (a git repo; commit there, never push unless Robin says).
+Baldr gets better with every game (Robin, 2026-11-04). Its repo is **public**.
 
-1. **Read what this game has written since the last harvest**: `docs\lessons.md` (what worked, what went wrong, the
-   felt numbers), `docs\playtests.md` (every round of Robin's play with its rules), the brief's "Decisions since the
-   start", `docs\idea-bank.md`'s "Turned down", and the studios' `docs\log.md` for a tool or rule they changed. The last
-   harvest's date is at the bottom of `docs\lessons.md` ("Harvested: date, what moved").
-2. **Sort each thing by where it belongs in the template**:
-   - a mistake with a rule → `lessons\common-mistakes.md`, "Added by later games", numbered on;
-   - a felt number, a design rule or a way of working for this kind of game → `lessons\<game>-<kind>.md` (as
-     `lessons\zite-2d-phone.md`, `lessons\survival-2.5d-browser.md`, `lessons\fapleglory-2d-sidescroller.md`: numbered,
-     one paragraph each, with the why; a table of the felt numbers), created at the first harvest and kept current;
-   - a question that should have been asked at the setup → `questions_startup.md`, its group, and the "added by later
-     games" list;
-   - a rule of the platform (how it runs, what it costs) → `platforms\<platform>.md`;
-   - a tool, a check or a skill improved here that serves any game → the same place under `studios\` or `tools\`;
-   - the game's bones worth a starter (a side view's footholds, gravity, jump feel, camera; a card game's hand and
-     deck) → propose `starters\<name>` to Robin with what it would hold and what it costs; build it only on his yes,
-     from a clean copy with this game's names taken out and its tests kept.
-3. **Write in the template's voice**: plain words, the game and the date on every line, Robin's words quoted as his,
-   "mine" for the studio's choices. Nothing is appended as a dated paragraph under an old one: a lesson file says what
-   is true now.
-4. **One line in `CHANGELOG.md`** (the date, the game, what changed), then commit the template with a one-line
-   message. Do not push.
-5. **Record the harvest**: a line "Harvested: date, what moved" at the bottom of `docs\lessons.md`, so the next
-   harvest starts after it.
-6. **Tell Robin** in a short list what moved and what was proposed (a starter, a tool), and stop.
+1. **Read what is new since the last harvest** (the date is at the foot of `docs/lessons.md`): that file, `docs/playtests.md`, the brief's decisions, `docs/state/` of the systems that came out well, the studios' logs, `git log` for words like "again", "until now", "wrong".
+2. **Sort it**, and in each place first look whether the rule is there: make that line better rather than add a second.
 
-What is never harvested: an asset (a picture, a sound) from this game; Robin's save; anything undecided (it stays in
-the idea bank until it is a decision or a rule).
+| What | Where in Baldr |
+| --- | --- |
+| a mistake with its rule | `lessons/`, by topic; the form is in `lessons/README.md` |
+| a way to make something well, a number he liked | the page in `craft/` |
+| what holds for this kind of game | its page in `genres/`, or a new one |
+| a trap or a setting of the engine; of a device or a host | `engines/`; `platforms/` |
+| a way to test; a way to share work | `testing/`; `communication/` |
+| a question that should have been asked | `questions_startup.md` |
+| a better script, test, menu, shader | the starter it belongs to, tried there; or `tools/`, `modules/` |
+| a model, a movement, a sound of our own | `library/`, with origin and licence |
+| a better skill or form | `studios/` |
+
+3. **A kind of game Baldr has no starter for**: propose one, with what it would hold: the bones cut out clean, this game's names gone, its tests kept. Build it on his yes.
+4. **Write as Baldr does**: the rule first, why, the number, the game in brackets. His words in quotation marks with the date. A page stays under 250 lines: something weaker goes out.
+5. **Try what you changed there**: the starter still starts, its tests are green, the script runs.
+6. **Nothing private, nothing that is not ours to give**: no names of people, homes, addresses, accounts; no saves or voice. From outside only with its origin and licence written (Mixamo is allowed: Robin, 2026-12-29); very large raw files stay out for their size. Nothing undecided, and nothing of this game's story.
+7. One line in Baldr's `CHANGELOG.md`; commit there by path. Look first whether another chat works in it (`git status`, `git log -3`). **Pushing it is his to say.**
+8. "Harvested: <date>, <what>" at the foot of `docs/lessons.md`. Tell him in a short list what the next game now has.

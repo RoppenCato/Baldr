@@ -1,29 +1,26 @@
 # What this game taught
 
-Numbered, one paragraph each, with the why: what worked, what went wrong and the rule it left. Robin's decisions
-"(Robin, date)", ours "mine". Anything here that would serve any game goes back into the template
-(`C:\dev\2D game template\lessons\common-mistakes.md`) with a line in its `CHANGELOG.md`: at every chapter's close,
-the skill `harvest` does it (Robin, 2026-11-04). The rounds of Robin's play are in `playtests.md`.
+What worked, what went wrong, and the rule it left. His words "(Robin, date)", ours "mine". What would serve any game goes to Baldr at a chapter's close (the skill `harvest`).
 
-## The felt numbers (the next game of this kind starts from these)
+## The numbers that felt right
 
-Units first (the screen in units, the figure's height), then one row per number Robin has felt, with his word and the
-date. A number he has not judged is marked "pending".
+A number he has not judged is "pending".
 
-| What | Number | Robin's word | Date |
+| What | Number | His word | Date |
 | --- | --- | --- | --- |
-| _the walk_ | _units a second; the screen crossed in N s_ | _"works well" / pending_ | _date_ |
-| _the jump_ | _speed, gravity: height in figures, time in the air_ | | |
-| _the camera_ | _lead, lag_ | | |
+| _the run_ | _metres a second; the screen or the village crossed in so many seconds_ | _"…" / pending_ | |
+| _the jump_ | _height, time in the air_ | | |
+| _the eye_ | _how far, how high, how it follows_ | | |
+| _the blow_ | _wind-up, pause, push_ | | |
 
 ## What worked
 
 1. _…_
 
-## What went wrong, and the rule each left
+## What went wrong, and the rule
 
 1. _…_
 
 ## Harvested
 
-- _date: what moved into the template (the skill `harvest`)_
+- _date: what went to Baldr_

@@ -1,25 +1,26 @@
 ---
 name: chapter-plan
-description: Write or refresh a chapter's plan: the checklist with sub-items, who does each, what it needs from the studios, the art and sound waves with budgets, the autonomous list, and the "done when". Use when a chapter starts or closes, when Robin says "plan chapter 2", "what's in the next chapter", "make a plan", or when the plan is stale.
+description: Write or refresh a chapter's plan, or close a chapter. The checklist with who does each item, what waits on what, what can be done at the same time, what the studios are asked for, and the "done when". Use when a chapter begins or closes, when Robin says "plan chapter 2", "make a plan", "what's in the next chapter", or when the plan is stale.
 ---
 
 # A chapter's plan
 
-Robin, 2026-11-04 (the template): a chapter is a piece of the game that matters, ending in something playable; a
-checklist per chapter, broken into sub-items, so "what's next" always has an answer.
+A chapter is a piece of the game that ends in something playable. "What's next" must always have an answer.
 
-1. Read `docs\chapters.md` (the chapter's lines and its "done when"), the brief (what is decided), `docs\idea-bank.md`
-   (what is open), the last chapter's plan (what was left), and `docs\state\` for the systems the chapter touches.
-2. Write `docs\plan-chapter-N.md` in the form of chapter 1's: numbered items in build order, each with who (GD, AD, SD),
-   its sub-items, what it needs from the studios (and the stand-in meanwhile), `Built` and `Checked by Robin` boxes;
-   then "Needs from the studios, in order"; then "Done when" copied from `chapters.md`.
-3. Add the chapter's waves to `docs\art-demands.md` and `docs\sound-demands.md` with their budgets, and send the
-   studios their first requests (the form in `docs\requests.md`). Big work: three concepts; any song: three versions.
-4. Mark in `docs\autonomous.md` the items that need no decision of Robin's.
-5. Show Robin the plan in the chat as a short list and stop: his yes before item one (his rule: "if he asks for a
-   list or plan to confirm, show it and stop"). When he says go, start at item one.
+## Beginning one
 
-When a chapter **closes** (its "done when" true on Robin's device, the tag on main), before the next plan is written:
-run the skill `harvest` (Robin, 2026-11-04): what the chapter taught (`docs\lessons.md`, `docs\playtests.md`, the felt
-numbers, the decisions) moves into the template at `C:\dev\2D game template`, and a starter is proposed when the
-game's bones are worth one.
+1. Read its lines in `docs/chapters.md`, the brief, the idea bank, what the last plan left open, the state files it touches, and the page of its kind in `C:\dev\Baldr\genres\`: that has the order that works.
+2. Write `docs/plan-chapter-N.md` in chapter 1's form: items in the order they are built, each with who, its files, what it waits on, how it is tried, `Built` and `Checked`. **Put together what can be done at the same time** (the skill `split-work`): items with files of their own that wait for the same thing.
+3. A big system goes up a ladder: the smallest case that can be tried, then the next, each an item.
+4. Art and sound: their waves in `docs/art-demands.md` and `docs/sound-demands.md` with budgets, and the first requests sent. Three ideas for a hero, a look, a main creature, any song.
+5. Mark in `docs/autonomous.md` what needs no decision of his.
+6. He asked for a plan: show it as a short list and wait for his yes. He said "go on": begin at item one and tell him in a line.
+
+## Closing one
+
+- [ ] Every item Checked by him, or moved to a later chapter with his word. A change to a checked item has made it Built again.
+- [ ] The whole chapter played from start to end by the bot since its last change; its longer tests; a save from before opens.
+- [ ] A stranger has played it (`C:\dev\Baldr\testing\playing.md`, 5).
+- [ ] Frame time on the weakest device it is for. No stand-in and no placeholder line left, or each named.
+- [ ] `docs/state/` is true. A tag on main (`alpha-1` ...).
+- [ ] `harvest`. Then, not before, the next chapter's plan.

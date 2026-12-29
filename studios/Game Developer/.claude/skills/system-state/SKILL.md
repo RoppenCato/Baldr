@@ -1,18 +1,11 @@
 ---
 name: system-state
-description: Before changing any system of the game (the rules, the client, the server, the world, the protocol, art, sound, a page or test scene), read how it stands now in docs/state/<system>.md, and after the change update that file (what is true now, Robin's decisions marked as his). Use whenever a game system is worked on.
+description: Before changing any system of the game (movement, fighting, the world, foes, the save, menus, art, sound, a server, a tool), read how it stands in docs/state/<system>.md; after the change write there what is now true. Use whenever a game system is worked on.
 ---
 
 # How each system stands
 
-`CLAUDE.md` keeps the direction, Robin's decisions and the rules of working. How each system is built now lives in
-`docs\state\`, one file per system (its `README.md` lists them), so no session has to read everything to change one
-thing.
-
-1. Read the file for the system before changing it (search it for the function or name first), and `CLAUDE.md` for
-   what else the change touches (the save's version, the protocol, the budgets).
-2. After the change, write what is now true there, in the same voice: what it does, its numbers, whose decision
-   (Robin's with the date, or "mine"). Remove what describes something gone; no dated paragraphs appended.
-3. A change to how systems connect goes in `CLAUDE.md`. A change to the direction, Robin's decisions or the rules of
-   working goes in `CLAUDE.md` or the brief.
-4. A file that does not exist yet is created the day its system first exists.
+1. **Before:** its file in `docs/state/` (search it for the function or the thing), and "what touches what" in `CLAUDE.md`. Is this kind of work new to you, its page in Baldr too (`C:\dev\Baldr\GUIDE.md`, part C).
+2. **After:** write what is true now, short: what it does, its numbers and why they are so, whose decision (his with the date, or "mine"), how it is tested, what is not tried. Take out what describes something gone. No dated paragraph under an old one.
+3. A change in how systems meet: `CLAUDE.md`. A decision of his: the brief.
+4. No file yet: make it the day the system first runs. More than 200 lines: cut it in two.

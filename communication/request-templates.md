@@ -1,58 +1,54 @@
-# Forms: a request, a delivery note, a morning report, "what's next"
+# Forms
 
-Short, plain, the same every time, so nobody has to guess what is missing.
+Short, plain, the same every time, so that nobody has to guess what is missing. Leave out a line that has nothing to say.
 
-## An art request (GD → AD)
+## A request to the Art or Sound Director
 
 ```
-Request: <what, in one line>  (chapter N, wave M)
-For: <where in the game it shows; the screen, the size on screen at the judging size>
-Exists now: <the stand-in or the earlier piece, with its path>
-Budget: <pixels, frames, file size, atlas form>  (docs\art-demands.md)
-Decided: <Robin's words with dates that bind it>
-Yours to choose: <what the AD decides>
+Request: <what, in one line>  (chapter N)
+For: <where in the game, how often, at what size on the screen; for a sound: the moment, over what>
+Exists now: <the stand-in or the earlier piece, with its path; what the library has>
+Budget: <size, points, format, memory, length, loop>
+Decided: <Robin's words with dates>
+Yours to choose: <the rest>
 Reference: <what Robin likes, if anything>
-Needed: <when; what waits on it>
-Big work? <yes: three concepts first / no>
+Who lays it out: <for a place>
+Needed: <what waits on it>
+Three ideas first? <yes: a hero, a look, a title, a main creature, any song / no>
 ```
 
-## A sound request (GD → SD)
+## A delivery note (`out/<name>/NOTES.md`)
 
 ```
-Request: <what, in one line>  (chapter N, wave M)
-Plays when: <the moment in the game; how often; over what music>
-Exists now: <the stand-in, the library sound tried>
-Budget: <format, length, loop, size>  (docs\sound-demands.md)
-Decided / yours to choose / reference / needed: as above
-A song? <yes: three one-minute versions / no>
+# <name>  (<Name, tag>, <date>, commit <id>)
+What it is, and what changed and why: <Robin's words where they are his; "mine" for the studio's>
+The numbers: <sizes, delays, loop points, gains, loudness, memory>
+How the game uses it: <copy where; the data file; the key names>
+Drawn and not solid / solid and not drawn: <for a place>
+Open: <what Robin should look at or hear>
+Not tested: <honest list; for a sound: "nobody has heard it">
+Origin and licence: <for anything from outside, with the link>
 ```
 
-## A delivery note (`out\<name>\NOTES.md`)
+## A report to Robin
 
 ```
-# <name>  (<Studio tag>, <date>)
-What it is: <one or two lines>
-What changed and why: <in Robin's words where they are his, with dates; "mine" for the studio's choices>
-The numbers: <sizes, frames and delays, loop points, gains, peak and loudness, memory>
-How the game uses it: <the drop-in: copy the whole folder to ...; the data file; the key names>
-Open: <what is still undecided; what Robin should look at>
-Not tested: <honest list>
-Origin and licence: <for anything taken from outside, with the path or link>
-Where to see or hear it: <the chat file; the page's tab and row>
+Done: <what he will notice, in the order he meets it; a picture or a link>
+Try it: <exactly how, in one or two lines>
+Not verified: <what only he can see, hear or feel>
+Yours to decide: <numbered, each with my recommendation>
 ```
 
-## A morning report (GD, after a long session alone)
+## A morning report (after a long session alone)
 
 ```
-Done (each committed): <item: what, the test that covers it, the commit>
-Asked of the studios: <request, who, what came back>
-Checked: <tests, typecheck, the pane at the judging size; the frame log on the phone if run>
-Waits for Robin: <decisions, felt numbers, picks between concepts or songs>
-Found: <bugs, mistakes, ideas, each where it was written (idea bank, lessons)>
-Next, if nothing changes: <the next three items>
+Done (each committed): <item, how it was tried>
+Asked of the studios: <what, who, what came back>
+Yours to decide: <numbered, each with a recommendation>
+Found: <faults and ideas, and where each is written>
+Next, if nothing changes: <three items>
 ```
 
-## "What's next" (GD, any time Robin asks)
+## "What's next"
 
-Three to five items from `docs\plan-chapter-N.md`, in order, each with who does it and what it waits on; then one line
-on where the chapter stands (items built, items checked by Robin, items open). Nothing else.
+Three to five items from the chapter's plan, in order, each with who does it and what it waits on; one line on where the chapter stands (built, checked by Robin, open). Nothing else.
