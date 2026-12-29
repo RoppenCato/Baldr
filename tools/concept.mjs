@@ -89,7 +89,7 @@ Robin's words are marked "(Robin, date)", ours "mine". Sound off while testing. 
 console.log(`${idea.name}: ${n} files from ${starter} in ${folder}`);
 if (!game) console.log('This starter has no data/game.json: build the idea from concept.json.');
 console.log('Next, there:');
-const steps = web ? ['npm install', 'npm test', `npm run dev   (its address with ?mute=1${port ? `; port ${port}` : ''})`] : existsSync(join(folder, 'game', 'project.godot')) ? ['sh tools/check.sh', 'README.md: a picture from the command line, and Play.bat for Robin'] : [...(existsSync(pkg) ? ['npm test'] : []), ...(serve ? [`${serve}   (http://localhost:${port ?? 5211}/?mute=1)`] : []), 'README.md says how it runs; Play.bat opens it with a double click'];
+const steps = web ? ['npm install', 'npm test', `npm run dev   (its address with ?mute=1${port ? `; port ${port}` : ''})`, 'Play.bat is for Robin: a double click'] : existsSync(join(folder, 'game', 'project.godot')) ? ['sh tools/check.sh', 'README.md: a picture from the command line, and Play.bat for Robin'] : [...(existsSync(pkg) ? ['npm test'] : []), ...(serve ? [`${serve}   (http://localhost:${port ?? 5211}/?mute=1)`] : []), 'README.md says how it runs; Play.bat opens it with a double click'];
 for (const s of steps) console.log(`  ${s}`);
 
 function fail(m) { console.error(m); process.exit(1); }
