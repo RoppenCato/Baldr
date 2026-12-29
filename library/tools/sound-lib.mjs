@@ -1,7 +1,7 @@
 // Measuring and cutting recorded sounds when nobody can hear them (from MrDriver's studio, 2026-12-22): a recording is known by its
 // numbers: how loud, which notes are strongest, how fast it repeats, how its pitch moves. ffmpeg decodes and encodes; the rest is plain
 // arithmetic. sound-cut.mjs looks at a recording with it, collect-driving.mjs cuts engines with it.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,22 @@ export function decode(file) {
   const r = spawnSync(FFMPEG, ['-v', 'error', '-i', file, '-ac', '1', '-ar', String(RATE), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
   if (r.status !== 0) throw new Error(`ffmpeg could not read ${file}: ${r.stderr}`);
   return new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.byteLength >> 2).slice();
+}
+
+/** The same without waiting, for reading many files side by side. */
+export function decodeSoon(file) {
+  return new Promise((done, fail) => {
+    const p = spawn(FFMPEG, ['-v', 'error', '-i', file, '-ac', '1', '-ar', String(RATE), '-f', 'f32le', '-']), parts = []; let said = '';
+    p.stdout.on('data', (d) => parts.push(d)); p.stderr.on('data', (d) => { said += d; }); p.on('error', fail);
+    p.on('close', (code) => { if (code) return fail(new Error(`ffmpeg could not read ${file}: ${said}`)); const b = Buffer.concat(parts); done(new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.byteLength & ~3)))); });
+  });
+}
+
+/** How late a sound is: seconds from its start until a window of 5 ms first has `share` of the strength of its loudest one. */
+export function loudAt(x, share = 0.7, ms = 5) {
+  const w = Math.round((RATE * ms) / 1000), v = []; let top = 0;
+  for (let i = 0; i < x.length; i += w) { let s = 0; const end = Math.min(i + w, x.length); for (let j = i; j < end; j++) s += x[j] * x[j]; const r = Math.sqrt(s / w); v.push(r); if (r > top) top = r; }
+  return top ? Math.round(v.findIndex((r) => r >= share * top) * ms) / 1000 : 0;
 }
 
 /** Writes samples as an OGG, one channel, exactly as long as they are (a loop stays a loop). Returns the file's bytes. */

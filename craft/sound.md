@@ -5,8 +5,8 @@ giving him two or three to pick from. Music has its own page: `craft/music.md`.
 
 ## 1. The order to work in
 
-1. **The library first.** `library/sounds.html` (search and hear), `library/sounds/index.json` (for a script): 1,300 sounds with their
-   level, length and licence. `world/`, `western/` and `driving/` are the newest and best. Robin: "whenever you need a new sound, check
+1. **The library first:** 1,300 sounds with their level, length, licence and how late they are loud. **Find one by a word:** `node library/tools/find.mjs roar monster`
+   (`--quick` for what answers a press, `--loop`, `--json` for a script). To hear them: `library/sounds.html`. `world/`, `western/` and `driving/` are the newest and best. Robin: "whenever you need a new sound, check
    if those could be used" (2026-11-01); of the set `world/` comes from: "The new music and sounds are great." (2026-12-28).
 2. **A free recording.** Robin: "it might be easier to get better sounds that way" (2026-10-20). He picked the plain recording over a
    layered version nine times of nine (2026-10-24).
@@ -109,6 +109,19 @@ Tools, in `studios/Sound Director/tools/`: `sfxkit.js` (cut, filter, stretch, la
    second, lows down, the upper range up. A file with two sides reads 3 dB too high against one channel.
 4. Music about -18 LUFS, never clipped. Four sliders in the settings: all, music, effects, places.
 
+**On time.** A sound that answers a press is loud within 0.03 s, or the hand feels a slow game. No ear is needed: look at **`loud`** in `library/sounds/index.json` or in what `find.mjs` prints:
+seconds from the start of each take until it is really heard (70 percent of its loudest 5 ms). `brute_roar` begins with a breath and is loud only after 0.24 to 0.54 s: right for a beast that rouses itself,
+wrong for a BOO under the thumb.
+
+1. **Take another**, or only its quick takes: `find.mjs hit --quick` names them.
+2. **Else cut the game's own copy**, one number a take, `loud` less 0.02: `python tools/soundbox.py finish IN OUT --cut 0.225 2.4`. It is the same in every engine and does not tick
+   (`brute_roar_1`: loud after 0.02 s then).
+3. **Or begin it later**, with a `skip` for each file in the game's list of sounds. No starter reads one yet; this is where it goes. In the browser (`browser-2.5d`, `side-scroller`: `src/sfx.js`; `small-2d`:
+   `src/base/sound.js`; `web-3d`: `src/snd.js`; `driving-3d`: `src/audio/bank.js`): `source.start(when, skip)`. In Phaser (`phone-pwa`, `client/src/sound.ts`): `play(key, { seek: skip })`. In Godot (`src/snd.gd`): `a.play(skip)`.
+   It counts in the file's own seconds, whatever the pitch. If it ticks, let the gain rise over 5 ms, or cut as above.
+
+A blow that lands later than the press is the other way round: start the sound `loud` seconds **before** the contact, and its loudest moment falls on it.
+
 ## 7. Places and distance
 
 - **Do not make an endless bed for everything.** For a board game Robin said "Nah we dont need ambient sound" (2026-11-03): ask. In a world one walks in,
@@ -185,6 +198,7 @@ Skargard ended with 485 names in 1,950 files. Take these first, nearly all are i
 | One great noise when a pack attacks | all bark in the same frame | a gap and a cap for each name |
 | Doors tick as he goes in | the low filter opens to 20 kHz and closes | call 16 kHz open (Skargard) |
 | The hit is heard before it is seen | silence at the file's head differs | cut at the true start, note where the peak lies |
+| The roar comes after the scare | the take swells for a quarter second | `loud` in the index; section 6 |
 | A tick every eight seconds | the packing, not the loop | `loop-joins.js` on the packed file |
 | Perfect in the editor, silent in the export | files the importer never saw | test the exported game once, early |
 | An hour on a sound nobody wanted | no reference | ask for one, or show three |

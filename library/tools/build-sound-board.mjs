@@ -3,7 +3,7 @@
 // played and its path copied) and library\sounds\index.json (the same list for a script or a studio to read).
 // Run it after collect-library.mjs, collect-sounds.mjs or collect-driving.mjs, or after dropping a new pack into library/sounds/<pack>/<set>/ :
 //
-//   node library/tools/build-sound-board.mjs
+//   node library/tools/build-sound-board.mjs            half a minute: every file is read, side by side, for `loud`
 //
 // A set tells about itself in a set.json ({ title, how, sounds: { name: { label, files, gain, seconds, loop, rest, from } } }),
 // as collect-sounds.mjs writes it; older sets by a json a sound or a table in NOTES.md.
@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decodeSoon, loudAt, RATE } from './sound-lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LIB = path.join(HERE, '..');
@@ -153,12 +154,25 @@ const order = g => { const i = Object.values(GAME_NAME).indexOf(g); return i < 0
 const list = [...sounds.values()].sort((a, b) => a.group.localeCompare(b.group) || order(a.game) - order(b.game) || a.set.localeCompare(b.set) || a.name.localeCompare(b.name));
 for (const s of list) s.files.sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }));
 const fileCount = list.reduce((n, s) => n + s.files.length, 0);
+// How late each take is loud (nobody who reads this list can hear it): measured anew every time, so it is never stale.
+{
+  const jobs = list.flatMap(s => { s.loud = []; if (!s.seconds) s.long = []; return s.files.map((f, i) => ({ s, f, i })); }), t0 = Date.now(); let next = 0, bad = 0;
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    while (next < jobs.length) {
+      const { s, f, i } = jobs[next++];
+      try { const x = await decodeSoon(path.join(LIB, '..', f.path)); s.loud[i] = loudAt(x); if (s.long) s.long[i] = Math.round(x.length / RATE * 100) / 100; } catch (e) { s.loud[i] = null; bad++; console.log('!! ' + String(e.message).trim()); }
+    }
+  }));
+  for (const s of list) if (s.long) { const a = s.long.filter(v => v !== undefined); if (a.length) s.seconds = [Math.min(...a), Math.max(...a)]; delete s.long; }      // the older sets do not say how long they are
+  if (bad === jobs.length) { console.error('no file could be read: is ffmpeg here? (FFMPEG=<its path>) Nothing was written.'); process.exit(1); }
+  console.log(`${jobs.length - bad} files read for how late they are loud, in ${Math.round((Date.now() - t0) / 1000)} s`);
+}
 const built = new Date().toISOString().slice(0, 10);
 
 fs.mkdirSync(ROOT, { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'index.json'), JSON.stringify({
-  about: 'Every sound in Baldr\'s library, written by library/tools/build-sound-board.mjs. A path is from Baldr\'s folder. Copy a sound, never move or rename it here. gain: how loud to play it beside the others of its pack (may be above 1). loop: goes round without a seam. rest: seconds of silence between two of these. from: the letters of sounds/CREDITS.md.',
-  built, sounds: list.map(s => ({ group: s.group, game: s.game, set: s.set, name: s.name, use: s.use, gain: s.gain, seconds: s.seconds, loop: s.loop, rest: s.rest, from: s.from, files: s.files.map(f => f.path) })),
+  about: 'Every sound in Baldr\'s library, written by library/tools/build-sound-board.mjs. A path is from Baldr\'s folder. Copy a sound, never move or rename it here. gain: how loud to play it beside the others of its pack (may be above 1). loop: goes round without a seam. rest: seconds of silence between two of these. loud: for each file in turn, seconds from its start until it is really heard (70 percent of its loudest 5 ms): a sound that answers a press needs under 0.03. from: the letters of sounds/CREDITS.md.',
+  built, sounds: list.map(s => ({ group: s.group, game: s.game, set: s.set, name: s.name, use: s.use, gain: s.gain, seconds: s.seconds, loop: s.loop, rest: s.rest, loud: s.loud, from: s.from, files: s.files.map(f => f.path) })),
 }, null, 1).replace(/\[\s+([^[\]{}]*?)\s+\]/g, (m, x) => '[' + x.replace(/\s*\n\s*/g, ' ') + ']') + '\n');
 
 const page = `<!DOCTYPE html>
@@ -258,6 +272,7 @@ function draw() {
     const n = document.createElement('div'); n.className = 'name'; n.textContent = s.name; left.appendChild(n);
     const use = document.createElement('div'); use.className = 'use'; use.textContent = s.use || '';
     if (s.seconds) { const a = document.createElement('div'); a.className = 'fact'; const [x, y] = s.seconds; a.textContent = (len(x) === len(y) ? len(x) : len(x) + ' to ' + len(y)) + (s.loop ? ', goes round' : '') + (s.rest ? ', then ' + s.rest.join(' to ') + ' s of rest' : ''); use.appendChild(a); }
+    const late = Math.max(...s.loud.map(Number)); if (late >= 0.03 && !s.loop && !s.rest) { const a = document.createElement('div'); a.className = 'fact'; a.textContent = 'loud after ' + s.loud.map(v => (v || 0).toFixed(2)).join(', ') + ' s'; use.appendChild(a); }
     const btns = document.createElement('div'); btns.className = 'btns';
     for (const f of s.files) {
       const b = document.createElement('button'); b.className = 'play'; b.type = 'button'; b.textContent = f.label; b.title = f.path;

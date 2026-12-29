@@ -5,7 +5,8 @@ games made. A new game copies from here into its own folder and changes its own 
 
 ```
 library/sounds.html              open it in Chrome or Edge: search, hear, copy a sound's path
-library/sounds/index.json        the same list for a script: group, name, use, gain, seconds, loop, files
+library/sounds/index.json        the same list for a script: group, name, use, gain, seconds, loud, loop, files
+library/tools/find.mjs           finds a sound by a word
 library/sounds/CREDITS.md        where every sound comes from, and its licence
 library/models/                  models and the shared movements, with their own README
 library/rigs/                    the older games' Blender files and the scripts that built them
@@ -39,8 +40,11 @@ recordings (Robin, 2026-12-28, of the Skargard set they come from: "The new musi
 
 **To use them:** copy the files with their lines from the set's `set.json`. `gain` makes a pack's sounds sit right beside each
 other (it may be above 1: turn the whole pack down if your engine stops at 1). `loop` ones go round without a seam;
-`rest` is how many seconds of silence follow a calm piece. Files ending in `_1`, `_2` are takes of one sound: play them in turn,
+`rest` is how many seconds of silence follow a calm piece. **`loud`** (in `index.json`) is how many seconds each take needs before it is
+really heard: what answers a press needs one under 0.03. Files ending in `_1`, `_2` are takes of one sound: play them in turn,
 never the same twice running. Copy the credit lines too. How to use sound well: `craft/sound.md`, `craft/music.md`.
+
+**To find one by a word:** `node library/tools/find.mjs roar monster` prints place, takes, length, `loud` and what it is; `--quick`, `--loop`, `--json`.
 
 **To take them into a game**, with levels and credit lines: `node "studios/Sound Director/tools/fetch-common-sounds.mjs" step_grass hit_leather music/calm --to <folder>`.
 
