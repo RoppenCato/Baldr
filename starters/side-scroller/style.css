@@ -1,0 +1,53 @@
+/* The words and buttons over the picture. Colours: --hot (the hero's), --deep, --pale, --sun come from the idea (src/hud.js). Sizes
+   follow the window's height, so a phone and a 3440 wide screen show the same card. */
+:root { --hot: #c0564a; --deep: #221a22; --pale: #fff6e2; --sun: #ffd27a; --u: max(1.05vh, 5.2px); --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --head: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif; --text: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--deep); overscroll-behavior: none; }
+body { font: 400 calc(var(--u) * 2.1)/1.45 var(--text); color: var(--pale); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+canvas { position: absolute; }
+#area { position: absolute; inset: 0; touch-action: none; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+section { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .28s, visibility .28s; pointer-events: none; }
+body[data-state=title] #title, body[data-state=end] #end, body[data-state=menu] #menu { opacity: 1; visibility: visible; }
+
+/* the name stands in the sky, over its own soft dusk, and leaves the ground where he stands free */
+#title, #end { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: calc(var(--u) * 8) calc(var(--u) * 9 + var(--safe-left)); background: radial-gradient(ellipse 66% 74% at 2% 2%, color-mix(in srgb, var(--deep) 82%, transparent) 0%, color-mix(in srgb, var(--deep) 62%, transparent) 38%, color-mix(in srgb, var(--deep) 22%, transparent) 72%, transparent 100%); }
+h1, h2 { font: 700 calc(var(--u) * 11)/.98 var(--head); margin: 0; letter-spacing: -.012em; text-wrap: balance; max-width: 11em; text-shadow: 0 .03em .2em color-mix(in srgb, var(--deep) 60%, transparent); }
+h1.long { font-size: calc(var(--u) * 8.6); }
+#line, #how { max-width: 31em; margin: calc(var(--u) * 2) 0 calc(var(--u) * 3.2); font-size: calc(var(--u) * 2.45); text-wrap: pretty; }
+#go, #next, #again, #back, #fresh { pointer-events: auto; font-weight: 650; font-size: calc(var(--u) * 2.5); padding: calc(var(--u) * 1.1) calc(var(--u) * 3.4); border-radius: calc(var(--u) * .7); background: var(--hot); color: #fff; box-shadow: inset 0 -.18em 0 color-mix(in srgb, var(--hot) 70%, #000), 0 .3em 1em color-mix(in srgb, var(--deep) 45%, transparent); transition: filter .12s, transform .12s; }
+#go:hover, #next:hover, #again:hover, #back:hover, #fresh:hover { filter: brightness(1.1); } #go:active, #next:active, #again:active, #back:active, #fresh:active { transform: translateY(1px); }
+#next:not([hidden]) + #again, #fresh { background: color-mix(in srgb, var(--pale) 20%, transparent); box-shadow: none; }
+#line, #how, #keys .key i { text-shadow: 0 1px 3px color-mix(in srgb, var(--deep) 90%, transparent), 0 0 14px color-mix(in srgb, var(--deep) 70%, transparent); }
+#keys { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2.6); margin-top: calc(var(--u) * 3); }
+.key { display: inline-flex; align-items: center; gap: calc(var(--u) * .5); } .key i { font-style: normal; margin-left: .3em; opacity: .92; }
+kbd { font: 650 calc(var(--u) * 1.8)/1 var(--text); min-width: calc(var(--u) * 3.3); text-align: center; padding: calc(var(--u) * .75) calc(var(--u) * .9); border-radius: calc(var(--u) * .5); background: color-mix(in srgb, var(--pale) 92%, transparent); color: var(--deep); box-shadow: 0 .16em 0 color-mix(in srgb, var(--pale) 55%, #000); }
+#best { margin: calc(var(--u) * -2) 0 calc(var(--u) * 3); color: var(--sun); font-weight: 600; } #best:empty { display: none; }
+.acts { display: flex; gap: calc(var(--u) * 1.4); }
+
+/* while he plays: his health at the left, what is asked of him in the middle, small and out of the way */
+#hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; text-shadow: 0 1px 3px color-mix(in srgb, var(--deep) 85%, transparent), 0 0 12px color-mix(in srgb, var(--deep) 40%, transparent); font-weight: 600; }
+body[data-state=play] #hud, body[data-state=menu] #hud { opacity: 1; }
+#life { position: absolute; left: calc(var(--u) * 3 + var(--safe-left)); top: calc(var(--u) * 3); width: calc(var(--u) * 27); height: calc(var(--u) * 2); border-radius: 99px; background: color-mix(in srgb, var(--deep) 74%, transparent); box-shadow: 0 0 0 calc(var(--u) * .34) color-mix(in srgb, var(--deep) 74%, transparent), 0 0 0 calc(var(--u) * .48) color-mix(in srgb, var(--pale) 50%, transparent); overflow: hidden; }
+#life span { position: absolute; inset: 0; transform-origin: left; border-radius: 99px; } #hp { background: linear-gradient(#f28a72, #d8443c 55%, #b5322f); transition: transform .12s; } #ghost { background: #ffe3b0; transition: transform .5s .22s; } #life[data-low="1"] #hp { animation: low .8s infinite alternate; }
+@keyframes low { to { filter: brightness(1.5); } }
+#rounds { position: absolute; left: calc(var(--u) * 3 + var(--safe-left)); top: calc(var(--u) * 6.5); display: flex; gap: calc(var(--u) * .6); } #rounds b { width: calc(var(--u) * .95); height: calc(var(--u) * 2); border-radius: 99px 99px 20% 20%; background: color-mix(in srgb, var(--deep) 60%, transparent); } #rounds b.in { background: linear-gradient(90deg, #ffe39a, #d79a35); }
+#goal { position: absolute; top: calc(var(--u) * 1.7); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: calc(var(--u) * 2.2); padding: calc(var(--u) * .5) calc(var(--u) * 1.8); border-radius: 99px; background: color-mix(in srgb, var(--deep) 46%, transparent); } #count { font-size: 1.25em; margin-left: .3em; color: var(--sun); font-variant-numeric: tabular-nums; display: inline-block; line-height: 1; } #count:empty { display: none; } #count.pop { animation: pop .3s; } @keyframes pop { 35% { transform: scale(1.35); } }
+#time { position: absolute; right: calc(var(--u) * 10 + var(--safe-right)); top: calc(var(--u) * 1.6); font: 700 calc(var(--u) * 3.3)/1.3 var(--text); font-variant-numeric: tabular-nums; } #time[data-low="1"] { color: #ffb09c; }
+#gear { position: absolute; right: calc(var(--u) * 2 + var(--safe-right)); top: calc(var(--u) * 1.2); width: max(calc(var(--u) * 5.4), 44px); height: max(calc(var(--u) * 5.4), 44px); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .7); background: none; pointer-events: auto; opacity: .85; } #gear i { width: calc(var(--u) * .75); height: calc(var(--u) * 2.4); border-radius: 2px; background: var(--pale); box-shadow: 0 1px 4px var(--deep); }
+body:not([data-state=play]):not([data-state=menu]) #gear { pointer-events: none; }
+
+#menu { background: color-mix(in srgb, var(--deep) 46%, transparent); display: grid; place-items: center; } body[data-state=menu] #menu { pointer-events: auto; }
+.sheet { background: color-mix(in srgb, var(--deep) 93%, transparent); padding: calc(var(--u) * 4) calc(var(--u) * 5); border-radius: calc(var(--u) * 1.4); box-shadow: 0 1em 4em #0007; max-height: 94vh; overflow: auto; } #chips { margin-top: calc(var(--u) * 3); display: grid; gap: calc(var(--u) * 1.5); }
+.row { display: flex; align-items: center; gap: calc(var(--u) * 1.1); } .label { width: 7.2em; opacity: .85; } .chip { padding: calc(var(--u) * .8) calc(var(--u) * 2); min-height: 40px; border-radius: calc(var(--u) * .7); background: color-mix(in srgb, var(--pale) 13%, transparent); } .chip.is { background: var(--pale); color: var(--deep); font-weight: 650; }
+
+/* the fingers' buttons: only on a phone, and only while he plays */
+#touch { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; } body[data-touch="1"][data-state=play] #touch { opacity: 1; } body[data-touch="1"] #keys { display: none; }
+.btn { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--deep) 34%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pale) 62%, transparent); display: grid; place-items: center; } .btn svg { width: 50%; fill: none; stroke: var(--pale); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .btn[data-on="1"] { background: color-mix(in srgb, var(--pale) 42%, transparent); transform: scale(.94); }
+#pad { position: absolute; left: -48px; top: -48px; width: 96px; height: 96px; border-radius: 50%; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pale) 42%, transparent); opacity: 0; } #pad[data-on="1"] { opacity: 1; } #pad i { position: absolute; left: 26px; top: 26px; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--pale) 48%, transparent); }
+#turn { position: absolute; inset: 0; display: none; place-items: center; font: 700 7vw var(--head); background: var(--deep); } @media (orientation: portrait) and (pointer: coarse) { #turn { display: grid; } }
+#tell { position: absolute; left: 50%; bottom: calc(var(--u) * 3); transform: translateX(-50%); padding: .6em 1.2em; border-radius: .5em; background: var(--deep); opacity: 0; transition: opacity .3s; pointer-events: none; max-width: 80vw; } #tell[data-on="1"] { opacity: .96; }
+@media (max-height: 560px) { :root { --u: max(1.28vh, 4.6px); } #title, #end { padding-top: calc(var(--u) * 5); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

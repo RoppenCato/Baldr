@@ -1,0 +1,35 @@
+{
+  "name": "{{GAME}}",
+  "line": "A wanderer goes over the green hills from ledge to ledge, and what lives there does not step aside.",
+  "starter": "side-scroller",
+  "view": "side",
+  "world": { "kind": "meadow", "seed": 7, "hour": 9.5 },
+  "look": {},
+  "hero": { "weapon": "sword", "wear": "hood", "tint": "#a8443a" },
+  "can": ["strike", "jump", "climb"],
+  "foes": [
+    { "name": "Blob", "body": "blob" },
+    { "name": "Beetle", "body": "beetle" },
+    { "name": "Boar", "body": "boar" },
+    { "name": "Crow", "body": "flyer" },
+    { "name": "Raider", "body": "man", "weapon": "axe", "wear": "helm", "tint": "#54677a" }
+  ],
+  "take": { "name": "apple", "body": "fruit" },
+  "goal": { "kind": "reach", "say": "To the stone at the end of the hills.", "won": "Over the hills.", "lost": "The hills keep their own." },
+  "sound": { "music": "journey", "place": "birds" },
+  "level": {
+    "map": [
+      "                                                                                    4",
+      "                                                                        **",
+      "                                                                       ====            * *",
+      "                                                                           3          =====",
+      "                        * *                                     4  H###########  ===                     +                  *",
+      "                       =====                               *       H###########                        =====               ====",
+      "                   *               *                     =====     H###########                    *                          3    5   !",
+      "                 =====                                       2     H###########    1   ^^         ====                 //#################",
+      "   @          1             2            1          //#######################################             5  2 //#########################",
+      "##################################   #######   ##############################################   ##########################################",
+      "##################################   #######   ##############################################   ##########################################"
+    ]
+  }
+}

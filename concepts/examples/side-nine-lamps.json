@@ -1,0 +1,19 @@
+{
+  "name": "Nine Lamps in the Wood",
+  "line": "The lamps of the forest road have gone out of their houses, and before the night is over he means to have them back.",
+  "starter": "side-scroller",
+  "view": "side",
+  "world": { "kind": "dark_forest", "seed": 31, "hour": 23, "weather": "fireflies" },
+  "look": { "light": "#bfe6ff", "mist": "#3f7f88" },
+  "hero": { "weapon": "staff", "wear": "hair", "hair": "#e8e2d0", "tint": "#6a55a8", "hp": 50 },
+  "can": ["shoot", "jump"],
+  "foes": [
+    { "name": "Toad cap", "body": "mushroom", "tint": "#c8553d", "size": 1.1 },
+    { "name": "Moth", "body": "moth", "tint": "#cdbf9a" },
+    { "name": "Horn beetle", "body": "beetle", "tint": "#2f7a7a", "size": 1.35, "hp": 40 }
+  ],
+  "take": { "name": "lamp" },
+  "goal": { "kind": "gather", "what": "lamp", "count": 9, "won": "The road is lit again.", "lost": "The wood goes dark." },
+  "sound": { "music": "night", "place": "forest" },
+  "level": { "length": 120, "things": 13 }
+}

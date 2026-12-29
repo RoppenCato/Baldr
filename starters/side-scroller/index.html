@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>{{GAME}}</title>
+<!-- One canvas (the world, src/game.js) and the words and buttons over it (src/hud.js, style.css). Plain scripts in this order, no build.
+     ?mute=1 no sound, ?bot=1 it plays itself, ?drive=1 a script steps it. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="title">
+<canvas id="game"></canvas>
+<div id="area"></div>
+<div id="hud">
+  <div id="life"><span id="ghost"></span><span id="hp"></span></div>
+  <div id="rounds"></div>
+  <div id="goal"><span id="say"></span> <b id="count"></b></div>
+  <div id="time"></div>
+  <button id="gear" aria-label="Menu"><i></i><i></i></button>
+</div>
+<div id="touch"><div id="pad"><i></i></div>
+  <div class="btn" id="b-jump"><svg viewBox="0 0 24 24"><path d="M5 14l7-7 7 7M5 19l7-7 7 7"/></svg></div>
+  <div class="btn" id="b-strike"><svg viewBox="0 0 24 24"><path d="M19 4C16 13 11 17 4 19M19 4c1 9-4 15-12 16"/></svg></div>
+</div>
+<section id="title"><h1 id="name"></h1><p id="line"></p><button id="go">Begin</button><div id="keys"></div></section>
+<section id="end"><h2 id="word"></h2><p id="how"></p><p id="best"></p><div class="acts"><button id="next">On</button><button id="again">Again</button></div></section>
+<section id="menu"><div class="sheet"><div class="acts"><button id="back">Go on</button><button id="fresh">Begin again</button></div><div id="chips"></div></div></section>
+<div id="turn">Turn the phone on its side.</div>
+<div id="tell"></div>
+<script src="release.js"></script>
+<script src="src/rules.js"></script>
+<script src="src/log.js"></script>
+<script src="src/loop.js"></script>
+<script src="src/input.js"></script>
+<script src="src/save.js"></script>
+<script src="src/sfx.js"></script>
+<script src="src/music.js"></script>
+<script src="src/stage.js"></script>
+<script src="src/worlds.js"></script>
+<script src="src/level.js"></script>
+<script src="src/hero.js"></script>
+<script src="src/reach.js"></script>
+<script src="src/idea.js"></script>
+<script src="src/foes.js"></script>
+<script src="src/blows.js"></script>
+<script src="src/play.js"></script>
+<script src="src/bot.js"></script>
+<script src="src/look.js"></script>
+<script src="src/strips.js"></script>
+<script src="src/ground.js"></script>
+<script src="src/rig.js"></script>
+<script src="src/figure.js"></script>
+<script src="src/beasts.js"></script>
+<script src="src/sheets.js"></script>
+<script src="src/fx.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "side-scroller-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "{{GAME}}: a side-scroller in the browser, Canvas 2D, plain scripts, nothing to install",
+  "scripts": {
+    "start": "node tools/lay.mjs && node tools/open.mjs",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/parsecheck.js && node tools/dupcheck.js",
+    "test": "node tools/lay.mjs && node tools/parsecheck.js && node tools/dupcheck.js && node tests/run.js",
+    "level": "node tools/level.mjs",
+    "look": "node tools/look.mjs"
+  }
+}
