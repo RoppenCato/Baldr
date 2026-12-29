@@ -16,6 +16,7 @@ extends Node
 ##   key(KEY_W, down) tap(KEY_E) act("jump") hold("strike") let("strike")       real keys; an act by its name, on whatever key or button it lies
 ##   mouse(at) click(at) press_on("Settings") drag(from, to)      on the boards, in units;  finger(0, at) finger_to(0, at) finger_up(0)
 ##   tp(x, z, look_x, look_z)  look_at_(x, z)  go(x, z)           put there, turned, or run there by the keys
+##   fight(secs, how)  aim(secs)                 he fights whoever is near;  lays the bow on the nearest foe
 ##   say want pic("name")                                          pic: out=C:/folder says where
 
 const F := 1.0 / 30.0
@@ -274,13 +275,71 @@ func go(x: float, z: float, r := 1.2, most := 40.0, stop := Callable()) -> bool:
 	await step(2)
 	return dist(x, z) <= r
 
+# ---- fighting ----
+
+## He fights whoever is near for so long, or until one side is down. how: "well" (guards when a blow is about to land, bashes a raised shield), "mash" (only strikes), "stand" (does nothing).
+## What came of it: {t, hp (his), left}; Fight.tally counts the blows.
+func fight(s: float, how := "well") -> Dictionary:
+	var t := 0.0
+	var up := 0.0
+	var beat := 0.0
+	var alive := func(b: Foe) -> bool: return b.alive
+	while t < s and not hero().down and Foes.list.any(alive):
+		var near := nearest()
+		main.view.yaw = lerp_angle(main.view.yaw, atan2(near.at.x - hero().at.x, near.at.z - hero().at.z), 0.4)
+		if how != "stand":
+			if (near.d > 1.9) != Input.is_action_pressed("forward"): hold("forward", near.d > 1.9)
+			if how == "well":
+				for b in Foes.list: if b.alive and b.d < 5.0 and b.ripe() > 0.6 and up <= 0.0: up = 0.35
+				if (up > 0.0) != main.hands.guard: hold("guard", up > 0.0)
+				up -= F
+			beat -= F
+			if beat <= 0.0 and near.d < 2.2 and (up <= 0.0 or near.up > 0.0 and near.d < 1.9):
+				act("strike")
+				beat = 0.3
+		await step()
+		t += F
+	let("forward")
+	let("guard")
+	return {"t": t, "hp": hero().hp, "left": Foes.list.filter(alive).size()}
+
+func nearest() -> Foe:
+	var best: Foe = null
+	for b in Foes.list: if b.alive and (best == null or b.d < best.d): best = b
+	return best
+
+## So long he lays the middle of the picture on the nearest foe, as a player with a bow does.
+func aim(s: float) -> void:
+	for i in roundi(s / F):
+		var b := nearest()
+		if b == null: return
+		var T := View.cam.global_transform
+		var to: Vector3 = (b.at + Vector3(0, b.K.tall * 0.55, 0) - T.origin).normalized()
+		var f := -T.basis.z
+		main.view.yaw += clampf(angle_difference(atan2(f.x, f.z), atan2(to.x, to.z)), -0.1, 0.1)
+		main.view.pitch -= clampf(asin(to.y) - asin(f.y), -0.06, 0.06)
+		await step()
+
 # ---- pictures ----
+
+## The eye stands beside him for the pictures, and not where the player's does: how far round him (radians; 0 before his face), how high over his chest, how far off, and so far before him it looks. []: as ever.
+var side := []
+
+func _aside() -> void:
+	if side.size() < 3: return
+	var a: float = hero().yaw + side[0]
+	var at: Vector3 = hero().at + Vector3(0, 1.0, 0) + Vector3(sin(hero().yaw), 0, cos(hero().yaw)) * (side[3] if side.size() > 3 else 0.0)
+	var from: Vector3 = at + Vector3(sin(a) * side[2], side[1], cos(a) * side[2])
+	View.cam.global_transform = Transform3D(Basis.looking_at(at - from), from)
+	View.cam.fov = 40.0
+	Fig.look_from(View.cam.global_transform)
 
 func pic(name_: String, half := false) -> void:
 	if out == "": return
 	for i in 8:
 		await get_tree().process_frame
 		Ui.step(0.0)      # the boards take their size once they have been laid
+	_aside()
 	await RenderingServer.frame_post_draw
 	var im := get_viewport().get_texture().get_image()
 	if im == null: return

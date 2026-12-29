@@ -100,16 +100,19 @@ What this code taught us:
 ## What it costs
 
 At 3440 by 1440 on an RTX 5070 Ti, the full picture by day, in thousandths of a second for the card. The parts were switched off and on in turn within one run, and the card was
-not always ours alone, so a part may be half a millisecond wrong. The world's own code takes 0.3 ms a frame. Rain, snowfall and night were looked at, not measured.
+never surely ours alone: the runs begun with it under 25 % busy are used, and a part may still be a millisecond wrong. In other runs, with the card
+busy, the same places took 14 to 29. The world's own code takes 0.3 ms a frame. Rain, snowfall and night were looked at, not measured.
 
 | Where one stands | All of it | Shadows | Grass and small things | Drawn line, shafts, hollows | Smooth edges |
 | --- | --- | --- | --- | --- | --- |
 | `dark_forest`, thickest place | 10.9 (90 a second) | 2.8 | 2.9 | 1.9 | 1.8 |
 | `autumn`, two spruces before the eye | 11.1 | 1.5 | 2.3 | 1.1 | 1.7 |
-| `vale`, in the Ashwood | 9.2 | 2.1 | 3.2 | 1.8 | 2.0 |
-| `vale`, on the square | 6.9 | 0.9 | 3 | 1.3 | 1.5 |
+| `vale`, in the Ashwood | 9.2 to 10 | 2.1 | 3.2 | 1.8 | 2.0 |
+| `vale`, on the square | about 7 | not measured clean | | | |
 | `meadow`, at the start | 8.5 (118) | 1.5 | 2.6 | 1.2 | 1.5 |
-| `coast` / `snow` / `desert` | 6.0 / 6.0 / 5.4 | 0.6 to 1.0 | 1 to 2.8 | 0.6 to 1.6 | 0.7 to 1.2 |
+| `coast` | 6.0 | 0.7 | 2.6 | 0.6 | 1.2 |
+| `snow` | 6.5 | 1.6 | 1.4 | 1.2 | 1.3 |
+| `desert` | 5.4 | 0.6 | 2.8 | 1.6 | 0.7 |
 | `flat` | 4.1 | 0.3 | 2.1 | 0.6 | 0.2 |
 
 What is left when all these are taken away is the sky, the land and above all the trees near the eye: a spruce a few metres off fills the picture with cards that lie over each other.
@@ -117,7 +120,7 @@ What is left when all these are taken away is the sky, the land and above all th
 `game/src/world/pace.gd` draws coarser by itself when a frame takes longer than 13.5 ms, one step at a time down to two thirds, and finer again when there is room; letters and boards stay
 sharp. The setting is `Save.settings.fine` (0 by itself, 1 always whole, 2 and 3 coarser). A test draws whole unless it says `pace=1`.
 
-**When a land is too heavy, in this order:** `woods.reach` down (0.55 took a third off the dark forest and is hard to see), trees further apart in `sow` and a little larger, `grass.much`, then the drawn line
+**When a land is too heavy, in this order:** `woods.reach` down (0.55 took about a third off the dark forest, measured on a busy card, and is hard to see), trees further apart in `sow` and a little larger, `grass.much`, then the drawn line
 (`Ink`). Shadows last: they carry the picture.
 
 Questions, in millionths of a second each: `height` 0.5, `water` 1, `push` 1, `floor_at` 1.5, `normal` 2, `ground` 4, `clear` over 6 m 6, over 30 m 23. A hundred beasts that ask

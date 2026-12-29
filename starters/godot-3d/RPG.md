@@ -59,13 +59,13 @@ From this folder. All out of sight and silent.
 ```
 sh tools/check.sh                                                               every script parses
 T=60 sh tools/play.sh rpg_play C:/pics file=res://data/rpg/idea.json to=4       a bot plays from level 1 to 4
-T=60 sh tools/play.sh rpg_ways C:/pics file=res://data/rpg/idea.json            gate, save, fall, recall, boss, full bag; only=named the named pieces
+T=60 sh tools/play.sh rpg_ways C:/pics file=res://data/rpg/idea.json            gate, save, fall, recall, full bag, named pieces; only=boss from=5
 W=1920 H=1080 T=90 sh tools/play.sh rpg_look C:/pics file=res://data/rpg/idea.json only=field,fight,great,town,loot,boards
 godot --path game --headless --script res://tests/rpg_rules.gd                  the rules against rules.mjs
 godot --path game --headless --script res://tests/rpg_sheet.gd                  the sheet, trade, quests, fields
 ```
 
-`rpg_play` takes `class=kindler from=5 to=7`, `guard=0` (it never raises the shield), `pics=1`. It presses the real keys: fells, gathers, learns, wears, sells, buys, forges, takes quests, saves, loads, and tells the minutes of each level against `levels.json`. `rpg_look only=fight skill=sunfall` photographs one skill, `plain=1` the plain blow, `side=1.3` from the side, `only=stand` counts how often each beast really strikes.
+`rpg_ways` is one of `tools/all.sh`; without the kit it passes at once. `rpg_play` takes `class=kindler from=5 to=7`, `guard=0` (it never raises the shield), `pics=1`. It presses the real keys: fells, gathers, learns, wears, sells, buys, forges, takes quests, saves, loads, and tells the minutes of each level against `levels.json`. `rpg_look only=fight skill=sunfall` photographs one skill, `plain=1` the plain blow, `side=1.3` from the side, `only=stand` counts how often each beast really strikes.
 
 ## What the bot measured (2026-12-29)
 
@@ -84,6 +84,7 @@ It never stops to look, so a person will be slower. If the beasts are too tame, 
 - **Beasts:** 13 of 52 have a look of their own, those of the first fields. The others are one of nine bodies, sized and tinted. `library/models/beasts/` in Baldr has more.
 - **Clothes:** one tunic, dyed by the metal of the piece; helms, gloves and rings are not seen on him.
 - **The staff** is swung as a sword is: with the spear's thrust its foot went through his back. A movement of its own would be better.
+- **The bow** in a skill: the arrow flies while he only lifts his arm. The plain shot has not been looked at with the kit on.
 - **Gems** share one picture.
 
 ## Not built

@@ -2,7 +2,7 @@ extends Bot
 ## Pictures from the command line, for whoever wants to see one thing now:
 ##     sh tools/run.sh looks="a:0,0,45,10/b:start/c:house,90" out=C:/folder clock=20 world=snow        name:x,z[,way he looks and the eye behind him, degrees[,how high the eye looks[,how far off]]], or a place's name instead of x,z
 ##     sh tools/run.sh play="tp 0,0; hold forward; secs 1; act jump; secs 0.2; snap up; foe wolf 4; strip blow 8,3; open bag; snap bag" out=C:/folder
-## In play= : tp x,z | go x,z | look degrees | hold act | let act | act act | key K | secs s | foe kind metres | wield weapon shield | give thing n | open board | shut | say words | snap name | strip name pictures,frames between | hud off
+## In play= : tp x,z | go x,z | look degrees | hold act | let act | act act | key K | secs s | foe kind metres [metres to his left] [still] | foes (what each is about) | clear | fight secs well (or mash, stand) | aim secs | skill stroke | wield weapon shield away | give thing n | open board | shut | say words | snap name | strip name pictures,frames between | side 1.6,0.3,3.6 (the pictures are taken from beside him: Bot.side; side off) | tell | hud off
 ## W= and H= the size, hud=0 nothing on the glass, theme= and clock= as ever.
 
 func play() -> void:
@@ -51,8 +51,23 @@ func do(q: String) -> void:
 			real = true
 			await secs(float(x))
 			real = false
-		"foe": Foes.add(x, hero().at + Vector3(sin(main.view.yaw), 0, cos(main.view.yaw)) * float(w[2] if w.size() > 2 else "4"))
-		"wield": hero().wield(x, w[2] if w.size() > 2 else "")
+		"foe":
+			var f := Vector3(sin(main.view.yaw), 0, cos(main.view.yaw))
+			var left := float(w[3]) if w.size() > 3 and w[3].is_valid_float() else 0.0
+			Foes.add(x, hero().at + f * float(w[2] if w.size() > 2 else "4") + Vector3(f.z, 0, -f.x) * left, {"yaw": main.view.yaw + PI, "still": w[-1] == "still"})
+		"foes": for b in Foes.list: say("%s: %s, health %.0f, %.1f m from him, %.1f m/s, guard %.1f" % [b.name_, b.st if b.alive else "dead", b.hp, b.d, b.v, maxf(0.0, b.up)])
+		"clear": Foes.clear()
+		"fight":
+			real = Main.args.has("out")
+			say("fight: %s %s" % [await fight(float(x), w[2] if w.size() > 2 else "well"), Fight.tally])
+			real = false
+		"aim": await aim(float(x))
+		"skill": Fight.skill(x)
+		"side": side = [] if x == "off" else Array(x.split_floats(","))
+		"tell":
+			var h := hero()
+			say("he is at %.2f, %.2f, %.2f, %.2f m/s, doing %s, health %.0f, breath %.0f, the eye %.2f off" % [h.at.x, h.at.y, h.at.z, Vector2(h.v.x, h.v.z).length(), h.one.get("name", h.clip), h.hp, h.breath, main.view.got])
+		"wield": hero().wield(x, w[2] if w.size() > 2 and w[2] != "away" else "", w[-1] == "away")
 		"give": Bag.give({"it": x}, int(w[2]) if w.size() > 2 else 1, false)
 		"open": Ui.open(x)
 		"shut": Ui.close()
@@ -67,6 +82,7 @@ func strip(n: String, many: int, between: int) -> void:
 	real = true
 	var all: Array[Image] = []
 	for i in many:
+		_aside()
 		await RenderingServer.frame_post_draw
 		all.append(get_viewport().get_texture().get_image())
 		await step(maxi(1, between))

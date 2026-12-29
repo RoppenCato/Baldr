@@ -1,14 +1,17 @@
 extends "res://tests/rpg_play.gd"
-## The rarer turns of the role-playing kit: a gate into another land and back, a save read there, a fall and getting up, the flask that takes him home, a boss and what it pays, a skill nobody knows, a full bag.
+## ALL the rarer turns of the role-playing kit: a gate into another land and back, a save read there, a fall, the flask that takes him home, a skill nobody knows, a full bag, what the named pieces do. In a game without the kit it has nothing to do.
 ##
-##     sh tools/play.sh rpg_ways C:/folder file=res://data/rpg/idea.json only=gate,fall,recall,boss,odd,full
+##     sh tools/play.sh rpg_ways C:/folder file=res://data/rpg/idea.json only=gate,fall,recall,odd,full,named      and apart, for they take longer: boss (from=5), board_
+
+const USUAL := "gate,fall,recall,odd,full,named"
 
 func play() -> void:
+	if RpgKit.it == null: return say("no role-playing kit in this game (file=res://data/rpg/idea.json has one)")
 	K = RpgKit.it
 	S = K.sheet
 	Save.began = true
 	Foes.it.fell.connect(func(_f: Foe, _b: Variant = null) -> void: all.felled += 1)
-	for n: String in Main.args.get("only", "gate,fall,recall,boss,odd,full").split(","):
+	for n: String in Main.args.get("only", USUAL).split(","):
 		say(n)
 		await call("_" + n)
 
