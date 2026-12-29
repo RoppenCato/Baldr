@@ -31,7 +31,7 @@ var Game = (function () {
   }
 
   /* ---- what happened, as light and sound */
-  const CRY = { boar: 'boar', wolf: 'wolf', flyer: 'raven' }, play = (s, x, v, more) => Sfx.play(s, Object.assign({ v: v, pan: x === undefined ? 0 : (x - cam.x) / view.w * 1.4 }, more));
+  const CRY = { boar: 'boar', wolf: 'wolf', flyer: 'raven', jackdaw: 'jackdaw' }, play = (s, x, v, more) => Sfx.play(s, Object.assign({ v: v, pan: x === undefined ? 0 : (x - cam.x) / view.w * 1.4 }, more));
   function shown(e) {
     const h = p.hero, W = RULES.weapons[h.weapon], step = P.step;
     if (e.type === 'step') { play(step, h.x, 1); if (Math.random() < 0.5) Fx.dust(h.x - h.face * 3, h.y, 1, h.face, P, 0.7); }
@@ -43,15 +43,15 @@ var Game = (function () {
     else if (e.type === 'round') play('round', h.x, 0.5);
     else if (e.type === 'hit') { play(W.hit, e.x, e.last ? 1 : 0.8); if (e.last) play('falls_dead', e.x, 0.6, { delay: 0.22 }); Fx.hit(e.x, e.y, h.face, e.last, e.m.body === 'man' ? '#ffd9a0' : e.m.row.tint || Beasts.TINT[e.m.body]); Fx.word(e.m.x, e.m.y - e.m.h - 3, e.dmg, e.last ? '#ffe08a' : '#ffffff', e.last); }
     else if (e.type === 'hurt' || e.type === 'pit') { play('hurt', h.x, 0.9); Fx.word(h.x, h.y - 26, '-' + e.dmg, '#ff9a86', true); Fx.hit(h.x, h.y - 12, -h.face, false, '#ff9a86'); if (e.type === 'pit') { cam.to = h.y; who.fig = {}; } }
-    else if (e.type === 'take') { const heart = e.t.kind === 'heart', c = heart ? Ground.TINT.heart : idea.take.tint || Ground.TINT[idea.take.body]; play(heart ? 'heal' : 'take', e.t.x, 0.9, { rate: heart ? 1 : 1 + Math.min(0.4, p.taken * 0.02) }); Fx.taken(e.t.x, e.t.y, c); if (heart) Fx.word(h.x, h.y - 26, '+' + RULES.things.heart, '#b8f0a0'); }
-    else if (e.type === 'warn') { if (CRY[e.m.body]) play(CRY[e.m.body], e.m.x, 0.7); }
+    else if (e.type === 'take') { const heart = e.t.kind === 'heart', c = heart ? Ground.TINT.heart : idea.take.tint || Ground.TINT[idea.take.body]; const lit = !heart && idea.take.stays; play(heart ? 'heal' : lit && idea.take.body === 'lamp' ? 'lamp' : 'take', e.t.x, 0.9, { rate: heart || lit ? 1 : 1 + Math.min(0.4, p.taken * 0.02) }); Fx.taken(e.t.x, lit ? Ground.flame(G, idea.take, e.t) : e.t.y, c); if (heart) Fx.word(h.x, h.y - 26, '+' + RULES.things.heart, '#b8f0a0'); }
+    else if (e.type === 'warn') { const cry = CRY[e.m.like] || CRY[e.m.body]; if (cry) play(cry, e.m.x, 0.7); }
     else if (e.type === 'rush') Fx.dust(e.m.x, e.m.y, 5, e.m.dir, P, 0.9);
     else if (e.type === 'swing') play(RULES.weapons[e.m.row.weapon].sound, e.m.x, 0.7);
     else if (e.type === 'hop') { if (Math.abs(e.m.x - cam.x) < view.w / 2) play('hop', e.m.x, 0.35); }
     else if (e.type === 'back') Fx.burst(e.m.x, e.m.y - e.m.h / 2, '#ffffff', 7);
     else if (e.type === 'wall') { Fx.hit(e.x, e.y, -h.face, false); play('wall', e.x, 0.5); }
     else if (e.type === 'open') play('open', undefined, 0.9);
-    else if (e.type === 'won') { play('won', undefined, 1); const o = p.stage.out; if (o) Fx.burst(o.x, o.y - 24, '#ffe08a', 22); }
+    else if (e.type === 'won') { play('won', undefined, 1); if (G.build && G.build.won) play(G.build.won, undefined, 0.8, { delay: 0.7 }); const o = p.stage.out; if (o) Fx.burst(o.x, o.y - 24, '#ffe08a', 22); }
     else if (e.type === 'lost') play('falls_dead', h.x, 0.9, { delay: 0.35 });
   }
 
@@ -59,8 +59,9 @@ var Game = (function () {
   function draw(c, dt) {
     const k = Loop.share, shut = state === 'menu', q = shut ? 0 : dt; t += q; Fx.step(q); paint(); const x = lerp(cam.before.x, cam.x, k), y = lerp(cam.before.y, cam.y, k), seen = { x: x, y: y, up: cam.rest - y };
     view.floor = foot() + p.stage.start.y - cam.rest; const left = { x: x - view.w / 2, up: seen.up }; Strips.back(c, S, left, view, t); Fx.air(c, P, left, view, t, false); Ground.warm(G, seen, view);
-    c.save(); c.translate(view.w / 2 - x, foot() - y); Ground.draw(c, G, seen, view); Ground.out(c, G, p.idea.goal.kind !== 'last' && Play.open(p), t);
-    const movers = []; for (const m of p.foes) if (m.hp > 0 && m.body !== 'flyer') movers.push({ x: m.x, y: m.y }); movers.push({ x: p.hero.x, y: p.hero.y }); Ground.edge(c, G, seen, view, t, movers, false); Ground.things(c, G, p.things, idea.take, t, seen, view); for (const m of p.foes) foe(c, m, k, q, x); hero(c, k, q);
+    c.save(); c.translate(view.w / 2 - x, foot() - y); Ground.draw(c, G, seen, view);
+    const v = { p: p, cam: seen, view: view, t: t, top: y - foot(), open: p.idea.goal.kind !== 'last' && Play.open(p) }; if (G.build && G.build.behind) G.build.behind(c, G, v); Ground.out(c, G, v);
+    const movers = []; for (const m of p.foes) if (m.hp > 0 && m.body !== 'flyer') movers.push({ x: m.x, y: m.y }); movers.push({ x: p.hero.x, y: p.hero.y }); Ground.edge(c, G, seen, view, t, movers, false); Ground.things(c, G, v, idea.take); for (const m of p.foes) foe(c, m, k, q, x); hero(c, k, q);
     for (const s of p.shots) Fx.shot(c, s, lerp(s.before.x, s.x, k), lerp(s.before.y, s.y, k), P); Ground.edge(c, G, seen, view, t, movers, true); Fx.draw(c); Fx.numbers(c); c.restore();
     Strips.front(c, S, left, view, t); Fx.air(c, P, left, view, t, true); shade(c); Hud.tick(p, Play.left(p)); Hud.fingers(); Music.tick(); place(q);
   }
@@ -80,7 +81,8 @@ var Game = (function () {
     if (m.mode === 'warn' && m.hp > 0) { const s = 1 + 0.25 * Math.max(0, 1 - (m.B.warn - m.clock) * 9), yy = y - m.h - (m.hp < m.hpMax ? 10 : 6) - (m.body === 'man' ? 5 : 0); c.save(); c.translate(x, yy); c.scale(s, s); c.fillStyle = '#fff3c2'; c.strokeStyle = 'rgba(38,22,26,0.9)'; c.lineWidth = 1.6; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-1.5, -9); c.lineTo(1.5, -9); c.lineTo(0.7, -3); c.lineTo(-0.7, -3); c.closePath(); c.moveTo(1.1, -0.9); c.arc(0, -0.9, 1.1, 0, TAU); c.stroke(); c.fill(); c.restore(); }
   }
   function place(dt) {                       /* the sound of the place: a wind that goes round, a bird now and then */
-    if (!Sfx.ready()) return; const w = idea.sound.place, v = RULES.sound.place; Sfx.level('wind', w === 'wind' ? v : 0); Sfx.level('leaves', w === 'forest' ? v * 0.7 : 0); birds -= dt; if (birds > 0 || (w !== 'birds' && w !== 'forest')) return; const list = P.night > 0.5 ? ['grasshopper'] : ['warbler', 'blackbird', 'robin']; birds = P.night > 0.5 ? 0.6 + Math.random() * 2 : 3 + Math.random() * 6; Sfx.play(list[Math.floor(Math.random() * list.length)], { v: v * (0.5 + Math.random() * 0.6), pan: Math.random() * 1.6 - 0.8 });
+    if (!Sfx.ready()) return; const w = idea.sound.place, v = RULES.sound.place; Sfx.level('wind', w === 'wind' ? v : 0); Sfx.level('leaves', w === 'forest' ? v * 0.7 : 0); Sfx.level('town', w === 'town' ? v * 1.4 : 0); birds -= dt; if (birds > 0 || !['birds', 'forest', 'town'].includes(w)) return;
+    if (w === 'town') { birds = 9 + Math.random() * 14; Sfx.play(P.night > 0.3 && Math.random() < 0.6 ? 'cat' : 'jackdaw', { v: v * (0.25 + Math.random() * 0.3), pan: Math.random() * 1.6 - 0.8 }); return; } const list = P.night > 0.5 ? ['grasshopper'] : ['warbler', 'blackbird', 'robin']; birds = P.night > 0.5 ? 0.6 + Math.random() * 2 : 3 + Math.random() * 6; Sfx.play(list[Math.floor(Math.random() * list.length)], { v: v * (0.5 + Math.random() * 0.6), pan: Math.random() * 1.6 - 0.8 });
   }
 
   /* ---- from the card to the play and back */
@@ -93,7 +95,7 @@ var Game = (function () {
   function menu() { if (state === 'play') { to('menu'); Sfx.rest(); } else if (state === 'menu') { to('play'); Sfx.wake(); } Input.clear(); }
   function end() {
     const won = p.state === 'won', key = idea.name + '/' + n, was = set.best[key]; let best = ''; if (won && idea.goal.kind !== 'last') { best = !was ? '' : p.t < was ? 'Your best yet: it was ' + Hud.clock(was) + '.' : 'Your best: ' + Hud.clock(was) + '.'; if (!was || p.t < was) { set.best[key] = Math.round(p.t * 10) / 10; Save.write(set); } }
-    const many = p.stage.things.filter((q) => q.kind === 'thing').length, bits = [Hud.clock(p.t) + ' on the way']; if (p.felled) bits.push(p.felled + ' felled'); if (idea.goal.kind !== 'gather' && many) bits.push(p.taken + ' of ' + many + ' ' + (idea.take.name.endsWith('s') ? idea.take.name : idea.take.name + 's'));
+    const many = p.stage.things.filter((q) => q.kind === 'thing').length, bits = [Hud.clock(p.t) + ' on the way']; if (p.felled) bits.push(p.felled + ' felled'); if (many && (idea.goal.kind !== 'gather' || idea.goal.count < many)) bits.push(p.taken + ' of ' + many + ' ' + (idea.take.name.endsWith('s') ? idea.take.name : idea.take.name + 's'));
     to('end', { won: won, word: won ? idea.goal.won : idea.goal.lost, how: bits.join(', ') + '.', best: best, next: won && !p.last });
   }
   function choose(k, v) { set[k] = v; Save.write(set); if (k === 'sound') Sfx.on = v; if (k === 'music') Music.on = v; if (k === 'hands') { Input.hands(v); Hud.keys(p.stage.ladders.length); } if (v) sound(); }
@@ -107,7 +109,8 @@ var Game = (function () {
   async function begin() {
     let store = null; try { store = window.localStorage; } catch (e) { /* storage shut: nothing is kept */ } Log.install(window, store, RULES.log, RELEASE.saveKey + '.errors'); Log.state(() => (p ? state + ' x ' + Math.round(p.hero.x) + ' y ' + Math.round(p.hero.y) + ' hp ' + Math.round(p.hero.hp) : state));
     Save.setup({ storage: store, key: RELEASE.saveKey, version: RULES.save.version }); set = Object.assign(set, Save.read() || {}); Input.hands(set.hands); Sfx.setup(RULES.sound); Music.setup(RULES.sound); Sfx.on = set.sound && Q.get('mute') !== '1'; Music.on = set.music && Q.get('mute') !== '1';
-    let json = {}; try { json = await read(); } catch (e) { Log.err('the idea', e); Hud.tell(e.message); } idea = Idea.read(json, RULES); idea.notes.forEach((s) => { Log.note(s); console.info('idea: ' + s); }); P = Look.make(idea);
+    let json = {}; try { json = await read(); } catch (e) { Log.err('the idea', e); Hud.tell(e.message); } idea = Idea.read(json, RULES); P = Look.make(idea);
+    if (P.build && !BUILDS[P.build]) idea.notes.push('world.kind: src/' + P.build + '.js is not there, or has no line in index.html; the ground is painted as a meadow\'s'); Strips.knows(P).forEach((k) => idea.notes.push('src/worlds.js: nobody paints ' + k + ': ' + P[k])); idea.notes.forEach((s) => { Log.note(s); console.info('idea: ' + s); });
     Loop.onFit = () => Hud.touch(view); Input.bind(document.getElementById('area')); document.getElementById('area').addEventListener('pointerup', () => { if (state === 'title') start(); });
     const canvas = document.getElementById('game'); Loop.setup(update, draw, RULES); const first = Loop.size(RULES.view, window.innerWidth, window.innerHeight); Object.assign(view, first); Loop.scale = first.s * Math.min(RULES.view.dpr, window.devicePixelRatio || 1); lay(0);
     Hud.make(idea, P, { start: start, again: again, next: next, menu: menu, set: choose, settings: () => set, logs: logs }, idea.levels.some((l) => Level.read(l.map, idea.foes.length).stage.ladders.length)); Hud.show('title'); if (Q.get('play') === '1') to('play'); Loop.start(canvas, update, draw, RULES); api.ready = true;

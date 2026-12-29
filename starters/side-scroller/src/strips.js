@@ -1,11 +1,11 @@
 /* Strips: the depth behind him and before him. Each strip is painted once, in the idea's colours, and goes round for ever; each moves
    with its own share of the eye's way: 0.04, 0.15, 0.35, 0.7, then the ground at 1, then 1.3 in front (Robin of these, 2026-11-04: "looks
    great"). Between them lies the mist: the further, the paler, and thickest at each strip's foot. Strips.make(P, seed, unitPx) paints;
-   Strips.back(c, S, cam, view, t) and Strips.front(...) draw. A new shape is a new function in FAR, MID or NEAR. In the page only,
+   Strips.back(c, S, cam, view, t) and Strips.front(...) draw. A new shape is a new function in FAR, MID or NEAR, or in a place's own file (src/worlds.js). In the page only,
    but Strips.offset, the piece that must be right, is tested in Node. */
 var Strips = (function () {
-  function need(name, file) { return (typeof module !== 'undefined' && typeof require === 'function') ? require(file) : window[name]; }
-  const Look = need('Look', './look.js'), Stage = need('Stage', './stage.js');
+  function need(name, file, key) { if (typeof module !== 'undefined' && typeof require === 'function') { const m = require(file); return key ? m[key] : m; } return window[name]; }
+  const Look = need('Look', './look.js'), Stage = need('Stage', './stage.js'), BUILDS = need('BUILDS', './worlds.js', 'BUILDS');
   const mix = Look.mix, alpha = Look.alpha, TAU = Math.PI * 2;
 
   function offset(camX, share, w) { let o = -((camX * share) % w); if (o > 0) o -= w; return o === 0 ? 0 : o; }   /* where the first copy begins, left of the screen: in (-w, 0] */
@@ -147,12 +147,16 @@ var Strips = (function () {
     twig: function (g, x, y, h, col, R) { g.strokeStyle = col; g.lineCap = 'round'; for (let i = 0; i < 4; i++) { const a = (R() - 0.5) * 1.3, l = h * (0.6 + R() * 0.5); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + a * l * 0.3, y - l * 0.5, x + a * l * 0.8, y - l); g.stroke(); for (let k = 1; k < 4; k++) { g.lineWidth = 0.9; const q = k / 4; g.beginPath(); g.moveTo(x + a * l * 0.8 * q * q, y - l * q); g.lineTo(x + a * l * 0.8 * q * q + (k % 2 ? 1 : -1) * l * 0.2, y - l * q - l * 0.16); g.stroke(); } } }
   };
 
+  FRONT.grass = FRONT.dry = FRONT.blades; FRONT.leaves = FRONT.broad; FRONT.twigs = FRONT.twig;          /* the words of src/worlds.js */
+  const word = (T, P, k) => { const B = BUILDS[P.build]; return (B && B.strips && B.strips[P[k]]) || T[P[k]] || null; }, paints = (T, P, k) => word(T, P, k) || Object.values(T)[0];   /* the painter of a row's word: the place's own, or one of these; for a word nobody knows the first (game.js says so in the log) */
+  const knows = (P) => [[FAR, 'far'], [MID, 'mid'], [NEAR, 'near'], [FRONT, 'front']].filter(([T, k]) => !word(T, P, k)).map((q) => q[1]);
+
   function make(P, seed, px) {               /* px: points of the screen a unit takes now */
     const R = Stage.rng(seed * 101 + 5), W = 800, H = 300, B = 232, q = Math.min(px, 6), out = { P: P, base: B, h: H, list: [] };
     const one = (w, share, k, paint, more) => { const s = sheet(w, H, Math.max(0.8, q * k)); paint(s); delete s.g; out.list.push(Object.assign(s, { share: share }, more)); };
     if (P.far !== 'trunks') one(W, 0.04, 0.5, (s) => clouds(s, P, R), { drift: 2.2 });
-    one(W, 0.15, 0.6, (s) => FAR[P.far](s, P, R, B - 18), {}); one(W + 160, 0.35, 0.8, (s) => MID[P.mid](s, P, R, B - 6), {}); one(W + 340, 0.7, 1, (s) => { NEAR[P.near](s, P, R, B); deep(s, P, B + 9); }, {});
-    one(W + 90, 1.3, 0.5, (s) => { const col = alpha(mix(P.shade(P.front === 'dry' ? P.soil : P.leaf, 0.62), P.ink, 0.35), 0.92), kind = P.front === 'leaves' ? 'broad' : P.front === 'twigs' ? 'twig' : 'blades'; for (let i = 0; i < 6; i++) { const x = (i + R() * 0.7) * s.w / 6, h = 22 + R() * 16, sd = R() * 1e6; if (R() < 0.75) round(s, x, 40, (z) => FRONT[kind](s.g, z, H - 4, h, col, Stage.rng(sd), P.front === 'dry' ? 1.4 : 1)); } }, { front: true });
+    one(W, 0.15, 0.6, (s) => paints(FAR, P, 'far')(s, P, R, B - 18), {}); one(W + 160, 0.35, 0.8, (s) => paints(MID, P, 'mid')(s, P, R, B - 6), {}); one(W + 340, 0.7, 1, (s) => { paints(NEAR, P, 'near')(s, P, R, B); deep(s, P, B + 9); }, {});
+    one(W + 90, 1.3, 0.5, (s) => { const col = alpha(mix(P.shade(P.front === 'dry' ? P.soil : P.leaf, 0.62), P.ink, 0.35), 0.92), paint1 = paints(FRONT, P, 'front'); for (let i = 0; i < 6; i++) { const x = (i + R() * 0.7) * s.w / 6, h = 22 + R() * 16, sd = R() * 1e6; if (R() < 0.75) round(s, x, 40, (z) => paint1(s.g, z, H - 4, h, col, Stage.rng(sd), P.front === 'dry' ? 1.4 : 1, P)); } }, { front: true });
     return out;
   }
 
@@ -174,6 +178,6 @@ var Strips = (function () {
   function shafts(c, P, view, t, cam) {      /* light that falls slantwise through the mist */
     const a = (P.far === 'trunks' ? 0.2 : 0.09) * (1 - P.night * 0.5); c.save(); c.globalCompositeOperation = 'screen'; for (let i = 0; i < 5; i++) { const x = ((i * 137 - cam.x * 0.5) % (view.w + 200) + view.w + 200) % (view.w + 200) - 100, w = 16 + (i * 29) % 30, k = a * (0.6 + 0.4 * Math.sin(t * 0.3 + i * 2.1)), d = -P.side * 90; const g = c.createLinearGradient(0, 0, 0, view.h * 0.92); g.addColorStop(0, alpha(P.light, k.toFixed(3))); g.addColorStop(1, alpha(P.light, 0)); c.fillStyle = g; c.beginPath(); c.moveTo(x, -4); c.lineTo(x + w, -4); c.lineTo(x + w * 1.7 + d, view.h); c.lineTo(x + d, view.h); c.closePath(); c.fill(); } c.restore();
   }
-  return { make: make, back: back, front: front, offset: offset, leaves: leaves, trunk: trunk, rock: rock, bush: bush };
+  return { make: make, knows: knows, kit: { round: round, land: land, haze: haze }, back: back, front: front, offset: offset, leaves: leaves, trunk: trunk, rock: rock, bush: bush };
 })();
 if (typeof module !== 'undefined') module.exports = Strips;

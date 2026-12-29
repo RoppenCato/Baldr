@@ -30,6 +30,9 @@ module.exports = function (ok) {
   const says = (m, k) => Level.read(m, k || 0).faults.join(' | '); ok('no start is said', /start/.test(says(['  !', '###']))); ok('two starts are said', /second start/.test(says(['@@!', '###']))); ok('a mark it does not know is said, with its place', /row 1, column 2/.test(says(['@? !', '####']))); ok('a foe without a row is said', says(['@ 4 !', '#####'], 2).length > 0); ok('an empty map is a sentence, not a crash', says([]).length > 0);
   const far = Reach.says(Level.read(['            ====  !', '                  #', '@                 #', '####              #'], 0).stage, RULES); ok('a way out nobody can reach is said', far.faults.length > 0, far.faults);
 
+  const by = Level.read(['       ', '@  ##  !', '########'].map((r) => r.padEnd(8)), 0).stage, m = Reach.map(by, RULES), foot = m.places.find((p) => p.x1 === 0), run = m.links.filter((l) => l.from === foot && l.how === 'jump');
+  ok('beside a wall he stands half himself short of it', Math.abs(foot.r - (foot.x2 - RULES.hero.w / 2)) < 0.01 && foot.l === foot.x1 && run.length > 0 && run.every((l) => l.x <= foot.r), [foot.l, foot.r, run.map((l) => l.x)]);
+
   /* seeds */
   const same = (a, b) => JSON.stringify(Level.fromSeed(a, 150, 3, 8)) === JSON.stringify(Level.fromSeed(b, 150, 3, 8)); ok('the same seed is the same map', same(7, 7)); ok('another seed is another', !same(7, 8)); let wrong = 0, first = ''; for (let s = 1; s <= 60; s++) { const g = Level.read(Level.fromSeed(s, 150, 3, 8), 3), f = g.faults.concat(Reach.says(g.stage, RULES).faults); if (f.length) { wrong++; first = first || s + ': ' + f[0]; } } ok('sixty maps from seeds can all be walked from start to end', !wrong, wrong + ' cannot, the first ' + first);
   return 'the jump is ' + Hero.jumpHeight(RULES).toFixed(1) + ' high and carries ' + Hero.jumpFar(RULES, 0).toFixed(0);

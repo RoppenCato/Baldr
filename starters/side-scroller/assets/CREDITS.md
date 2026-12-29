@@ -8,7 +8,7 @@ All of them may lie in a public repository and be used in a game that is sold. T
 | **B** | Joseph Sardin, BigSoundBank (bigsoundbank.com) | CC0 |
 | **I** | Independent.nu, sent in by qubodup (opengameart.org) | CC0 |
 | **K** | Kenney (kenney.nl), Impact Sounds and RPG Audio | CC0 |
-| **M** | made on our own computer by the model MiDashengLM-Gen: boar, wolf, raven, the singing birds | ours; the model is Apache 2.0, and its makers forbid military use |
+| **M** | made on our own computer by the model MiDashengLM-Gen: boar, wolf, raven, the singing birds, jackdaw, cat, the town by night | ours; the model is Apache 2.0, and its makers forbid military use |
 | **N** | Still North Media (Ben Jaszczak, Brian Nelson), Medieval Sound Effects: Weapon Textures (opengameart.org) | CC0 |
 | **P** | qubodup, Punch (opengameart.org) | CC0 |
 | **Q** | remaxim and qubodup, 3 melee sounds (opengameart.org) | free for any use |

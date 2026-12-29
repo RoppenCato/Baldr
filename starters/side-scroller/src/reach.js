@@ -7,12 +7,12 @@ var Reach = (function () {
   function need(name, file) { return (typeof module !== 'undefined' && typeof require === 'function') ? require(file) : window[name]; }
   const Stage = need('Stage', './stage.js'), Hero = need('Hero', './hero.js');
 
-  function places(stage) {                   /* the holds, cut where spikes stand on them */
-    const out = [];
+  function places(stage, w) {                /* the holds, cut where spikes stand on them; l and r: how far out the middle of him can stand, half of him short of a wall */
+    const out = [], wall = (x, y) => Stage.solid(stage, x, y - 8) || Stage.solid(stage, x, y - 15);
     for (const h of stage.holds) {
       let parts = [[h.x1, h.x2]];
       for (const s of stage.spikes) if (s.y >= Math.min(h.y1, h.y2) - 1 && s.y <= Math.max(h.y1, h.y2) + 1) parts = parts.flatMap(([a, b]) => (s.x2 <= a || s.x1 >= b ? [[a, b]] : [[a, s.x1 - 4], [s.x2 + 4, b]].filter(([p, q]) => q - p > 2)));
-      for (const [a, b] of parts) out.push({ x1: a, x2: b, y1: Stage.yAt(h, a), y2: Stage.yAt(h, b), hold: h, id: out.length });
+      for (const [a, b] of parts) { const y1 = Stage.yAt(h, a), y2 = Stage.yAt(h, b); out.push({ x1: a, x2: b, y1: y1, y2: y2, l: a + (wall(a - 1, y1) ? w / 2 : 0), r: b - (wall(b + 1, y2) ? w / 2 : 0), hold: h, id: out.length }); }
     }
     return out;
   }
@@ -33,7 +33,7 @@ var Reach = (function () {
   const inside = (p, x) => x >= p.x1 && x <= p.x2;
 
   function map(stage, rules, over) {
-    const m = { places: places(stage), links: [] }, up = Hero.jumpHeight(rules), far = Hero.jumpFar(rules, 0), seen = {};
+    const m = { places: places(stage, rules.hero.w), links: [] }, up = Hero.jumpHeight(rules), far = Hero.jumpFar(rules, 0), seen = {};
     const link = (a, b, l) => { const k = a.id + '>' + b.id; if (a === b) return; if (seen[k] && seen[k].cost <= l.cost) return; const q = Object.assign({ from: a, to: b }, l); if (seen[k]) m.links[m.links.indexOf(seen[k])] = q; else m.links.push(q); seen[k] = q; };
     for (const a of m.places) for (const b of m.places) {
       if (a === b) continue;
@@ -41,10 +41,10 @@ var Reach = (function () {
       if (gap > far * 2 || top < -up - 22) continue;
       const d = b.x1 > a.x2 - 1 ? 1 : b.x2 < a.x1 + 1 ? -1 : 0;
       if (d && gap < 1 && Math.abs(Stage.yAt(a, d > 0 ? a.x2 : a.x1) - Stage.yAt(b, d > 0 ? b.x1 : b.x2)) < 1.5) { link(a, b, { how: 'walk', x: d > 0 ? a.x2 : a.x1, aim: d > 0 ? b.x1 + 4 : b.x2 - 4, cost: 1 }); continue; }
-      const lo = Math.max(a.x1 + 1, b.x1 + 4), hi = Math.min(a.x2 - 1, b.x2 - 4), tries = [], clampA = (x) => Math.max(a.x1 + 0.5, Math.min(a.x2 - 0.5, x)), into = (x) => Math.max(b.x1 + 3, Math.min(b.x2 - 3, x));
+      const lo = Math.max(a.x1 + 1, b.x1 + 4), hi = Math.min(a.x2 - 1, b.x2 - 4), tries = [], clampA = (x) => Math.max(a.l + 0.5, Math.min(a.r - 0.5, x)), into = (x) => Math.max(b.x1 + 3, Math.min(b.x2 - 3, x));
       if (lo <= hi) { const mid = (lo + hi) / 2; tries.push([mid, 'jump', mid], [lo, 'jump', lo], [hi, 'jump', hi]); if (a.hold.ledge) tries.push([mid, 'drop', mid]); }
       for (const s of d ? [d] : [1, -1]) {
-        const edge = s > 0 ? a.x2 : a.x1, near = s > 0 ? b.x1 : b.x2, aim = into(near + s * 12);
+        const edge = s > 0 ? a.r : a.l, near = s > 0 ? b.x1 : b.x2, aim = into(near + s * 12);
         tries.push([clampA(edge - s * 1), 'jump', aim], [clampA(edge - s * 8), 'jump', aim], [clampA(near - s * 10), 'jump', aim], [clampA(near - s * 24), 'jump', aim], [clampA(near - s * 40), 'jump', aim]);
         if (top > 2) tries.push([clampA(edge - s * 2), 'walk', aim]);
       }
@@ -67,7 +67,7 @@ var Reach = (function () {
 
   /* How he takes a thing: { place, x, aim, jump }: from x on that place, on foot, by a jump straight up, or by a running jump over a gap. */
   function thingWay(m, stage, rules, over, t) {
-    const can = Hero.jumpHeight(rules) + rules.hero.h, near = m.places.map((p) => { const x = Math.max(p.x1 + 1, Math.min(p.x2 - 1, t.x)), up = Stage.yAt(p, x) - t.y, off = Math.abs(t.x - x); return { p: p, x: x, up: up, off: off }; }).filter((q) => q.up > -4 && q.up < can + 6 && q.off < 60).sort((a, b) => a.off * 2 + a.up - b.off * 2 - b.up);
+    const can = Hero.jumpHeight(rules) + rules.hero.h, near = m.places.map((p) => { const x = Math.max(p.l + 1, Math.min(p.r - 1, t.x)), up = Stage.yAt(p, x) - t.y, off = Math.abs(t.x - x); return { p: p, x: x, up: up, off: off }; }).filter((q) => q.up > -4 && q.up < can + 6 && q.off < 60).sort((a, b) => a.off * 2 + a.up - b.off * 2 - b.up);
     for (const q of near) {
       if (q.off < 9 && q.up < rules.hero.h) return { place: q.p, x: q.x, aim: q.x, jump: false };
       if (q.off < 9 && touched(stage, rules, over, q.p, q.x, q.x, t)) return { place: q.p, x: q.x, aim: q.x, jump: true };

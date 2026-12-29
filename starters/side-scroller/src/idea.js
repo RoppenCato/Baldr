@@ -7,11 +7,11 @@ var Idea = (function () {
   const KNOWN = {
     '': ['name', 'line', 'starter', 'view', 'world', 'look', 'hero', 'can', 'foes', 'take', 'goal', 'sound', 'level', 'levels', 'note'],
     world: ['kind', 'seed', 'hour', 'weather', 'day_minutes'], look: ['light', 'sky', 'mist', 'ground', 'leaf', 'soil', 'stone'], hero: ['name', 'weapon', 'hp', 'run', 'tint', 'wear', 'hair', 'skin', 'shield'],
-    foe: ['name', 'body', 'hp', 'blow', 'run', 'size', 'tint', 'count', 'again', 'after', 'at', 'weapon', 'wear', 'see'], take: ['name', 'body', 'tint'], goal: ['kind', 'what', 'count', 'seconds', 'at', 'say', 'won', 'lost'], sound: ['music', 'place'], level: ['name', 'map', 'seed', 'length', 'things']
+    foe: ['name', 'body', 'hp', 'blow', 'run', 'size', 'tint', 'count', 'again', 'after', 'at', 'weapon', 'wear', 'see'], take: ['name', 'body', 'tint', 'stays'], goal: ['kind', 'what', 'count', 'seconds', 'at', 'say', 'then', 'won', 'lost'], sound: ['music', 'place'], level: ['name', 'map', 'seed', 'length', 'things']
   };
   const CAN = ['strike', 'shoot', 'jump', 'climb'], WEAR = ['hood', 'hat', 'cap', 'hair', 'helm'], THINGS = ['lamp', 'coin', 'fruit', 'gem', 'flower'], WEATHER = ['clear', 'snow', 'rain', 'dust', 'leaves', 'fireflies', 'pollen'];
   const MUSIC = ['journey', 'village', 'danger'], MUSIC_ALSO = { calm: 'village', day: 'village', town: 'village', road: 'journey', mountain: 'journey', battle: 'danger', cave: 'danger', night: 'village', dark: 'danger', title: 'journey', none: 'none' };
-  const PLACES = ['birds', 'wind', 'forest', 'none'], PLACES_ALSO = { meadow: 'birds', village: 'birds', desert: 'wind', snow: 'wind', mountain: 'wind', night: 'forest', dark_forest: 'forest', cave: 'wind' };
+  const PLACES = ['birds', 'wind', 'forest', 'town', 'none'], PLACES_ALSO = { city: 'town', meadow: 'birds', village: 'birds', desert: 'wind', snow: 'wind', mountain: 'wind', night: 'forest', dark_forest: 'forest', cave: 'wind' };
 
   function read(json, RULES) {
     const notes = [], note = (s) => { if (!notes.includes(s)) notes.push(s); }, isObject = (o) => o && typeof o === 'object' && !Array.isArray(o);
@@ -47,10 +47,10 @@ var Idea = (function () {
     });
 
     let g = pick(G.kind, ['reach', 'fell', 'gather', 'last'], null, 'reach', 'goal.kind');
-    I.goal = { kind: g, what: text(G.what, ''), count: Math.round(num(G.count, g === 'reach' || g === 'last' ? 0 : 8, 0, 999, 'goal.count')), seconds: num(G.seconds, g === 'last' ? 90 : 0, 0, 36000, 'goal.seconds'), won: text(G.won, 'Well done.'), lost: text(G.lost, 'Not this time.') };
+    I.goal = { kind: g, what: text(G.what, ''), count: Math.round(num(G.count, g === 'reach' || g === 'last' ? 0 : 8, 0, 999, 'goal.count')), seconds: num(G.seconds, g === 'last' ? 90 : 0, 0, 36000, 'goal.seconds'), then: text(G.then, ''), won: text(G.won, 'Well done.'), lost: text(G.lost, 'Not this time.') };
     if (g === 'fell' && I.goal.what && !I.foes.some((f) => f.name === I.goal.what)) { note('goal.what "' + I.goal.what + '" is none of the foes (' + I.foes.map((f) => f.name).join(', ') + '): any foe counts'); I.goal.what = ''; }
     const guess = { lamp: /lamp|light|lantern|candle|spark/i, coin: /coin|gold|silver|money/i, gem: /gem|stone|crystal|shard/i, flower: /flower|herb|bloom|rose/i }, named = T.name || (g === 'gather' ? I.goal.what : ''), by = THINGS.find((k) => guess[k] && guess[k].test(named || '')) || 'fruit';
-    I.take = { name: text(named, 'apple'), body: T.body === undefined ? by : pick(T.body, THINGS, { berry: 'fruit', apple: 'fruit', lantern: 'lamp', crystal: 'gem' }, 'fruit', 'take.body'), tint: colour(T.tint, 'take.tint') };
+    I.take = { stays: T.stays === true, name: text(named, 'apple'), body: T.body === undefined ? by : pick(T.body, THINGS, { berry: 'fruit', apple: 'fruit', lantern: 'lamp', crystal: 'gem' }, 'fruit', 'take.body'), tint: colour(T.tint, 'take.tint') };
 
     /* the levels: drawn by hand or from a seed. A seed nobody can walk through is passed over for the next */
     const from = Array.isArray(j.levels) && j.levels.length ? j.levels : [isObject(j.level) ? j.level : {}];
@@ -71,7 +71,7 @@ var Idea = (function () {
     if (g === 'fell') { const rows = I.foes.map((f, i) => ({ f: f, n: f.again ? 1e9 : count((st) => st.marks.filter((m) => m.kind === i).length) || f.count })).filter((r) => !I.goal.what || r.f.name === I.goal.what), n = rows.reduce((s, r) => s + r.n, 0); if (n < I.goal.count) { note('the goal asks for ' + I.goal.count + ' and only ' + n + ' ever come (give a foe "again"): ' + n + ' are asked for'); I.goal.count = n; } }
     if (g === 'reach' && stages.some((st) => !st.out)) note('the goal is to reach the way out and a level has none (!): its far end counts');
     const s1 = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
-    I.goal.say = text(G.say, { reach: 'To the end of the road.', fell: 'Fell ' + (I.goal.what ? s1(I.goal.count, I.goal.what) : I.goal.count + ' of them') + '.', gather: 'Gather ' + s1(I.goal.count, I.take.name) + '.', last: 'Hold out for ' + Math.round(I.goal.seconds) + ' seconds.' }[g]);
+    I.goal.say = text(G.say, { reach: 'To the end of the road.', fell: 'Fell ' + (I.goal.what ? s1(I.goal.count, I.goal.what) : I.goal.count + ' of them') + '.', gather: (!I.take.stays ? 'Gather ' : I.take.body === 'lamp' ? 'Light ' : 'Wake ') + s1(I.goal.count, I.take.name) + '.', last: 'Hold out for ' + Math.round(I.goal.seconds) + ' seconds.' }[g]);
     I.sound = { music: S.music === '' ? 'none' : pick(S.music, MUSIC.concat('none'), MUSIC_ALSO, 'journey', 'sound.music'), place: S.place === '' ? 'none' : pick(S.place, PLACES, PLACES_ALSO, WORLDS[kind].place, 'sound.place') };
     I.notes = notes; return I;
   }

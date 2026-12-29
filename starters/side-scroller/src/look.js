@@ -21,7 +21,7 @@ var Look = (function () {
     P.mist = L.mist || mix(mix(W.mist, '#ffc48c', low * 0.7), '#38507e', night * 0.9);
     const land = (c) => mix(times(c, mix('#ffffff', P.light, (0.35 + low * 0.35) * (1.15 - 0.85 * grey(c)))), mix('#16264e', P.mist, 0.25), night * 0.5);   /* what the light of the hour makes of a colour of the day; what is pale, like snow, keeps more of its own */
     for (const k of ['ground', 'soil', 'leaf', 'stone', 'bark']) P[k] = land(L[k] || (k === 'soil' && L.ground ? mix(W.soil, L.ground, 0.25) : W[k]));
-    P.flowers = W.flowers.map(land); P.air = idea.world.weather && idea.world.weather !== 'clear' ? idea.world.weather : idea.world.weather === 'clear' && W.air === 'snow' ? '' : W.air;
+    P.tone = land; P.flowers = W.flowers.map(land); P.air = idea.world.weather && idea.world.weather !== 'clear' ? idea.world.weather : idea.world.weather === 'clear' && W.air === 'snow' ? '' : W.air;
     P.ink = mix(dark(P.bark, 0.55), '#2a1c20', 0.35);                                                      /* the line round figures: warm and dark, never black */
     P.sunX = h < 12 ? 0.76 : 0.69; P.sunY = night ? 0.2 : 0.56 - Math.sin(Math.max(0, Math.min(1, (h - 6) / 13)) * Math.PI) * 0.42; P.side = P.sunX > 0.5 ? 1 : -1;   /* the light stands ahead of him, where the words of the title are not */
     P.lit = (c, k) => warm(c, P.light, (k === undefined ? 0.3 : k) * (1 - night * 0.45)); P.shade = (c, k) => dark(c, (k === undefined ? 0.3 : k));

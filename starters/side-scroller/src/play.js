@@ -8,7 +8,7 @@ var Play = (function () {
   function make(idea, n, rules) {
     const stage = Level.read(idea.levels[n].map, idea.foes.length).stage, R = Stage.rng(idea.world.seed * 31 + n * 7 + 1), h = idea.hero;
     const hero = Hero.make(rules, stage.start.x, stage.start.y, { hp: h.hp, walk: h.walk, weapon: h.weapon });
-    return { idea: idea, n: n, last: n === idea.levels.length - 1, rules: rules, stage: stage, R: R, hero: hero, foes: Foes.settle(idea, stage, rules, R), shots: [], things: stage.things.map((t) => ({ kind: t.kind, x: t.x, y: t.y, got: false })), t: 0, have: 0, felled: 0, taken: 0, state: 'play', over: 0, falls: 0, blows: 0 };
+    return { idea: idea, n: n, last: n === idea.levels.length - 1, rules: rules, stage: stage, R: R, hero: hero, foes: Foes.settle(idea, stage, rules, R), shots: [], things: stage.things.map((t) => ({ kind: t.kind, x: t.x, y: t.y, got: false, at: 0 })), t: 0, have: 0, felled: 0, taken: 0, state: 'play', over: 0, falls: 0, blows: 0 };
   }
 
   function left(p) { return p.idea.goal.seconds ? Math.max(0, p.idea.goal.seconds - p.t) : null; }
@@ -33,7 +33,7 @@ var Play = (function () {
     for (const h of Blows.fly(p.shots, dt, p.foes, hero, rules, p.stage, p.R)) { if (h.hero) harm(p, h.dmg, h.x - 1, say, 'a shot'); else if (h.wall) say('wall', { x: h.x, y: h.y }); else hit(p, h, say); }
     if (hero.hp > 0) for (const t of p.things) if (!t.got && Reach.takes(hero, t)) {
       if (t.kind === 'heart' && hero.hp >= hero.hpMax) continue;                                      /* a heart is left for when he needs it */
-      t.got = true; if (t.kind === 'heart') hero.hp = Math.min(hero.hpMax, hero.hp + rules.things.heart); else { p.taken++; if (G.kind === 'gather') p.have++; } say('take', { t: t });
+      t.got = true; t.at = p.t; if (t.kind === 'heart') hero.hp = Math.min(hero.hpMax, hero.hp + rules.things.heart); else { p.taken++; if (G.kind === 'gather') p.have++; } say('take', { t: t });
       if (G.kind === 'gather' && p.have === G.count) say('open');
     }
     if (p.state === 'play') {

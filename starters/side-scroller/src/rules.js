@@ -40,7 +40,7 @@ var RULES = {
     man: { habit: 'fight', hp: 46, run: 38, blow: 9, w: 9, h: 22, see: 130, warn: 0.45, rest: 0.75, reach: 21 }
   },
   sameBody: { slime: 'blob', jelly: 'blob', mushroom: 'blob', scarab: 'beetle', crab: 'beetle', spider: 'beetle', bug: 'beetle', beast: 'boar', pig: 'boar', bull: 'boar', bear: 'boar', dog: 'wolf', fox: 'wolf',
-    bat: 'flyer', bird: 'flyer', crow: 'flyer', moth: 'flyer', wasp: 'flyer', ghost: 'flyer', raider: 'man', bandit: 'man', guard: 'man', soldier: 'man', skeleton: 'man', knight: 'man' },
+    bat: 'flyer', bird: 'flyer', crow: 'flyer', jackdaw: 'flyer', moth: 'flyer', wasp: 'flyer', ghost: 'flyer', raider: 'man', bandit: 'man', guard: 'man', soldier: 'man', skeleton: 'man', knight: 'man' },
 
   spikes: { blow: 10 },
   things: { heart: 15 },                     // what a heart gives back

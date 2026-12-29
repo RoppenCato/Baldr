@@ -11,7 +11,7 @@ One form for both 3D starters (`web-3d`, `godot-3d`): each reads it as `data/gam
 | `can` | what he can do; a key for what is not here does nothing |
 | `world.models` | `web-3d` only: things of `library/models/` set down in the land: `[{file, at: [x, z], turn, size, solid}]`, `solid` a radius or `[wide, deep]`; walls stop him and the eye, nobody goes inside |
 | `foes` | rows: `name`, `body` (a figure the starter has), `mood` (`web-3d`: `hunts`, `guards`, `flees`; `godot-3d`: `hunts`, `waits`), `see` (from how far), `hp`, `blow`, `run`, `size`, `tint`, `count`, `again` (seconds until it is back), `after` (seconds before it first comes), `at` (`round`, `far`, `[x, z]`, or a place's name; `godot-3d` also `middle`) |
-| `goal` | `fell` or `gather` (`what`, `count`), `reach` (`at`), `last` (`seconds`); a time limit in `seconds`; `say`, `won`, `lost`; `web-3d`: `tint` for what is gathered |
+| `goal` | `fell` or `gather` (`what`, `count`), `reach` (`at`), `last` (`seconds`); a time limit in `seconds`; `say`, `won`, `lost`; `web-3d`: `tint` for what is gathered; `side-scroller`: `then`, what is said when enough is gathered and the way out opens |
 | `sound` | `music` and `place`, names in the starter's sounds |
 
 ## The 2D starters
@@ -21,7 +21,7 @@ The same form; what only they know stands in each one's `README.md`, with every 
 | Starter | What it adds |
 | --- | --- |
 | `small-2d` | `play`: `side` `top` `tap` `grid` `car`, and one part of that name (`"tap": {...}`); `levels`, `hearts`, `how` |
-| `side-scroller` | `level` or `levels` (a map drawn as rows of text, or `seed` and `length`), `take`, `world.weather` |
+| `side-scroller` | `level` or `levels` (a map drawn as rows of text, or `seed` and `length`), `take` (`name`, `body`; `stays`: true and it stands where it was and lights up when touched, as a lamp), `world.weather`, `world.kind` `city` (roofs, alleys, a tower) |
 | `browser-2.5d` | the 3D form as it is; `view` is always from above |
 | `phone-pwa` | `name`, `line`, `look`, a `gather` goal; the rest is built by hand |
 | `driving-3d` | nothing is read: the idea is built from `concept.json` |

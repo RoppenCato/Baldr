@@ -25,7 +25,8 @@ var Hud = (function () {
   function tick(p, left) {                    /* only what has changed is written: a page that is laid out anew each picture is slow */
     const set = (k, v, f) => { if (last[k] !== v) { last[k] = v; f(v); } }, h = p.hero, G = p.idea.goal, W = p.rules.weapons[h.weapon];
     set('hp', Math.round(h.hp / h.hpMax * 200) / 2, (v) => { $('hp').style.transform = 'scaleX(' + v / 100 + ')'; $('ghost').style.transform = 'scaleX(' + v / 100 + ')'; $('life').dataset.low = v < 30 ? 1 : 0; });
-    set('goal', G.count ? Math.min(p.have, G.count) + ' / ' + G.count : '', (v) => { $('count').textContent = v; if (v && p.have) { $('count').classList.remove('pop'); void $('count').offsetWidth; $('count').classList.add('pop'); } });
+    const many = p.things.filter((q) => q.kind === 'thing').length, sure = G.count > 0 && p.have >= G.count, of = sure && G.kind === 'gather' ? many : G.count; set('say', sure && G.then ? G.then : G.say, (v) => { $('say').textContent = v; });   /* enough: what to do now; and what more there is still counts */
+    set('goal', G.count ? Math.min(p.have, of) + ' / ' + of : '', (v) => { $('count').textContent = v; if (v && p.have) { $('count').classList.remove('pop'); void $('count').offsetWidth; $('count').classList.add('pop'); } });
     set('time', left === null ? '' : clock(Math.ceil(left)), (v) => { $('time').textContent = v; $('time').dataset.low = left !== null && left < 11 ? 1 : 0; }); set('rounds', W.rounds ? h.rounds : -1, (v) => { $('rounds').textContent = ''; for (let i = 0; i < (W.rounds || 0); i++) $('rounds').append(el('b', i < v ? 'in' : '')); });
   }
   function touch(view) {                      /* the buttons where Input says they are, and the pad under the thumb */

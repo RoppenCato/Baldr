@@ -1,13 +1,15 @@
 /* Ground: what he walks on, painted once in pieces of 256 units (one piece a picture at most, before he gets there) and the top edge that
    lives: blades that sway in the wind and bend from him, drawn anew each picture. Ledges, ladders, spikes, the things to take and the way
-   out too. Ground.make(P, stage, unitPx), Ground.draw(c, G, cam, view), Ground.edge(c, G, ...), Ground.things(...). In the page only. */
+   out too. A place with a `build` paints its own (src/worlds.js): this file asks it. Ground.make(P, stage, unitPx), Ground.draw(c, G, cam, view),
+   Ground.edge(c, G, ...), Ground.things(c, G, v, take), Ground.out(c, G, v); v is { p, cam, view, t, top, open }. In the page only. */
 var Ground = (function () {
   const PIECE = 256, OVER = 24, TAU = Math.PI * 2, Q = Stage.SQUARE, mix = Look.mix, alpha = Look.alpha;
 
   function make(P, stage, px, seed) {
-    const G = { P: P, st: stage, px: Math.min(px, 6), seed: seed || 1, pieces: [], n: Math.ceil(stage.w / PIECE), blades: [], bent: 0, set: [] }, R = Stage.rng(G.seed * 13 + 3);
-    for (const h of stage.holds) if (!h.ladder) blades(G, h, R);
-    G.blades.sort((a, b) => a.x - b.x); dress(G, R); return G;
+    const G = { P: P, st: stage, px: Math.min(px, 6), seed: seed || 1, pieces: [], n: Math.ceil(stage.w / PIECE), blades: [], bent: 0, set: [], build: BUILDS[P.build] || null }, R = Stage.rng(G.seed * 13 + 3);
+    if (G.build && G.build.plan) G.plan = G.build.plan(stage, G.seed);
+    if (GROW[P.grow]) for (const h of stage.holds) if (!h.ladder) blades(G, h, R);
+    G.blades.sort((a, b) => a.x - b.x); if (!G.build) dress(G, R); return G;
   }
 
   /* ---- what grows on each top edge */
@@ -28,6 +30,7 @@ var Ground = (function () {
   function paint(G, i) {
     const cv = document.createElement('canvas'), k = G.px, w = PIECE + OVER * 2, st = G.st, P = G.P; cv.width = Math.ceil(w * k); cv.height = Math.ceil(st.h * k); const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, -(i * PIECE - OVER) * k, 0);
     const x0 = i * PIECE - OVER, x1 = x0 + w, c0 = Math.max(0, Math.floor(x0 / Q) - 1), c1 = Math.min(st.cols - 1, Math.ceil(x1 / Q) + 1), R = Stage.rng(G.seed * 7 + 90000), at = (r, c) => (r < 0 || c < 0 || c >= st.cols ? '.' : st.cells[Math.min(r, st.rows - 1)][c]);
+    if (G.build) { G.build.paint(g, G, x0, x1); G.pieces[i] = cv; return cv; }
     for (const s of G.set) if (s.x > x0 - 30 && s.x < x1 + 30) { const S = Stage.rng(s.seed); if (s.stone) Strips.rock(g, s.x, s.y + 2, s.r, s.r * 0.9, Look.far(P, P.stone, 0.1), P, S); else Strips.bush(g, s.x, s.y + 2, s.r, P.grow === 'snow' ? mix(P.leaf, '#ffffff', 0.5) : Look.far(P, P.leaf, 0.12), P, S, 1); }
     for (const l of st.ladders) if (l.x > x0 - 20 && l.x < x1 + 20) ladder(g, P, l);
 
@@ -103,22 +106,42 @@ var Ground = (function () {
 
   /* ---- things to take, and the way out */
   const THINGS = {
-    lamp: (c, col, t) => { glow(c, 0, 0, 15, col, 0.5 + 0.08 * Math.sin(t * 5)); c.strokeStyle = '#3a2c28'; c.lineWidth = 0.9; c.beginPath(); c.arc(0, -5.4, 2, Math.PI, 0); c.stroke(); c.fillStyle = '#3a2c28'; c.beginPath(); c.roundRect(-3.2, -5.6, 6.4, 1.8, 0.8); c.roundRect(-3.4, 3.4, 6.8, 1.8, 0.8); c.fill(); c.fillStyle = mix(col, '#ffffff', 0.35); c.beginPath(); c.roundRect(-2.7, -4, 5.4, 7.6, 1.2); c.fill(); c.fillStyle = '#fffbe8'; c.beginPath(); c.moveTo(0, -3); c.quadraticCurveTo(2.2, 0.8, 0, 2.6); c.quadraticCurveTo(-2.2, 0.8, 0, -3); c.fill(); },
+    lamp: (c, col, t, lit) => { if (lit !== false) glow(c, 0, 0, 15, col, 0.5 + 0.08 * Math.sin(t * 5)); c.strokeStyle = '#3a2c28'; c.lineWidth = 0.9; c.beginPath(); c.arc(0, -5.4, 2, Math.PI, 0); c.stroke(); c.fillStyle = '#3a2c28'; c.beginPath(); c.roundRect(-3.2, -5.6, 6.4, 1.8, 0.8); c.roundRect(-3.4, 3.4, 6.8, 1.8, 0.8); c.fill(); c.fillStyle = mix(col, '#ffffff', 0.35); c.beginPath(); c.roundRect(-2.7, -4, 5.4, 7.6, 1.2); c.fill(); if (lit === false) return; c.fillStyle = '#fffbe8'; c.beginPath(); c.moveTo(0, -3); c.quadraticCurveTo(2.2, 0.8, 0, 2.6); c.quadraticCurveTo(-2.2, 0.8, 0, -3); c.fill(); },
     coin: (c, col, t) => { const k = Math.abs(Math.cos(t * 2.6)) * 0.85 + 0.15; c.scale(k, 1); c.fillStyle = Look.dark(col, 0.5); c.beginPath(); c.arc(0, 0, 4.9, 0, TAU); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(0, 0, 4.1, 0, TAU); c.fill(); c.fillStyle = mix(col, '#ffffff', 0.5); c.beginPath(); c.arc(-0.7, -0.7, 2.5, 0, TAU); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(0, 0, 2.2, 0, TAU); c.fill(); },
     fruit: (c, col) => { c.fillStyle = Look.dark(col, 0.5); c.beginPath(); c.arc(-1.4, 0.6, 4, 0, TAU); c.arc(1.6, 0.6, 4, 0, TAU); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(-1.3, 0.3, 3.3, 0, TAU); c.arc(1.5, 0.3, 3.3, 0, TAU); c.fill(); c.fillStyle = mix(col, '#ffffff', 0.55); c.beginPath(); c.ellipse(-1.6, -1.2, 1.4, 0.9, -0.5, 0, TAU); c.fill(); c.strokeStyle = '#4a3020'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(0.1, -2.4); c.quadraticCurveTo(0.2, -4.6, 1.4, -5.6); c.stroke(); c.fillStyle = '#6da544'; c.beginPath(); c.ellipse(2.8, -4.6, 2.3, 1.1, -0.4, 0, TAU); c.fill(); },
-    gem: (c, col, t) => { glow(c, 0, 0, 10, col, 0.3); const p = (a, f) => { c.fillStyle = f; c.beginPath(); a.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.fill(); }; p([[0, -6], [4.4, -1.6], [0, 6], [-4.4, -1.6]], Look.dark(col, 0.35)); p([[0, -6], [0, 6], [-4.4, -1.6]], col); p([[0, -6], [1.6, -1.6], [-1.6, -1.6]], mix(col, '#ffffff', 0.65)); p([[-4.4, -1.6], [-1.6, -1.6], [0, 6]], mix(col, '#ffffff', 0.25)); },
+    gem: (c, col, t, lit) => { if (lit !== false) glow(c, 0, 0, 10, col, 0.3); const p = (a, f) => { c.fillStyle = f; c.beginPath(); a.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.fill(); }; p([[0, -6], [4.4, -1.6], [0, 6], [-4.4, -1.6]], Look.dark(col, 0.35)); p([[0, -6], [0, 6], [-4.4, -1.6]], col); p([[0, -6], [1.6, -1.6], [-1.6, -1.6]], mix(col, '#ffffff', 0.65)); p([[-4.4, -1.6], [-1.6, -1.6], [0, 6]], mix(col, '#ffffff', 0.25)); },
     flower: (c, col, t) => { c.strokeStyle = '#4f7f3c'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 6); c.quadraticCurveTo(1, 2, 0, -1); c.stroke(); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + Math.sin(t) * 0.1; c.fillStyle = i % 2 ? col : mix(col, '#ffffff', 0.25); c.beginPath(); c.ellipse(Math.cos(a) * 3, -1.5 + Math.sin(a) * 3, 2.4, 1.7, a, 0, TAU); c.fill(); } c.fillStyle = '#ffe9a0'; c.beginPath(); c.arc(0, -1.5, 1.7, 0, TAU); c.fill(); },
     heart: (c, col) => { const h = (k, f) => { c.fillStyle = f; c.beginPath(); c.moveTo(0, 4.6 * k); c.bezierCurveTo(-7.4 * k, -0.6 * k, -4.2 * k, -6.4 * k, 0, -2.4 * k); c.bezierCurveTo(4.2 * k, -6.4 * k, 7.4 * k, -0.6 * k, 0, 4.6 * k); c.fill(); }; h(1.2, '#5a1f2c'); h(1, col); c.fillStyle = 'rgba(255,255,255,0.6)'; c.beginPath(); c.ellipse(-2, -1.9, 1.3, 0.9, -0.6, 0, TAU); c.fill(); }
   };
   const TINT = { lamp: '#ffc65a', coin: '#f2bf45', fruit: '#d8433c', gem: '#5cc4d8', flower: '#e88ab8', heart: '#e2514f' };
   function glow(c, x, y, r, col, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, alpha(col, a)); g.addColorStop(0.3, alpha(col, a * 0.5)); g.addColorStop(0.65, alpha(col, a * 0.13)); g.addColorStop(1, alpha(col, 0)); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.restore(); }
   function thing(c, kind, col, x, y, t) { c.save(); c.translate(x, y + Math.sin(t * 2.4 + x) * 1.2); THINGS[kind](c, col || TINT[kind], t + x * 0.01); c.restore(); }
-  function things(c, G, list, take, t, cam, view) { for (const q of list) if (!q.got && Math.abs(q.x - cam.x) < view.w / 2 + 20) thing(c, q.kind === 'heart' ? 'heart' : take.body, q.kind === 'heart' ? null : take.tint, q.x, q.y, t); }
+  function things(c, G, v, take) {           /* `take.stays`: dark until he has touched it, then lit, and it stays */
+    for (const q of v.p.things) {
+      const heart = q.kind === 'heart', stays = take.stays && !heart, far = stays ? 125 : 20; if ((q.got && !stays) || Math.abs(q.x - v.cam.x) > v.view.w / 2 + far) continue;
+      if (!stays) thing(c, heart ? 'heart' : take.body, heart ? null : take.tint, q.x, q.y, v.t); else if (posted(G, take, q)) post(c, G.P, q.x, q.y + 6, burns(v.p, q), v.t); else kept(c, G.P, take, q, burns(v.p, q), v.t);
+    }
+  }
+  const POST = 33;                           /* a lamp's flame stands so high over the ground, higher than he is */
+  const posted = (G, take, q) => take.body === 'lamp' && !!Stage.landing(G.st, q.x, q.y + 2, q.x, q.y + 10, 0);   /* a lamp that stays has a post under it, unless it hangs in the air */
+  const flame = (G, take, q) => (posted(G, take, q) ? q.y + 6 - POST : q.y);
+  const burns = (p, q) => { if (!q.got) return 0; const k = Math.max(0, Math.min(1, (p.t + p.over - q.at) / 0.7)); return 1 - (1 - k) * (1 - k); };
+  function kept(c, P, take, q, k, t) { const col = take.tint || TINT[take.body], cold = mix(P.shade(P.stone, 0.35), col, 0.12); if (k > 0) glow(c, q.x, q.y, 34 * k, col, 0.5 * k); c.save(); c.globalAlpha = 0.72 + 0.28 * k; c.translate(q.x, q.y); c.scale(1 + 0.25 * k * (1 - k) * 4, 1 + 0.25 * k * (1 - k) * 4); THINGS[take.body](c, k > 0 ? mix(cold, col, k) : cold, k > 0 ? t + q.x * 0.01 : 0, k > 0); c.restore(); }
+  function post(c, P, x, y, k, t) {          /* a lamp on its post: black and cold, or burning */
+    const night = Math.max(P.night, 0.35), iron = P.tone('#3a3b4c'), rim = P.lit(P.tone('#7f88a8'), 0.4), f = y - POST;
+    c.lineCap = 'round'; c.strokeStyle = '#1d1c30'; c.lineWidth = 3.8; c.beginPath(); c.moveTo(x, y - 2); c.lineTo(x, f + 6); c.stroke(); c.strokeStyle = iron; c.lineWidth = 2.2; c.stroke(); c.strokeStyle = rim; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x + P.side * 0.8, y - 3); c.lineTo(x + P.side * 0.8, f + 9); c.stroke();
+    c.fillStyle = '#1d1c30'; c.beginPath(); c.roundRect(x - 4.6, y - 3, 9.2, 4, 1); c.roundRect(x - 3, y - 6, 6, 3.4, 1); c.fill(); c.strokeStyle = '#1d1c30'; c.lineWidth = 1.7; c.beginPath(); c.moveTo(x - 5.6, f + 10); c.lineTo(x + 5.6, f + 10); c.stroke();
+    if (k > 0) { const w = 0.95 + 0.05 * Math.sin(t * 7 + x) * Math.sin(t * 3.1 + x * 2); glow(c, x, f, 120 * k * w, '#ff9d42', 0.42 * k * night); glow(c, x, f, 30 * k * w, '#ffe3a0', 0.75 * k * night); } else glow(c, x, f, 19, '#a9c4ff', (0.22 + 0.05 * Math.sin(t * 1.4 + x)) * P.night);
+    const glass = () => { c.beginPath(); c.moveTo(x - 4, f + 6.4); c.lineTo(x - 5.6, f - 5.4); c.lineTo(x + 5.6, f - 5.4); c.lineTo(x + 4, f + 6.4); c.closePath(); }; c.strokeStyle = '#1d1c30'; c.lineWidth = 2.6; c.lineJoin = 'round'; glass(); c.stroke(); c.fillStyle = mix(mix(P.sky, '#8fa6dc', 0.35), '#ffd884', k); glass(); c.fill();
+    if (k > 0) { const s = k * (1 + 0.12 * Math.sin(t * 11 + x)), d = Math.sin(t * 5 + x) * 0.6; c.fillStyle = '#ff9a3c'; c.beginPath(); c.moveTo(x + d, f - 5 * s); c.quadraticCurveTo(x + 3.4, f + 1, x, f + 4.4); c.quadraticCurveTo(x - 3.4, f + 1, x + d, f - 5 * s); c.fill(); c.fillStyle = '#fffbe0'; c.beginPath(); c.moveTo(x + d * 0.6, f - 2 * s); c.quadraticCurveTo(x + 2, f + 1.8, x, f + 4); c.quadraticCurveTo(x - 2, f + 1.8, x + d * 0.6, f - 2 * s); c.fill(); }
+    else { c.fillStyle = 'rgba(232,240,255,0.5)'; c.beginPath(); c.moveTo(x + 1.6, f - 4.4); c.lineTo(x + 4, f - 4.4); c.lineTo(x + 2.4, f + 5); c.lineTo(x + 1, f + 5); c.fill(); const q = (t * 0.35 + x * 0.1) % 1; c.fillStyle = 'rgba(200,210,236,' + (0.3 * (1 - q)).toFixed(3) + ')'; c.beginPath(); c.arc(x + Math.sin(q * 6 + x) * 1.6, f - 12 - q * 13, 1 + q * 2.2, 0, TAU); c.fill(); }
+    c.strokeStyle = '#1d1c30'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(x, f - 5); c.lineTo(x, f + 6); c.stroke(); c.fillStyle = '#1d1c30'; c.beginPath(); c.moveTo(x - 7.4, f - 5); c.quadraticCurveTo(x - 2.6, f - 7.4, x - 1.6, f - 11.4); c.lineTo(x + 1.6, f - 11.4); c.quadraticCurveTo(x + 2.6, f - 7.4, x + 7.4, f - 5); c.closePath(); c.fill(); c.beginPath(); c.arc(x, f - 12.6, 1.6, 0, TAU); c.fill(); c.strokeStyle = rim; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x + P.side * 6.4, f - 5.8); c.quadraticCurveTo(x + P.side * 2.6, f - 8, x + P.side * 1.4, f - 11); c.stroke();
+  }
 
-  function out(c, G, open, t) {              /* a standing stone with a lamp's light in its rings once the way is open */
-    const o = G.st.out, P = G.P; if (!o) return; const x = o.x, y = o.y + 1.5, k = open ? 0.85 + 0.15 * Math.sin(t * 2.2) : 0.12, col = P.stone, hot = '#ffcf6e'; if (open) glow(c, x, y - 20, 42, hot, 0.4 * k);
+  function out(c, G, v) {                    /* a standing stone with a lamp's light in its rings once the way is open */
+    if (G.build && G.build.out) { G.build.out(c, G, v); return; } const open = v.open, t = v.t, o = G.st.out, P = G.P; if (!o) return; const x = o.x, y = o.y + 1.5, k = open ? 0.85 + 0.15 * Math.sin(t * 2.2) : 0.12, col = P.stone, hot = '#ffcf6e'; if (open) glow(c, x, y - 20, 42, hot, 0.4 * k);
     c.save(); c.translate(x, y); const shape = () => { c.beginPath(); c.moveTo(-10, 0); c.quadraticCurveTo(-10.5, -20, -8, -33); c.quadraticCurveTo(-5, -41, 1, -41.5); c.quadraticCurveTo(8, -40, 9.4, -31); c.quadraticCurveTo(11.4, -14, 10.4, 0); c.closePath(); }; c.fillStyle = P.shade(col, 0.42); c.save(); c.scale(1.07, 1.03); shape(); c.fill(); c.restore(); c.fillStyle = P.shade(col, 0.08); shape(); c.fill(); c.save(); shape(); c.clip(); c.fillStyle = P.lit(col, 0.24); c.beginPath(); c.moveTo(P.side * 3, -46); c.quadraticCurveTo(P.side * 1, -20, P.side * 5, 2); c.lineTo(P.side * 20, 2); c.lineTo(P.side * 20, -46); c.fill(); c.fillStyle = alpha(P.ground, 0.5); for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(-9 + i * 3.6, -1 - (i % 3), 3.4, 2.4, 0, 0, TAU); c.fill(); } c.restore();
     c.strokeStyle = open ? mix(hot, '#ffffff', 0.35 * k) : P.shade(col, 0.4); c.lineWidth = 1.5; c.lineCap = 'round'; if (open) { c.shadowColor = hot; c.shadowBlur = 10 * k; } c.beginPath(); for (let i = 0; i < 60; i++) { const a = i / 60 * TAU * 2.4, r = 1 + i * 0.1; const px = Math.cos(a) * r, py = -25 + Math.sin(a) * r; if (i) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); c.restore();
   }
-  return { make: make, warm: warm, draw: draw, edge: edge, things: things, thing: thing, out: out, glow: glow, TINT: TINT };
+  return { make: make, warm: warm, draw: draw, edge: edge, things: things, thing: thing, out: out, ladder: ladder, flame: flame, burns: burns, glow: glow, TINT: TINT };
 })();

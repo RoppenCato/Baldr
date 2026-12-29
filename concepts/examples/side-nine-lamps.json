@@ -1,19 +1,37 @@
 {
-  "name": "Nine Lamps in the Wood",
-  "line": "The lamps of the forest road have gone out of their houses, and before the night is over he means to have them back.",
+  "name": "Nine Lamps over the Town",
+  "line": "The wind has put out every lamp in the old town, so the lamplighter goes over the roofs to light them again.",
   "starter": "side-scroller",
   "view": "side",
-  "world": { "kind": "dark_forest", "seed": 31, "hour": 23, "weather": "fireflies" },
-  "look": { "light": "#bfe6ff", "mist": "#3f7f88" },
-  "hero": { "weapon": "staff", "wear": "hair", "hair": "#e8e2d0", "tint": "#6a55a8", "hp": 50 },
-  "can": ["shoot", "jump"],
+  "world": {"kind": "city", "seed": 31, "hour": 22.5},
+  "look": {},
+  "hero": {"name": "the lamplighter", "weapon": "staff", "wear": "hair", "hair": "#e8e2d0", "tint": "#8a4fa0", "hp": 50},
+  "can": ["shoot", "jump", "climb"],
   "foes": [
-    { "name": "Toad cap", "body": "mushroom", "tint": "#c8553d", "size": 1.1 },
-    { "name": "Moth", "body": "moth", "tint": "#cdbf9a" },
-    { "name": "Horn beetle", "body": "beetle", "tint": "#2f7a7a", "size": 1.35, "hp": 40 }
+    {"name": "Horn beetle", "body": "beetle", "tint": "#2f7a7a", "size": 1.2},
+    {"name": "Moth", "body": "moth", "tint": "#cdbf9a"},
+    {"name": "Thief", "body": "man", "weapon": "fists", "wear": "hood", "tint": "#4d5a6e"},
+    {"name": "Jackdaw", "body": "jackdaw", "tint": "#5a6390"}
   ],
-  "take": { "name": "lamp" },
-  "goal": { "kind": "gather", "what": "lamp", "count": 9, "won": "The road is lit again.", "lost": "The wood goes dark." },
-  "sound": { "music": "night", "place": "forest" },
-  "level": { "length": 120, "things": 13 }
+  "take": {"name": "lamp", "body": "lamp", "stays": true},
+  "goal": {"kind": "gather", "what": "lamp", "count": 7, "say": "Light the lamps on the roofs.", "then": "Now the great lamp in the tower.", "won": "The town sees its way home.", "lost": "The town stays dark tonight."},
+  "sound": {"music": "night", "place": "town"},
+  "level": {
+    "map": [
+      "",
+      "                                                                                                              *  3   !",
+      "                                                      4                                                  H################",
+      "                                                                                                  2      H################",
+      "                                                    *                                                    H################",
+      "                                                  ====   ##                                           *  H################",
+      "                                                       * ##                                           ## H################",
+      "                                   2          H##############  *                                *  ^^ ## H################",
+      "                                              H############## ===       +  3    #           //############################",
+      "                           *                  H##############      ################   ####################################",
+      "                 ##      ====          *   1  H##############      ################   ####################################",
+      "   @     *   1   ##           //#############################      ################   ####################################",
+      "######################  #####################################      ################   ####################################",
+      "######################  #####################################      ################   ####################################"
+    ]
+  }
 }
