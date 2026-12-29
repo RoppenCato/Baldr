@@ -1,0 +1,6 @@
+{
+"smith": {"wear": ["head_m2", "head_m2_hair", "tunicB", "tunicB_trim", "arms", "fists"], "tint": {"tunicB": "3f6a6a", "tunicB_trim": "c9a25a"}, "turn": 34, "look": -14, "nod": 4, "tilt": 0, "age": 0.3, "smile": -0.05, "brow": [-0.25, -0.05]},
+"elder": {"wear": ["head_f3", "head_f3_hair", "robe", "robe_trim", "armsF", "cloak", "cloak_trim"], "tint": {"robe": "8c3a3a", "cloak": "4c4a50"}, "woman": true, "turn": 24, "look": 10, "nod": 2, "tilt": -3, "age": 1.0, "smile": 0.35, "brow": [0.55, -0.15], "lid": 0.1},
+"girl": {"wear": ["head_f6", "head_f6_hair", "dress", "dress_trim", "dress_shift", "armsF"], "tint": {"dress": "5f7f98"}, "woman": true, "turn": 10, "look": 20, "nod": -3, "tilt": 6, "age": 0, "smile": 0.8, "brow": [0.3, 0.25], "lid": 0.1},
+"hero": {"glb": "library/models/figures/hero.glb", "wear": ["face", "body", "tunic"], "turn": 26, "look": -8, "nod": 3, "tilt": 2}
+}

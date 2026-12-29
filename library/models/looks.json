@@ -1,0 +1,19 @@
+[
+{"look": "the hero", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "tunic", "trousers", "shoes", "wrap"]},
+{"look": "at the very start", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "bare", "feet", "legs", "shirt", "shorts"]},
+{"look": "furs.glb: wolf", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "trousers", "shoes", "wolfTunic", "wolfHood", "wolfCloak"], "over": "furs"},
+{"look": "furs.glb: bear", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "tunic", "trousers", "shoes", "bearCape"], "over": "furs"},
+{"look": "armour.glb: mail", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "boundLegs", "boundLegs_trim", "highBoots", "mailCoat", "mailCoat_trim", "nasalHelm"], "over": "armour", "dye": {"mailCoat": "3f6d8a"}},
+{"look": "armour.glb: scales", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "boundLegs", "boundLegs_trim", "highBoots", "lamellarCoat", "lamellarCoat_trim", "spectacleHelm", "bracers"], "over": "armour", "dye": {"lamellarCoat": "5c6f84"}},
+{"look": "armour.glb: quilted", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "boundLegs", "boundLegs_trim", "highBoots", "paddedCoat", "paddedCoat_trim", "woolHood", "woolHood_trim"], "over": "armour", "dye": {"paddedCoat": "c9b48c", "woolHood": "8c3a2c"}},
+{"look": "armour.glb: reindeer", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "boundLegs", "boundLegs_trim", "furBoots", "furCuffs", "reindeerCoat", "reindeerHood"], "over": "armour"},
+{"look": "armour.glb: fine", "file": "hero", "wear": ["face", "body", "armL", "armR", "looseL", "fistR", "boundLegs", "boundLegs_trim", "highBoots", "fineCoat", "fineHelm", "fineCloak"], "over": "armour"},
+{"look": "a man", "file": "people", "wear": ["head_m5", "head_m5_hair", "tunicA", "tunicA_trim", "arms", "fists", "trousers", "boots"], "dye": {"tunicA": "8c3a3a", "trousers": "6b5a46"}},
+{"look": "a smith", "file": "people", "wear": ["head_m2", "head_m2_hair", "tunicB", "tunicB_trim", "apron", "apron_trim", "arms", "fists", "trousers", "boots"], "dye": {"tunicB": "3f6a6a", "trousers": "6b5a46", "apron": "b08a5c"}},
+{"look": "a woman", "file": "people", "wear": ["head_f6", "head_f6_hair", "dress", "dress_trim", "dress_shift", "armsF", "fists", "boots", "apronF", "apronF_trim"], "dye": {"dress": "5f7f98", "apronF": "e4dccb"}},
+{"look": "an elder", "file": "people", "wear": ["head_m4", "robe", "robe_trim", "cloak", "cloak_trim", "arms", "fists", "boots"], "dye": {"robe": "6f7f44", "cloak": "5a4a3c"}},
+{"look": "a guard", "file": "people", "wear": ["head_m2", "mail", "mail_trim", "mail_under", "hoodm", "helm", "arms", "fists", "trousers", "boots"], "dye": {"trousers": "6b5a46"}},
+{"look": "another guard", "file": "people", "wear": ["head_m9", "head_m9_hair", "gambeson", "gambeson_trim", "arms", "fists", "trousers", "boots"], "dye": {"gambeson": "c9b48c", "trousers": "4a4742"}},
+{"look": "troll", "file": "troll"},
+{"look": "troll_crawler", "file": "troll_crawler"}
+]
