@@ -40,8 +40,9 @@ The rule first, then what happened (the game). How it is done well: `craft/art.m
 - **The loudest moment lies on the moment of the hit**, to a hundredth of a second.
 - **An echo or a far version is made from the same recording**, or it is another thing answering (Skargard).
 - **A sound that belongs to a place is heard from the place.** When the place was gone the fire was laid at his ear, 15 dB louder: "the sound crackles kinda" (Robin's report, Skargard).
-- **Loops tick at the seam and filters tick when switched.** Let both glide (Skargard). An MP3 is no loop: it has silence at its ends (MrDriver).
+- **Loops tick at the seam and filters tick when switched.** Let both glide (Skargard). An MP3 is no loop: a decoder may put silence at its start. Leave a tenth of a second of the loop before and after it in the file, and loop the stretch inside by points kept as data (MrDriver).
 - **Warnings and rewards are quieter than they seem in the list.** The foes' warning was too loud in a fight (Robin, 2026-12-28, Skargard).
+- **A sound is known by its spectrum, not by its name.** Three engines called "idle" ran at 2,100 turns a minute. For a four-stroke engine: 120 times the lowest step its notes share, in Hz. Write the note that proves it beside the file (MrDriver).
 - **A check writes down the file names that really play.** Two levels played a stand-in for wading for a day, with no error (Shooter). What a place needs is asked by what is in it (water, stone), not by a list each level keeps by hand.
 - **New beside old, chosen in the settings**, when a whole set is changed: he can go back (Skargard).
 - **What the free sounds have decides some designs.** Ask the library first, then write the feature (MrDriver). soundbox: good for beasts, weather and places, weaker for blows (Skargard).

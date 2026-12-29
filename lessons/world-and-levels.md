@@ -7,6 +7,7 @@ The rule first, then what happened (the game). How it is done well: `craft/level
 - **Settle the narrowest way a walker fits through before the first house is drawn: 1.2 m**, with nothing standing in the first step inside. Doors of a metre with a table behind them: no foe and no bot ever entered a house, and every test was green (Shooter). Five men stood half a minute in a doorway (Skargard).
 - **A test walks a man through every door of every level, both ways.** The way-finder went to the nearest place it could reach and never said "no way": nine doors nobody could pass (Shooter).
 - **Turned corners eat doors.** The round end of a wall closed gates, stairs and tower doors down to 0.15 m (Skargard).
+- **A new place is ridden, climbed and walked before it is shown**, each kind of thing in it from the front, the side and behind. Looked at from its gate a skate park was fine; Robin found five faults in a minute: a statue on the pyramid, a tree on a ramp, a hop at every step (MrDriver).
 - **Every lock is tried: shut that one, open the rest, ask whether both its sides can be reached.** Three could be walked round (Shooter, `test/locks.test.js` there).
 - **Anything that looks climbable is climbable**, or it looks different. A fence was 5 cm higher than the jump (Shooter).
 - **Where the picture is higher than the rules, climb it and shoot at its top.** With one crate he stood inside the hill (Shooter).

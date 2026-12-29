@@ -14,7 +14,7 @@ The rule first, then what happened (the game). How it is measured: `testing/look
 ## Uneven
 
 - **A game that steps 60 times a second is drawn between its last two steps**, the eye too. On screens of 90 to 144 pictures all he watched stood still and jumped (MrDriver: "a bit shaky", Robin, 2026-11-20; and again on the computer). Try 50, 60, 90, 120 and 144.
-- **A watch that lowers the quality goes by the clock, never stops, and keeps only what it finds at the start.** Counted in pictures, it waited over a minute on the slowest device (MrDriver: `starters/driving-3d/src/view/quality.js`).
+- **A watch that lowers the quality goes by the clock, never stops, and keeps only what it finds at the start.** Counted in pictures, it waited over a minute on the slowest device, and its log, cut at a tenth of a second, wrote 10 a second where there were two (MrDriver: `starters/driving-3d/src/view/quality.js`).
 - **Coarser helps only when the drawing is what is slow.** Try it, measure, take it back when it gave nothing (MrDriver).
 - **Making is spread over frames or done by a worker**: a square of town cost 50 to 150 ms at once (MrDriver), the autosave's look at the ground 120 ms every ten seconds (Survival).
 
