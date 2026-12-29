@@ -1,0 +1,69 @@
+{
+  "name": "The Old Road",
+  "line": "A wandering swordsman clears a meadow of beasts, picks up what they drop and is a little stronger after each level.",
+  "starter": "godot-3d",
+  "view": "behind",
+  "kit": "rpg",
+  "world": {
+    "kind": "meadow",
+    "seed": 21,
+    "hour": 10,
+    "day_minutes": 20
+  },
+  "hero": {
+    "name": "Bran",
+    "weapon": "sword",
+    "shield": true,
+    "hp": 120
+  },
+  "can": [
+    "strike",
+    "guard",
+    "jump",
+    "dodge",
+    "skills"
+  ],
+  "foes": [
+    {
+      "name": "Boar",
+      "body": "boar",
+      "hp": 45,
+      "blow": 9,
+      "count": 8,
+      "again": 18,
+      "at": "round"
+    },
+    {
+      "name": "Grey wolf",
+      "body": "wolf",
+      "hp": 60,
+      "blow": 13,
+      "count": 5,
+      "again": 25,
+      "at": "far"
+    },
+    {
+      "name": "Pack mother",
+      "body": "wolf",
+      "hp": 320,
+      "blow": 28,
+      "size": 1.5,
+      "tint": "#5b6470",
+      "count": 1,
+      "again": 180,
+      "at": "far"
+    }
+  ],
+  "goal": {
+    "kind": "fell",
+    "what": "Boar",
+    "count": 10,
+    "say": "Ten boars, and the smith has something for you.",
+    "won": "Stronger than this morning.",
+    "lost": "Back to the fire."
+  },
+  "sound": {
+    "music": "calm",
+    "place": "meadow"
+  }
+}

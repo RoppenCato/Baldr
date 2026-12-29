@@ -21,8 +21,8 @@ a challenge named now is cheaper than one found in chapter 3.
 
 ## 4. Suggestions to improve the idea
 
-Two to four, each with the reason, as suggestions for Robin to decide. What the two earlier games learnt that applies
-here. Nothing is done about them until he says so.
+Two to four, each with the reason, as suggestions for Robin to decide. What Baldr's page on this kind of game says that
+applies here. Nothing is done about them until he says so.
 
 ## 5. The first step
 

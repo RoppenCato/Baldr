@@ -1,0 +1,53 @@
+{
+  "name": "White Pass",
+  "line": "Down the snowy pass before the light goes: he can fight the wolves or outrun them, and the fire at the end is in sight the whole way.",
+  "starter": "web-3d",
+  "view": "behind",
+  "world": {
+    "kind": "snow",
+    "seed": 11,
+    "hour": 16,
+    "day_minutes": 5,
+    "weather": "snow"
+  },
+  "look": {
+    "light": "#ffd6b0",
+    "sky": "#7f93b8",
+    "mist": "#c9d6ea"
+  },
+  "hero": {
+    "name": "Ingrid",
+    "weapon": "spear",
+    "hp": 90
+  },
+  "can": [
+    "strike",
+    "jump",
+    "dodge",
+    "sneak"
+  ],
+  "foes": [
+    {
+      "name": "Wolf",
+      "body": "wolf",
+      "hp": 35,
+      "blow": 11,
+      "run": 6.2,
+      "count": 3,
+      "again": 25,
+      "at": "round"
+    }
+  ],
+  "goal": {
+    "kind": "reach",
+    "at": "far",
+    "seconds": 240,
+    "say": "The fire at the end of the pass, before dark.",
+    "won": "Warm at last.",
+    "lost": "The pass keeps its own."
+  },
+  "sound": {
+    "music": "journey",
+    "place": "wind"
+  }
+}

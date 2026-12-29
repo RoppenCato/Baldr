@@ -1,17 +1,12 @@
 ---
 name: new-game
-description: Start a new game from Robin's game template at C:\dev\2D game template, in the current folder: set up the three studios (Game Developer, Art Director, Sound Director), ask the startup questions with suggestions, build the shell of the game, start the three chats, give the summary. Use when Robin says "I want to make a game", "new game", "set this folder up as a game", "start a game here", or types /new-game in a fresh folder.
+description: Start a full new game of Robin's with Baldr, the game engine for working with Claude at C:\dev\Baldr - any kind, 2D or 3D, for pc, phone or both - set up the folder, the studios (Game Developer, Art Director, Sound Director), ask the startup questions with suggestions, get a first picture on the screen, plan in chapters. Use when Robin says "I want to make a game", "new game", "set this folder up as a game", "start a game here", or types /new-game in a fresh folder. For a quick try of an idea use the skill concept instead.
 ---
 
-# A new game from the template
+# A new game with Baldr
 
-The current folder is the new game's folder. Read `C:\dev\2D game template\GUIDE.md` in full and follow it from step 0
-to step 10: the reading, the repo, the names, the folders (`tools\new-game.mjs`), the questions
-(`questions_startup.md`, every one with suggestions, "Leave till later" and Robin's own answer), the shell, the docs
-and the plan, the skills, the three chats, the summary (`summary_template.md`), and the feedback into the template.
+The current folder is the new game's. Read `C:\dev\Baldr\GUIDE.md` and follow it: part B for a full game, part A when he only wants to try an idea.
+(If `C:\dev\Baldr` is not there: `C:\dev\2D game template` is the same folder; on another computer clone https://github.com/RoppenCato/2D_Game_Template to `C:\dev\Baldr`.)
 
-Before anything else: if Robin gave no GitHub link and did not say he wants none, ask for one.
-
-Robin's rules while you set up: plain words; his decisions written "(Robin, date)", yours "mine"; show pictures, not
-paths; keep the repo light; the studios never edit the Game Developer folder. A Lore Director only when the game truly
-needs one (Robin, 2026-11-04).
+Robin's rules while you set up: something he can see in the first hour; plain words; his decisions written "(Robin, date)", yours "mine"; pictures, not paths; ask only what is his to decide.
+No GitHub link given and none refused: ask for one with the first questions.

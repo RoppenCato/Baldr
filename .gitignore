@@ -10,3 +10,10 @@ Thumbs.db
 # The Mixamo clips and the Blender files that hold them stay on this machine (never in a public repository).
 library/rigs/survival/mixamo/
 __pycache__/
+
+# Godot: made anew by itself; the program; what Robin says to a game
+.godot/
+engine/
+reports/
+!modules/report/
+.wrangler/

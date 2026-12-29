@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+// Throws up a playable concept from an idea written as a file (concepts/README.md, concepts/examples/README.md):
+//
+//   node "C:\dev\Baldr\tools\concept.mjs" --spec idea.json --folder "C:\dev\concepts\the-idea" [--starter web-3d] [--port 5190] [--force]
+//
+// It copies the starter, lays the idea in as the starter's data/game.json (the two 3D starters begin from it), keeps it as concept.json, gives the
+// folder a short CLAUDE.md, and says how to run it. The other starters are copied and the idea is there to be built from. No studios, no plan, no git.
+// Several at once: one folder and one port each.
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BALDR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = {};
+for (let i = 2; i < process.argv.length; i++) {
+  const a = process.argv[i], next = process.argv[i + 1];
+  if (!a.startsWith('--')) fail(`unexpected: ${a}`);
+  if (next === undefined || next.startsWith('--')) args[a.slice(2)] = true;
+  else { args[a.slice(2)] = next; i++; }
+}
+if (!args.spec || !args.folder) fail('--spec <idea.json> and --folder <where> are needed; examples in concepts/examples/');
+
+let idea;
+try { idea = JSON.parse(readFileSync(resolve(args.spec), 'utf8')); } catch (e) { fail(`cannot read ${args.spec}: ${e.message}`); }
+if (!idea.name || !idea.line) fail('the idea needs at least "name" and "line" (one sentence: who does what, where, and why it is fun)');
+const starter = args.starter ?? idea.starter ?? 'web-3d';
+const from = join(BALDR, 'starters', starter);
+if (!existsSync(join(from, 'README.md'))) fail(`no starter "${starter}"; there are: ${readdirSync(join(BALDR, 'starters')).filter((d) => existsSync(join(BALDR, 'starters', d, 'README.md'))).join(', ')}`);
+idea.starter = starter;
+
+const folder = resolve(args.folder);
+if (folder.toLowerCase().startsWith(BALDR.toLowerCase())) fail('not inside Baldr itself: give a folder of its own, say C:\\dev\\concepts\\the-idea');
+if (existsSync(folder) && readdirSync(folder).length && !args.force) fail(`${folder} is not empty; another name, or --force`);
+mkdirSync(folder, { recursive: true });
+let n = 0;
+copy(from, folder);
+
+// The idea into the starter's data.
+const text = JSON.stringify(idea, null, 2) + '\n';
+writeFileSync(join(folder, 'concept.json'), text);
+const game = find(folder, 'game.json');
+if (game) writeFileSync(game, text);
+
+// Its own port and name.
+const port = args.port === undefined ? null : Number(args.port);
+const web = ['vite.config.js', 'vite.config.ts'].map((f) => join(folder, f)).find(existsSync);
+if (port !== null) {
+  if (!web) fail('--port is for the starters that run in a browser through Vite');
+  if (!(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
+  let k = 0;
+  writeFileSync(web, readFileSync(web, 'utf8').replace(/\bport:\s*\d+/g, () => `port: ${k++ === 0 ? port : port - 1000}`));
+  const lc = join(folder, '.claude', 'launch.json');
+  if (existsSync(lc)) writeFileSync(lc, readFileSync(lc, 'utf8').replace(/"port":\s*\d+/, `"port": ${port}`));
+}
+const pkg = join(folder, 'package.json');
+if (existsSync(pkg)) {
+  const p = JSON.parse(readFileSync(pkg, 'utf8'));
+  p.name = idea.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'concept';
+  writeFileSync(pkg, JSON.stringify(p, null, 2) + '\n');
+}
+for (const f of walk(folder)) if (/\.(md|json|js|mjs|ts|html|gd|godot|cmd|bat|sh|webmanifest)$/.test(f)) {
+  const s = readFileSync(f, 'utf8');
+  if (s.includes('{{GAME}}')) writeFileSync(f, s.split('{{GAME}}').join(idea.name));
+}
+
+writeFileSync(join(folder, 'CLAUDE.md'), `# ${idea.name}: a quick concept
+
+${idea.line}
+
+Made with Baldr (\`C:\\dev\\Baldr\`) from the starter \`${starter}\`; the idea stands in \`concept.json\`${game ? `, and the game begins from the same words in \`${game.slice(folder.length + 1).replace(/\\/g, '/')}\`` : ', to be built from'}.
+\`README.md\` here says how it runs. **Follow \`C:\\dev\\Baldr\\concepts\\README.md\` from its step 5**: look at it at full size, mend what looks worst (light, ground, figure), spend the hour on the one thing the
+line names, run it by script, show it. Stand-ins are welcome; the handling, a sound for the one thing and a light of its own are not left out.
+Robin's words are marked "(Robin, date)", ours "mine". Sound off while testing. He likes it: \`tools/new-game.mjs --from\` in Baldr makes the full game of it.
+`);
+
+console.log(`${idea.name}: ${n} files from ${starter} in ${folder}`);
+if (!game) console.log('This starter has no data/game.json: build the idea from concept.json.');
+console.log('Next, there:');
+const steps = web ? ['npm install', 'npm test', `npm run dev   (its address with ?mute=1${port ? `; port ${port}` : ''})`] : existsSync(join(folder, 'game', 'project.godot')) ? ['sh tools/check.sh', 'README.md: a picture from the command line, and Play.bat for Robin'] : ['README.md says how it runs'];
+for (const s of steps) console.log(`  ${s}`);
+
+function fail(m) { console.error(m); process.exit(1); }
+function skip(name) { return ['node_modules', '.git', 'dist', '.godot', 'reports', 'engine', 'standin'].includes(name); }
+function copy(a, b) {
+  mkdirSync(b, { recursive: true });
+  for (const name of readdirSync(a)) {
+    if (skip(name)) continue;
+    if (statSync(join(a, name)).isDirectory()) copy(join(a, name), join(b, name));
+    else { cpSync(join(a, name), join(b, name)); n++; }
+  }
+}
+function* walk(d) { for (const name of readdirSync(d)) { if (skip(name)) continue; const p = join(d, name); if (statSync(p).isDirectory()) yield* walk(p); else yield p; } }
+function find(d, name) { for (const f of walk(d)) if (f.replace(/\\/g, '/').endsWith(`/data/${name}`)) return f; return null; }

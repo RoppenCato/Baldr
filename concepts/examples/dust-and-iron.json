@@ -1,0 +1,48 @@
+{
+  "name": "Dust and Iron",
+  "line": "Seen through his own eyes: a lone rider's deputy holds a well against raiders who come from three sides.",
+  "starter": "web-3d",
+  "view": "eyes",
+  "world": {
+    "kind": "desert",
+    "seed": 4,
+    "hour": 16.5,
+    "day_minutes": 8
+  },
+  "look": {
+    "light": "#ffcf8a",
+    "mist": "#e8c39a"
+  },
+  "hero": {
+    "name": "Ellis",
+    "weapon": "bow",
+    "hp": 100
+  },
+  "can": [
+    "shoot",
+    "jump",
+    "sneak"
+  ],
+  "foes": [
+    {
+      "name": "Raider",
+      "body": "man",
+      "hp": 40,
+      "blow": 14,
+      "count": 4,
+      "again": 12,
+      "at": "far"
+    }
+  ],
+  "goal": {
+    "kind": "last",
+    "seconds": 180,
+    "say": "Hold the well for three minutes.",
+    "won": "The water is ours.",
+    "lost": "The well is theirs."
+  },
+  "sound": {
+    "music": "danger",
+    "place": "desert"
+  }
+}

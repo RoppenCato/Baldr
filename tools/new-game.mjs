@@ -1,32 +1,37 @@
 #!/usr/bin/env node
-// Sets a new game up from the template (GUIDE.md step 3): copies the root files, the three studios, the starter for
-// the platform and the pages into the game's folder, fills the placeholders, names the package, records the names in
-// the template's names.md and a line in its CHANGELOG.md, and prints what to do next. Run from anywhere:
+// Sets a new game up from Baldr (GUIDE.md, B 4): the root brief, the three studios, the starter and the pages into the game's folder, the
+// placeholders filled, the names written into names.md and a line into CHANGELOG.md; then it says what to do next. Run from anywhere:
 //
-//   node "C:\dev\2D game template\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" \
-//        --gd Arthur --ad Henry --sd Walter --platform phone-pwa [--port 5178] [--repo https://github.com/...] [--date 2026-11-04]
+//   node "C:\dev\Baldr\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" --gd Arthur --ad Henry --sd Walter \
+//        --starter godot-3d [--port 5190] [--repo https://github.com/...] [--from "C:\dev\concepts\the-idea"] [--date 2026-12-29]
 //
-// --platform is phone-pwa, driving-3d, browser-2.5d or none. The script refuses to overwrite a file that already exists
-// in the game folder unless --force is given, so it can be run again after a partial run. --port (phone-pwa and
-// driving-3d) gives the game its own dev port, because another game's dev server may hold Vite's 5173 (Drok, 2026-11-20). --no-record leaves the
-// template's names.md and CHANGELOG.md alone, for trying the script out.
+// --starter: godot-3d, web-3d, driving-3d, phone-pwa, browser-2.5d or none.   --from: a concept's folder (tools/concept.mjs) is taken instead of the
+// bare starter.   --port: the web starters' own dev port, one no other game holds.   --no-record: names.md and CHANGELOG.md stay as they are (a trial).
+// A file that is already in the game's folder is left alone unless --force is given, so it can be run again after a stop.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TEMPLATE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const HOME = existsSync('C:\\dev\\Baldr') ? 'C:\\dev\\Baldr' : TEMPLATE; // what the game's pages point at
 const args = parseArgs(process.argv.slice(2));
 const need = ['game', 'folder', 'gd', 'ad', 'sd'];
 for (const k of need) if (!args[k]) fail(`--${k} is needed. Usage is in the header of this script.`);
 
-const PLATFORMS = {
-  'phone-pwa': { words: 'a phone, in the browser, installable (Android first)', doc: 'phone-pwa.md', config: 'vite.config.ts', next: ['npm install', 'npm test', 'npm run typecheck', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1 at 412 by 915)'] },
-  'driving-3d': { words: 'a phone and a computer, in the browser, installable; low-poly 3D', doc: 'phone-3d.md', config: 'vite.config.js', next: ['npm install', 'npm test', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1&town=gridby at 412 by 915)', 'read README.md, then MAPS.md for the game\'s own town and EXPAND.md for what to add'] },
-  'browser-2.5d': { words: 'a computer, in the browser', doc: 'browser-desktop.md', next: ['npm test', 'the launch config in .claude\\launch.json serves the page; open it at Robin\'s size (docs\\platform.md), walk with WASD'] },
-  none: { words: '(platform to decide)', doc: null, next: ['write the smallest page that draws one screen (platforms\\other.md)'] },
+const vite = (port) => ['npm install', 'npm test', 'npm run build', `npm run dev   (then open http://localhost:${port}/?mute=1 at the size he judges on)`];
+const STARTERS = {
+  'godot-3d': { words: 'a computer, a Godot 4.8 program', engine: 'godot.md', platform: 'computer.md', next: ['sh tools/check.sh   (every script parses)', 'read README.md: its tests, its pictures, and Play.bat for Robin'] },
+  'web-3d': { words: 'a computer and a phone, in the browser, 3D', engine: 'three.md', platform: 'both.md', config: 'vite.config.js', next: vite(5173) },
+  'driving-3d': { words: 'a phone and a computer, in the browser; low-poly 3D', engine: 'three.md', platform: 'both.md', config: 'vite.config.js', next: [...vite(5173), "read README.md, then MAPS.md for the game's own town and EXPAND.md for what to add"] },
+  'phone-pwa': { words: 'a phone, in the browser, installable', engine: 'phaser.md', platform: 'phone.md', config: 'vite.config.ts', next: ['npm install', 'npm test', 'npm run typecheck', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1 at 412 by 915)'] },
+  'browser-2.5d': { words: 'a computer, in the browser', engine: 'canvas.md', platform: 'computer.md', next: ['npm test', 'the launch config in .claude\\launch.json serves the page; walk with WASD'] },
+  none: { words: '(to decide)', engine: 'README.md', platform: 'README.md', next: ['one room, one figure, one light on the screen in the first hour; then the rest'] },
 };
-const platform = args.platform ?? 'none';
-if (!PLATFORMS[platform]) fail(`--platform must be one of ${Object.keys(PLATFORMS).join(', ')}`);
+const from = args.from ? resolve(args.from) : null;
+if (from && !existsSync(join(from, 'concept.json'))) fail(`no concept.json in ${from}: --from takes a folder made by tools/concept.mjs`);
+const platform = args.starter ?? args.platform ?? (from ? JSON.parse(readFileSync(join(from, 'concept.json'), 'utf8')).starter : 'none');
+const PLATFORMS = STARTERS;
+if (!PLATFORMS[platform]) fail(`--starter must be one of ${Object.keys(PLATFORMS).join(', ')}`);
 const date = args.date ?? new Date().toISOString().slice(0, 10);
 const game = args.game;
 const folder = resolve(args.folder);
@@ -40,6 +45,9 @@ const fills = {
   PLATFORM: PLATFORMS[platform].words,
   REPO: args.repo ?? '(no repo yet)',
   DATE: date,
+  STARTER: platform,
+  ENGINE_PAGE: join(HOME, 'engines', PLATFORMS[platform].engine),
+  PLATFORM_PAGE: join(HOME, 'platforms', PLATFORMS[platform].platform),
 };
 
 mkdirSync(folder, { recursive: true });
@@ -53,26 +61,27 @@ copyFile(join(TEMPLATE, 'root', '.gitignore'), join(folder, '.gitignore'));
 // 2. The three studios, whole.
 for (const studio of ['Game Developer', 'Art Director', 'Sound Director']) copyTree(join(TEMPLATE, 'studios', studio), join(folder, studio));
 
-// 3. The starter into the Game Developer folder, and the platform's doc.
-if (PLATFORMS[platform].doc) {
-  copyTree(join(TEMPLATE, 'starters', platform), join(folder, 'Game Developer'));
-  copyFile(join(TEMPLATE, 'platforms', PLATFORMS[platform].doc), join(folder, 'Game Developer', 'docs', 'platform.md'));
-}
+// 3. The starter (or the concept he liked) into the Game Developer folder.
+if (from) copyTree(from, join(folder, 'Game Developer'));
+else if (platform !== 'none') copyTree(join(TEMPLATE, 'starters', platform), join(folder, 'Game Developer'));
 // The browser pane reads .claude\launch.json in the chat's folder, and the Game Developer's chat keeps the game's root
 // (FapleGlory, 2026-11-04): a root config that serves the Game Developer folder.
 if (platform === 'browser-2.5d') writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: 'python', runtimeArgs: ['-m', 'http.server', '8791', '--directory', 'Game Developer'], port: 8791 }] }, null, 2) + '\n');
-// The Vite starters' dev server (phone-pwa, driving-3d) is `npm run dev` in the Game Developer folder; the root's
+// The Vite starters' dev server is `npm run dev` in the Game Developer folder; the root's
 // config calls it from the root, on the game's own port when one is given (Drok, 2026-11-20: Zite's server held 5173).
 const port = args.port === undefined ? null : Number(args.port);
 if (port !== null && !(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
 const viteConfig = PLATFORMS[platform].config;
-if (port !== null && !viteConfig) fail('--port is for --platform phone-pwa or driving-3d');
+if (port !== null && !viteConfig) fail('--port is for the web starters');
 if (viteConfig) {
   writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: 'npm', runtimeArgs: ['--prefix', 'Game Developer', 'run', 'dev'], port: port ?? 5173 }] }, null, 2) + '\n');
   if (port !== null) {
-    swap(join(folder, 'Game Developer', viteConfig), 'server: { port: 5173,', `server: { port: ${port},`);
-    swap(join(folder, 'Game Developer', viteConfig), 'preview: { port: 4173,', `preview: { port: ${port - 1000},`);
-    swap(join(folder, 'Game Developer', '.claude', 'launch.json'), '"port": 5173', `"port": ${port}`);
+    const vc = join(folder, 'Game Developer', viteConfig);
+    let n = 0;
+    writeFileSync(vc, readFileSync(vc, 'utf8').replace(/\bport:\s*(\d+)/g, () => `port: ${n++ === 0 ? port : port - 1000}`)); // the first is the dev server's, the second the preview's
+    if (!n) fail(`no "port: ..." in ${vc}`);
+    const lc = join(folder, 'Game Developer', '.claude', 'launch.json');
+    if (existsSync(lc)) writeFileSync(lc, readFileSync(lc, 'utf8').replace(/"port":\s*\d+/, `"port": ${port}`));
   }
 }
 copyFile(join(TEMPLATE, 'communication', 'request-templates.md'), join(folder, 'Game Developer', 'docs', 'requests.md'));
@@ -116,20 +125,20 @@ if (existsSync(start)) rmSync(start);
 // 7. The names and the changelog in the template.
 if (!args['no-record']) {
   recordNames();
-  appendLine(join(TEMPLATE, 'CHANGELOG.md'), `- ${date} · ${game} · Set up from the template (${platform}); ${args.gd}, GD; ${args.ad}, AD; ${args.sd}, SD.`);
+  appendLine(join(TEMPLATE, 'CHANGELOG.md'), `- ${date} · ${game} · Set up from Baldr (${from ? 'a concept on ' : ''}${platform}); ${args.gd}, GD; ${args.ad}, AD; ${args.sd}, SD.`);
 }
 
 // 8. What was done and what comes next.
 console.log(`${game} set up in ${folder} from ${TEMPLATE}`);
-console.log(`  ${copied.length} files copied, ${filled} filled in; ${args.gd}, GD; ${args.ad}, AD; ${args.sd}, SD; platform ${platform}.`);
+console.log(`  ${copied.length} files copied, ${filled} filled in; ${args.gd}, GD; ${args.ad}, AD; ${args.sd}, SD; starter ${platform}.`);
 if (leftover.length) {
   console.log('  Placeholders left (fill by hand):');
   for (const l of leftover) console.log(`    ${l}`);
 }
 console.log('Next, in the Game Developer folder:');
-for (const n of PLATFORMS[platform].next) console.log(`  ${port !== null ? n.replace('5173', String(port)) : n}`);
-if (viteConfig && port === null) console.log(`  (no --port given: the dev server takes 5173; if another game holds it, set a port in ${viteConfig} and both launch.json files)`);
-console.log('Then GUIDE.md step 4: the questions.');
+for (const n of PLATFORMS[platform].next) console.log(`  ${port !== null ? n.replace(/localhost:\d+/, `localhost:${port}`) : n}`);
+if (viteConfig && port === null) console.log(`  (no --port given: if another game holds the starter's port, run again with --port and --force)`);
+console.log('Then a picture into the chat, and GUIDE.md, B 6: the other questions, the brief, the plan.');
 
 // ---- helpers ----------------------------------------------------------------------------------------------------
 
@@ -169,14 +178,6 @@ function writeText(to, text) {
   copied.push(to);
 }
 
-// Replace one known piece of text in a copied file; stop if it is not there once, so a changed starter is noticed.
-function swap(file, from, to) {
-  const text = readFileSync(file, 'utf8');
-  const parts = text.split(from);
-  if (parts.length !== 2) fail(`expected "${from}" once in ${file}, found it ${parts.length - 1} times`);
-  writeFileSync(file, parts.join(to));
-}
-
 function copyTree(from, to) {
   if (!existsSync(from)) fail(`missing in the template: ${from}`);
   for (const file of walk(from)) {
@@ -188,7 +189,7 @@ function copyTree(from, to) {
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name === '.git' || name === 'dist' || name === 'cache') continue;
+    if (name === 'node_modules' || name === '.git' || name === 'dist' || name === 'cache' || name === '.godot' || name === 'reports') continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) yield* walk(p);
     else yield p;

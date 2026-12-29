@@ -22,3 +22,11 @@ Sound Director/work/
 *.log
 Thumbs.db
 .DS_Store
+
+# Godot: what it makes anew by itself, and the program
+.godot/
+**/engine/
+*.tmp
+
+# What Robin says to the game stays on his computer
+reports/

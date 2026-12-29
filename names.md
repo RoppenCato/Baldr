@@ -32,6 +32,13 @@ new name here.
 | Wade | GD | Shooter (C:\dev\Shooter) | 2026-12-22 |
 | Virgil | AD | Shooter | 2026-12-22 |
 | Hank | SD | Shooter | 2026-12-22 |
+| Angus | GD | Skargard, the Survival game in 3D (C:\dev\SG 3D) | 2026-12-27 |
+| Murray | AD | Skargard in 3D | 2026-12-28 |
+| Doug | SD | Skargard in 3D | 2026-12-28 |
+| Lorne | LD | Skargard in 3D | 2026-12-28 |
+
+Helpers (testers, builders) have names too, without a chat of their own; for Skargard and Baldr classic Canadian ones (Robin, 2026-12-28): Terry, Wayne, Keith, Norm, Gordon, Neil, Stan,
+Glenn, Murdoch, Dale, Russ, Clint, Ross. A helper's name may be used again.
 
 ## To pick from
 
