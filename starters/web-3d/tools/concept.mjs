@@ -20,7 +20,8 @@ console.log(`  against ${spec.foes.map((f) => `${f.count} ${f.name}`).join(', ')
 for (const n of notes) console.log(`  note: ${n}`); if (!notes.length) console.log('  everything in it is known here');
 if (!only) {
   const to = resolve(root, 'data/game.json'); if (existsSync(to) && resolve(file) !== to) copyFileSync(to, resolve(root, 'data/game.before.json'));
-  writeFileSync(to, JSON.stringify(json, null, 2) + '\n'); console.log('  laid in data/game.json'); spawnSync(process.execPath, [resolve(root, 'tools/make-icons.mjs')], { stdio: 'inherit' });
+  writeFileSync(to, JSON.stringify(json, null, 2) + '\n'); console.log('  laid in data/game.json');
+  spawnSync(process.execPath, [resolve(root, 'tools/make-icons.mjs')], { stdio: 'inherit' });
 }
 spawnSync(process.execPath, [resolve(root, 'tools/bot.mjs'), resolve(file), '--seeds', '8'], { stdio: 'inherit' });
 if (!only) console.log('\nNow: npm run dev, and open the address it prints with ?mute=1');

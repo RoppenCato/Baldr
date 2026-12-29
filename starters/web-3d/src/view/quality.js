@@ -2,9 +2,18 @@
 // the lowest level is not enough. (createAutoQuality and what it has learnt: MrDriver, 2026-12-11, "Its laggy like crazy on pc".) A frame may take 16 ms; on a phone aim at under 12.
 
 export const QUALITY = {
-  high: { name: 'high', say: 'High', shadows: true, shadowSize: 2048, shadowWide: 44, pixels: 2, antialias: true, clouds: 2048, tufts: 26000, grassNear: 34, tuftsFar: 42000, grassFar: 105, flowers: 6000, treesNear: 46, treesFar: 400, motes: 260, bodies: 6 },
-  medium: { name: 'medium', say: 'Medium', shadows: true, shadowSize: 1024, shadowWide: 32, pixels: 1.5, antialias: true, clouds: 1024, tufts: 11000, grassNear: 24, tuftsFar: 16000, grassFar: 64, flowers: 2600, treesNear: 26, treesFar: 320, motes: 120, bodies: 4 },
-  low: { name: 'low', say: 'Low', shadows: false, shadowSize: 512, shadowWide: 24, pixels: 1, antialias: false, clouds: 512, tufts: 4200, grassNear: 17, tuftsFar: 0, grassFar: 0, flowers: 500, treesNear: 12, treesFar: 240, motes: 40, bodies: 2 },
+  high: {
+    name: 'high', say: 'High', shadows: true, shadowSize: 2048, shadowWide: 44, pixels: 2, antialias: true, clouds: 2048, tufts: 26000, grassNear: 34,
+    tuftsFar: 42000, grassFar: 105, flowers: 6000, treesNear: 46, treesFar: 400, motes: 260, bodies: 6
+  },
+  medium: {
+    name: 'medium', say: 'Medium', shadows: true, shadowSize: 1024, shadowWide: 32, pixels: 1.5, antialias: true, clouds: 1024, tufts: 11000, grassNear: 24,
+    tuftsFar: 16000, grassFar: 64, flowers: 2600, treesNear: 26, treesFar: 320, motes: 120, bodies: 4
+  },
+  low: {
+    name: 'low', say: 'Low', shadows: false, shadowSize: 512, shadowWide: 24, pixels: 1, antialias: false, clouds: 512, tufts: 4200, grassNear: 17,
+    tuftsFar: 0, grassFar: 0, flowers: 500, treesNear: 12, treesFar: 240, motes: 40, bodies: 2
+  },
 };
 export const LEVELS = ['high', 'medium', 'low'];
 export const SCALES = [1, 0.8, 0.65, 0.5];

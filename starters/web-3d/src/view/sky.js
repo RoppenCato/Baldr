@@ -9,7 +9,8 @@ const TILES = 8;
 /* The dome as a disc: the zenith in the middle, the horizon on the rim. The clouds lie between 1 and 1.95 (kilometres, say) over a flat land. */
 const CLOUDS = /* glsl */`
 precision highp float; varying vec2 v; uniform sampler2D uNoise; uniform vec3 uSun; uniform float uSeed, uCover;
-float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec2 q = (i.xy + vec2(37., 17.) * i.z) + f.xy, r = textureLod(uNoise, (q + .5) / 256., 0.).bg; return mix(r.y, r.x, f.z); }
+float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+vec2 q = (i.xy + vec2(37., 17.) * i.z) + f.xy, r = textureLod(uNoise, (q + .5) / 256., 0.).bg; return mix(r.y, r.x, f.z); }
 float puff(vec3 p) { float s = 0., a = .5; for (int k = 0; k < 5; k++) { s += a * n3(p); p = p * 2.03 + 3.1; a *= .5; } return s; }
 float cloud(vec3 p, float fine) {
   float h = (p.y - 1.) / .95; if (h < 0. || h > 1.) return 0.;
@@ -20,7 +21,8 @@ float cloud(vec3 p, float fine) {
 void main() {
   float r = length(v); if (r > 1.02) { gl_FragColor = vec4(0.); return; } r = min(r, .9995);
   float y = (1. - r * r) / (1. + r * r); vec3 d = normalize(vec3(v.x * (1. + y), max(y, .004) + .035, v.y * (1. + y)));
-  float a = min(1. / d.y, 24.), b = min(1.95 / d.y, 28.), s = (b - a) / 44., t = a + s * fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), clear = 1.; vec2 lit = vec2(0.);
+  float a = min(1. / d.y, 24.), b = min(1.95 / d.y, 28.), s = (b - a) / 44., t = a + s * fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), clear = 1.;
+  vec2 lit = vec2(0.);
   vec3 sun = normalize(vec3(uSun.x, max(uSun.y, .10), uSun.z)); float ahead = mix(.55, 1.6, pow(max(dot(d, sun), 0.), 5.));
   for (int i = 0; i < 44; i++) {
     vec3 p = d * t; float q = cloud(p, 1.);
@@ -37,8 +39,13 @@ void main() {
 export class Dome {
   constructor(gl, size, { cover = 0.52, seed = 3 } = {}) {
     const T = () => new THREE.WebGLRenderTarget(size, size, { depthBuffer: false, type: THREE.HalfFloatType, magFilter: THREE.LinearFilter, minFilter: THREE.LinearFilter });
-    this.gl = gl; this.size = size; this.T = [T(), T(), T()]; this.at = 0; this.tile = 0; this.first = true; this.wait = 0; this.mix = { value: 1 }; this.a = { value: null }; this.b = { value: null };
-    this.mat = new THREE.ShaderMaterial({ uniforms: { uNoise: U.uNoise, uSun: { value: new THREE.Vector3() }, uSeed: { value: seed * 1.7 }, uCover: { value: cover } }, vertexShader: 'varying vec2 v; void main() { v = position.xy; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: CLOUDS, depthTest: false, depthWrite: false });
+    this.gl = gl; this.size = size; this.T = [T(), T(), T()]; this.at = 0; this.tile = 0; this.first = true; this.wait = 0; this.mix = { value: 1 };
+    this.a = { value: null }; this.b = { value: null };
+    this.mat = new THREE.ShaderMaterial({
+      uniforms: { uNoise: U.uNoise, uSun: { value: new THREE.Vector3() }, uSeed: { value: seed * 1.7 }, uCover: { value: cover } },
+      vertexShader: 'varying vec2 v; void main() { v = position.xy; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: CLOUDS, depthTest: false,
+      depthWrite: false
+    });
     const quad = new THREE.Mesh(QUAD, this.mat); quad.frustumCulled = false; this.scene = new THREE.Scene(); this.scene.add(quad);
   }
   /** Draws n squares of the next picture. True when a picture was finished. */
@@ -46,10 +53,13 @@ export class Dome {
     const gl = this.gl, S = this.size / TILES, was = gl.getRenderTarget(), T = this.T[this.at], auto = gl.autoClear;
     if (this.tile === 0) this.mat.uniforms.uSun.value.copy(U.uSun.value);
     gl.autoClear = false; T.scissorTest = true;
-    for (; n > 0 && this.tile < TILES * TILES; n--, this.tile++) { T.scissor.set((this.tile % TILES) * S, Math.floor(this.tile / TILES) * S, S, S); gl.setRenderTarget(T); gl.render(this.scene, FLAT); }
+    for (; n > 0 && this.tile < TILES * TILES; n--, this.tile++) {
+      T.scissor.set((this.tile % TILES) * S, Math.floor(this.tile / TILES) * S, S, S); gl.setRenderTarget(T); gl.render(this.scene, FLAT);
+    }
     gl.setRenderTarget(was); gl.autoClear = auto;
     if (this.tile < TILES * TILES) return false;
-    this.a.value = this.first ? T.texture : this.b.value; this.b.value = T.texture; this.mix.value = this.first ? 1 : 0; this.first = false; this.tile = 0; this.at = (this.at + 1) % 3; return true;
+    this.a.value = this.first ? T.texture : this.b.value; this.b.value = T.texture; this.mix.value = this.first ? 1 : 0; this.first = false; this.tile = 0;
+    this.at = (this.at + 1) % 3; return true;
   }
   /** Every frame: fades to the newest picture, and begins another when the sun has gone on. */
   tick(dt, live) {
@@ -62,7 +72,7 @@ export class Dome {
 export function makeSky(dome) {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, uniforms: { ...U, uA: dome.a, uB: dome.b, uMix: dome.mix, uDull: { value: 0 } },
-    vertexShader: 'varying vec3 d; void main() { d = position; vec4 p = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.); gl_Position = p.xyww; }',
+    vertexShader: 'varying vec3 d; void main() { d = position; vec4 p = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.); ' + 'gl_Position = p.xyww; }',
     fragmentShader: /* glsl */`varying vec3 d; ${SKY} ${NOISE} uniform sampler2D uA, uB; uniform float uMix, uDull;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
       void main() {
@@ -71,7 +81,8 @@ export function makeSky(dome) {
         if (uNight > .02) {
           vec2 g = q.xz / (1. + q.y) * 150., i = floor(g), f = fract(g) - .5 - (vec2(hash(i + 3.), hash(i + 7.)) - .5) * .7; float h = hash(i);
           c += uNight * uNight * step(.90, h) * smoothstep(.10 * (h - .87) * 9., 0., length(f)) * vec3(.85, .92, 1.) * up * (.65 + .35 * sin(uTime * 2.3 + h * 90.)) * 1.3;
-          float k = dot(q, normalize(vec3(.42, .62, -.5))); c += uNight * (smoothstep(.99935, .99955, k) * vec3(.95, .96, 1.) * (.72 + .28 * n1(q.xy * 14.)) + pow(max(k, 0.), 260.) * .22 * vec3(.6, .7, 1.));
+          float k = dot(q, normalize(vec3(.42, .62, -.5)));
+          c += uNight * (smoothstep(.99935, .99955, k) * vec3(.95, .96, 1.) * (.72 + .28 * n1(q.xy * 14.)) + pow(max(k, 0.), 260.) * .22 * vec3(.6, .7, 1.));
         }
         vec2 w = q.xz / (1. + max(q.y, 0.)); float a = uTime * .0011; w = mat2(cos(a), -sin(a), sin(a), cos(a)) * w;
         vec4 o = mix(texture2D(uA, w * .5 + .5), texture2D(uB, w * .5 + .5), smoothstep(0., 1., uMix));

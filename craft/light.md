@@ -82,6 +82,8 @@ Project             msaa_3d 2 (4x), directional_shadow/size 4096, soft_shadow_fi
 **Three.js** (`starters/web-3d/src/view/`): `NeutralToneMapping` keeps colours as they were picked; ACES and AgX pushed blues to teal (the shooter). In that game: sun `ffe9bc` 10.2 at 22 degrees, hemisphere 1.75, `FogExp2` 0.0022, four steps in the
 light. With its own light in the shaders (`shade.js`) the numbers are the table's.
 MrDriver by day: ACES 1.05, sun `fff1d6` 2.1, hemisphere `d6e8ff` / `9db36a` 0.75, fog 200 to 820 m.
+Night with one lamp (a lighthouse made of `web-3d`, 2026-12-29; judged in pictures only, after five strengths): `NeutralToneMapping`, sky `040810` over `2a3d50`, hemisphere `8aa6cb` / `1c242c` 0.5, moon `a9c0e6` 1.2, `SpotLight` `ffdfa6` 7.5 with
+`decay` 0; the beam a cone marched in 7, 11 or 18 steps (Low, Medium, High) and added: `1 - exp(-air)` times 0.34, never more, or what it falls on is lost (its white light, for a moment: 13.5 and 0.56).
 
 **In 2D:** lights are pictures laid over. Night is a blue layer multiplied over the scene with soft holes where lamps are, then a warm glow added on top of the hole, weaker than one thinks. Every thing throws a **blue** shadow to the same side; it turns with the sun and stretches
 towards evening ("Amazing", Robin). A storm by day is 89 % as light as a clear day, rain 94 %: darker looked like night (Skargard in 2D).

@@ -1,5 +1,6 @@
 // The few signs there are, drawn with one line each: they take the colour of what they stand in.
-const s = (d, more = '') => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${more}</svg>`;
+const s = (d, more = '') =>
+  `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${more}</svg>`;
 export const ICONS = {
   strike: s('<path d="M38 7 20 29M38 7l-2 9-13 15M38 7l-9 3-13 15"/><path d="m12 23 13 12M17 31 8 41"/>'),
   guard: s('<path d="M24 6c6 4 11 5 16 5 0 16-4 26-16 32C12 37 8 27 8 11c5 0 10-1 16-5Z"/><path d="M24 15v18M16 22h16"/>'),

@@ -11,8 +11,11 @@ export const HERO = {
   wide: 0.32, tall: 1.8,
   hp: 100, breath: 100, breathBack: 26, breathWait: 0.7, sprintCost: 11, jumpCost: 4,
   mend: 3, mendAfter: 6, mendTo: 0.6, fireMend: 12, fireNear: 4.5,      // he mends by himself up to a part, and wholly by a fire (rest is a gift, nothing here is a punishment)
-  parry: 0.24, parryOpen: 1.9, openHurts: 1.5, shieldTakes: 0.8, bareTakes: 0.5, guardWide: 1.25,      // a guard raised this short a time before the blow throws it back and opens his foe
-  stop: { cut: 0.055, last: 0.095, great: 0.12, fell: 0.065, parry: 0.11, shield: 0.06, own: 0.045, ouch: 0.07, ouchHard: 0.115, shot: 0.045 },      // so long time stands still when a blow lands (craft/fighting.md): the weight of it, never a shaken picture
+  // a guard raised this short a time before the blow throws it back and opens his foe
+  parry: 0.24, parryOpen: 1.9, openHurts: 1.5, shieldTakes: 0.8, bareTakes: 0.5, guardWide: 1.25,
+  cross: 7,      // one who raids and is struck by him goes for him so many seconds, then back to what he came for
+  // so long time stands still when a blow lands (craft/fighting.md): the weight of it, never a shaken picture
+  stop: { cut: 0.055, last: 0.095, great: 0.12, fell: 0.065, parry: 0.11, shield: 0.06, own: 0.045, ouch: 0.07, ouchHard: 0.115, shot: 0.045 },
   falter: 0.45, falterNear: 3.6,      // after a parry the others near him hesitate
   next: 0.84,                // the next blow of a chain may begin when so much of this one is done
   kept: 0.32,                // a press of a button in the middle of something else is remembered so long

@@ -10,8 +10,8 @@ One form for both 3D starters (`web-3d`, `godot-3d`): each reads it as `data/gam
 | `hero` | `name`, `weapon` (sword, axe, spear, bow, fists, staff), `shield`, `hp`, `run`, `tint`, `wear` |
 | `can` | what he can do; a key for what is not here does nothing |
 | `world.models` | `web-3d` only: things of `library/models/` set down in the land: `[{file, at: [x, z], turn, size, solid}]`, `solid` a radius or `[wide, deep]`; walls stop him and the eye, nobody goes inside |
-| `foes` | rows: `name`, `body` (a figure the starter has), `mood` (`web-3d`: `hunts`, `guards`, `flees`; `godot-3d`: `hunts`, `waits`), `see` (from how far), `hp`, `blow`, `run`, `size`, `tint`, `count`, `again` (seconds until it is back), `after` (seconds before it first comes), `at` (`round`, `far`, `[x, z]`, or a place's name; `godot-3d` also `middle`) |
-| `goal` | `fell` or `gather` (`what`, `count`), `reach` (`at`), `last` (`seconds`); a time limit in `seconds`; `say`, `won`, `lost`; `web-3d`: `tint` for what is gathered; `side-scroller`: `then`, what is said when enough is gathered and the way out opens |
+| `foes` | rows: `name`, `body` (a figure the starter has), `mood` (`web-3d`: `hunts`, `guards`, `flees`, and `raids` with the goal `guard`; `godot-3d`: `hunts`, `waits`), `see` (from how far), `hp`, `blow`, `run`, `size`, `tint`, `count`, `again` (seconds until it is back), `after` (seconds before it first comes), `at` (`round`, `far`, `[x, z]`, or a place's name; `godot-3d` also `middle`) |
+| `goal` | `fell` or `gather` (`what`, `count`), `reach` (`at`), `last` (`seconds`); `web-3d`: `guard` (`what`, `at`, `hp`; `seconds` to hold out or `count` to fell: a thing the foes go for, lost when it falls); a time limit in `seconds`; `say`, `won`, `lost`; `web-3d`: `tint` for what is gathered; `side-scroller`: `then`, what is said when enough is gathered and the way out opens |
 | `sound` | `music` and `place`, names in the starter's sounds |
 
 ## The 2D starters

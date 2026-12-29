@@ -12,11 +12,17 @@ export const turnTo = (a, b, k, dt) => wrap(a + wrap(b - a) * (1 - Math.exp(-k *
 /** Chance that can be played again: seeded(7)() is the same row of numbers each time. */
 export function seeded(seed) {
   let a = (Math.imul(seed | 0, 2654435761) ^ 0x9e3779b9) >>> 0;
-  const next = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const next = () => {
+    a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   return next;
 }
 /** One number between 0 and 1 for a place, always the same. */
-export const speck = (x, z, seed = 0) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(z | 0, 668265263) + Math.imul(seed | 0, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+export const speck = (x, z, seed = 0) => {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(z | 0, 668265263) + Math.imul(seed | 0, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
 /** Soft hills of chance, -1 to 1, one hill about 1 wide. */
 export function noise(x, z, seed = 0) {
   const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j;
@@ -24,4 +30,6 @@ export function noise(x, z, seed = 0) {
   const s = u * u * u * (u * (u * 6 - 15) + 10), t = v * v * v * (v * (v * 6 - 15) + 10);
   return lerp(lerp(g(0, 0), g(1, 0), s), lerp(g(0, 1), g(1, 1), s), t) * 1.5;
 }
-export function fbm(x, z, seed = 0, n = 4) { let s = 0, a = 0.5; for (let k = 0; k < n; k++) { s += a * noise(x, z, seed + k * 17); x = x * 2.03 + 11.3; z = z * 2.03 - 7.1; a *= 0.5; } return s; }
+export function fbm(x, z, seed = 0, n = 4) {
+  let s = 0, a = 0.5; for (let k = 0; k < n; k++) { s += a * noise(x, z, seed + k * 17); x = x * 2.03 + 11.3; z = z * 2.03 - 7.1; a *= 0.5; } return s;
+}

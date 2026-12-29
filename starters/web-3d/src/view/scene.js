@@ -19,14 +19,19 @@ export function makeRenderer(canvas, q) {
 }
 
 export function makeScene(gl, land, spec, level) {
-  const q = QUALITY[level], W = land.W, weather = spec.world.weather, scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(54, 1, 0.12, 2600); cam.rotation.order = 'YXZ';
+  const q = QUALITY[level], W = land.W, weather = spec.world.weather, scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(54, 1, 0.12, 2600);
+  cam.rotation.order = 'YXZ';
   U.uNoise.value ||= noiseTexture(); leaves ||= leafPicture(q.name === 'low' ? 512 : 1024);
   layMap(land, q.name === 'low'); let now = light(W, spec.world.hour, weather);
   const sun = new THREE.DirectionalLight('#fff', 3), sky = new THREE.HemisphereLight('#fff', '#888', 1); scene.add(sun, sun.target, sky);
-  sun.castShadow = q.shadows; sun.shadow.mapSize.set(q.shadowSize, q.shadowSize); Object.assign(sun.shadow.camera, { left: -q.shadowWide, right: q.shadowWide, top: q.shadowWide, bottom: -q.shadowWide, near: 1, far: 190 }); sun.shadow.camera.updateProjectionMatrix();
+  sun.castShadow = q.shadows; sun.shadow.mapSize.set(q.shadowSize, q.shadowSize);
+  Object.assign(sun.shadow.camera, { left: -q.shadowWide, right: q.shadowWide, top: q.shadowWide, bottom: -q.shadowWide, near: 1, far: 190 });
+  sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.045; sun.shadow.radius = 2.2;
-  const dome = new Dome(gl, q.clouds, { cover: { clear: 0.50, cloudy: 0.78, rain: 0.95, snow: 0.9 }[weather] * (W.hum === 'desert' ? 0.72 : 1), seed: Math.abs(spec.world.seed) % 97 + 3 });
-  const grass = makeGrass(land, q), trees = makeTrees(land, q, leaves), props = makeProps(land, q), fires = makeFires(props.fires), water = makeWater(land), skyMesh = makeSky(dome);
+  const dome = new Dome(gl, q.clouds,
+    { cover: { clear: 0.50, cloudy: 0.78, rain: 0.95, snow: 0.9 }[weather] * (W.hum === 'desert' ? 0.72 : 1), seed: Math.abs(spec.world.seed) % 97 + 3 });
+  const grass = makeGrass(land, q), trees = makeTrees(land, q, leaves), props = makeProps(land, q), fires = makeFires(props.fires), water = makeWater(land),
+    skyMesh = makeSky(dome);
   scene.add(makeGround(land), makeFarHills(land), makeStones(land, q), props, grass, trees, fires, skyMesh); if (water) scene.add(water);
   const f = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(), mid = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0); let shownHour = -1;
 
@@ -36,7 +41,8 @@ export function makeScene(gl, land, spec, level) {
     ready(n = 6) { return !dome.first || dome.draw(n); },
     hour(h, force) {
       if (!force && Math.abs(h - shownHour) < 0.004) return; shownHour = h; now = light(W, h, weather);
-      sun.color.copy(now.colour); sun.intensity = now.power; sky.color.copy(now.sky); sky.groundColor.copy(now.bounce); sky.intensity = now.ambient; skyMesh.material.uniforms.uDull.value = now.dull;
+      sun.color.copy(now.colour); sun.intensity = now.power; sky.color.copy(now.sky); sky.groundColor.copy(now.bounce); sky.intensity = now.ambient;
+      skyMesh.material.uniforms.uDull.value = now.dull;
     },
     get light() { return now; },
     /** One picture. at: whom the shadow and the grass go with. */
@@ -46,14 +52,21 @@ export function makeScene(gl, land, spec, level) {
       mid.copy(at);
       if (q.shadows) {      // the shadow's square lies before him and moves in whole corners of its map, so that nothing shimmers
         const step = q.shadowWide * 2 / q.shadowSize; mid.x += f.x / flat * q.shadowWide * 0.55; mid.z += f.z / flat * q.shadowWide * 0.55;
-        right.crossVectors(Y, now.dir).normalize(); up.crossVectors(now.dir, right).normalize(); const a = mid.dot(right), b = mid.dot(up); mid.addScaledVector(right, Math.round(a / step) * step - a).addScaledVector(up, Math.round(b / step) * step - b);
+        right.crossVectors(Y, now.dir).normalize(); up.crossVectors(now.dir, right).normalize(); const a = mid.dot(right), b = mid.dot(up);
+        mid.addScaledVector(right, Math.round(a / step) * step - a).addScaledVector(up, Math.round(b / step) * step - b);
       }
       sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(now.dir, 95); sun.target.updateMatrixWorld();
       dome.tick(dt, live); grass.tick(cam.position, f.x / flat, f.z / flat); trees.tick(cam); fires.tick(t, at, now.night);
       gl.info.reset(); gl.render(scene, cam);
     },
-    size(w, h, scale = 1) { gl.setPixelRatio(Math.min(q.pixels, window.devicePixelRatio || 1) * scale); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); trees.tick(cam, true); },
-    dispose() { scene.traverse((o) => { o.geometry?.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) m.dispose(); }); dome.T.forEach((t) => t.dispose()); sun.shadow.map?.dispose(); },
+    size(w, h, scale = 1) {
+      gl.setPixelRatio(Math.min(q.pixels, window.devicePixelRatio || 1) * scale); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      cam.updateMatrixWorld(); trees.tick(cam, true);
+    },
+    dispose() {
+      scene.traverse((o) => { o.geometry?.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) m.dispose(); });
+      dome.T.forEach((t) => t.dispose()); sun.shadow.map?.dispose();
+    },
   };
   S.hour(spec.world.hour, true); return S;
 }

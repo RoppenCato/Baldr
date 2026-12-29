@@ -5,6 +5,7 @@ import { HERO as K } from '../data/hero.js';
 import { WEAPONS } from '../data/weapons.js';
 import { clamp, smooth, toward, turnTo, wrap } from './maths.js';
 import { edge, hurtFoe } from './fight.js';
+import { keepOff } from './goal.js';
 
 export function makeHero(spec, at) {
   return {
@@ -58,7 +59,10 @@ export function stepHero(G, I, dt) {
     const asks = I.guard || I.strike;
     if (asks && !h.act && !h.dash) { if (!h.draw) say({ k: 'draw', at: h.p.slice() }); h.draw = Math.min(1, h.draw + dt / W.shoots.draw); }
     const loose = h.draw > 0.18 && ((I.guard && I.press?.strike) || (!I.guard && !I.strike && h.byStrike));      // the button let go; or the guard held and the blow pressed
-    if (loose) { shoot(G, I, W, 0.22 + 0.78 * h.draw * h.draw, 0.55 + 0.45 * h.draw); h.draw = 0; h.act = { name: 'loose', kind: 'loose', t: 0, dur: 0.30, hit: 0, done: true, free: true, W }; }
+    if (loose) {
+      shoot(G, I, W, 0.22 + 0.78 * h.draw * h.draw, 0.55 + 0.45 * h.draw); h.draw = 0;
+      h.act = { name: 'loose', kind: 'loose', t: 0, dur: 0.30, hit: 0, done: true, free: true, W };
+    }
     else if (!asks) h.draw = 0;
     h.byStrike = I.strike && !I.guard;
   }
@@ -94,26 +98,41 @@ export function stepHero(G, I, dt) {
   let vx = wx * top, vz = wz * top;
   if (h.act && !h.act.free) vx = vz = 0;
   if (depth > 0.3 && !swims) { const k = 1 - K.wade * smooth(0.3, 1.2, depth); vx *= k; vz *= k; }
-  if (h.ground && (vx || vz)) { const l = Math.hypot(vx, vz), up = (L.floor(h.p[0] + vx / l * 0.5, h.p[2] + vz / l * 0.5, h.p[1]) - h.p[1]) / 0.5, k = 1 - 0.38 * smooth(0.25, 0.95, up); vx *= k; vz *= k; }
-  if (h.ground || swims) { h.v[0] = toward(h.v[0], vx, K.quick, dt); h.v[2] = toward(h.v[2], vz, K.quick, dt); if (!vx && !vz && Math.hypot(h.v[0], h.v[2]) < 0.05) h.v[0] = h.v[2] = 0; }
+  if (h.ground && (vx || vz)) {
+    const l = Math.hypot(vx, vz), up = (L.floor(h.p[0] + vx / l * 0.5, h.p[2] + vz / l * 0.5, h.p[1]) - h.p[1]) / 0.5, k = 1 - 0.38 * smooth(0.25, 0.95, up);
+    vx *= k; vz *= k;
+  }
+  if (h.ground || swims) {
+    h.v[0] = toward(h.v[0], vx, K.quick, dt); h.v[2] = toward(h.v[2], vz, K.quick, dt);
+    if (!vx && !vz && Math.hypot(h.v[0], h.v[2]) < 0.05) h.v[0] = h.v[2] = 0;
+  }
   else { const k = h.way > 1 ? 1.4 : 3, s = h.way > 1 ? 1 : K.hop; h.v[0] = toward(h.v[0], vx * s, k, dt); h.v[2] = toward(h.v[2], vz * s, k, dt); }
   let ax = h.v[0], az = h.v[2];
-  if (h.dash) { const d = h.dash; d.t += dt; const s = K.dash * (1 - 0.62 * d.t / K.dashLong); ax = Math.sin(d.a) * s; az = Math.cos(d.a) * s; h.v[0] = ax * 0.4; h.v[2] = az * 0.4; if (d.t >= K.dashLong) h.dash = null; }
+  if (h.dash) {
+    const d = h.dash; d.t += dt; const s = K.dash * (1 - 0.62 * d.t / K.dashLong); ax = Math.sin(d.a) * s; az = Math.cos(d.a) * s; h.v[0] = ax * 0.4;
+    h.v[2] = az * 0.4; if (d.t >= K.dashLong) h.dash = null;
+  }
   if (h.act?.step) { const a = h.act, long = a.dur * a.hit; if (a.t < long) { ax += Math.sin(a.face) * a.step / long; az += Math.cos(a.face) * a.step / long; } }
   h.shove[0] = toward(h.shove[0], 0, 7, dt); h.shove[1] = toward(h.shove[1], 0, 7, dt); ax += h.shove[0]; az += h.shove[1];
   h.pace = Math.hypot(h.v[0], h.v[2]);
 
   // ---- jump ----
   if (C.jump && h.want.jump < K.early && !swims && !h.dash && (h.ground || h.off < K.late) && !(h.act && h.act.t < h.act.dur * h.act.hit)) {
-    h.want.jump = 9; h.v[1] = K.jump; h.ground = false; h.off = 1; h.air = 0; h.way = h.pace; h.lead = -h.lead; h.act = null; spend(h, K.jumpCost); say({ k: 'jump', at: h.p.slice() });
+    h.want.jump = 9; h.v[1] = K.jump; h.ground = false; h.off = 1; h.air = 0; h.way = h.pace; h.lead = -h.lead; h.act = null; spend(h, K.jumpCost);
+    say({ k: 'jump', at: h.p.slice() });
   }
   // ---- moved, out of what is solid, and onto the ground ----
   h.p[0] += ax * dt; h.p[2] += az * dt;
-  for (const f of G.foes) if (!f.dead) { const dx = h.p[0] - f.p[0], dz = h.p[2] - f.p[2], d = Math.hypot(dx, dz) || 1, r = K.wide + f.wide * 0.85; if (d < r && Math.abs(f.p[1] - h.p[1]) < f.tall) { h.p[0] += dx / d * (r - d) * 0.6; h.p[2] += dz / d * (r - d) * 0.6; } }
-  L.push(h.p, K.wide);
+  for (const f of G.foes)
+    if (!f.dead) {
+      const dx = h.p[0] - f.p[0], dz = h.p[2] - f.p[2], d = Math.hypot(dx, dz) || 1, r = K.wide + f.wide * 0.85;
+      if (d < r && Math.abs(f.p[1] - h.p[1]) < f.tall) { h.p[0] += dx / d * (r - d) * 0.6; h.p[2] += dz / d * (r - d) * 0.6; }
+    }
+  L.push(h.p, K.wide); keepOff(G, h.p, K.wide);
   // too steep to stand on: he slides
   if (h.ground && L.floor(h.p[0], h.p[2], h.p[1]) === L.ground(h.p[0], h.p[2])) {
-    const e = 0.6, gx = (L.ground(h.p[0] + e, h.p[2]) - L.ground(h.p[0] - e, h.p[2])) / (2 * e), gz = (L.ground(h.p[0], h.p[2] + e) - L.ground(h.p[0], h.p[2] - e)) / (2 * e), s = Math.hypot(gx, gz);
+    const e = 0.6, gx = (L.ground(h.p[0] + e, h.p[2]) - L.ground(h.p[0] - e, h.p[2])) / (2 * e),
+      gz = (L.ground(h.p[0], h.p[2] + e) - L.ground(h.p[0], h.p[2] - e)) / (2 * e), s = Math.hypot(gx, gz);
     if (s > 0.95) { const v = 9 * (s - 0.95) + 1.5; h.p[0] -= gx / s * v * dt; h.p[2] -= gz / s * v * dt; }
   }
   fall(G, dt);
@@ -126,7 +145,10 @@ function fall(G, dt) {
   if (h.ground && h.v[1] <= 0 && h.p[1] - f < 0.45) { h.p[1] = f < h.p[1] ? f : toward(h.p[1], f, 30, dt); h.off = 0; h.air = 0; return; }
   if (h.ground) { h.ground = false; h.air = 0; h.way = h.pace; h.off = 0; h.v[1] = 0; }
   h.off += dt; h.air += dt; h.v[1] -= K.fall * dt; h.p[1] += (h.v[1] + K.fall * dt * 0.5) * dt;
-  if (h.p[1] <= f && h.v[1] <= 0) { h.p[1] = f; h.ground = true; G.say({ k: 'land', at: h.p.slice(), hard: clamp(-h.v[1] / 12, 0, 1), wet: L.depth(h.p[0], h.p[2]) > 0 }); h.v[1] = 0; h.off = 0; h.landed = G.t; }
+  if (h.p[1] <= f && h.v[1] <= 0) {
+    h.p[1] = f; h.ground = true; G.say({ k: 'land', at: h.p.slice(), hard: clamp(-h.v[1] / 12, 0, 1), wet: L.depth(h.p[0], h.p[2]) > 0 }); h.v[1] = 0;
+    h.off = 0; h.landed = G.t;
+  }
 }
 
 function blows(G, I, dt, h, W, goes, guards) {
@@ -138,7 +160,10 @@ function blows(G, I, dt, h, W, goes, guards) {
     if (a.t >= a.dur) h.act = null;
   }
   // held on after the blow: he winds up for the great one, and it falls as the button is let go
-  if (I.strike && !guards && (!h.act || h.act.free)) { h.held += dt; if (h.held > 0.40 && W.great && h.breath > 4) { if (!h.wind) G.say({ k: 'wind', at: h.p.slice() }); h.wind = Math.min(1, h.wind + dt / 0.5); h.act = null; } }
+  if (I.strike && !guards && (!h.act || h.act.free)) {
+    h.held += dt;
+    if (h.held > 0.40 && W.great && h.breath > 4) { if (!h.wind) G.say({ k: 'wind', at: h.p.slice() }); h.wind = Math.min(1, h.wind + dt / 0.5); h.act = null; }
+  }
   if (!I.strike) { if (h.wind >= 0.5) begin(G, I, h, W, W.great, 'great', goes); h.wind = 0; h.held = 0; }
   if (h.want.strike < K.kept && (!h.act || h.act.t > h.act.dur * K.next) && !h.wind) {
     h.want.strike = 9; h.chain = h.chainT < 0.35 ? (h.chain + 1) % W.blows.length : 0;
@@ -152,7 +177,10 @@ function begin(G, I, h, W, B, kind, goes) {
   const f = flies ? mark(G, I.yaw, W.shoots.far, 0.2 + 0.5 * I.help) : mark(G, side, W.reach + K.reachOut * (0.6 + 0.4 * I.help), K.reachWide * (0.75 + 0.45 * I.help));
   const face = f && !(flies && !I.help) ? Math.atan2(f.p[0] - h.p[0], f.p[2] - h.p[2]) : flies ? I.yaw : side;
   const step = f ? clamp(edge(h, f) - W.reach * 0.55, 0, W.step) : W.step * 0.35;
-  h.act = { name: track, kind, t: 0, dur: dur * (weak ? 1.3 : 1), hit, k: k * (weak ? 0.6 : 1), push, face, step: h.ground ? step : 0, foe: f?.id, done: false, free: false, W };
+  h.act = {
+    name: track, kind, t: 0, dur: dur * (weak ? 1.3 : 1), hit, k: k * (weak ? 0.6 : 1), push, face, step: h.ground ? step : 0, foe: f?.id, done: false,
+    free: false, W
+  };
   h.chainT = -dur; G.say({ k: 'swing', what: W.sound, kind, at: h.p.slice() });
 }
 function strikes(G, I, h, W, a) {
@@ -167,7 +195,8 @@ function strikes(G, I, h, W, a) {
   if (great && n && G.hold > K.stop.fell) G.hold = K.stop.great;
   if (ring) G.say({ k: 'burst', at: h.p.slice(), r: ring });
   if (n) return;
-  const q = [h.p[0] + Math.sin(h.yaw) * 1.1, h.p[1] + 1.1, h.p[2] + Math.cos(h.yaw) * 1.1], s = G.land.near(q[0], q[2]).find((o) => q[1] < o.top && Math.hypot(o.x - q[0], o.z - q[2]) < o.r + 0.45);
+  const q = [h.p[0] + Math.sin(h.yaw) * 1.1, h.p[1] + 1.1, h.p[2] + Math.cos(h.yaw) * 1.1],
+    s = G.land.near(q[0], q[2]).find((o) => q[1] < o.top && Math.hypot(o.x - q[0], o.z - q[2]) < o.r + 0.45);
   if (s) G.say({ k: 'thud', what: s.what, at: q });
 }
 /** Something flies from his hand: to what the cross is on, or with `help` to a foe near the line, a little before it. */
@@ -177,8 +206,15 @@ function shoot(G, I, W, kd, kv, a) {
   let to = I.aim || [from[0] + Math.sin(yaw) * Math.cos(I.pitch) * 40, from[1] - Math.sin(I.pitch) * 40, from[2] + Math.cos(yaw) * Math.cos(I.pitch) * 40];
   let foe = a?.foe !== undefined && I.help > 0 ? G.foes.find((f) => f.id === a.foe && !f.dead) : null;
   if (!foe && I.help > 0) foe = mark(G, Math.atan2(to[0] - from[0], to[2] - from[2]), S.far, 0.05 + 0.13 * I.help);
-  if (foe) { const t = Math.hypot(foe.p[0] - from[0], foe.p[2] - from[2]) / v; to = [foe.p[0] + foe.v[0] * t * 0.9, foe.p[1] + foe.tall * 0.58, foe.p[2] + foe.v[2] * t * 0.9]; }
-  const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2], flat = Math.hypot(dx, dz) || 1, t = Math.min(2, flat / v), up = dy / flat + (S.g * t * 0.5) / v, l = Math.hypot(1, up);
-  G.shots.push({ id: G.next++, by: 'hero', look: S.look, p: from, q: from.slice(), v: [dx / flat / l * v, up / l * v, dz / flat / l * v], g: S.g, r: S.r, d: S.d * kd, push: kd > 0.7 ? 3 : 1.4, t: 0 });
+  if (foe) {
+    const t = Math.hypot(foe.p[0] - from[0], foe.p[2] - from[2]) / v;
+    to = [foe.p[0] + foe.v[0] * t * 0.9, foe.p[1] + foe.tall * 0.58, foe.p[2] + foe.v[2] * t * 0.9];
+  }
+  const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2], flat = Math.hypot(dx, dz) || 1, t = Math.min(2, flat / v),
+    up = dy / flat + (S.g * t * 0.5) / v, l = Math.hypot(1, up);
+  G.shots.push({
+    id: G.next++, by: 'hero', look: S.look, p: from, q: from.slice(), v: [dx / flat / l * v, up / l * v, dz / flat / l * v], g: S.g, r: S.r, d: S.d * kd,
+    push: kd > 0.7 ? 3 : 1.4, t: 0
+  });
   G.say({ k: 'loose', what: W.sound, at: from });
 }

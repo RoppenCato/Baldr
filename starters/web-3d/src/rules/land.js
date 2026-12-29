@@ -18,7 +18,8 @@ export function makeLand(W, seed = 1) {
   const road = [];
   for (let i = 0; i <= 56; i++) {
     const u = i / 56, z = lerp(start.z + 6, far.z + 9, u);
-    road.push([lerp(start.x, far.x, smooth(0.1, 1, u)) + Math.sin(u * 7.2 + seed) * 7 * Math.sin(Math.PI * u) - side * 5 * Math.sin(Math.PI * Math.min(1, u * 1.8)) * (pond ? 1 : 0), z]);
+    road.push([lerp(start.x, far.x, smooth(0.1, 1, u)) + Math.sin(u * 7.2 + seed) * 7 * Math.sin(Math.PI * u)
+      - side * 5 * Math.sin(Math.PI * Math.min(1, u * 1.8)) * (pond ? 1 : 0), z]);
   }
   const toRoad = (x, z) => {
     const u = clamp((road[0][1] - z) / (road[0][1] - road[56][1]), 0, 1) * 56; let best = 1e9;
@@ -42,13 +43,20 @@ export function makeLand(W, seed = 1) {
     if (W.rim >= 0) h += W.rim * smooth(128, 178, r + ragged) ** 1.5 + W.rim * 0.35 * smooth(150, 180, r) * (0.5 + noise(x / 17, z / 17, seed + 8));
     h = Math.max(h, 0.9 + 0.25 * noise(x / 13, z / 13, seed + 6));
     if (W.rim < 0) h = lerp(h, W.rim, smooth(122, 172, r + ragged));
-    if (pond) { const q = Math.hypot((x - pond.x) / pond.a, (z - pond.z) / pond.b) + noise(x / 12, z / 12, seed + 3) * 0.17; h = lerp(h, lerp(-3.4, 0.55, smooth(0.25, 1.12, q)), smooth(1.55, 1.0, q)); }
+    if (pond) {
+      const q = Math.hypot((x - pond.x) / pond.a, (z - pond.z) / pond.b) + noise(x / 12, z / 12, seed + 3) * 0.17;
+      h = lerp(h, lerp(-3.4, 0.55, smooth(0.25, 1.12, q)), smooth(1.55, 1.0, q));
+    }
     return h;
   };
   // a model from outside stands on level ground, and nothing grows in it (data/game.json, world.models)
   const plots = (W.models || []).map((m) => ({ ...m, y: raw(...m.at), r: Array.isArray(m.solid) ? Math.hypot(...m.solid) / 2 : m.solid }));
   const H = new Float32Array(N * N);
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = i * CELL - HALF, z = j * CELL - HALF; let h = raw(x, z); for (const p of plots) if (p.r) h = lerp(h, p.y, smooth(p.r + 6, p.r + 1, Math.hypot(x - p.at[0], z - p.at[1]))); H[j * N + i] = h; }
+  for (let j = 0; j < N; j++)
+    for (let i = 0; i < N; i++) {
+      const x = i * CELL - HALF, z = j * CELL - HALF; let h = raw(x, z);
+      for (const p of plots) if (p.r) h = lerp(h, p.y, smooth(p.r + 6, p.r + 1, Math.hypot(x - p.at[0], z - p.at[1]))); H[j * N + i] = h;
+    }
 
   /** The height of the ground, exactly as it is drawn (two triangles to a square). */
   const ground = (x, z) => {
@@ -60,33 +68,52 @@ export function makeLand(W, seed = 1) {
   const things = [], solids = [], hash = new Map();
   const solid = (x, z, r, top, more = {}) => {
     const s = { x, z, r, top, ...more }; solids.push(s);
-    for (let i = Math.floor((x - r - 1) / 8); i <= Math.floor((x + r + 1) / 8); i++) for (let j = Math.floor((z - r - 1) / 8); j <= Math.floor((z + r + 1) / 8); j++) { const k = i * 1000 + j; if (!hash.has(k)) hash.set(k, []); hash.get(k).push(s); }
+    for (let i = Math.floor((x - r - 1) / 8); i <= Math.floor((x + r + 1) / 8); i++)
+      for (let j = Math.floor((z - r - 1) / 8); j <= Math.floor((z + r + 1) / 8); j++) {
+        const k = i * 1000 + j; if (!hash.has(k)) hash.set(k, []); hash.get(k).push(s);
+      }
     return s;
   };
-  const add = (what, x, z, s = 1, yaw = R() * TAU, r = 0, top = 0, more = {}) => { const t = { what, x, z, y: ground(x, z), s, yaw, ...more }; things.push(t); if (r) solid(x, z, r, t.y + top, { what }); return t; };
+  const add = (what, x, z, s = 1, yaw = R() * TAU, r = 0, top = 0, more = {}) => {
+    const t = { what, x, z, y: ground(x, z), s, yaw, ...more }; things.push(t); if (r) solid(x, z, r, t.y + top, { what }); return t;
+  };
   const steep = (x, z) => Math.hypot(ground(x + 1, z) - ground(x - 1, z), ground(x, z + 1) - ground(x, z - 1)) / 2;
-  const seen = (x, z) => { const u = clamp((start.z + 8 - z) / (start.z + 8 - far.z), 0, 1); return Math.abs(x - lerp(start.x, far.x, u)) < 6 + 9 * Math.sin(Math.PI * Math.min(1, u * 1.25)); };    // the sight from the start to the far place stays open
+  // the sight from the start to the far place stays open
+  const seen = (x, z) => {
+    const u = clamp((start.z + 8 - z) / (start.z + 8 - far.z), 0, 1);
+    return Math.abs(x - lerp(start.x, far.x, u)) < 6 + 9 * Math.sin(Math.PI * Math.min(1, u * 1.25));
+  };
   const which = (list, q) => { for (const [n, k] of list) { q -= k; if (q <= 0) return n; } return list[0][0]; };
 
   // where he begins: a small camp. The far place: a broken tower with a fire
   const camp = { x: start.x - side * 5.5, z: start.z - 5, r: 5 };
   add('fire', camp.x, camp.z, 1, 0, 0.55, 0.35);
-  if (W.hills || W.woods) { add('tent', camp.x - side * 3.4, camp.z + 1.6, 1, side * 1.15, 1.35, 1.7); add('log', camp.x + side * 0.6, camp.z + 2.2, 1, 1.5, 0.4, 0.42); add('sign', start.x + side * 3.4, start.z - 8, 1, side * -0.5, 0.12, 1.8); }
+  if (W.hills || W.woods) {
+    add('tent', camp.x - side * 3.4, camp.z + 1.6, 1, side * 1.15, 1.35, 1.7); add('log', camp.x + side * 0.6, camp.z + 2.2, 1, 1.5, 0.4, 0.42);
+    add('sign', start.x + side * 3.4, start.z - 8, 1, side * -0.5, 0.12, 1.8);
+  }
   if (W.far) {
     const door = Math.atan2(road[54][0] - far.x, road[54][1] - far.z);
     add('tower', far.x, far.z, 1, door);
-    for (let k = 2; k < 13; k++) { const a = door + (k / 14) * TAU; solid(far.x + Math.sin(a) * 4.1, far.z + Math.cos(a) * 4.1, 0.95, ground(far.x, far.z) + 6, { what: 'tower' }); }
+    for (let k = 2; k < 13; k++) {
+      const a = door + (k / 14) * TAU; solid(far.x + Math.sin(a) * 4.1, far.z + Math.cos(a) * 4.1, 0.95, ground(far.x, far.z) + 6, { what: 'tower' });
+    }
     add('fire', far.x + Math.sin(door) * 7.2, far.z + Math.cos(door) * 7.2, 1.25, 0, 0.6, 0.4, { beacon: 1 });
   }
   for (const p of plots) {
     if (!Array.isArray(p.solid)) { if (p.solid) solid(...p.at, p.solid, p.y + 9, { what: 'model' }); continue; }
-    const [w, d] = p.solid.map((v) => v / 2 - 0.4), sn = Math.sin(p.turn), cs = Math.cos(p.turn), post = (u, v) => solid(p.at[0] + u * cs + v * sn, p.at[1] - u * sn + v * cs, 0.42, p.y + 9, { what: 'model', wall: 1 });      // a house: posts along its four walls
+    // a house: posts along its four walls
+    const [w, d] = p.solid.map((v) => v / 2 - 0.4), sn = Math.sin(p.turn), cs = Math.cos(p.turn),
+      post = (u, v) => solid(p.at[0] + u * cs + v * sn, p.at[1] - u * sn + v * cs, 0.42, p.y + 9, { what: 'model', wall: 1 });
     for (let k = 0, n = Math.ceil(w * 2 / 0.7); k <= n; k++) for (const v of [-d, d]) post(-w + k / n * w * 2, v);
     for (let k = 1, n = Math.ceil(d * 2 / 0.7); k < n; k++) for (const u of [-w, w]) post(u, -d + k / n * d * 2);
   }
-  const free = (x, z, gap) => plots.every((p) => Math.hypot(x - p.at[0], z - p.at[1]) > p.r + 1.5 + gap) && Math.hypot(x - start.x, z - start.z) > 11 + gap && Math.hypot(x - camp.x, z - camp.z) > 6 + gap && Math.hypot(x - far.x, z - far.z) > 13 + gap && toRoad(x, z) > 2.6 + gap && ground(x, z) > 0.45;
+  const free = (x, z, gap) => plots.every((p) => Math.hypot(x - p.at[0], z - p.at[1]) > p.r + 1.5 + gap) && Math.hypot(x - start.x, z - start.z) > 11 + gap
+    && Math.hypot(x - camp.x, z - camp.z) > 6 + gap && Math.hypot(x - far.x, z - far.z) > 13 + gap && toRoad(x, z) > 2.6 + gap && ground(x, z) > 0.45;
   if (W.woods > 0.02) {
-    for (const [x, z, s] of [[side * -10.5, 101, 1.12], [side * 13.5, 97, 1.22], [side * -17, 92, 1.0]]) if (ground(x, z) > 0.4) add(W.trees[0][0], x, z, s, R() * TAU, 0.42 * s, 9);      // three that frame the first picture
+    // three that frame the first picture
+    for (const [x, z, s] of [[side * -10.5, 101, 1.12], [side * 13.5, 97, 1.22], [side * -17, 92, 1.0]]) if (ground(x, z) > 0.4)
+      add(W.trees[0][0], x, z, s, R() * TAU, 0.42 * s, 9);
     for (let gz = -HALF + 6; gz < HALF - 6; gz += 5.2) for (let gx = -HALF + 6; gx < HALF - 6; gx += 5.2) {
       const x = gx + (R() - 0.5) * 4.6, z = gz + (R() - 0.5) * 4.6, q = R(), s = 0.78 + R() * 0.62, yaw = R() * TAU, kind = which(W.trees, R());
       const grove = noise(x / 34, z / 34, seed + 21) * 0.5 + 0.5, want = smooth(1.02 - W.woods, 1.28 - W.woods, grove + 0.12 * smooth(110, 160, Math.hypot(x, z)));
@@ -104,7 +131,9 @@ export function makeLand(W, seed = 1) {
   /** Everything solid near a place. */
   const near = (x, z) => hash.get(Math.floor(x / 8) * 1000 + Math.floor(z / 8)) || [];
   /** What he stands on at (x, z) when his feet are at y: the ground, or the top of what is lower than a step above them. */
-  const floor = (x, z, y = 1e9) => { let h = ground(x, z); for (const s of near(x, z)) if (s.top > h && s.top <= y + 0.36 && Math.hypot(x - s.x, z - s.z) < s.r * 0.94) h = s.top; return h; };
+  const floor = (x, z, y = 1e9) => {
+    let h = ground(x, z); for (const s of near(x, z)) if (s.top > h && s.top <= y + 0.36 && Math.hypot(x - s.x, z - s.z) < s.r * 0.94) h = s.top; return h;
+  };
   /** Moves p = [x, y, z] out of what is solid; a body r wide. True when it met something. */
   const push = (p, r) => {
     let met = false;
