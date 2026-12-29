@@ -15,6 +15,8 @@ numpy) for making shapes, plain Python with numpy and Pillow for movements and p
 | `gait.py` | walks and runs whose feet stand still on the ground, for man and beast | `python gait.py hero.glb out.glb` |
 | `fight.py` `people.py` `beasts.py` | the poses of blows, of daily life, of seven beasts: change a number, run, look | `python fight.py hero.glb out.glb only=cut` |
 | **`look.py`** | **pictures of anything:** from six sides, a movement in moments, a folder of things | `python look.py time hero.glb cut out.png hold=R:sword.glb` |
+| **`tread.py`** | which foot a beast sets after which, the speed its gaits are made for, how long a paw stands; and mends it in the file | `python tread.py wolf.glb`, `python tread.py wolf.glb out.glb mend` |
+| `cat.py` with `quad.py` | **start here for a beast:** bones, coat and all movements of the cat in one script, on a rig for any four-legged one | `blender -b --factory-startup -P cat.py -- cat cat.glb` |
 | `measure.py` | what the eye misses: feet that slide or sink, the speed a gait is made for, a loop that jumps | `python measure.py hero.glb` |
 | `lighten.py` | a lighter copy: triangles, meshes, movements left out | `blender -b --factory-startup -P lighten.py -- in.glb out.glb tris=9000` |
 | `index.py` | writes `library/models/index.json` and its picture sheets | `python index.py`, `only=arms` for one sheet |

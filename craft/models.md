@@ -19,7 +19,7 @@ Never by hand with a mouse: a script can be run again with one number changed, a
 
 1. **A picture of the real one beside you**, from the side and the front. Measure on it: a man is 7.5 heads tall, eyes at half the head, hands to mid thigh. A game hero looks right at 6.5 to 7 heads.
 2. **Large forms, melted into one skin.** Chest, belly, hips, limbs as chains of round forms with a soft seam. Balls set beside each other look like a doll. **A leg is one smooth line from hip to hoof**: pieces laid end to end swell at each joint.
-   **A beast gets its own proportions, not another's with new numbers.** A cat built from the dog reads as a small dog (Skargard, Robin saw it at once): measure back, neck, legs, skull and tail anew.
+   **A beast gets its own proportions, not another's with new numbers.** A cat built from the dog reads as a small dog (Skargard, Robin saw it at once): measure back, neck, legs, skull and tail anew. Then start as a copy of `library/tools/sculpt/cat.py`: rig, coat and movements in one script, 18 seconds to make.
 3. **Look at it in black from the side.** Not until the outline is right does anything small go on.
 4. **Second forms:** shoulder blade, kneecap, brow, folds that hang from where cloth is held.
 5. **Clothes are skins of their own**, 10 to 13 mm outside the body and pushed straight out from it; a belt presses in. A skirt has to be wide enough for the thighs at a run, and its hem follows them (0.88 of their turn worked).

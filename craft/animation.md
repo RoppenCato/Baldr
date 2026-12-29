@@ -59,12 +59,26 @@ In the engine, each frame, in this order: the clip (mixed) · hips and feet to t
 
 ## Beasts
 
-- **Look at the real one**, in photographs in a row (Muybridge's horses are free). Which foot after which: walk hind left, front left, hind right, front right; trot in diagonal pairs; run gathered, stretched, gathered.
+- **Look at the real one**, in photographs in a row (Muybridge's horses are free). Which foot after which, in parts of a round (h hind, f fore), and how much of it a paw stands:
+
+| | lands | stands |
+| --- | --- | --- |
+| walk: cat, dog, wolf, boar, bear and all with hooves | hL 0, fL .25, hR .5, fR .75, the hind foot into the mark of the fore | 55 to 65% (a dog that steps out 45) |
+| trot | hL and fR together at 0, hR and fL at .5, at most .1 apart | 35 to 45% |
+| gallop | the hind pair .1 apart, half a round later the fore pair .1 apart; all four off the ground when stretched and when gathered | 15 to 30% |
+
+- **hL, fR, hR, fL is a monkey's walk.** Every beast of ours had it until 2026-12-29; it looks odd before one can say why.
 - **Each kind has a gait of its own.** A cat given a dog's walk with other numbers walks like a dog: "The cat looks a bit weird. It also walks weird" (Robin, 2026-12-29, Skargard). Begin from pictures of that beast walking, not from the nearest beast you have.
 - **The spine bends into the turn and the head goes first.** A beast turned on the spot like a plate looks like a toy.
 - **A run is in the back**: it folds and stretches (5 to 15 degrees at chest and hips), the head stays level.
 - **An attack is told by a clear shape held still**: the boar lowers its head for 0.75 s; then it goes long and low, through the mark. The wolf bites at 0.53 of its leap.
 - **Paws are planted**; four feet to check. A step longer than the leg slides: more steps, shorter.
+- **The game plays a gait at its own speed / the speed it was made for.** It looks right from half to twice that; beyond, change the gait (a boar goes over to its run at 2 m a second, not at 3).
+- **That speed is read between the poses**, the middle value of how fast a paw goes back while it lies within 1% of the leg's length of its lowest. Read at the nearest pose, a run of 12 poses seemed 3 times too quick: the legs went round 3 times too slowly, paws were dragged, steps left out.
+- **"On the ground" is measured by the beast, never in fixed centimetres:** off it above a third of what its own walk lifts the paw. 2 cm was all that a cat lifts.
+- **20 poses in a round at the least**, for a run too (made at half speed, played twice as quick): between 10 or 12 the foot dips 1 to 3 cm into the ground.
+- **It turns no faster than its paws can follow:** a cat 3 radians a second walking, 8 running, and it goes where its nose points, slower by the cosine of what is left to turn. A long body turns slower: half its length times the turning is to stay under its walking speed.
+- **Measure it:** `python library/tools/sculpt/tread.py wolf.glb` says order, speed, stand and sinking, and with `out.glb mend` puts them right in half a second. In the game, by script, 60 pictures a second: steps taken against steps due, how much of a round a paw stands, how far it slides meanwhile. **Slide alone lies:** the old cat slid 2 mm because its paws hardly stood. Good: all the steps, 45 to 60% standing in a walk, under 3% of the leg's length in the middle of a stand.
 - **Ears, tail and ruff come after everything else.** That is most of the life in it.
 
 ## Writing a movement

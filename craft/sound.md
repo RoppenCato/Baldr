@@ -116,7 +116,8 @@ wrong for a BOO under the thumb.
 1. **Take another**, or only its quick takes: `find.mjs hit --quick` names them.
 2. **Else cut the game's own copy**, one number a take, `loud` less 0.02: `python tools/soundbox.py finish IN OUT --cut 0.225 2.4`. It is the same in every engine and does not tick
    (`brute_roar_1`: loud after 0.02 s then).
-3. **Or begin it later**, with a `skip` for each file in the game's list of sounds. No starter reads one yet; this is where it goes. In the browser (`browser-2.5d`, `side-scroller`: `src/sfx.js`; `small-2d`:
+3. **Or begin it later**, with a `skip` for each file in the game's list of sounds. `node library/tools/late.mjs <folder>` lists a game's late ones; with `--index` and `--for "step_*"` it writes the `skip` into a Godot starter's index,
+   which `src/snd.gd` reads; `web-3d` measures by itself what `QUICK` names. (A foot in snow was heard a quarter of a second after it stood.) In the others (`browser-2.5d`, `side-scroller`: `src/sfx.js`; `small-2d`:
    `src/base/sound.js`; `web-3d`: `src/snd.js`; `driving-3d`: `src/audio/bank.js`): `source.start(when, skip)`. In Phaser (`phone-pwa`, `client/src/sound.ts`): `play(key, { seek: skip })`. In Godot (`src/snd.gd`): `a.play(skip)`.
    It counts in the file's own seconds, whatever the pitch. If it ticks, let the gain rise over 5 ms, or cut as above.
 

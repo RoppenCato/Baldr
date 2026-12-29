@@ -234,7 +234,9 @@ func _play(n: String, loud: float, pitch: float, where: Variant, bus := "") -> v
 	if where != null:
 		a.unit_size = far
 		a.position = where
-	a.play()
+	# a take whose beginning is slow starts nearer its loud part: a foot in snow was heard a quarter of a second after it stood (library/tools/late.mjs writes the numbers)
+	var skip: Array = e.get("skip", [])
+	a.play(float(skip[int(e.get("last", 0))]) if skip else 0.0)
 
 var _told := {}
 func _missing(n: String) -> void:

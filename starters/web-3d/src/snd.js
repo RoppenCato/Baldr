@@ -5,6 +5,9 @@ import D from './data/sounds.json';
 import { TAU, clamp, smooth, wrap } from './rules/maths.js';
 
 const base = import.meta.env.BASE_URL, near = 4.5, HIT = { blade: 'hit_blade', thrust: 'hit_thrust', blunt: 'hit_blunt', magic: 'hit_blunt', arrow: 'hit_arrow', bolt: 'fizz' }, SWING = { blade: 'swing_blade', thrust: 'swing_thrust', blunt: 'swing_blade', magic: 'cast' };
+// What answers a foot or a press is heard at once: a take whose beginning is slow starts 0.08 s before its loud part (craft/sound.md, "On time").
+const QUICK = /^(step_|tap|take|hit_|block|jump|land)/;
+function loudAt(b) { const x = b.getChannelData(0), w = Math.round(b.sampleRate * 0.005), v = []; for (let i = 0; i < x.length; i += w) { let s = 0; for (let j = i; j < Math.min(i + w, x.length); j++) s += x[j] * x[j]; v.push(s); } const top = Math.max(...v); return top ? v.findIndex((s) => s >= 0.49 * top) * 0.005 : 0; }
 export class Snd {
   constructor(spec, { mute = false, volume = 1, music = 0.55 } = {}) { this.spec = spec; this.mute = mute; this.v = { all: volume, music }; this.files = new Map(); this.turns = {}; this.ear = { x: 0, z: 0, yaw: 0 }; this.loops = {}; this.stepped = 0; this.said = new Map(); this.birds = 6; this.missing = new Set(); }
   /** From a press of his: only then may a page be heard. */
@@ -19,7 +22,7 @@ export class Snd {
     const r = D.sounds[name]; if (!r || !this.ctx || this.v.all <= 0 || document.hidden) return; let g = r.gain * k, side = 0;
     if (at) { const dx = at[0] - this.ear.x, dz = at[2] - this.ear.z, d = Math.hypot(dx, dz); if (d > 70) return; g *= near / Math.max(near, d) * smooth(70, 40, d); side = -Math.sin(wrap(Math.atan2(dx, dz) - this.ear.yaw)) * clamp(d / 6, 0, 0.8); }
     if (g < 0.004) return; const t = this.turns[name] = ((this.turns[name] ?? Math.floor(Math.random() * r.n)) + 1 + (r.n > 2 && Math.random() < 0.3 ? 1 : 0)) % r.n, asked = this.ctx.currentTime, b = await this.get(`${name}_${t + 1}`); if (!b || this.ctx.currentTime - asked > 0.35) return;
-    const c = this.ctx, s = c.createBufferSource(), v = c.createGain(); s.buffer = b; s.playbackRate.value = pitch * (0.95 + Math.random() * 0.1); v.gain.value = g; s.connect(v); if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = side; v.connect(p).connect(this.out); } else v.connect(this.out); s.start(c.currentTime + wait);
+    const c = this.ctx, s = c.createBufferSource(), v = c.createGain(); s.buffer = b; s.playbackRate.value = pitch * (0.95 + Math.random() * 0.1); v.gain.value = g; s.connect(v); if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = side; v.connect(p).connect(this.out); } else v.connect(this.out); if (QUICK.test(name)) { b.skip ??= Math.max(0, loudAt(b) - 0.08); if (b.skip) { v.gain.setValueAtTime(0, c.currentTime + wait); v.gain.linearRampToValueAtTime(g, c.currentTime + wait + 0.008); } } s.start(c.currentTime + wait, b.skip ?? 0);
   }
   async loop(name) { const v = this.loops[name] = this.ctx.createGain(); v.gain.value = 0; v.connect(this.out); const b = await this.get(`${name}_1`); if (!b) return; const s = this.ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = 0.06; s.loopEnd = b.duration - 0.08; s.connect(v); s.start(0, Math.random() * b.duration * 0.8); }
   level(name, k) { const v = this.loops[name]; if (v) v.gain.setTargetAtTime(k * D.sounds[name].gain, this.ctx.currentTime, 0.25); }
