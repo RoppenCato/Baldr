@@ -21,12 +21,16 @@ func _init(cls := "warden", seed_ := 1) -> void:
 	d = fresh(D, cls, seed_)
 	r = RpgRules.Luck.new(int(d.luck))
 
+const SHIELDED := ["warden"]       ## who begins with a shield on his arm: a plain wooden one
+
 static func fresh(D_: Dictionary, cls := "warden", seed_ := 1) -> Dictionary:
 	var first := ""
 	for s: Dictionary in D_.skills.skills:
 		if s["class"] == cls and s.level == 1.0: first = s.id
 	var r_ := RpgRules.Luck.new(seed_)
 	var arm := RpgRules.roll_piece(D_, r_, {"level": 1, "cls": cls, "rarity": "common", "slot": "weapon"})
+	var gear := {"weapon": arm}
+	if cls in SHIELDED: gear["off"] = RpgRules.roll_piece(D_, r_, {"level": 1, "cls": cls, "rarity": "common", "slot": "off"})
 	var belt := []
 	belt.resize(BELT)
 	belt.fill("")
@@ -36,7 +40,7 @@ static func fresh(D_: Dictionary, cls := "warden", seed_ := 1) -> Dictionary:
 	return {"v": VERSION, "seed": seed_, "luck": r_.a, "cls": cls, "level": 1, "xp": 0.0, "gold": 30.0, "played": 0.0, "falls": 0,
 		"by_hand": false, "own": stats,                  # points spent by his own hand, once he has taken them over
 		"ranks": {first: 1}, "belt": belt,
-		"gear": {"weapon": arm}, "bag": [], "house": [], "back": [],      # worn, carried, in the warehouse, sold last
+		"gear": gear, "bag": [], "house": [], "back": [],      # worn, carried, in the warehouse, sold last
 		"flasks": {"health": 6, "mana": 3, "recall": 1}, "stones": 0, "gems": {},      # gems: {gem_attack: [how many of each step]}
 		"quests": {}, "small": {}, "track": [],          # quests: {id: {n, taken, done}};  small: the day's little ones
 		"zone": "", "gates": [], "helper": "", "wishes": [],

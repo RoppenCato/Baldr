@@ -165,3 +165,90 @@ static func _move(q: Dictionary, dt: float) -> void:
 	n.rotation.x = lerpf(n.rotation.x, tip, 1.0 - exp(-20.0 * dt))
 	if q.bits.has("top"): q.bits.top.rotation = Vector3(-tip * 0.5 + sin(t * 2.1) * 0.05, 0, sin(t * 1.3) * 0.05)
 	if q.bits.has("glow") and View.cam: q.bits.glow.global_basis = View.cam.global_basis.scaled(Vector3.ONE * (1.0 + 0.08 * sin(t * 5.0)))
+
+# ---- what tells one beast from the others of its body ----
+
+## Where things sit on a body, in the space of its figure as it was made: tusk (where one leaves the jaw, how it bends, where it ends), scars (from, to: how high and how far forward on his side), stumps (where, how it leans).
+const PLACES := {"boar": {
+	"tusk": ["head", Vector3(0.062, 0.375, 0.86), Vector3(0.165, 0.40, 0.99), Vector3(0.150, 0.60, 0.98)],
+	"tusk2": ["head", Vector3(0.055, 0.40, 0.76), Vector3(0.125, 0.41, 0.82), Vector3(0.120, 0.52, 0.80)],
+	"scars": [["chest", 1.0, Vector2(0.80, 0.28), Vector2(0.50, 0.06)], ["chest", 1.0, Vector2(0.80, 0.16), Vector2(0.54, -0.04)], ["hips", 1.0, Vector2(0.74, -0.22), Vector2(0.44, -0.36)],
+		["chest", -1.0, Vector2(0.78, 0.10), Vector2(0.48, 0.24)], ["hips", -1.0, Vector2(0.80, -0.14), Vector2(0.50, -0.34)], ["hips", -1.0, Vector2(0.78, -0.26), Vector2(0.46, -0.44)]],
+	"stumps": [["chest", Vector3(0.05, 0.80, 0.10), Vector3(0.22, 0.42, -0.30)], ["hips", Vector3(-0.06, 0.76, -0.24), Vector3(-0.20, 0.34, -0.22)]]}}
+
+## marks: tusks, scars, stumps (the broken shafts of those who tried before him), any of them. They go with its bones, blink when it is struck and melt away with it, for they stand among the figure's own parts.
+static func mark(foe: Foe, body: String, marks: Array) -> void:
+	var P: Dictionary = PLACES.get(body, {})
+	if P.is_empty(): return
+	if "tusks" in marks:
+		for s: float in [1.0, -1.0]:
+			for k: String in ["tusk", "tusk2"]:
+				var T: Array = P[k]
+				var side := Vector3(s, 1, 1)
+				_hang(foe, "%s %d" % [k, s], T[0], _tube([T[1] * side, T[2] * side, T[3] * side], 0.036 if k == "tusk" else 0.024, 0.004, "c9b48a", "fff6dc"))
+	if "scars" in marks:
+		var hide: PackedVector3Array = (foe.fig.parts.values()[0] as MeshInstance3D).mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var i := 0
+		for c: Array in P.scars:
+			var l := []
+			for k in 5:
+				var p: Vector2 = (c[2] as Vector2).lerp(c[3], k / 4.0)
+				var x := 0.0
+				for v in hide: if absf(v.y - p.x) < 0.05 and absf(v.z - p.y) < 0.05: x = maxf(x, v.x * c[1])
+				l.append(Vector3((x + 0.004) * c[1], p.x, p.y))
+			_hang(foe, "scar %d" % i, c[0], _tube(l, 0.016, 0.005, "e2b7a4", "e2b7a4"))
+			i += 1
+	if "stumps" in marks:
+		var i := 0
+		for c: Array in P.stumps:
+			_hang(foe, "stump %d" % i, c[0], _tube([c[1], (c[1] as Vector3) + (c[2] as Vector3) * 0.5, (c[1] as Vector3) + c[2]], 0.017, 0.015, "8a6a44", "d9bd8c"))
+			i += 1
+
+static func _hang(foe: Foe, name_: String, bone: String, m: Mesh) -> void:
+	var sk := foe.fig.sk
+	var b := sk.find_bone(bone)
+	if b < 0: return
+	var a := BoneAttachment3D.new()
+	a.bone_name = bone
+	sk.add_child(a)
+	var i := MeshInstance3D.new()
+	i.mesh = m
+	i.material_override = Fig.material()
+	i.transform = sk.get_bone_global_rest(b).affine_inverse()
+	a.add_child(i)
+	foe.fig.parts[name_] = i
+
+## A bent, tapering rod through three points or more.
+static func _tube(way: Array, from: float, to: float, dark: String, light: String) -> ArrayMesh:
+	var c := Curve3D.new()
+	for i in way.size():
+		var t: Vector3 = ((way[mini(i + 1, way.size() - 1)] as Vector3) - (way[maxi(i - 1, 0)] as Vector3)) / 6.0
+		c.add_point(way[i], -t, t)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_custom_format(0, SurfaceTool.CUSTOM_RGBA8_UNORM)
+	st.set_smooth_group(0)
+	const LONG := 10
+	const ROUND := 8
+	var rings := []
+	for i in LONG + 1:
+		var u := float(i) / LONG
+		var at := c.sample_baked(c.get_baked_length() * u)
+		var on_ := (c.sample_baked(c.get_baked_length() * minf(1.0, u + 0.05)) - c.sample_baked(c.get_baked_length() * maxf(0.0, u - 0.05))).normalized()
+		var x := on_.cross(Vector3.UP if absf(on_.y) < 0.9 else Vector3.RIGHT).normalized()
+		var y := x.cross(on_)
+		var ring := []
+		for k in ROUND: ring.append(at + (x * cos(TAU * k / ROUND) + y * sin(TAU * k / ROUND)) * lerpf(from, to, u * u))
+		rings.append([ring, Color(dark).lerp(Color(light), minf(1.0, u * 2.0)), at])
+	for i in LONG:
+		for k in ROUND:
+			var q := [[rings[i][0][k], rings[i][1]], [rings[i][0][(k + 1) % ROUND], rings[i][1]], [rings[i + 1][0][(k + 1) % ROUND], rings[i + 1][1]], [rings[i + 1][0][k], rings[i + 1][1]]]
+			for ix: int in [0, 1, 2, 0, 2, 3]:
+				st.set_custom(0, q[ix][1])
+				st.add_vertex(q[ix][0])
+	for k in ROUND:      # the end of it
+		for p: Vector3 in [rings[-1][2], rings[-1][0][k], rings[-1][0][(k + 1) % ROUND]]:
+			st.set_custom(0, rings[-1][1])
+			st.add_vertex(p)
+	st.generate_normals()
+	return st.commit()

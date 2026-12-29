@@ -218,3 +218,62 @@ func _loot() -> void:
 		await secs(0.22)
 		await pic("level_%d" % k)
 	real = false
+
+## The figure in the bag beside himself in the world, with each shield there is and with none.
+func _shields() -> void:
+	var S := kit().sheet
+	var h := kit().town.home()
+	await tp(h.x, h.z)
+	for q: Array in [["none", 0, ""], ["plain", 1, "common"], ["painted", 1, "fine"], ["whole", 1, "rare"], ["finest", 1, "epic"]]:
+		S.d.gear.erase("off")
+		if q[2]: S.d.gear["off"] = RpgRules.roll_piece(S.D, S.r, {"level": q[1], "cls": "warden", "rarity": q[2], "slot": "off"})
+		kit().changed()
+		await secs(0.6)
+		say("%s: %s on his arm, the piece's own shape is %s" % [q[0], hero().in_hand.get("arm", "nothing"), RpgKit.shape_of(S.d.gear.off) if S.d.gear.has("off") else "none"])
+		real = true
+		Main.it.view.yaw = hero().yaw + PI
+		Main.it.view.want = 3.6
+		await secs(0.6)
+		await pic("shield_%s_world" % q[0])
+		act("bag")
+		await secs(0.4)
+		await pic("shield_%s_bag" % q[0])
+		Ui.shut()
+		await secs(0.2)
+		real = false
+
+## The boss of a field: from ten metres, close from the side, and in a fight with another beast nearer than he is: the bar at the top is his.
+func _boss() -> void:
+	var F: Dictionary = kit().herds.fields[Main.args.get("zone", "millfield")]
+	var p: Dictionary = F.field.places.filter(func(q: Dictionary) -> bool: return q.rank == "boss")[0]
+	p.up = true
+	await tp(p.w.x + 7.0, p.w.z + 7.0, p.w.x, p.w.z)
+	await secs(5.0)
+	var f: Foe = p.get("foe")
+	if not want(is_instance_valid(f), "he stands there"): return
+	var other := kit().herds.nearest(hero().at, "bristle_piglet")
+	real = true
+	f.yaw = atan2(hero().at.x - f.at.x, hero().at.z - f.at.z) + 1.2
+	look_at_(f.at.x, f.at.z)
+	await secs(0.5)
+	say("%s, %.1f m off, %.2f m high at the back; a piglet is %.2f" % [f.name_, f.d, f.K.tall, other.K.tall if other else 0.0])
+	await pic("boss_far")
+	Main.it.view.want = 4.0
+	await tp(f.at.x + sin(f.yaw + 1.2) * 3.2, f.at.z + cos(f.yaw + 1.2) * 3.2, f.at.x, f.at.z)
+	Main.it.view.yaw += 0.5
+	await secs(0.3)
+	await pic("boss_near")
+	Main.it.view.want = RpgKit.EYE
+	kit().herds.wake(f)
+	hero().hp = hero().hp_max
+	await secs(0.5)
+	if other:      # one that stands nearer and is after him too
+		other.at = World.push(hero().at + Vector3(1.6, 0, 1.0), 0.4)
+		kit().herds.wake(other)
+	for i in 3:
+		act("strike")
+		await secs(0.4)
+		hero().hp = hero().hp_max
+	want(Fight.near == f, "the bar at the top is his: %s (the nearest is %s)" % [Fight.near.name_ if Fight.near else "nobody's", kit().herds.nearest(hero().at).name_])
+	await pic("boss_fight")
+	real = false

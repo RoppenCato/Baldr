@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 // Everything of light the role-playing kit lays in the world (src/rpg/shine.gd). way: 0 a ring that runs out over the ground, 1 a pool that swells and dies, 2 a pillar round him, 3 a crescent that sweeps,
-// 4 the thin light over a thing on the ground, 5 a ball, 6 a streak behind what flies, 7 the ring round a place that is about to be struck.  age: 0 to 1, but for 4 and 5, where it is seconds.
+// 4 the thin light over a thing on the ground, 5 a ball, 6 a streak behind what flies, 7 the ring round a place that is about to be struck, 8 the cut of a blade, 9 the ring of a blunt blow.  age: 0 to 1, but for 4 and 5, where it is seconds.
 uniform vec4 hue : source_color = vec4(1.0, 0.8, 0.4, 1.0);
 uniform float age = 0.0;
 uniform float power = 1.0;
@@ -52,6 +52,18 @@ void fragment() {
 		float d = abs(x - 0.5) * 2.0;
 		a = pow(1.0 - d, 2.0) * pow(1.0 - y, 1.5);
 		core = pow(1.0 - d, 5.0) * pow(1.0 - y, 3.0);
+	} else if (way == 8) {
+		float bow = (y - 0.36) - 0.30 * (4.0 * x * (1.0 - x) - 0.5);      // it is bent a little, as a swing is
+		float thick = 0.30 * pow(max(0.0, sin(x * PI)), 0.75) * (1.0 - 0.75 * smoothstep(0.15, 1.0, age));
+		float d = abs(bow) / max(0.001, thick);
+		a = (1.0 - smoothstep(0.35, 1.0, d)) * smoothstep(-0.10, 0.05, 0.62 + age * 6.0 - x);
+		core = 1.0 - smoothstep(0.0, 0.55, d);
+		a *= 1.0 - smoothstep(0.35, 1.0, age);
+	} else if (way == 9) {
+		float d = length(UV - vec2(0.5)) * 2.0;
+		float r = 0.35 + 0.55 * (1.0 - pow(1.0 - age, 2.0));
+		a = (1.0 - smoothstep(0.0, mix(0.22, 0.06, age), abs(d - r))) * (1.0 - age) + max(0.0, 0.5 - d) * 1.4 * (1.0 - smoothstep(0.0, 0.4, age));
+		core = a * a;
 	} else {
 		float d = abs(y - 0.93);
 		a = smoothstep(0.05, 0.0, d) + (1.0 - smoothstep(0.0, 0.93, y)) * 0.0 + smoothstep(age, age - 0.12, y) * 0.30 * step(y, 0.93);

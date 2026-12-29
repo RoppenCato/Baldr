@@ -521,6 +521,18 @@ func _show_ripe() -> void:
 
 # ---------------------------------------------------------------- how it is seen
 
+var _since := 0.0                  ## seconds since it was last posed
+var _left := 0                     ## frames it stands in that pose still
+
+## Is it posed anew this frame? A body costs 0.1 to 0.2 ms: one behind the eye, of which only the shadow is seen, every fourth; one far off every second, if the pictures come quickly enough.
+func _posed(dt: float) -> bool:
+	_since = dt if _left < 0 else _since + dt
+	_left -= 1
+	if _left >= 0 and st != "strike" and _flash <= 0.0 and alive: return false
+	var T := View.cam.global_transform
+	_left = 3 if d > 5.0 and (at - T.origin).dot(-T.basis.z) < -1.5 else 1 if d > 24.0 and dt < 0.014 else 0
+	return true
+
 func _show(dt: float) -> void:
 	if fig.fall: at = Vector3(fig.fall.place().x, World.floor_at(fig.fall.place().x, fig.fall.place().z, at.y + 0.5), fig.fall.place().z)
 	_drawn = Hero.toward(_drawn, at.y, 16.0, dt) if absf(_drawn - at.y) < 2.0 else at.y
@@ -552,11 +564,12 @@ func _show(dt: float) -> void:
 		one.t += dt
 		if one.t >= one.d and one.n != "death": one = {}
 	if fig.fall: fig.fall.tick(dt)
+	elif not _posed(dt): pass
 	elif man:
-		_carried(dt)
-		Man.fighter(self, dt, Hero.it)
+		_carried(_since)
+		Man.fighter(self, _since, Hero.it)
 		if st == "strike" and cutting(): Edge.cut_by(self)
-	else: _show_beast(dt)
+	else: _show_beast(_since)
 	_show_ripe()
 
 ## A movement of the whole body put at a place in it.

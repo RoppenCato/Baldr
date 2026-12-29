@@ -10,6 +10,7 @@ Every window is out of sight and silent, and a player's saves are never touched.
 | All tests marked `## ALL` | `sh tools/all.sh C:/folder` (`AT_ONCE=2`) | 2 min |
 | A picture of a place | `sh tools/run.sh looks="a:start/b:0,0,45,10" out=C:/folder clock=20 world=snow` | 8 s |
 | Pictures of something happening | `sh tools/run.sh play="tp 0,0; foe wolf 3; act strike; strip blow 8,4" out=C:/folder` | 8 s |
+| A fight, a stroke from beside him | `sh tools/run.sh play="foe wolf 5; fight 20 well; foes; side 1.6,0.3,3.6; act strike; strip s 8,2" out=C:/folder` | 8 s |
 | Frame time | `W=3440 H=1440 sh tools/play.sh frames C:/folder kinds=meadow,snow` | 20 s a land; three or more: `T=300 MOST=280` |
 | For a person | `Play.bat`; `SEE=1 SOUND=1 sh tools/run.sh` | |
 
@@ -22,6 +23,8 @@ Every window is out of sight and silent, and a player's saves are never touched.
 | --- | --- |
 | `walk` | runs, sprints, jumps, dodges, swims, comes to ten places |
 | `fight` | fells one of each foe; the shield holds; he falls and rises (`foes=wolf weapon=axe`) |
+| `doors` | the calls that skills, traps and other systems make of the fight and the foes: stun, slow, push, leap, land, a fall told of |
+| `goals` | every goal an idea file can set, won and lost; who hunts, who waits, who comes again |
 | `boards` | every board opened, whole on the glass, shut; a picture of each (`theme=wood`, `only=bag,shop`) |
 | `saves` | save and load, a broken save, a save of a newer game, settings, a new game knows nothing of the old |
 | `sounds` | every file opens, every name asked for in `src/` exists, rain, night and fire are heard |

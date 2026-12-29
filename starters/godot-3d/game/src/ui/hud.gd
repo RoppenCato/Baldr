@@ -220,12 +220,14 @@ func _on_glass(p: Vector3) -> Variant:
 func _heads() -> void:
 	for f: Foe in Foes.list:
 		var hurt := f.hp < f.hp_max - 0.5
-		if f.dead or f.d > 24.0 or f.d > 14.0 and not hurt and f != _near: continue
+		var boss: bool = f.K.boss      # a name to be read from afar
+		var far := 42.0 if boss else 24.0
+		if f.dead or f.d > far or f.d > 14.0 and not hurt and not boss and f != _near: continue
 		var p: Variant = _on_glass(f.at + Vector3(0, float(f.K.get("tall", 1.8)) + 0.35, 0))
 		if p == null: continue
-		var a := clampf((24.0 - f.d) / 4.0, 0.0, 1.0)
+		var a := clampf((far - f.d) / 4.0, 0.0, 1.0)
 		var l := int(f.K.get("level", 0))
-		UiLook.write(self, ("%d  " % l if l else "") + foe_name(f), p - Vector2(0, 8), 15, Color(danger(l) if l else UiLook.hue("hud"), a), UiLook.strong, 0.5, 2.5)
+		UiLook.write(self, ("%d  " % l if l else "") + foe_name(f), p - Vector2(0, 8), 25 if boss else 15, Color(danger(l) if l else UiLook.hue("hud"), a), UiLook.strong, 0.5, 2.5)
 		if not hurt and f != _near: continue
 		var r := Rect2(p.x - 32.0, p.y - 3.0, 64.0, 6.0)
 		draw_rect(r.grow(1.5), UiLook.hue("edge", 0.8 * a))

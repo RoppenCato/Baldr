@@ -222,14 +222,29 @@ func _strike(s: Dictionary, L: Dictionary, up: float) -> bool:
 	return _act(L, f, func() -> void:
 		var l := Fight.ahead(reach + 0.5, 1.2)
 		if f and _stands(f) and f in l: l.sort_custom(func(a: Foe, b: Foe) -> bool: return a == f and b != f)
-		var h := Hero.it
-		RpgShine.crescent(h.at, h.yaw, reach + 0.7, c, 2.4, 0.26, 1.1, 0.5)
-		if L.get("twice"): RpgShine.crescent(h.at, h.yaw, reach + 0.6, c, 2.4, 0.30, 1.0, -0.5)
-		if l.is_empty(): return
 		var parts := 2 if L.get("twice") else 1
+		var bash: bool = L.stroke == "bash"
+		# a cut of light with each blow and on whom it strikes; where nobody stands, on the way of his blade
+		if l.is_empty():
+			for i in parts: soon(0.13 * i, func() -> void: _cut_light(null, reach, i, c, bash))
+			return
 		for q: Foe in l.slice(0, int(s.targets)):
 			for i in parts:
-				soon(0.11 * i, func() -> void: strike(q, s.power * up / parts, {"hue": c, "big": true, "stun": s.get("stun", 0.0), "push": L.get("push", 0.0), "sound": L.hit})))
+				soon(0.13 * i, func() -> void:
+					_cut_light(q, reach, i, c, bash)
+					strike(q, s.power * up / parts, {"hue": c, "big": true, "stun": s.get("stun", 0.0), "push": L.get("push", 0.0), "sound": L.hit})))
+
+func _cut_light(q: Foe, reach: float, i: int, c: Color, bash: bool) -> void:
+	var h := Hero.it
+	var there := h.at + Vector3(sin(h.yaw) * reach * 0.8, 1.15, cos(h.yaw) * reach * 0.8)
+	var big := 1.0
+	if q != null:
+		if not is_instance_valid(q): return
+		there = q.at + Vector3(0, q.K.tall * 0.55, 0)
+		big = clampf(q.K.tall, 0.8, 2.2)
+		if View.cam: there += (View.cam.global_position - there).normalized() * (q.K.r + 0.25)      # before its hide, not in it
+	if bash: RpgShine.thud(there, 0.9 + 0.5 * big, c)
+	else: RpgShine.slash(there, -0.62 if i == 0 else 0.62, 1.5 + 0.9 * big, c)
 
 func _sweep(s: Dictionary, L: Dictionary, up: float) -> bool:
 	var h := Hero.it

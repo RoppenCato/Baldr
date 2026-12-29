@@ -16,6 +16,9 @@ const KEEP := 10.0                 ## never writes a save sooner than this after
 const BLOWS := {"light": 1.0, "last": 1.45, "heavy": 1.9, "leap": 2.1, "arrow": 1.0, "bash": 0.35, "skill": 1.0}
 const PACE := {"sword": 0.72, "axe": 0.60, "spear": 0.70, "bow": 1.0, "staff": 0.75, "mace": 0.72}
 
+## The words of the idea file that only the kit reads (src/idea.gd asks for them before it calls a word unknown).
+const IDEA := {"hero": ["class"]}
+
 static var it: RpgKit
 
 var sheet: RpgSheet
@@ -350,6 +353,8 @@ func step(dt: float) -> void:
 		if sheet.d.played < 5.0: Ui.open("rpg_class")
 	_where(h)
 	herds.step(dt)
+	# a boss that is after him has the bar at the top, whoever else stands nearer
+	for f in Foes.list: if f.alive and f.K.boss and f.awake() and f.d < 26.0: Fight.near = f
 	var hands: Hands = Main.it.hands
 	var use := hands.use and Ui.panel == "" and not h.down
 	if _fell >= 0.0: _lies(dt, hands.use)

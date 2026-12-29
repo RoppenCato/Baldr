@@ -11,8 +11,10 @@ const STAT := {"might": "Might", "grace": "Grace", "mind": "Mind", "vigour": "Vi
 static func rare(k: String) -> String: return {"epic": "great", "named": "crit"}.get(k, k)
 static func hue(sheet: RpgSheet, p: Dictionary) -> Color: return Color(str(sheet.D.items.rarities[p.rarity].colour))
 
-static func icon(sheet: RpgSheet, p: Dictionary) -> String:
-	if p.kind == "sword" and p.level >= 20: return "long_sword"
+## A weapon or a shield is pictured as the very one he carries (data/rpg/pictures.py makes them).
+static func icon(_sheet: RpgSheet, p: Dictionary) -> String:
+	var own := "arm_" + RpgKit.shape_of(p)
+	if UiLook.icon(own): return own
 	if p.kind == "helm" and p.level < 10: return "iron_cap"
 	if p.kind == "boots" and p.level < 5: return "shoes"
 	if p.kind == "shield" and p.level >= 15: return "painted_shield"

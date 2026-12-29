@@ -12,7 +12,7 @@ extends RefCounted
 ##     after   seconds before they come; again: seconds until one that fell has another in its place; left out: none comes
 
 const KNOWN := ["name", "line", "starter", "view", "world", "look", "hero", "can", "foes", "goal", "sound", "kit", "theme", "names", "bag", "_"]
-const HERO := ["name", "weapon", "shield", "hp", "run", "tint", "wear", "arrows", "class"]
+const HERO := ["name", "weapon", "shield", "hp", "run", "tint", "wear", "arrows"]      ## and what the kit names in its own `IDEA`
 const CAN := {"strike": ["strike"], "shoot": ["strike", "guard"], "guard": ["guard"], "jump": ["jump"], "dodge": ["dodge"], "sprint": ["sprint"], "sneak": ["sneak"], "use": ["use"], "skills": []}
 const MEN := {"axe": "axeman", "spear": "spearman", "club": "clubman", "bow": "archer"}
 const NEAR := [15.0, 30.0]         ## "round": so far from him
@@ -46,10 +46,21 @@ static func world(idea: Dictionary, args: Dictionary) -> Dictionary:
 	if w.get("kind", "") == "forest": w.kind = "dark_forest"
 	return w
 
+## The kit the idea asks for ("kit": "rpg"): the script src/rpg/kit.gd, or null. Its constant IDEA = {"hero": ["class"]} names the words of the file that only it reads.
+static func kit(idea: Dictionary) -> GDScript:
+	var name_ := str(idea.get("kit", ""))
+	if name_ in ["", "none"]: return null
+	var f := "res://src/%s/kit.gd" % name_
+	if ResourceLoader.exists(f): return load(f)
+	tell("no kit '%s' here" % name_)
+	return null
+
 ## Who he is and what he can.
 static func lay(idea: Dictionary, h: Hero) -> void:
 	var H: Dictionary = idea.get("hero", {})
-	for k: String in H: if not k in HERO: tell("hero.%s is not known here" % k)
+	var K := kit(idea)
+	var more: Array = K.get_script_constant_map().get("IDEA", {}).get("hero", []) if K else []
+	for k: String in H: if not k in HERO and not k in more: tell("hero.%s is not known here" % k)
 	var weapon := str(H.get("weapon", "sword"))
 	if weapon and not Data.table("weapons").has(weapon):
 		tell("no weapon '%s' in data/weapons.json; he has a sword" % weapon)

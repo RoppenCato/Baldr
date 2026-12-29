@@ -43,8 +43,9 @@ func _ready() -> void:
 	add_child(aim)
 	_window()
 	goal = Goal.new(idea)
-	if idea.get("kit") == "rpg" and ResourceLoader.exists("res://src/rpg/kit.gd"):
-		rpg = load("res://src/rpg/kit.gd").new()
+	var kit := Idea.kit(idea)
+	if kit:
+		rpg = kit.new()
 		add_child(rpg)
 	Idea.people(idea)
 	World.on_built.append(_landed)

@@ -1,5 +1,5 @@
 {
-  "about": "How a beast of beasts.json is made out of the figures there are. bodies: the body's name there -> foe (a row of data/foes.json), size, own (a shape of src/rpg/figures.gd in place of the figure), tint. A stand-in until it has a figure of its own. tints: a colour for a kind. ranks: how the greater ones are told apart. champions: what stands before their name.",
+  "about": "How a beast of beasts.json is made out of the figures there are. bodies: the body's name there -> foe (a row of data/foes.json), size, own (a shape of src/rpg/figures.gd in place of the figure), tint. A stand-in until it has a figure of its own. marks: tusks, scars, stumps (src/rpg/figures.gd, PLACES: the boar has places for them). tints: a colour for a kind. ranks: how the greater ones are told apart. champions: what stands before their name.",
   "bodies": {
     "boar": {"foe": "boar"},
     "wolf": {"foe": "wolf"},
@@ -13,7 +13,7 @@
   },
   "kinds": {
     "bristle_piglet": {"tint": "e8b69a", "light": 1.9},
-    "grubsnout": {"tint": "8a5a48"},
+    "grubsnout": {"tint": "7c8494", "light": 1.0, "size": 1.3, "marks": ["tusks", "scars", "stumps"]},
     "hedge_imp": {"tint": "9fc070", "coat": "5f7a3a"},
     "barkling": {"tint": "8a7048", "coat": "6a5636"},
     "twig_goblin": {"tint": "8fae5a", "coat": "4a5a2c"},

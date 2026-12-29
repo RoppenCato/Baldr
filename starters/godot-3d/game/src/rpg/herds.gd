@@ -134,7 +134,7 @@ func _raise(f: RpgField, p: Dictionary) -> void:
 	var body: Dictionary = B.bodies[row.body].merged(B.kinds.get(row.id, {}), true)
 	var R: Dictionary = B.ranks.get(rank, {})
 	var boss := rank in ["boss", "last"]
-	var size: float = B.bodies[row.body].get("size", 1.0) * float(row.get("size", 1.0)) * float(K.sheet.D.beasts.ranks[rank].get("size", 1.0))
+	var size: float = body.get("size", 1.0) * float(row.get("size", 1.0)) * float(K.sheet.D.beasts.ranks[rank].get("size", 1.0))
 	var name_: String = row.name
 	if rank == "champion": name_ = "%s %s" % [B.champions[absi(hash(p.w)) % B.champions.size()], row.name]
 	elif rank == "rare": name_ = "%s %s" % [B.rares[absi(hash(row.id)) % B.rares.size()], row.name]
@@ -164,6 +164,7 @@ func _raise(f: RpgField, p: Dictionary) -> void:
 	if man and body.has("tint"): for m: String in foe.fig.parts: if m.begins_with("head") or m in ["arms", "armsF"]: if not m.ends_with("_hair"): foe.fig.tint(m, Color(str(body.tint)))
 	var light: float = R.get("light", body.get("light", 1.0))      # a dark hide takes no light colour by itself
 	if not man and tint and light != 1.0: for m: String in foe.fig.parts: foe.fig.tint(m, Color(str(tint)) * light)
+	if body.has("marks"): RpgFigures.mark(foe, row.body, body.marks)
 	if body.has("own"): RpgFigures.on(foe, body.own, Color(str(tint)) if tint else Color.WHITE)
 
 ## Its blows, out of its way of fighting: how long before it is told, how far it comes. It begins from no further than it can come in the time, or every blow would fall short.

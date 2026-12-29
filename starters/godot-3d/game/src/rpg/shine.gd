@@ -2,7 +2,7 @@ class_name RpgShine
 extends Node3D
 ## The light of skills, levels and loot: rings that run out over the ground, pools, a pillar, a crescent, balls that fly. Each is a small mesh with one shader (fx/shine.gdshader), lives its time and is gone.
 ## They lie on the ground as it is (the mesh follows World.height), are never a flash over the picture and never shake it.
-##   RpgShine.ring(at, 3.0, colour)   pool(at, 4.0, colour)   warn(at, 4.0, colour, 0.4)   pillar(at, colour)   crescent(hero.at, yaw, 2.6, colour)   motes(at, colour, 14)   bolt({...})
+##   RpgShine.ring(at, 3.0, colour)   pool(at, 4.0, colour)   warn(at, 4.0, colour, 0.4)   pillar(at, colour)   crescent(hero.at, yaw, 2.6, colour)   slash(at, 0.6, 2.4, colour)   thud(at, 1.2, colour)   motes(at, colour, 14)   bolt({...})
 
 const SEGS := 40
 const RINGS := 6
@@ -98,6 +98,21 @@ static func pillar(at: Vector3, hue: Color, r := 0.95, high := 4.2, secs := 1.5,
 	c.radial_segments = 28
 	c.rings = 1
 	it._lay(c, mat(2, hue, 0.9), at + Vector3(0, high * 0.5, 0), secs, func(n: Node3D, _t: float, _dt: float) -> void: if is_instance_valid(follow): n.position = follow.position + Vector3(0, high * 0.5, 0))
+
+static var _pane := QuadMesh.new()
+## The cut a blade leaves in the air: whole as it lands, gone in a third of a second. It is turned to the eye and stands where it is put. tip: how it leans, in radians.
+static func slash(at: Vector3, tip: float, long: float, hue: Color, secs := 0.34) -> void: _face(8, at, tip, Vector2(long, long * 0.30), hue, secs, 1.7)
+
+## A blow with something blunt: a ring that opens towards the eye.
+static func thud(at: Vector3, r: float, hue: Color, secs := 0.32) -> void: _face(9, at, 0.0, Vector2(r, r) * 2.0, hue, secs, 1.4)
+
+static func _face(way: int, at: Vector3, tip: float, size: Vector2, hue: Color, secs: float, power: float) -> void:
+	if it == null: return
+	var n := it._lay(_pane, mat(way, hue, power), at, secs, func(m: Node3D, _t: float, _dt: float) -> void: _to_eye(m, tip, size))
+	_to_eye(n, tip, size)
+
+static func _to_eye(n: Node3D, tip: float, size: Vector2) -> void:
+	if View.cam: n.global_basis = View.cam.global_basis * Basis(Vector3.BACK, tip) * Basis.from_scale(Vector3(size.x, size.y, 1.0))
 
 static var _crescents := {}
 ## A sweep of light at the height of his belt. from, over: where it begins and how far round it goes, in radians.
