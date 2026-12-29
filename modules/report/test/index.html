@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A game to try the reports in</title>
+<style>html,body{margin:0;height:100%;background:#223;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas></canvas>
+<script type="module">
+import { startReports } from './report.js';
+// A game of the smallest kind: a WebGL canvas that keeps nothing between two frames, as a real one does.
+const c = document.querySelector('canvas'), g = c.getContext('webgl'); let t = 0;
+const size = () => { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; }; size(); addEventListener('resize', size);
+(function loop() { requestAnimationFrame(loop); t += 0.01; g.viewport(0, 0, c.width, c.height); g.clearColor(0.2, 0.55 + 0.2 * Math.sin(t), 0.3, 1); g.clear(g.COLOR_BUFFER_BIT);
+  g.enable(g.SCISSOR_TEST); g.scissor(c.width * (0.4 + 0.2 * Math.sin(t * 3)), c.height * 0.3, c.width * 0.1, c.height * 0.3); g.clearColor(0.9, 0.7, 0.2, 1); g.clear(g.COLOR_BUFFER_BIT); g.disable(g.SCISSOR_TEST); })();
+window.reports = startReports({ game: 'Trial', version: 'abc1234', names: 'Arla, the Salt Gate', state: () => ({ p: [1 + t, 0, 2], yaw: t % 6.28, place: 'the meadow', hp: 80, near: [[3.2, 'wolf waits', [4, 0, 2], 40]] }), save: () => '{"gold":3}' });
+</script>
