@@ -361,7 +361,7 @@ func _zones() -> void:
 	var now := str(z.get("say", ""))
 	var words := ""
 	var L: Array = z.get("level", [])
-	if L.size() == 2 and int(L[1]) > 0: words = "Level %d to %d" % [L[0], L[1]]
+	if level and L.size() == 2 and int(L[1]) > 0: words = "Level %d to %d" % [L[0], L[1]]
 	var least := float(z.get("r", INF))
 	for q in zones:
 		if Vector2(p.x - q.at.x, p.z - q.at.z).length() < q.r and q.r < least:

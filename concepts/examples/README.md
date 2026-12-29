@@ -10,7 +10,7 @@ One form for both 3D starters (`web-3d`, `godot-3d`): each reads it as `data/gam
 | `hero` | `name`, `weapon` (sword, axe, spear, bow, fists, staff), `shield`, `hp`, `run`, `tint`, `wear` |
 | `can` | what he can do; a key for what is not here does nothing |
 | `world.models` | `web-3d` only: things of `library/models/` set down in the land: `[{file, at: [x, z], turn, size, solid}]`, `solid` a radius or `[wide, deep]`; walls stop him and the eye, nobody goes inside |
-| `foes` | rows: `name`, `body` (a figure the starter has), `mood` (`web-3d`: `hunts`, `guards`, `flees`), `see` (from how far), `hp`, `blow`, `run`, `size`, `tint`, `count`, `again` (seconds until it is back), `after` (seconds before it first comes), `at` (`round`, `far`, `[x, z]`, or a place's name) |
+| `foes` | rows: `name`, `body` (a figure the starter has), `mood` (`web-3d`: `hunts`, `guards`, `flees`; `godot-3d`: `hunts`, `waits`), `see` (from how far), `hp`, `blow`, `run`, `size`, `tint`, `count`, `again` (seconds until it is back), `after` (seconds before it first comes), `at` (`round`, `far`, `[x, z]`, or a place's name; `godot-3d` also `middle`) |
 | `goal` | `fell` or `gather` (`what`, `count`), `reach` (`at`), `last` (`seconds`); a time limit in `seconds`; `say`, `won`, `lost`; `web-3d`: `tint` for what is gathered |
 | `sound` | `music` and `place`, names in the starter's sounds |
 

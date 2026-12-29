@@ -205,7 +205,7 @@ func _target(g: Vector2, small: bool) -> void:
 	var x := g.x * 0.5
 	var y := 34.0 if not small else 100.0 if g.x < g.y else 26.0
 	var s := 21 if not small else 17
-	var l := int(_near.K.get("level", 0))
+	var l := int(_near.K.get("level", 0)) if Ui.level else 0      # a game without levels shows none
 	var n := foe_name(_near)
 	UiLook.write(self, n, Vector2(x, y), s, UiLook.hue("hud", a), UiLook.strong, 0.5, 3.0)
 	if l: UiLook.write(self, str(l), Vector2(x - UiLook.wide(n, s, UiLook.strong) * 0.5 - 12.0, y), s - 2, danger(l), UiLook.strong, 1.0, 3.0)
@@ -226,7 +226,7 @@ func _heads() -> void:
 		var p: Variant = _on_glass(f.at + Vector3(0, float(f.K.get("tall", 1.8)) + 0.35, 0))
 		if p == null: continue
 		var a := clampf((far - f.d) / 4.0, 0.0, 1.0)
-		var l := int(f.K.get("level", 0))
+		var l := int(f.K.get("level", 0)) if Ui.level else 0
 		UiLook.write(self, ("%d  " % l if l else "") + foe_name(f), p - Vector2(0, 8), 25 if boss else 15, Color(danger(l) if l else UiLook.hue("hud"), a), UiLook.strong, 0.5, 2.5)
 		if not hurt and f != _near: continue
 		var r := Rect2(p.x - 32.0, p.y - 3.0, 64.0, 6.0)

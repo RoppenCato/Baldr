@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 /* the pale sweep a blade leaves: VERTEX.x along the way it has gone, VERTEX.y from the hand to the point.
    Seen edge on, as a level cut is from behind him, it would be a hair: it is never narrower than `wide` metres where it is fresh. */
-global uniform vec4 uWx; uniform vec4 uA[40]; uniform vec4 uB[40]; uniform int uC=3; uniform float wide=.2; uniform float dull=0.; /* 1: the blade of one he fights */ varying vec2 vQ;
+global uniform vec4 uWx; global uniform float uInHim; uniform vec4 uA[40]; uniform vec4 uB[40]; uniform int uC=3; uniform float wide=.2; uniform float dull=0.; /* 1: the blade of one he fights */ varying vec2 vQ; varying float vD;
 vec4 at(int i,float e){ int j=clamp(i,0,uC-1); vec4 a=uA[j]; return vec4(mix(a.xyz,uB[j].xyz,e),a.w); }
 vec4 on(int j,float t,float e){ vec4 p=at(j-1,e), q=at(j,e), r=at(j+1,e), s=at(j+2,e); vec4 w=.5*(2.*q+(r-p)*t+(2.*p-5.*q+4.*r-s)*t*t+(3.*q-p-3.*r+s)*t*t*t); return vec4(w.xyz,clamp(mix(q.w,r.w,t),0.,1.)); }
 void vertex(){
@@ -19,13 +19,15 @@ void vertex(){
 	vec3 v=(VIEW_MATRIX*vec4(w.xyz,1.)).xyz;
 	v.xy+=across*more*(e-.5);
 	v.z+=.04;
-	vQ=vec2(w.w,e);
+	vQ=vec2(w.w,e); vD=-v.z;
 	POSITION=PROJECTION_MATRIX*vec4(v,1.);
 }
 void fragment(){
 	float a=vQ.x*vQ.x*smoothstep(0.,.6,vQ.y);
 	float edge=smoothstep(.78,.90,vQ.y), rim=smoothstep(.93,.975,vQ.y);
 	a*=mix(.62,1.,edge);
+	// seen through his own eyes the sweep goes close by them: there it is a breath of light, soft at both sides, not a band across the picture
+	float own=uInHim*(1.-dull); a*=mix(1.,.42*smoothstep(.5,1.5,vD)*smoothstep(0.,.5,1.-vQ.y),own); rim*=1.-own;
 	ALBEDO=mix(mix(vec3(1.,.896,.694),vec3(1.,.97,.88),edge),vec3(.30,.17,.09),rim*.8);
 	ALPHA=a*mix(.86,.60,rim);
 	ALBEDO=mix(ALBEDO,mix(vec3(.70,.69,.62),vec3(.20,.14,.09),rim),dull); ALPHA*=mix(1.,.62,dull);

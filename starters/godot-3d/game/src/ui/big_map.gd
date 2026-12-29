@@ -38,7 +38,7 @@ func _draw() -> void:
 func _name(p: Vector2, words: String, level: Array, s: float) -> void:
 	if words == "": return
 	UiLook.write(self, words, p, roundi(19 * s), UiLook.hue("hud"), UiLook.title, 0.5, 3.5)
-	if level.size() == 2 and int(level[1]) > 0: UiLook.write(self, "%d to %d" % [level[0], level[1]], p + Vector2(0, 19 * s), roundi(14 * s), UiHud.danger(int(level[0])) if Ui.level else UiLook.hue("hud"), UiLook.strong, 0.5, 3.0)
+	if Ui.level and level.size() == 2 and int(level[1]) > 0: UiLook.write(self, "%d to %d" % [level[0], level[1]], p + Vector2(0, 19 * s), roundi(14 * s), UiHud.danger(int(level[0])) if Ui.level else UiLook.hue("hud"), UiLook.strong, 0.5, 3.0)
 
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton:

@@ -9,7 +9,7 @@ varying vec3 vW; varying vec3 vC;
 void vertex(){ VERTEX+=vec3(VERTEX.x*1.1,.125,.035)*bristle*(1.-CUSTOM0.a)+NORMAL*swell; vW=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz; vC=lin(CUSTOM0.rgb)*tint; }
 void fragment(){
   /* what is nearer to the eye than a hand is long thins out, a beast already when it stands right by the eye: it is he who is to be seen */
-  if(!IN_SHADOW_PASS){ float mk=max(melt,(1.-uInHim)*(1.-clamp((length(vW-uEye)-.30)/.28,0.,1.))); if(fur>.5) mk=max(mk,1.-smoothstep(.9,2.3,distance(vW,uEye))); if(mk>.004&&fract(52.9829189*fract(dot(FRAGCOORD.xy,vec2(.06711056,.00583715))))<mk) discard; }
+  if(!IN_SHADOW_PASS){ float mk=max(melt,(1.-uInHim)*(1.-clamp((length(vW-uEye)-.30)/.28,0.,1.))); if(fur>.5) mk=max(mk,1.-smoothstep(mix(.9,.2,uInHim),mix(2.3,.55,uInHim),distance(vW,uEye))); if(mk>.004&&fract(52.9829189*fract(dot(FRAGCOORD.xy,vec2(.06711056,.00583715))))<mk) discard; }
   vec3 n=normalize(NORMAL), c=mix(vC,vec3(1.,.93,.84),flash), wn=normalize((INV_VIEW_MATRIX*vec4(n,0.)).xyz);
   /* a thin edge of the sky from the upper left */
   float fr=1.-clamp(dot(VIEW,n),0.,1.), ul=clamp(dot(n,normalize(vec3(-.62,.70,.25)))*1.3,0.,1.), dk=mix(.5,1.,smoothstep(.06,.18,dot(c,vec3(.3,.6,.1))));
