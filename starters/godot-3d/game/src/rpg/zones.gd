@@ -9,11 +9,12 @@ const TRY := 40
 
 ## {size, doors: {zone: Vector2}, start, camps: [{at, kind, spots: [Vector2], boss}], round: [Vector2] (the way of the rare one)}
 ## free: func(at: Vector2, r: float) -> bool, whether a camp may lie there (no water, no cliff, no house); without it everywhere.
-static func lay(D: Dictionary, zone: String, seed_ := 1, free := Callable()) -> Dictionary:
+## size: how large the ground is there, when it is not as large as the row says.
+static func lay(D: Dictionary, zone: String, seed_ := 1, free := Callable(), size := Vector2.ZERO) -> Dictionary:
 	var Z: Dictionary = D.by.zones[zone]
 	var r := RpgRules.Luck.new(RpgRules.seed_of([zone, seed_]))
-	var size := Vector2(Z.size[0], Z.size[1])
-	var o := {"zone": zone, "size": size, "doors": doors(D, zone), "camps": [], "round": []}
+	if size == Vector2.ZERO: size = Vector2(Z.size[0], Z.size[1])
+	var o := {"zone": zone, "size": size, "doors": doors(D, zone, size), "camps": [], "round": []}
 	o["start"] = o.doors[Z.road[0]] + Vector2(0, -6)
 	if Z.kind == "town": return o
 	var kinds: Array = D.beasts.beasts.filter(func(b: Dictionary) -> bool: return b.zone == zone and not b.get("boss", false))
@@ -43,9 +44,9 @@ static func lay(D: Dictionary, zone: String, seed_ := 1, free := Callable()) -> 
 	return o
 
 ## Where the roads leave: the first of a zone in the south, the others round the rest of its rim.
-static func doors(D: Dictionary, zone: String) -> Dictionary:
+static func doors(D: Dictionary, zone: String, size := Vector2.ZERO) -> Dictionary:
 	var Z: Dictionary = D.by.zones[zone]
-	var h := Vector2(Z.size[0], Z.size[1]) * 0.5 - Vector2(4, 4)
+	var h := (size if size != Vector2.ZERO else Vector2(Z.size[0], Z.size[1])) * 0.5 - Vector2(4, 4)
 	var at := [Vector2(0, h.y), Vector2(0, -h.y), Vector2(h.x, -h.y * 0.3), Vector2(-h.x, -h.y * 0.3)]
 	var o := {}
 	for i in Z.road.size(): o[Z.road[i]] = at[mini(i, 3)]

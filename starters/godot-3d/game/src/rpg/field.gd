@@ -15,10 +15,10 @@ var sheet: RpgSheet
 var places := []                   ## {camp, at: Vector2, kind, rank, up: bool, back: float} : one for each beast there can be; camp -1: the rare one
 var _rare_kinds := []
 
-func _init(zone: String, s: RpgSheet, seed_ := 1, free := Callable()) -> void:
+func _init(zone: String, s: RpgSheet, seed_ := 1, free := Callable(), size := Vector2.ZERO) -> void:
 	sheet = s
 	Z = D.by.zones[zone]
-	lay = RpgZones.lay(D, zone, seed_, free)
+	lay = RpgZones.lay(D, zone, seed_, free, size)
 	r = RpgRules.Luck.new(RpgRules.seed_of([zone, seed_, "field"]))
 	for i in lay.camps.size():
 		var c: Dictionary = lay.camps[i]

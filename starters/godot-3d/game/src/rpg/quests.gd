@@ -64,7 +64,14 @@ static func choice(sheet: RpgSheet, id: String) -> Array:
 	var was := sheet.r.a      # the same two however often he looks
 	sheet.r.a = RpgRules.seed_of([sheet.d.seed, id])
 	var o := []
-	for n: Dictionary in sheet.D.items.named: if n.from == q.of: for i in 2: o.append(RpgLoot.named(sheet, n.id))
+	for n: Dictionary in sheet.D.items.named:
+		if n.from != q.of: continue
+		var a := RpgLoot.named(sheet, n.id)
+		var b := RpgLoot.named(sheet, n.id)
+		for i in 40:      # two of a kind would be no choice: they have to give different things
+			if b.gives.keys().any(func(k: String) -> bool: return not a.gives.has(k)): break
+			b = RpgLoot.named(sheet, n.id)
+		o.append_array([a, b])
 	sheet.r.a = was
 	return o
 
@@ -114,6 +121,6 @@ static func tell_small(sheet: RpgSheet, i: int, day: int) -> Dictionary:
 static func words(D: Dictionary, q: Dictionary) -> String:
 	var n: String = D.by.beasts[q.of].name
 	match q.kind:
-		"boss": return "Fell %s" % n
+		"boss": return "Fell %s" % (n.left(1).to_lower() + n.substr(1) if n.begins_with("The ") else n)
 		"bring": return "Bring what %d %ss leave" % [q.count, n]
 	return "Fell %d %ss" % [q.count, n]
