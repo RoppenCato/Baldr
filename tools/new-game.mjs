@@ -9,8 +9,8 @@
 // bare starter.   --port: the web starters' own dev port, one no other game holds.   --no-record: names.md and CHANGELOG.md stay as they are (a trial).
 // A file that is already in the game's folder is left alone unless --force is given, so it can be run again after a stop.
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, extname, join, resolve } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, extname, join, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +39,7 @@ if (!PLATFORMS[platform]) fail(`--starter must be one of ${Object.keys(PLATFORMS
 const date = args.date ?? new Date().toISOString().slice(0, 10);
 const game = args.game;
 const folder = resolve(args.folder);
+if (inside(folder, TEMPLATE)) { console.error('not inside Baldr itself: give the game a folder of its own, say C:\\dev\\the-game'); process.exit(1); }
 const force = !!args.force;
 const fills = {
   GAME: game,
@@ -146,7 +147,7 @@ const start = join(folder, 'START_HERE.md');
 if (existsSync(start)) rmSync(start);
 
 // 7. The names and the changelog in the template.
-const trial = folder.toLowerCase().startsWith(resolve(tmpdir()).toLowerCase()); // a try in the computer's temporary folder is no game
+const trial = inside(folder, tmpdir()); // a try in the computer's temporary folder is no game
 if (!args['no-record'] && !trial) {
   recordNames();
   appendLine(join(TEMPLATE, 'CHANGELOG.md'), `- ${date} · ${game} · Set up from Baldr (${from ? 'a concept on ' : ''}${platform}); ${args.gd}, GD; ${args.ad}, AD; ${args.sd}, SD.`);
@@ -254,3 +255,6 @@ function recordNames() {
   for (let i = pick + 1; i < lines.length && !lines[i].startsWith('Pick one'); i++) for (const n of [args.gd, args.ad, args.sd]) lines[i] = lines[i].replace(new RegExp(`(^|: ?| )${n}(, ?|\\.$)`), '$1');
   writeFileSync(file, lines.join('\n'));
 }
+
+/** Does `a` lie in `b`? By their true places: C:\\dev\\Baldr is only another name for the real folder, and C:\\dev\\Baldr-games is not in it. */
+function inside(a, b) { let at = a; while (!existsSync(at) && dirname(at) !== at) at = dirname(at); const low = (x) => realpathSync(x).toLowerCase() + sep; return low(at).startsWith(low(b)); }

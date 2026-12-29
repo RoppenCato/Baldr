@@ -7,9 +7,9 @@
 // folder a short CLAUDE.md, and says how to run it. The other starters are copied and the idea is there to be built from. No studios, no plan, no git.
 // Several at once: one folder and one port each.
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { connect } from 'node:net';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const BALDR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,7 +31,7 @@ if (!existsSync(join(from, 'README.md'))) fail(`no starter "${starter}"; there a
 idea.starter = starter;
 
 const folder = resolve(args.folder);
-if (folder.toLowerCase().startsWith(BALDR.toLowerCase())) fail('not inside Baldr itself: give a folder of its own, say C:\\dev\\concepts\\the-idea');
+if (inside(folder, BALDR)) fail('not inside Baldr itself: give a folder of its own, say C:\\dev\\concepts\\the-idea');
 // Notes and the idea's own file may lie there already; what the starter would overwrite may not.
 const inTheWay = existsSync(folder) ? readdirSync(folder).filter((n) => existsSync(join(from, n)) || n === 'concept.json' || n === 'CLAUDE.md') : [];
 if (inTheWay.length && !args.force) fail(`${folder} holds ${inTheWay.slice(0, 5).join(', ')} already; another folder, or --force to lay the starter over it`);
@@ -94,6 +94,8 @@ for (const s of steps) console.log(`  ${s}`);
 
 function fail(m) { console.error(m); process.exit(1); }
 function taken(p) { return new Promise((ok) => { const c = connect({ port: p, host: 'localhost' }); c.on('connect', () => { c.destroy(); ok(true); }); c.on('error', () => ok(false)); setTimeout(() => { c.destroy(); ok(false); }, 700); }); }
+/** Does `a` lie in `b`? By their true places: C:\\dev\\Baldr is only another name for the real folder, and C:\\dev\\Baldr-games is not in it. */
+function inside(a, b) { let at = a; while (!existsSync(at) && dirname(at) !== at) at = dirname(at); const low = (x) => realpathSync(x).toLowerCase() + sep; return low(at).startsWith(low(b)); }
 function skip(name) { return ['node_modules', '.git', 'dist', '.godot', 'reports', 'engine', 'standin', 'shots'].includes(name); }
 function copy(a, b) {
   mkdirSync(b, { recursive: true });
