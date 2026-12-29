@@ -30,7 +30,7 @@ On a new computer, first: `node C:\dev\Baldr\tools\doctor.mjs`. It says what is 
 | --- | --- |
 | `GUIDE.md` | **Where the AI begins**: which way to go, step by step, and which page to read when |
 | `concepts/` | how a playable idea is thrown up fast |
-| `starters/` | small working games to begin from: Godot in 3D, the browser in 3D, driving, a phone game in 2D, a computer game in 2.5D |
+| `starters/` | small working games to begin from: Godot in 3D (with a whole role-playing kit), the browser in 3D, driving, a side-scroller, five tiny 2D games, a phone game with the thumb, a painted world from above |
 | `genres/` | a page for each kind of game: what makes it good, what to build first, numbers to begin with |
 | `craft/` | how it is done well: art, models, light, animation, fighting, movement and physics, camera, foes, balance, menus, levels, sound, music |
 | `engines/`, `platforms/` | Godot, Three.js, Phaser, Canvas; computer, phone, both, online, stores |
