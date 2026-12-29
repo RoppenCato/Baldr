@@ -1,65 +1,42 @@
 # The principles every game follows
 
-Robin's are marked with his name and the date. The rest came from the two games and are marked by who learnt them. A
-game may add its own in its brief; it does not drop these without Robin's word.
+A game may add its own in its brief; it does not drop these without Robin's word. "(Robin, date)" is his; the rest was learnt in the games.
 
-## Robin's (2026-11-04, the brief for this template)
+## How we work
 
-1. **Automatic tests that catch errors.** From the first commit: the rules tested headless in Node, a check after every
-   build (the parse and duplicate-name checks for plain scripts; the type check for TypeScript), a purity test that keeps
-   the rules away from the screen, the clock and the network, and a scripted playthrough in the browser pane for what Node
-   cannot see. Tests print numbers a person can read; a green run with a broken game is the mistake both games made.
-2. **An ideas section.** `docs\idea-bank.md` holds every undecided idea and open question, with who asked and when.
-   Undecided things never go into the brief; the brief holds only decisions.
-3. **Chapters from the start**, even when there is only one. A chapter is a piece of the game that matters (move your
-   character and fight, for instance), not a piece of story, and it ends in something playable. Finish one before
-   spreading out; art may run one chapter ahead.
-4. **A checklist per chapter**, broken into sub-items, each with who does it and what it needs from the studios. Every
-   item goes Built, then Checked by Robin; a change to it re-opens it. There is always a list of what to do next, so
-   "what's next" and "what should you do" have an answer at any time.
-5. **A list the Game Developer can work through alone** (`docs\autonomous.md`) for long sessions while Robin is away:
-   items that need no decision of his. The Game Developer asks the Art and Sound Directors for pieces as he goes,
-   commits each finished item, and leaves a report of what was done, what was checked, and what waits for Robin.
-6. **The studios decide how; Robin decides what and how it feels.** Robin keeps the design (the brief), the numbers he
-   wants to feel, what is installed on his PC, and his credits. The Game Developer asks the Art and Sound Directors
-   directly and takes their calls as made (Robin, 2026-11-01 in Zite).
-7. **Big art gets three concepts; any song gets three versions.** A hero, a world map, a title screen, a main creature:
-   three real, different stills at the judging size, numbered on one page, Robin picks. A theme, a zone, a boss, any
-   song: three different pieces of about a minute each, Robin picks, then the pick is finished. Not for a random
-   monster, a button or a single effect.
-8. **The template improves with every game.** Questions missing, mistakes made, tools improved: back into
-   `C:\dev\2D game template`, so the next game starts further along. Every game keeps a playtest book
-   (`docs\playtests.md`: Robin's notes word for word, what was found, done, the rule) and its felt numbers, and at every
-   chapter's close the Game Developer runs the skill `harvest`, which moves what the chapter taught into the template's
-   lessons for that kind of game and proposes a starter when the bones are worth one (Robin, 2026-11-04, FapleGlory).
+1. **Something to see first.** A picture in the first hour, something to play the first evening, then build out.
+2. **Robin decides what and how it feels; the studios decide how** (Robin, 2026-11-01). His decisions stand in the brief with the date, ours are marked "mine". Nothing he decided is
+   reopened without saying so. "Better to have something and change it later" (Robin, 2026-10-31): deliver, let him judge.
+3. **Chapters from the start** (Robin, 2026-11-04). A chapter is a piece of the game that ends in something playable. Finish one before spreading out.
+4. **A checklist for each chapter**: every item goes Built, then Checked by Robin; a change to it opens it again. "What's next" has an answer at any time.
+5. **A list that can be worked through alone** while he is away, and a report at the end: what was done, what was tried, what waits for him. Several things agreed are all built, tested and
+   told of once (Robin, 2026-10-23).
+6. **Big systems as a ladder**: the smallest case first, its faults mended, then the next size, each rung with a way to try it.
+7. **Big art and any song come in threes** (Robin, 2026-11-04): a look, a hero, a title, a main creature, a theme: three truly different ones, he picks, the pick is finished. Not a button or a stone.
+8. **Undecided ideas have a place** (`docs/idea-bank.md`), never the brief.
+9. **Work is split where it can be** between agents with files of their own (Robin, 2026-12-29: "split up work and make it more efficient"). One puts it together and checks it: a report is no proof.
 
-## Both games' (Miles, GD and Clive, GD, 2026-11-04)
+## How it is built
 
-9. **The game is a pure function where it can be.** `apply(state, action, rng) → { state, events }`, over a seeded
-   random stream; the screen draws from events; intents go in ("move to 12"), never results ("I rolled a 6"). Solo play
-   and co-op then share the code, and every rule is testable in a millisecond. (Zite's one idea; the Survival game's
-   rules are plain data for the same reason: balancing is editing numbers.)
-10. **Saves and data carry a version from day one**, with a migration from each version to the next, and a save that
-    cannot be read gives nothing rather than a crash. A lost save is a lost playtest.
-11. **Decisions are written down with the name and the date**, in the brief and in the docs, and never reopened without
-    saying so. "Better to have something and change it later" (Robin, 2026-10-31): a studio delivers without waiting for
-    a yes, marked as its own choice; Robin's choices are marked as his.
-12. **Docs say what is true now.** `CLAUDE.md` is the direction, the rules of working and the map of what touches what;
-    `docs\state\<system>.md` is read before a system is changed and updated after; nothing is appended as a dated
-    paragraph under an old one; what is gone is removed, and the full history lives in git and `docs\log.md`. The
-    Survival game's `CLAUDE.md` reached 253,000 characters before it was split; a new game starts split.
-13. **Plain words, short sentences, no jargon.** Robin's own docs are the model. Code comments say why, not what.
-14. **Show, don't describe.** Every delivery is a picture or a sound sent into the chat, with how to try it; Robin
-    follows from his phone and cannot open a path. Anything that moves gets a page where it moves.
-15. **Judge at the real size, in the real scene**, with the sound off while the AI tests (`?mute=1`). Robin's own device
-    is the final judge; every build he can try is a link.
-16. **Small files, light repo.** Budgets for art and sound are the Game Developer's to set and confirm; renders, raw
-    model files and `node_modules` stay out of git; `archive\` keeps what is no longer used, nothing is deleted that
-    might be needed again.
-17. **One owner per file.** A studio never edits the game's folder; it delivers a whole folder into its `out\` with a
-    note, and the game copies the folder whole. Two writers never share a file.
-18. **Never touch Robin's own play.** His save is his; a save made in the AI's browser pane is not his; his page is never
-    reloaded by the AI; the in-game log and save buttons are his to press.
-19. **Robin's usage rule** (2026-11-01): when the weekly limit is at 90%, every session of a game switches to Opus.
-    Self-contained pieces of code go to cloud sessions on his credits; the browser pane, pictures and his phone need the
-    local session.
+10. **Rules apart from the picture.** What happens is reckoned by functions with a seed; the screen only shows it. Then a rule is tested in a millisecond, and solo and together share the code.
+11. **Numbers stand in data**: a foe, a weapon, a land, a level is a row. Balancing is editing numbers.
+12. **The game plays itself.** From the first day a script can press the keys, look at the result and tell of faults; an error in a script counts as one. A green test of a broken game is the
+    mistake every game made once: show a test something it must find.
+13. **Saves carry a version** and are never lost. An unreadable save gives nothing rather than a crash.
+14. **Judge at the real size, in the real scene**: his screen, his phone, never a small tile. No session can hear or feel: measure, and say what was not tried.
+15. **One owner for each file.** A studio delivers whole folders; the Game Developer takes them in.
+16. **Docs say what is true now.** `CLAUDE.md` is short: the direction, the rules, the map. `docs/state/<system>.md` is read before a system is changed and mended after. History lives in git.
+17. **Light repos.** No `node_modules`, renders, raw model files, engines or models of soundbox in git; a list says where to get them.
+18. **Plain words, short sentences.** Comments say why.
+
+## What Robin likes, unless the game says otherwise
+
+- **Handling first.** Smooth and snappy as in World of Warcraft; things turn smoothly to any heading, never in fixed steps. The camera is the player's: it never moves by itself, and never shakes (no screen shake, ever).
+- **A blow is felt**: a short pause, a flash, a push, a sound. The whole body moves; a back is never stiff; what dies falls with weight.
+- **Reward, do not punish.** No meters that drain and hurt, no repair chores. Being prepared gives an advantage; being unprepared is only the plain state.
+- **Few words, subtle guidance.** No walls of text, no tutorials; quests are short, there are hints, each gives something that makes sense. The map is not cluttered. Looting is instant.
+- **Choices are seen at once**, as chips and tiles in sections, never rows to step through.
+- **Pictures bright and lush, light warm and never a filter**, a look of its own; real things in true proportions; the ground never square, places never crowded, insides never empty; things stand in the ground, not on it.
+- **The world draws one in**: water, weather, sky, sounds of the place.
+- **Show an unplanned effect that looks good** before taking it away.
+- **Music and effects that are made for the place**; none of its own in a fight unless he asks.

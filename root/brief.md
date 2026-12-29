@@ -2,7 +2,7 @@
 
 Robin's decisions on the game, each with his name and the date, in his words. The studios read this first every
 session. What is not decided is under "Open questions" or in `Game Developer\docs\idea-bank.md`, never here as if it
-were decided. Started {{DATE}} from the template at `C:\dev\2D game template`.
+were decided. Started {{DATE}} from Baldr (`C:\dev\Baldr`).
 
 ## In one line
 
@@ -16,6 +16,10 @@ when friends play._
 ## Alone or with friends
 
 (Robin, {{DATE}}): _solo; solo with co-op in mind; friends from the start._
+
+## The heart of it
+
+(Robin, {{DATE}}): _what he does again and again, and why it is fun; the games he loves for it, and what in them._
 
 ## How it plays
 
@@ -44,7 +48,7 @@ when friends play._
 
 A line each, newest at the bottom: the date, the decision, Robin's words.
 
-- {{DATE}}: the game set up from the template; the answers above.
+- {{DATE}}: the game set up from Baldr; the answers above.
 
 ## Open questions
 

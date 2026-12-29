@@ -1,13 +1,8 @@
 # A new game starts here
 
-This folder is a new game, and this file was copied in from Robin's game template. The template and the guide for
-setting a game up live at `C:\dev\2D game template`.
+This folder is a new game of Robin's. How it is made stands in Baldr, at `C:\dev\Baldr` (https://github.com/RoppenCato/2D_Game_Template).
 
-Do this, in order:
-
-1. Read `C:\dev\2D game template\GUIDE.md` in full. It says what to read next, what to set up and in what order.
-2. If Robin gave no GitHub link and has not said he wants none, ask for one before anything else.
-3. Follow the guide: the three studios (Game Developer, Art Director, Sound Director) in this folder, the startup
-   questions, the shell of the game, the three chats, the summary.
+1. Read `C:\dev\Baldr\GUIDE.md`. It says which way to go (a quick concept, or the full game) and what to read for it.
+2. Follow it. Something Robin can see comes first; long talks later.
 
 Nothing in this folder is decided yet. Robin decides; his decisions are written down with his name and the date.

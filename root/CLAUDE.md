@@ -35,9 +35,8 @@ the names). Robin may rename anyone; write the new name here and in the template
   (SendUserFile), every build a link he can open, and every message says exactly how to test the thing.
 - **Don't ask about everything.** Decide, mark it "mine", show it. Ask when a decision is his (the design, a felt
   number, a pick between concepts or songs, an install, a cost), and ask with pictures when there is something to pick.
-- **Ask in plain words, in the chat.** Never a button, a choice box or a "next step" card (Robin, 2026-11-04, FapleGlory:
-  "Stop asking me with buttons like that... Its better you ask me a question and i just respond via chat."). In the
-  app's wrap-up, the recap only; the question goes at the end of the message, and he answers in his own words.
+- **Ask in plain words, in the chat** (Robin, 2026-11-04: "Its better you ask me a question and i just respond via chat"). Choice
+  boxes only for a whole round of questions, as in the setup (Robin, 2026-11-20). One question a message, at its end.
 - **One part at a time.** The chapters in `Game Developer\docs\chapters.md`; chapter 1 before anything else; art and
   sound may run one chapter ahead.
 
@@ -59,16 +58,17 @@ the names). Robin may rename anyone; write the new name here and in the template
   Developer's to set and confirm in `docs\art-demands.md` and `docs\sound-demands.md`; a studio asks before breaking one.
 - **Nobody here sees or hears as Robin does.** A sound starts from a reference he likes, a look from a board he picks;
   everything is judged at the game's size in the real scene; the AI tests with `?mute=1`.
-- **Borrowing from the other games** (the Survival game's sound library, Zite's tools): copied, never moved or renamed
-  in the original, re-levelled or re-finished here, origin and licence in the notes. Never raw Mixamo files in a
-  public repo. Tools and lessons are free to take.
+- **Take from Baldr first** (`C:\dev\Baldr\library`: sounds, music, models, rigs, tools), then make: copied, never moved or
+  renamed there, re-levelled or re-finished here, origin and licence in the notes. Never raw Mixamo files in a public repo.
+- **Split what can be split** between helpers with files of their own (`C:\dev\Baldr\communication\agents.md`).
 - **When Robin is away**, the Game Developer works through `docs\autonomous.md`, asks the studios, commits each item
   and leaves a morning report; the studios answer and deliver; what needs Robin waits in a list for the morning.
 - **A Lore Director** only when the game needs one (Robin, 2026-11-04: rarely): the contract is in the template,
-  `C:\dev\2D game template\communication\lore-director.md`.
+  `C:\dev\Baldr\communication\lore-director.md`.
 
 ## Where things come from
 
-This game was set up from Robin's template at `C:\dev\2D game template` ({{DATE}}): its principles, its lessons from
-Zite and the Survival game, and its tools. When something learnt here would serve any game (a question missing, a
-mistake with its rule, a better tool), put it back into the template and add a line to its `CHANGELOG.md`.
+This game was set up from Baldr, Robin's game engine for working with Claude, at `C:\dev\Baldr` ({{DATE}}). **Before a kind of work
+begins, read its page there:** `GUIDE.md`, part C, says which (art, light, animation, fighting, camera, balance, menus, sound, testing,
+putting it online ...). What this game learns that would serve any game goes back there (the skill `harvest`), with a line in its
+`CHANGELOG.md`. Its repo is public: nothing private.

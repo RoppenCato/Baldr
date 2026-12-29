@@ -1,63 +1,45 @@
-# The 2D game template
+# Baldr
 
-Robin's template for starting a game with three Claude studios: a Game Developer, an Art Director and a Sound Director,
-each a chat in its own folder, talking to each other. Built on 2026-11-04 by Miles, GD (Zite, a 2D phone board game) and
-Clive, GD (the Survival game, a 2.5D computer browser game) from what those two games taught. It fits a 2D phone game, a
-2.5D computer browser game, what lies between, and since MrDriver a 3D driving game in towns from map data; a console or a desktop app is a wrapper round a browser build later.
+Robin's game engine for working with Claude: you say what game you want, and a Claude chat builds it with what is in here. It began as the 2D
+game template (2026-11-04) and became Baldr on 2026-12-29, when nine games had taught it 2D, 2.5D and 3D, the browser, the phone and Godot.
 
-## Starting a new game (three steps)
+It is not a program you open. It is a folder a Claude chat reads: working starters to begin from, pages that say how good art, light, movement,
+fighting and sound are made, a library of sounds and models, tools, and the mistakes that need not be made again.
 
-1. Make the game's folder (for instance `C:\dev\The Name`) and a GitHub repo for it.
-2. Either copy `START_HERE.md` from here into that folder, or do nothing: the `/new-game` skill is installed in your
-   own skills (`C:\Users\Robin\.claude\skills\new-game`).
-3. Open a chat in the new folder and write something like "I want to make a game", with the GitHub link. (Or type
-   `/new-game`.) The AI reads this template, asks you the startup questions with suggestions, builds the shell of the
-   game, sets up the three studios, starts the three chats, and ends with a summary: what the game is, the challenges,
-   suggestions, the first step.
+## What you can ask for
 
-Every answer you give is written down with your name and the date. "Leave till later" is always a choice. The AI then
-feeds what it learnt back into this folder, so the next game starts further along.
+| Say in a new chat, in the game's folder | What happens |
+| --- | --- |
+| **"Make me a quick concept: ..."** (or `/concept`) | Something you can play, with stand-in art, the same hour. Ask for three different ones and they are built side by side. |
+| **"I want to make a game: ..."** (or `/new-game`) | The full way: a few questions with suggestions, a running game, a plan in chapters, and three chats: a Game Developer, an Art Director, a Sound Director. |
+| **"Put it online"** | A link for your phone, away from home (`platforms/online.md`). |
+| **"Read my reports"** | You pressed N in the game and said what was wrong. It is written out, listed and mended (`modules/report/`). |
+| **"What's next?"** | The list answers, at any time. |
 
-## What is here
+## Starting a game, in three steps
 
-```
-START_HERE.md              the small file to drop into a new game folder
-GUIDE.md                   the AI's step by step: read, set up, ask, build, start the chats, summarize, feed back
-questions_startup.md       the startup questions, in order, each with suggestions, "Leave till later", your own answer
-principles.md              what every game follows (your rules of 2026-11-04 and the two games')
-names.md                   studio names to pick from, and the ones already used
-summary_template.md        the closing summary's form
-CHANGELOG.md               one line per game: what it changed in the template
-lessons\                   what Zite taught, what the Survival game taught, the common mistakes with their rules
-platforms\                 the phone PWA, the computer browser, the 3D phone game (Three.js), and pointers for the rest
-communication\             how the studios talk and deliver; request forms; the Lore Director contract (when one is needed)
-root\                      the game's root CLAUDE.md and brief, as templates
-studios\Game Developer\    the Game Developer's CLAUDE.md, docs and skills (the code comes from a starter)
-studios\Art Director\      the Art Director's CLAUDE.md, docs, tools, the Blender pipeline, skills
-studios\Sound Director\    the Sound Director's CLAUDE.md, docs, tools, the common sound library index, skills
-starters\phone-pwa\        a tested Phaser + TypeScript + Vite PWA starter: rules as a pure function with tests
-starters\driving-3d\       a tested Three.js driving starter: towns from map data, a car, a GPS, deliveries; MAPS.md, EXPAND.md
-starters\browser-2.5d\     a tested Canvas 2D plain-script starter: y-sorted scene, sheets, save, admin board, tests
-library\                   the sounds, rigs and clips of the earlier games, ready to take: README.md, sounds.html to hear them
-sites\                     the sound board page, the moving-art page, the pick page; how to publish them
-tools\new-game.mjs         copies the template into a new game and fills the names in
-install\new-game\          the /new-game skill (installed in your skills folder on 2026-11-04)
-```
+1. Make a folder for it (say `C:\dev\The Name`), and a GitHub repo if you want one.
+2. Open a Claude chat in that folder.
+3. Say what you want, in your own words. "Leave till later" is always an answer to a question.
 
-## Where the big things live
+On a new computer, first: `node C:\dev\Baldr\tools\doctor.mjs`. It says what is installed, what is missing and where to get it.
 
-The sounds and the rigs are in here, in `library\` (Robin, 2026-12-22: "there should be easy accessible rigs, sounds,
-animations etc there"; until then nothing heavy was). It holds copies of the Survival game's eleven sound sets and Zite's
-fourteen (1,035 sound files, about 60 MB), the Survival game's rigged Blender models with their clips, and the builder
-scripts. `library\README.md` says what is there and how to take it; `library\sounds.html` plays every sound;
-`library\tools\collect-library.mjs` copies in whatever a machine's games have that the library lacks. The originals stay
-in the games that made them (the Survival game's sounds at `C:\dev\SG\Sound Director\out\sfx\` and
-`C:\dev\SG\Game Developer\assets\sfx\`, indexed in `studios\Sound Director\library\INDEX.md`, fetched by name with
-`tools\fetch-common-sounds.mjs`). The Mixamo clips are in `library\rigs\survival\mixamo\` on a machine that has collected
-them and never in the repo. Art renders, sprite sheets and music stay in their games. Blender 5.2, Sonic Pi 5, ffmpeg
-(`C:\dev\ffmpeg`), Node 24 and Python 3.14 are on this PC; the docs say which tool needs which.
+## What is in here
 
-## The repo
+| Folder | What |
+| --- | --- |
+| `GUIDE.md` | **Where the AI begins**: which way to go, step by step, and which page to read when |
+| `concepts/` | how a playable idea is thrown up fast |
+| `starters/` | small working games to begin from: Godot in 3D, the browser in 3D, driving, a phone game in 2D, a computer game in 2.5D |
+| `genres/` | a page for each kind of game: what makes it good, what to build first, numbers to begin with |
+| `craft/` | how it is done well: art, models, light, animation, fighting, movement and physics, camera, foes, balance, menus, levels, sound, music |
+| `engines/`, `platforms/` | Godot, Three.js, Phaser, Canvas; computer, phone, both, online, stores |
+| `library/` | sounds and music to hear and take (`library/sounds.html`), models, rigs, the kit that sculpts new ones |
+| `modules/` | parts any game can take in, such as the bug reports you speak |
+| `studios/`, `communication/` | the three studios, how they talk, and how agents share the work |
+| `testing/`, `lessons/` | how faults are found without you, and the mistakes with their rules |
+| `tools/` | sets up a game or a concept, checks the computer, publishes, runs soundbox |
+| `principles.md`, `questions_startup.md`, `names.md` | what every game follows, the questions, the studios' names |
 
-`https://github.com/RoppenCato/2D_Game_Template` (Robin, 2026-11-04). The AI setting up a game commits its changes to
-the template here; pushing is yours to say.
+`CREDITS.md` says where everything from outside comes from. The repo is public: nothing private goes in.
+It gets better with every game: what a game learns comes back here (`GUIDE.md`, "Giving back").

@@ -1,0 +1,16 @@
+{
+  "name": "The Last Sheaf",
+  "line": "A farmhand keeps the boars off the last sheaves until the sun is down, and each one felled lets him breathe a little.",
+  "starter": "web-3d",
+  "view": "behind",
+  "world": { "kind": "meadow", "seed": 7, "hour": 17.5, "day_minutes": 6, "weather": "clear" },
+  "look": { "light": "#ffd9a0", "sky": "#8fb7d6", "mist": "#f0cfa0" },
+  "hero": { "name": "Tam", "weapon": "axe", "shield": false, "hp": 100, "run": 4.4, "tint": "#7a3b2a" },
+  "can": ["strike", "guard", "jump", "dodge"],
+  "foes": [
+    { "name": "Boar", "body": "boar", "hp": 40, "blow": 12, "run": 4.8, "size": 1.0, "tint": "", "count": 3, "again": 20, "at": "round" },
+    { "name": "Old Tusk", "body": "boar", "hp": 160, "blow": 26, "run": 4.2, "size": 1.6, "tint": "#8a8078", "count": 1, "after": 90, "at": "far" }
+  ],
+  "goal": { "kind": "fell", "what": "Boar", "count": 8, "seconds": 240, "say": "Eight of them before the sun is down.", "won": "The sheaves stand.", "lost": "Nothing left for the winter." },
+  "sound": { "music": "calm", "place": "meadow" }
+}
