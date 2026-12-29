@@ -318,3 +318,103 @@ game adds its own at the bottom, with the game and the date. Read before the set
 105. MrDriver, 2026-12-11: the start screen was a column centred in its box; taller than the screen, it lost its
     top (the title cut on a phone, nothing to scroll to). Rule: a scrolling list starts at the top and is
     centred by its first and last things' own "auto" margins, which give way when there is no room.
+106. Shooter, 2026-12-22: a first-person 3D game was set up from the template with no starter for it ("none"), and
+    the rules, two levels and the whole screen were written before Robin saw one picture. Rule: when there is no
+    starter for the kind of game, put one room on the screen and into the chat in the first hour, then build out;
+    and a game of a new kind is worth a starter once its bones hold (the skill `harvest`).
+107. Shooter, 2026-12-22: the browser pane cannot take the mouse (pointer lock), and a hidden pane draws no frames
+    by itself, so a screenshot showed a game with no gun in its hand. Rule: a game that locks the mouse has a drive
+    mode from the first day: no lock, the player stood anywhere by a call, frames drawn on demand, the clock
+    stopped by a call; and the mouse lock, the whole screen and the feel of the mouse are named as not checked.
+108. Shooter, 2026-12-22: colours picked on paper came out wrong in the level's light (a hand turned pink under a
+    sun of power 9; shade under a porch went black with the sky's light cut to a fifth). Rule: with a real sun,
+    surface colours are picked dark and judged in the level's own light, and shade is never darker than about 0.4
+    of the open, because the sunlit ground lights it.
+109. Shooter, 2026-12-22: a shooter in a browser tab: Mouse 4 is "back", Ctrl+S saves the page, and Ctrl+W (crouch
+    and walk forward) shuts the tab, which no page can refuse. Rule: refuse what can be refused, take the whole
+    screen and hold the keyboard when play starts, ask "leave the page?" as the last guard, and give crouch a
+    second key that is not Ctrl.
+110. Shooter, 2026-12-22: the two studio chats were started as children of the Game Developer's and showed nested
+    under it; Robin: "put all of you under Shooter, now it looks like Hank and Virgil is under Wade". Rule: after
+    starting the studios' chats, put all three side by side in one sidebar group named for the game.
+111. Shooter, 2026-12-27: a level's doors were a metre wide and a table stood a step inside one: the way-finder
+    (cells of half a metre, a body 0.64 m wide) found no way in, so no outlaw and no bot entered a house, and
+    every test of the rules was still green. Rule: decide the narrowest way a walker fits through before the
+    first house is drawn (here 1.2 m), build every door, stair and gap to it, and give each level a test that
+    asks for a way from the start to every enemy and every pickup.
+112. Shooter, 2026-12-27: a lake between two shores was treated as a wall; it is a field with no cover. Rifles
+    shot across it at 68 m and the bot died on the first bridge on every try. Rule: water, a canyon, a square:
+    every long open line gets something standing in it, or no long gun at its far end; and whoever can fall in
+    is taught the way out (a beach, a ladder) before the level is tuned.
+113. Shooter, 2026-12-27: the first load was full, and each new place brought its own sound into it. Rule: from
+    the second level on, what only one level needs (its sound, its models) is named by that level and fetched
+    when the level starts; the first load holds only what every level needs.
+114. Shooter, 2026-12-27: a studio's patch was applied with `git apply` from inside the game's folder; it said
+    nothing, ended well and skipped every file, because the patch's paths start at the repo's root. Rule: a
+    studio's patch goes in from the root with `git apply --directory="<game folder>"`, and `git status` is
+    read after it: a patch that changed nothing was not applied.
+115. Shooter, 2026-12-27: the Art Director drew a hearth where the rules had a sofa's box, and a box of the
+    rules lay unseen across a door. Rule: when a studio dresses a place it delivers two lists, "drawn and not
+    solid" and "solid and not drawn", and the Game Developer settles every line the same day.
+116. Shooter, 2026-12-27: a new look (great clouds) hid the low sun of a level it was not made for. Rule: after
+    a drop that touches the sky or the light, every level is opened and looked at, not only the one it was
+    made for; and a studio's change to the rules is played through by the bot on every level before it is
+    committed.
+117. Shooter, 2026-12-27: a level read 5 of 6 with the bot where it had read 6 of 6, and was "tuned" three times
+    on those six seeds; each change only shuffled which seed fell, and on 16 seeds the tuned level was worse
+    than the one before. Rule: a bot's balance is read on 16 seeds or more before and after a change (make the
+    runs cheap: one process a seed, all at once); one fall in six is not a finding.
+118. Shooter, 2026-12-27: the bot's test played six levels one after the other on one core and grew past ten
+    minutes, so it was near to being skipped. Rule: the bot's games are shared out to several workers from the
+    first level on, the longest first; same seeds, same results (compare the old log with the new once).
+119. Shooter, 2026-12-27: the way-finder went to the nearest place it could reach and never said "no way", so nine doors
+    that nobody could pass went unseen through every test. Rule: a level is refused when the two sides of a door are
+    not joined, and a test walks a man through every door of every level, both ways.
+120. Shooter, 2026-12-27: a bot that plays to win walks the shortest way and never meets the holes. Rule: beside it runs one
+    that wanders (runs, jumps, crouches, presses as luck has it, from hundreds of places in each level) and looks for:
+    outside the level, under the floor, held fast, no way back, an error. What it calls a trap is tried again in the
+    same game before it is believed. Shooter's: `tools\roam.mjs`.
+121. Shooter, 2026-12-27: doors mended for the enemies made two levels much harder, for they now came from every side.
+    Rule: a change to the way-finding is weighed on every level, like a change to a weapon.
+122. Shooter, 2026-12-27: a studio's patch said "one ball breaks a mirror"; it took two, because the same field stood twice
+    in one object and the last one won. Every test passed. Rule: each new thing a delivery's notes promise is tried once
+    in the running game before the commit, and what is a rule gets a test.
+123. Shooter, 2026-12-27: Robin picked a paper menu from three stills; all seven screens were built in it, and it was "awful" the
+    same hour. Boards like the town's own signs, which he already liked, were right at once. Rule: one of the three ideas for the
+    screens is made of what he already likes in the game; a picked look is built as one page and shown before the others.
+124. Shooter, 2026-12-28: levels were made longer with keys and gates, and three locks could be walked round (a gap at a fence's end,
+    a door that stood before its doorway) or worked through a shut door. Everything looked right and one test was green because of the hole.
+    Rule: for every lock a test shuts that one, opens all the others, and asks whether one can come to both sides of it.
+125. Shooter, 2026-12-28: Robin searched a whole hotel for a prize "in the trunk"; six trunks looked alike, and it took nine shots to open.
+    Rule: what is hidden may be hard to reach, never hard to recognise; the use key opens it; a hint counts stairs, not floors.
+126. Shooter, 2026-12-28: a level told the player where to go in sentences that named places he had not seen yet, for 3.5 seconds in the middle of the screen. He got lost and found the messages "uncomfortable to read".
+    Rule: a place is named only when it can be seen or has a sign; a quiet mark in the picture shows the way; a line stands at the side, as long as it takes to read (4 s at the least, 0.07 s a letter).
+127. Shooter, 2026-12-28: the test player cleared every level, so they were called done; it asks the code where things are. It could not find a tool nobody explained, a fence 5 cm higher than the jump, a menu whose
+    "Continue" led somewhere else. Rule: walk a new level once reading only the screen; anything that looks climbable is climbable; a button is named after where it leads.
+128. Shooter, 2026-12-28: the test player ended a game "still at" one spot after 25 minutes, and the place was nearly written down as a trap. It was walking to and fro between two goals, one over the other, each nearer on the
+    map from where it stood. Rule: before a place is called a trap, or let go, trace the one game that failed, a line every few seconds; and a test player that turns between two goals without reaching either keeps to one.
+129. Shooter, 2026-12-28: sofas and clocks stood in a new town for outlaws to hide behind and for nobody to see: the rules knew them, the picture had no shape for them, and each half was right by itself. Rule: a test asks of
+    every thing in every level who draws it.
+130. Shooter, 2026-12-28: the bubbles that say where a man swims were true to life, and from the roof where the player stands they were four white dots. Rule: a clue is judged at its real distance and in its real weather.
+131. Shooter, 2026-12-28: a line written for the train ("The train went on without you") was read by everybody who fell off a cliff, for days. Rule: words written for one level are tied to that level, not to what happened;
+    and each way to lose is tried once in each level and its page read.
+132. Shooter, 2026-12-28: a script had fetched sounds from a free library whose robots.txt and ai.txt ask AI assistants not to. The licence (CC0) was right, the way was not. Rule: before anything is fetched from a site, read
+    its robots.txt and ai.txt beside the licence; where it says no, give Robin the page links and Robin fetches them (Hank, SD's rule).
+133. Shooter, 2026-12-28: Robin asked for a rifle with a scope that the game had had for four days. A style rule for the new menus had also filled the scope's glass, and its name said nothing of a scope. Rule: when a thing is
+    asked for that is there, look at it in the running game first; after a change to the screens' style, everything that lies over the picture is opened once; and a weapon is named by what makes it different.
+134. Shooter, 2026-12-28: one wrong line in a level's data stopped every level from loading, and the link Robin plays on with it, for some minutes. The build was green: it packs the data and does not run it. Rule: a small script that loads
+    every level runs after each change to one, beside the build.
+135. Shooter, 2026-12-28: fourteen weapons had been added one at a time, each good by itself. Laid in one table (seconds to fell a man, by distance) one was best everywhere, one best nowhere, and two barrels did less than one. Rule: from the
+    third weapon on, a script prints them all side by side, and each must be the best at something.
+136. Shooter, 2026-12-29: two new levels never fetched the sounds of wading and swimming, and a stand-in noise played in their place for a day, with no error and no silence. Rule: what a place needs is asked by what is in it (water, stone),
+    not by a list each level keeps by hand; and a check writes down which files really play.
+137. Shooter, 2026-12-29: things thinned for a distance were drawn from a shared picture made before they were in it: gone on the first load, right on the second, so the studio, who loads again and again, never saw it. Rule: look at a change on a fresh
+    page, first load; and compare old and new at the same place dot by dot, both pages in step (a clock moves clouds and leaves).
+138. Shooter, 2026-12-29: art was left out of sight with a switch to compare; 843 pictures with and without were the same, but two changes of the same drop did not hang on the switch, and there a window showed the sky. Rule: list all that a change
+    leaves out and check the switch puts each of it back; and a test that finds nothing is first shown something it must find.
+139. Shooter, 2026-12-29: a page opened before a change was to be the old one, but a file loaded only when a level opens came in new, and new was compared with new. Rule: ask the page which version it runs before
+    believing a comparison, or put both versions in one page and switch between them.
+140. Shooter, 2026-12-29: a bluff was drawn four metres high and was two in the rules; with one crate the player stood inside the hill, and a shot at its upper half left no mark. Rule: wherever the picture is higher than the rules, shoot at its top and climb it with what the player can carry; and run a check that finds nothing once on the version that had the fault.
+141. Shooter, 2026-12-29: the picture found out what a wall is made of and the sound was to use it, but the player's own mark waited for the next picture and the sound had already played as wood. Rule: what two parts
+142. Shooter, 2026-12-29: new breaking glass was right in the first level and could not be seen in 65 windows of five others, where a lit sheet stood behind the glass. Rule: before a change to a kind of thing is called done, list every one of its kind in the game by what is different about its surroundings, and look at one of each.
+    both need is found out once, when the thing happens, and kept with the event; check a sound by the name of the file it started.
