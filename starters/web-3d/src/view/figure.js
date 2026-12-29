@@ -74,6 +74,7 @@ function stride(S, C) {
   const lo = Math.min(...y), hi = Math.max(...y); let far = 0, v = 0, k = 0;
   for (let j = 0; j < N; j++) { if (z[j] > z[far]) far = j; const d = z[j] - z[(j + 1) % N]; if (y[j] < lo + (hi - lo) * 0.22 && d > 0) { v += d / dt; k++; } }
   C.ph = far / N; C.v = v / Math.max(1, k); C.long = C.v * C.t;
+  if (S.at.fL_ft !== undefined && C === S.clips.run) C.v = C.long * 2.4;      // a beast's run goes round 2.4 times a second, however many poses it is laid out in
 }
 
 /* ---- the bones of one figure ---- */

@@ -73,7 +73,9 @@ func tick(dt: float) -> void:
 	if _hit > 0.0:
 		_hit -= dt
 		if _hit <= 0.0 and _foe and is_instance_valid(_foe): K.powers.strike(_foe, _power * EVERY, {"hue": _hue, "from": at, "sly": false})
-	if _t < EVERY - 0.55 or not _foe: fig.play("idle" if _v < 0.3 else "walk" if _v < 2.0 and not _man else "run", 1.0 if _v < 0.3 else clampf(_v / 5.0, 0.6, 1.4))
+	if _t < EVERY - 0.55 or not _foe:
+		var n := "idle" if _v < 0.3 else "walk" if _v < 2.0 and not _man else "run"
+		fig.play(n, 1.0 if _v < 0.3 else clampf(_v / 5.0, 0.6, 1.4) if _man else _v / (float(Paws.of(fig).step.get(n, {"v": 5.0}).v) * Paws.of(fig).s))      # a beast's as fast as its feet go back
 	fig.position = at
 	fig.rotation.y = yaw
 	fig.tick(dt)
