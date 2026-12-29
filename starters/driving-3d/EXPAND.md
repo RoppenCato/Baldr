@@ -7,7 +7,7 @@ it working, so it is copied and cut down rather than written again.
 
 MrDriver is at `C:\dev\MrDriver\Game Developer` (branch `main`); its `docs\state\*.md` say how each system stands and
 `docs\lessons.md` what went wrong. Baldr's `C:/dev/Baldr/lessons/driving-and-real-towns.md` has what holds for any game
-("lesson 15" below is that file's). **Take the code, not the content**: MrDriver's own cars, songs, towns and words
+("lesson 15" below is MrDriver's `docs\lessons.md`). **Take the code, not the content**: MrDriver's own cars, songs, towns and words
 are MrDriver's. A new game makes its own with the same machinery, unless Robin says to take them.
 
 ## How anything is added here

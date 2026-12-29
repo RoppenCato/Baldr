@@ -117,7 +117,7 @@ test/                   21 files: quality, purity, car, drift, cruise, hits, wal
    (`src/game/settings.js`). `tools/new-game.mjs` does the placeholders and the package name.
 2. **Get your town** (`MAPS.md`): one line in `tools/towns.config.mjs`, `npm run town <id>`, `npm test`. Keep Gridby
    for testing or take its line out.
-3. **Ask Robin what the game is** before growing it: `questions_startup.md` in the template has the driving questions
+3. **Ask Robin what the game is** before growing it: `C:/dev/Baldr/genres/` has the driving questions
    (which towns, which cars, what the player does for money, police or none, what may not be shown). The starter
    decides none of that.
 4. The words on screen are English working words in `index.html` and `src/ui/`. A game in another language changes
