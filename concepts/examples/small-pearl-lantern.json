@@ -1,0 +1,21 @@
+{
+  "name": "Pearl Lantern",
+  "line": "Down where the light ends, tap the pearls loose before they drift up out of sight, and keep your fingers off the stingers.",
+  "starter": "small-2d",
+  "view": "side",
+  "play": "tap",
+  "take": "tap",
+  "fall": "up",
+  "world": { "kind": "sea", "seed": 5 },
+  "look": { "sky": ["#2c8f9e", "#14506e", "#0c2748"], "mist": "#1d6a80", "ground": "#8d86a8", "leaf": "#d0577e", "accent": "#ffcf6a", "dark": 0.5, "font": "serif" },
+  "hero": { "body": "crab", "tint": "#e88a3c" },
+  "things": [
+    { "thing": "pearl", "tint": "#f6eee0", "points": 1, "often": 6 },
+    { "thing": "gem", "tint": "#7de0c8", "points": 3, "often": 1.6, "quick": 1.35, "size": 0.9 },
+    { "thing": "heart", "points": 1, "often": 0.4, "heart": true },
+    { "thing": "star", "tint": "#d8405f", "bad": true, "often": 2.4, "sway": 26 }
+  ],
+  "pace": { "every": [0.8, 0.36], "speed": [95, 210], "ramp": 45 },
+  "levels": 1,
+  "goal": { "kind": "last", "seconds": 60, "say": "One breath, one minute!", "won": "Enough light for the whole reef.", "lost": "Stung. Breathe, and down again?" }
+}

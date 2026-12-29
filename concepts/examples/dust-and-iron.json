@@ -24,15 +24,9 @@
     "sneak"
   ],
   "foes": [
-    {
-      "name": "Raider",
-      "body": "man",
-      "hp": 40,
-      "blow": 14,
-      "count": 4,
-      "again": 12,
-      "at": "far"
-    }
+    { "name": "Raider", "body": "raider", "hp": 40, "blow": 21, "run": 4.4, "count": 2, "again": 8, "at": "round" },
+    { "name": "Runner", "body": "spearman", "hp": 26, "blow": 13, "run": 5.6, "size": 0.95, "count": 1, "after": 35, "again": 10, "at": "round" },
+    { "name": "Bowman", "body": "archer", "hp": 26, "blow": 11, "count": 1, "after": 70, "again": 25, "at": "round" }
   ],
   "goal": {
     "kind": "last",

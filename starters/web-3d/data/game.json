@@ -1,0 +1,17 @@
+{
+  "name": "{{GAME}}",
+  "line": "A traveller crosses a green valley to the fire on the hill, and the wolves of the place do not want him there.",
+  "starter": "web-3d",
+  "view": "behind",
+  "world": { "kind": "meadow", "seed": 7, "hour": 16.8, "day_minutes": 14, "weather": "clear" },
+  "look": {},
+  "hero": { "name": "", "weapon": "sword", "shield": true, "hp": 100, "wear": "leather" },
+  "can": ["strike", "guard", "jump", "dodge", "sneak"],
+  "foes": [
+    { "name": "Wolf", "body": "wolf", "count": 3, "again": 25, "at": "round" },
+    { "name": "Boar", "body": "boar", "count": 2, "again": 40, "at": "pond" },
+    { "name": "Raider", "body": "man", "count": 2, "again": 60, "at": "far", "tint": "#7a2f28" }
+  ],
+  "goal": { "kind": "fell", "count": 8, "say": "Eight of them, and the valley is quiet.", "won": "The valley is quiet.", "lost": "The valley keeps its own." },
+  "sound": { "music": "calm", "place": "meadow" }
+}

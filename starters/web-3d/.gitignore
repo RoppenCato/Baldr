@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dev-dist/
+.vite/
+# what the player said and what was on his screen: private, never committed
+reports/
+# pictures from npm run check
+shots/
+data/game.before.json

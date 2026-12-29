@@ -1,0 +1,19 @@
+{
+  "name": "Night Shift at the Gearworks",
+  "line": "A small robot with a big broom sweeps the oil slimes out of the clockmaker's cellar before the morning bell.",
+  "starter": "small-2d",
+  "view": "above",
+  "play": "top",
+  "world": { "kind": "workshop", "seed": 12 },
+  "look": { "ground": "#8a6a52", "light": "#ffd58a", "accent": "#5ad0b0", "dark": 0.35, "font": "narrow" },
+  "hero": { "body": "robot", "tint": "#d9a441", "weapon": "broom", "hat": "cap", "hatTint": "#2f7f78", "hp": 4, "run": 1.05, "force": 1 },
+  "foes": [
+    { "name": "oil slime", "body": "slime", "tint": "#4a3f6b", "hp": 2, "count": 6, "size": 0.95 },
+    { "name": "spring beetle", "body": "beetle", "tint": "#b5533a", "hp": 3, "run": 0.9, "count": 2, "size": 1.05 },
+    { "name": "spark ghost", "body": "ghost", "tint": "#8fe3ff", "hp": 1, "mood": "shoot", "count": 2 }
+  ],
+  "thing": "gear",
+  "field": [24, 20],
+  "levels": 3,
+  "goal": { "kind": "fell", "count": 10, "say": "Sweep them all out!", "won": "Not a drop left. Good morning!", "lost": "The bell rings, and the floor still drips." }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Last Parcel Before Snow",
+  "line": "Drive the red van round the frozen lake at dusk and bring in every parcel the storm shook loose, sliding all the way.",
+  "starter": "small-2d",
+  "view": "above",
+  "play": "car",
+  "world": { "kind": "snow", "seed": 23, "hour": 19.2, "weather": "snow" },
+  "look": { "accent": "#e6b23c" },
+  "car": { "kind": "van", "tint": "#c23b2e", "stripe": false, "grip": 0.72, "speed": 0.92 },
+  "road": "dirt",
+  "thing": "parcel",
+  "laps": 9,
+  "rivals": [],
+  "goal": { "kind": "gather", "count": 24, "seconds": 75, "say": "24 parcels before dark!", "won": "Every last one. Hot cocoa now.", "lost": "The road is gone under the snow. Tomorrow?" }
+}

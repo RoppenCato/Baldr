@@ -27,16 +27,8 @@
     "sneak"
   ],
   "foes": [
-    {
-      "name": "Wolf",
-      "body": "wolf",
-      "hp": 35,
-      "blow": 11,
-      "run": 6.2,
-      "count": 3,
-      "again": 25,
-      "at": "round"
-    }
+    { "name": "Wolf", "body": "wolf", "hp": 35, "blow": 13, "run": 7.2, "count": 3, "after": 6, "again": 12, "at": "round", "mood": "hunts" },
+    { "name": "Pack mother", "body": "wolf", "hp": 110, "blow": 20, "run": 6.4, "size": 1.35, "tint": "#e8edf4", "count": 1, "at": "middle" }
   ],
   "goal": {
     "kind": "reach",

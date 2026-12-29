@@ -9,8 +9,8 @@
   "can": ["strike", "guard", "jump", "dodge", "sneak"],
   "foes": [
     { "name": "Boar", "body": "boar", "count": 1, "again": 60, "at": "far" },
-    { "name": "Wolf", "body": "wolf", "hp": 60, "blow": 21, "count": 3, "after": 60, "again": 45, "at": "round" },
-    { "name": "Grey Mother", "body": "wolf", "hp": 190, "blow": 34, "run": 5.4, "size": 1.35, "tint": "#6d7480", "count": 1, "after": 170, "at": "far" }
+    { "name": "Wolf", "body": "wolf", "hp": 60, "blow": 17, "count": 3, "after": 60, "again": 45, "at": "round" },
+    { "name": "Grey Mother", "body": "wolf", "hp": 190, "blow": 28, "run": 5.4, "size": 1.35, "tint": "#6d7480", "count": 1, "after": 170, "at": "far" }
   ],
   "goal": { "kind": "last", "seconds": 240, "say": "Until the light comes back.", "won": "Morning. The shore looks smaller now.", "lost": "The wood was hungrier than he was." },
   "sound": { "music": "calm", "place": "forest" }

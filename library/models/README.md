@@ -30,17 +30,18 @@ their seconds. `what.json` is the line of text each has; `looks.json` which mesh
   the trolls' hair carry a small picture that cuts them out (`"cut": true`): keep the alpha test on.
 - In `nature/` the colours' alpha says how much a corner swings in the wind (0 the trunk, 1 a leaf's tip): use it in a shader, never as see-through. On the needles it is 1
   everywhere; use `uv.x`, how far out on the twig.
-- Files use small numbers (normals as bytes, turns as 16 bits). Read right by Godot 4.8 and Blender 5.2; Three.js reads the same through `KHR_mesh_quantization`.
+- Files use small numbers (normals as bytes, turns as 16 bits). Read right by Godot 4.8 and Blender 5.2; Three.js 0.187 reads the same with a plain `GLTFLoader` (hero, bear, oak, sword, house, well and armour opened). **A reader of your own must heed `byteStride`** (normals are 3 bytes, 4 apart), or figures look like chrome, with no error.
 
 ## Dressing the figures
 
 `hero.glb`, `people.glb` hold every garment at once: **show only what is worn** (`looks.json`). Clothes from `armour.glb` and `furs.glb` go on the same bones: in Godot hang
 the mesh under his skeleton with its skin bound **by bone names** (`look.gd`, `_over()`, twenty lines; the skirts have four bones of their own that must be added), in Three.js
-bind a `SkinnedMesh` to his skeleton the same way (not tried there).
+the same way (tried with the armour in 0.187): `new Skeleton(his bones by name, the piece's own boneInverses)`, then `bind(skeleton, new Matrix4())`; a bone he lacks is cloned onto the parent of the same
+name; `frustumCulled = false`. The loader drops the dot: `oak.0` is found as `oak0`. Wear `boundLegs_trim` with `boundLegs`, or the shin is bare.
 
 - **Dyes:** `tunicA tunicB dress robe trousers cloak apron` and most of the armour are painted pale so that a colour can be laid over them (multiplied). Colours that look like cloth:
   madder `8c3a2c`, woad `3f6d8a`, weld `c39a3e`, moss `6f7f44`, walnut `7a6a55`, slate `5c6f84`, soot `4a4742`, linen `c9b48c`.
-- **Hair comes through a helm.** Leave out the head's triangles above the helm's rim when one is put on (`starters/godot-3d/game/src/body/`), or draw a hood.
+- **Hair comes through a helm** (the nasal helm: all of `body` wholly above y 1.755 left out clears it). Leave out the head's triangles above the helm's rim when one is put on (`starters/godot-3d/game/src/body/`), or draw a hood.
 - `fistR` and `looseR` are two right hands, closed and open: one at a time.
 
 ## Movements
