@@ -42,13 +42,11 @@ Glenn, Murdoch, Dale, Russ, Clint, Ross. A helper's name may be used again.
 
 ## To pick from
 
-British: Arthur, Alfred, Bernard, Cecil, Dennis, Edmund, Edward, Ernest, Frederick, Geoffrey, George, Gordon, Harold,
-Henry, Herbert, Hugh, Leonard, Malcolm, Maurice, Neville, Norman, Oliver, Oswald, Percy, Reginald, Roland, Rupert,
-Sidney, Stanley, Trevor, Victor, Wilfred, William.
+British: Alfred, Bernard, Cecil, Dennis, Edward, Ernest, Geoffrey, George, Henry, Herbert, Malcolm, Maurice, Neville,
+Norman, Oswald, Percy, Reginald, Roland, Rupert, Sidney, Trevor, Wilfred, William.
 
-American: Buddy, Calvin, Chester, Clarence, Dale, Earl, Eugene, Floyd, Franklin, Gene, Glenn, Hank, Harvey, Homer,
-Howard, Jack, Jimmy, Lloyd, Marvin, Melvin, Milton, Ralph, Randy, Roy, Russell, Vernon, Virgil, Wade, Walter, Warren,
-Wayne, Wendell.
+American: Buddy, Calvin, Chester, Clarence, Dale, Earl, Eugene, Floyd, Franklin, Gene, Glenn, Harvey, Homer, Howard,
+Jack, Jimmy, Lloyd, Marvin, Melvin, Milton, Ralph, Randy, Roy, Vernon, Warren, Wayne, Wendell.
 
 Pick one per studio, from either list, and avoid two names that start with the same letter in one game, so a tag is
 never needed to tell them apart in a hurry.

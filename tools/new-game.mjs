@@ -139,6 +139,9 @@ for (const f of ['lay.mjs', 'idea.js']) if (existsSync(join(own, 'tools', f))) {
   const r = spawnSync(process.execPath, [join('tools', f)], { cwd: own, encoding: 'utf8' });
   if (r.status) console.error(`tools/${f} failed:\n${r.stderr || r.stdout}`);
 }
+// The starter's page is the game's own from now on.
+const readme = join(own, 'README.md');
+if (!from && platform !== 'none' && existsSync(readme)) writeFileSync(readme, readFileSync(readme, 'utf8').replace(/^# .*$/m, `# ${game}\n\nMade from Baldr's starter \`${platform}\` on ${date}; this page tells how that is built. Change it as the game becomes its own.`));
 const start = join(folder, 'START_HERE.md');
 if (existsSync(start)) rmSync(start);
 
@@ -150,7 +153,7 @@ if (!args['no-record'] && !trial) {
 }
 
 // 8. What was done and what comes next.
-console.log(`${game} set up in ${folder} from ${TEMPLATE}`);
+console.log(`${game} set up in ${folder} from ${HOME}`);
 console.log(`  ${copied.length} files copied, ${filled} filled in; ${args.gd}, GD; ${args.ad}, AD; ${args.sd}, SD; starter ${platform}.`);
 if (leftover.length) {
   console.log('  Placeholders left (fill by hand):');
@@ -158,6 +161,7 @@ if (leftover.length) {
 }
 console.log('Next, in the Game Developer folder:');
 for (const n of PLATFORMS[platform].next) console.log(`  ${port !== null ? n.replace(/localhost:\d+/, `localhost:${port}`) : n}`);
+if (!inRepo(folder)) console.log('  in the game\'s folder: git init -b main, git add -A, git commit (the whole folder is one repository)');
 if (viteConfig && port === null) console.log(`  (no --port given: if another game holds the starter's port, run again with --port and --force)`);
 console.log('Then a picture into the chat, and GUIDE.md, B 6: the other questions, the brief, the plan.');
 
@@ -177,6 +181,10 @@ function parseArgs(list) {
     }
   }
   return out;
+}
+
+function inRepo(d) {
+  for (let at = d; ; at = dirname(at)) { if (existsSync(join(at, '.git'))) return true; if (dirname(at) === at) return false; }
 }
 
 function fail(msg) {
@@ -241,5 +249,8 @@ function recordNames() {
     `| ${args.sd} | SD | ${game} | ${date} |`,
   ].filter((r) => !lines.includes(r));
   lines.splice(end + 1, 0, ...rows);
+  // and out of the lists to pick from
+  const pick = lines.findIndex((l) => l.startsWith('## To pick from'));
+  for (let i = pick + 1; i < lines.length && !lines[i].startsWith('Pick one'); i++) for (const n of [args.gd, args.ad, args.sd]) lines[i] = lines[i].replace(new RegExp(`(^|: ?| )${n}(, ?|\\.$)`), '$1');
   writeFileSync(file, lines.join('\n'));
 }

@@ -23,7 +23,7 @@ It is not a small version of the whole game.
 ```
 node C:\dev\Baldr\tools\concept.mjs --spec idea.json --folder "C:\dev\concepts\the-idea" [--port 5190]
 ```
-   It copies the starter, turns the file into its rows of data, gives the folder a short `CLAUDE.md`, and says how to run it.
+   The folder may hold your notes and the idea's file, but no game yet. It copies the starter, turns the file into its rows of data, gives the folder a short `CLAUDE.md`, and says how to run it.
 5. **Look at it at full size.** Mend what looks worst first. Usually that is the light, then the ground, then the figure (`craft/light.md`, `craft/look-of-the-world.md`).
 6. **Spend the hour on the one thing** the sentence names: its handling, its answer (a sound, a push, a flash, a number), its small goal ("ten of them before the sun goes down"), and a reason to do it again.
 7. **Run it by script**: it starts, the one thing works, no fault for a few minutes of random play (`testing/README.md`).

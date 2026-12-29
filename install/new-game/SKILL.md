@@ -9,4 +9,4 @@ The current folder is the new game's. Read `C:\dev\Baldr\GUIDE.md` and follow it
 (If `C:\dev\Baldr` is not there: `C:\dev\2D game template` is the same folder; on another computer clone https://github.com/RoppenCato/2D_Game_Template to `C:\dev\Baldr`.)
 
 Robin's rules while you set up: something he can see in the first hour; plain words; his decisions written "(Robin, date)", yours "mine"; pictures, not paths; ask only what is his to decide.
-No GitHub link given and none refused: ask for one with the first questions.
+No GitHub link given and none refused: ask for it in one line, and build on without waiting for the answer.

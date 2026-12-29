@@ -1,6 +1,6 @@
 # Plain canvas: a painted 2D or 2.5D world in a computer's browser
 
-For `starters/browser-2.5d`, from the Survival game (Skargard in 2D). A wide view, a painted ground, many figures, light and weather, keyboard and mouse. Nothing to install: no packages, no build, a double click plays it. Where it plays: `platforms/computer.md`.
+About `starters/browser-2.5d` (the side-scroller and the small games are plain canvas too: their own README.md tells how they are built), from the Survival game (Skargard in 2D). A wide view, a painted ground, many figures, light and weather, keyboard and mouse. Nothing to install: no packages, no build, a double click plays it. Where it plays: `platforms/computer.md`.
 
 ## The parts
 

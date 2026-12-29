@@ -31,7 +31,9 @@ idea.starter = starter;
 
 const folder = resolve(args.folder);
 if (folder.toLowerCase().startsWith(BALDR.toLowerCase())) fail('not inside Baldr itself: give a folder of its own, say C:\\dev\\concepts\\the-idea');
-if (existsSync(folder) && readdirSync(folder).length && !args.force) fail(`${folder} is not empty; another name, or --force`);
+// Notes and the idea's own file may lie there already; what the starter would overwrite may not.
+const inTheWay = existsSync(folder) ? readdirSync(folder).filter((n) => existsSync(join(from, n)) || n === 'concept.json' || n === 'CLAUDE.md') : [];
+if (inTheWay.length && !args.force) fail(`${folder} holds ${inTheWay.slice(0, 5).join(', ')} already; another folder, or --force to lay the starter over it`);
 const port = args.port === undefined ? null : Number(args.port); // looked at before anything is copied
 if (port !== null && !(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
 if (port !== null && !['vite.config.js', 'vite.config.ts', 'tools/serve.mjs'].some((f) => existsSync(join(from, f)))) fail(`--port is for the starters that run in a browser with a server of their own, not for ${starter}`);
@@ -50,11 +52,11 @@ const lay = ['lay.mjs', 'idea.js'].map((f) => join(folder, 'tools', f)).find(exi
 // Its own port and name.
 const serve = existsSync(join(folder, 'tools', 'serve.mjs')) ? `node tools/serve.mjs --port ${port ?? 5211}` : '';
 const web = ['vite.config.js', 'vite.config.ts'].map((f) => join(folder, f)).find(existsSync);
-if (port !== null && web) {
+if (port !== null) {
   let k = 0;
-  writeFileSync(web, readFileSync(web, 'utf8').replace(/\bport:\s*\d+/g, () => `port: ${k++ === 0 ? port : port - 1000}`));
+  if (web)   writeFileSync(web, readFileSync(web, 'utf8').replace(/\bport:\s*\d+/g, () => `port: ${k++ === 0 ? port : port - 1000}`));
   const lc = join(folder, '.claude', 'launch.json');
-  if (existsSync(lc)) writeFileSync(lc, readFileSync(lc, 'utf8').replace(/"port":\s*\d+/, `"port": ${port}`));
+  if (existsSync(lc)) writeFileSync(lc, readFileSync(lc, 'utf8').replace(/"port":\s*\d+/, `"port": ${port}`).replace(/("--port",\s*")\d+/, `$1${port}`));
 }
 const pkg = join(folder, 'package.json');
 if (existsSync(pkg)) {
@@ -85,7 +87,7 @@ Robin's words are marked "(Robin, date)", ours "mine". Sound off while testing. 
 console.log(`${idea.name}: ${n} files from ${starter} in ${folder}`);
 if (!game) console.log('This starter has no data/game.json: build the idea from concept.json.');
 console.log('Next, there:');
-const steps = web ? ['npm install', 'npm test', `npm run dev   (its address with ?mute=1${port ? `; port ${port}` : ''})`] : existsSync(join(folder, 'game', 'project.godot')) ? ['sh tools/check.sh', 'README.md: a picture from the command line, and Play.bat for Robin'] : [...(existsSync(pkg) ? ['npm test'] : []), ...(serve ? [`${serve}   (http://localhost:${port ?? 5211}/?mute=1)`] : []), 'README.md says how it runs; index.html opens with a double click'];
+const steps = web ? ['npm install', 'npm test', `npm run dev   (its address with ?mute=1${port ? `; port ${port}` : ''})`] : existsSync(join(folder, 'game', 'project.godot')) ? ['sh tools/check.sh', 'README.md: a picture from the command line, and Play.bat for Robin'] : [...(existsSync(pkg) ? ['npm test'] : []), ...(serve ? [`${serve}   (http://localhost:${port ?? 5211}/?mute=1)`] : []), 'README.md says how it runs; Play.bat opens it with a double click'];
 for (const s of steps) console.log(`  ${s}`);
 
 function fail(m) { console.error(m); process.exit(1); }

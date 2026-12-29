@@ -2,7 +2,8 @@
 
 Robin's decisions on the game, each with his name and the date, in his words. The studios read this first every
 session. What is not decided is under "Open questions" or in `Game Developer\docs\idea-bank.md`, never here as if it
-were decided. Started {{DATE}} from Baldr (`C:\dev\Baldr`).
+were decided. What the Game Developer chose while Robin was away stands here too, marked "(mine, date)", until he says
+yes or something else. Started {{DATE}} from Baldr (`C:\dev\Baldr`).
 
 ## In one line
 

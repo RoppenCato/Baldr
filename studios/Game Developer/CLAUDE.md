@@ -43,7 +43,7 @@ Before a **kind** of work begins (light, a creature, fighting, menus, a village,
 
 - **Finish, test, commit by path, push when there is a repo, tell him once.** Ask only for what is his: the design, a number he feels, a pick, an install, a cost, publishing.
 - **Everything he can try comes with how to try it**; everything to look at is a picture in the chat. A link has been asked for an answer in the same turn.
-- **Judged at his size**, from behind the hero. Silent, out of his sight; never his saves, never a reload of the page he plays on. Stop only what you started.
+- **Judged at his size**, from where the player's eye is in the game. Silent, out of his sight; never his saves, never a reload of the page he plays on. Stop only what you started.
 - **Say what nobody has seen, heard or felt.** Built is ours; Checked is his word.
 - **More is not new.** A redesign is named as a choice first.
 - Names on the screen: `docs/names.md`, placeholders until he names them. Undecided things: `docs/idea-bank.md`.

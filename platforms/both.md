@@ -1,6 +1,6 @@
 # One game on a computer and a phone
 
-One code, one link: three.js (`starters/web-3d`, `starters/driving-3d`) or Phaser (`starters/phone-pwa`). Read this first, then of `platforms/computer.md` and `platforms/phone.md` what the work needs.
+One code, one link: three.js (`starters/web-3d`, `starters/driving-3d`) or Phaser (`starters/phone-pwa`); in 2D also plain canvas (`starters/side-scroller`, `starters/small-2d`). Read this first, then of `platforms/computer.md` and `platforms/phone.md` what the work needs.
 
 ## What to design for first
 

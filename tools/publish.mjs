@@ -79,7 +79,7 @@ function findGame(folder) {
       return { kind: 'plain', words: 'a browser game with no build step', at, name: m?.[1] ?? p.name, scripts: p.scripts ?? {}, site: p.site };
     }
   }
-  return stop(`No game found in ${folder}: neither project.godot, nor a package.json with Vite in it or with "site": [the files that go out], there or in its "Game Developer" folder.`);
+  return stop(`No game found in ${folder}: neither project.godot, nor a package.json with Vite in it or a list "site" of what goes out (a page with no build step: add it, as "site": ["index.html", "src", "data", ...]; the starter it came from has one), there or in its "Game Developer" folder.`);
 }
 
 /** Tests and builds the game for this host. Gives back { at: the folder that is given out, web: true for a page }. */

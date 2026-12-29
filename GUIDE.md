@@ -22,6 +22,7 @@ Read `concepts/README.md` and follow it. In short: one sentence of what he does 
 ## B. The full game
 
 ### 1. Read, all short
+Sent here by a skill that speaks of steps 0 to 10? It is an old copy: follow this part, and run `node C:\dev\Baldr\tools\install.mjs --yes` when Robin agrees.
 `principles.md`, `lessons/start.md`, `questions_startup.md`, the page of its kind in `genres/`. Then, when the engine is chosen: its page in `engines/`,
 its traps, and its place in `platforms/`. Do not read the studios or the starters through: they are copied.
 
@@ -31,19 +32,20 @@ His message gave a GitHub link: use it. Gave none, and he did not say he wants n
 ### 3. The first questions
 Group 1 of `questions_startup.md`, only what he has not said already. As a questionnaire (`AskUserQuestion`), four to a page, your own choice first and
 marked "(Recommended)", "Leave till later" where there is room; one question alone, or one that needs his own words, goes in plain words in the chat
-(Robin, 2026-11-20 and 2026-11-04). When his first message answers most of it, ask nothing yet: build the shell, show it, ask the rest at the end.
+(Robin, 2026-11-20 and 2026-11-04). When his first message answers most of it, ask only for the repo, in one line in the chat, and build the shell without waiting for the answer; the rest at the end.
 
 ### 4. The folders
 ```
-node "C:\dev\Baldr\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" --gd Arthur --ad Henry --sd Walter --starter godot-3d --repo https://github.com/...
+node "C:\dev\Baldr\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" --gd <name> --ad <name> --sd <name> --starter godot-3d --repo https://github.com/...
 ```
 It copies the root brief, the three studios, the starter and its pages, fills in the names, and says what to do next. `--starter` is one of those in
 `starters/README.md`, or `none`. A web starter takes `--port`, one that no other game holds. `--from <a concept's folder>` takes over a concept he liked.
 
 ### 5. The shell runs
 Do what the script printed: install, check, run. All its tests pass before anything is changed. Look at it yourself at his size, then send him a picture and
-how to play it. Commit; push when there is a repo.
-**The kind of game he wants shows in the first hour**: his setting's colours, his hero's name and weapon, one foe, one place, by rows in the starter's data files, not yet by new code.
+how to play it. Commit (the script's last line says how; the whole folder is one repository); push when there is a remote.
+**The kind of game he wants shows in the first hour**: his setting's colours, his hero's name and weapon, one foe, one place: by rows in the starter's data files where a row can say it.
+**Where none can** (a city, a ship, the inside of a house), that one place is made now, before anything else: his first picture is of *his* game, never of the starter's meadow. (A trial from one sentence, 2026-12-29: folder in 1 minute, a picture from data alone in 4 that nobody could use, the city's roofs in 8, played through by a bot in 18.)
 
 ### 6. The other questions, the brief, the plan
 Groups 2 to 5. Every answer goes into `<Game>-brief.md` with his name and the date; what is left till later goes under its open questions. Then:

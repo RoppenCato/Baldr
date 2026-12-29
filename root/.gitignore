@@ -1,6 +1,7 @@
 # The game's repo: code, docs, the studios' deliveries. Nothing heavy, nothing that can be rebuilt.
 node_modules/
 dist/
+build/
 dev-dist/
 *.tsbuildinfo
 .vite/

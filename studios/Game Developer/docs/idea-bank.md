@@ -4,7 +4,7 @@ Everything undecided, with who raised it and when, numbered, so that Robin can s
 
 ## Open questions (need Robin)
 
-1. _the question, my recommendation, the date it came up; "left till later" of the first questions lands here_
+1. _the question, my recommendation, the date it came up_. What was "left till later" at the start stands in the brief, under its open questions
 
 ## Ideas
 

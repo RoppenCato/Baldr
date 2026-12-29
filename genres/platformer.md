@@ -51,7 +51,7 @@ A picture of 400 by 250 units, 3 points to a unit; a man of 22 by 9.
 1. **One idea a stage**, in four steps: safe, with a risk, turned round, mixed with the last one.
 2. **He sees where he will land before he jumps.** No leap into the dark but where coins show the arc.
 3. **Coins draw the best line.** The brave line is above.
-4. **What hurts looks sharp or red; what carries has a light upper edge.** The same everywhere.
+4. **What hurts looks sharp or red; what carries has a light upper edge.** The same everywhere. In a town or a ship, where solid and far look alike: dark lines and detail only on what one stands on, one pale line along its top, all behind it paler and without lines. By night: `craft/light.md`, "In 2D".
 5. **Up is slower than down**: end high, go home fast.
 6. **Slopes, moving floors, ropes: one at a time**, each tried by the script below. (No rope has been made by us.)
 

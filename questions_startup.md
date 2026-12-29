@@ -18,10 +18,12 @@ Group 1 before anything is built; the others when the shell runs and he has some
 5. **Alone, or with friends?** (a) Alone. (b) Alone first, with friends in mind: rules apart from the picture, wishes in and results out, so a server needs no rewrite. (c) Friends from the start: a server in chapter 1.
 6. **The repo** (only when no link was given): the link; or none for this game. Public or private, if it is to hold anything of his own life.
 
+**On the first day, group 1 and at most four more:** the name (7), the one move (8), what failing costs (15), online (27). Sixteen at once was too many (a trial, 2026-12-29); the others are asked when their work begins.
+
 ## Group 2: the first chapter
 
 7. **The name**: a working one now, or the real one.
-8. **The smallest loop to play first.** Two from the genre's page. It ends when that loop plays on his device with real art and sound.
+8. **The one thing only this hero can do**, that no other game of the kind has: three suggestions that come out of who he is (a chimney sweep who rides on warm smoke). Then **the smallest loop to play first.** Two from the genre's page. It ends when that loop plays on his device with real art and sound.
 9. **What he judges on, and the weakest thing it must run on**: his big screen (3440 by 1440), his phone, an older phone, a work laptop.
 10. **Inspired by a real game?** Its names are never used in ours. What is it that he loves there: the handling, the grind, the look, the world? Two or three games he loves for each, one he does not.
 

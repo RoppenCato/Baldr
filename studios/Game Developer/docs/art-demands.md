@@ -2,7 +2,7 @@
 
 The budgets are the Game Developer's, taken from the weakest device (`{{PLATFORM_PAGE}}`) and the engine (`{{ENGINE_PAGE}}`); the studio delivers inside them or asks first. **First look in `C:\dev\Baldr\library\models\`** for a body or a thing that can be dressed anew.
 
-## The budgets (mine until measured)
+## The budgets (mine until measured; strike the rows of the other kind, 2D or 3D)
 
 | | |
 | --- | --- |
