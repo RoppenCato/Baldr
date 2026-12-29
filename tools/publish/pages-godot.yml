@@ -1,0 +1,50 @@
+# Exports a Godot game for the browser and puts it on GitHub Pages after every push to main. Written by Baldr: tools/publish.mjs --to github.
+# GitHub's computer fetches the engine and the export templates (1.4 GB, kept in its cache), so nothing needs installing at home.
+# Once, by the owner of the repository on github.com: Settings, Pages, Source: "GitHub Actions".
+# Written from Godot's and GitHub's own pages on 2026-12-29. NOT TRIED: read the first run's log.
+name: Put the game online
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        id: kept
+        with:
+          path: ~/godot
+          key: godot-4.8-stable-web
+      - name: The engine and the web templates
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot/templates && cd ~/godot
+          FROM=https://github.com/godotengine/godot/releases/download/4.8-stable
+          curl -fsSLo engine.zip "$FROM/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -q engine.zip && mv Godot_v4.8-stable_linux.x86_64 godot && rm engine.zip
+          curl -fsSLo templates.tpz "$FROM/Godot_v4.8-stable_export_templates.tpz"
+          unzip -qj templates.tpz 'templates/web_*' 'templates/version.txt' -d templates && rm templates.tpz
+      - name: Export
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates _site
+          ln -s ~/godot/templates ~/.local/share/godot/export_templates/4.8.stable
+          ~/godot/godot --headless --path "%DIR%" --import
+          ~/godot/godot --headless --path "%DIR%" --export-release Web "$PWD/_site/index.html"
+          ls -la _site && test -f _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

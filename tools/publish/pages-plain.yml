@@ -1,0 +1,38 @@
+# Puts the game on GitHub Pages after every push to main. Written by Baldr: tools/publish.mjs --to github.
+# Once, by the owner of the repository on github.com: Settings, Pages, Source: "GitHub Actions".
+# The steps are those the Survival game ran (Skargard in 2D); the actions' versions are the newest of 2026-12-29 and were not tried.
+name: Put the game online
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: The tests, then the game alone (no Admin board)
+        working-directory: "%DIR%"
+        run: |
+          npm test
+          mkdir -p "$GITHUB_WORKSPACE/_site"
+          for f in index.html release.js src assets; do if [ -e "$f" ]; then cp -r "$f" "$GITHUB_WORKSPACE/_site/"; fi; done
+          sed -i 's/admin: true/admin: false/' "$GITHUB_WORKSPACE/_site/release.js"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
