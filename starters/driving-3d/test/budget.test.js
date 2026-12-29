@@ -10,7 +10,7 @@ import { LOOKS, getLook } from '../src/view/look.js';
 // The budgets. Each town of the list is built here in Node at the high and the low level, as the phone would, and
 // the numbers printed; a change that makes a town much heavier fails here, long before a phone stutters. The town's
 // numbers are what a real town of a few km² needed in the game this starter came from (the made-up town is far
-// under them): set your own once the game has its look and its phone, and tighten them (docs/platform.md). `npm run weigh` prints the same for one town, part by part.
+// under them): set your own once the game has its look and its phone, and tighten them (C:/dev/Baldr/platforms/phone.md). `npm run weigh` prints the same for one town, part by part.
 const DIR = join(import.meta.dirname, '..', 'public', 'towns');
 const BUDGET = {
   // the most triangles in any one tile, and the most meshes in any one tile

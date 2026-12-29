@@ -3,8 +3,8 @@
 Copied into a new game as its Game Developer's folder when the questionnaire says "a computer browser". Canvas 2D, plain
 JavaScript, no bundler, no framework, nothing to install. It runs from disk and from a local server, has the logs, the save,
 the sheet and sound loaders, the Admin board, the checks and a test, and one small loop (walk, a prompt, gather, a number
-saved) to copy from. Everything else is the new game's. The reasons are in `lessons/survival-2.5d-browser.md` and
-`platforms/browser-desktop.md` in the template.
+saved) to copy from. Everything else is the new game's. The reasons are in `C:/dev/Baldr/lessons/` and
+`C:/dev/Baldr/platforms/computer.md`.
 
 ## Run, test, check
 

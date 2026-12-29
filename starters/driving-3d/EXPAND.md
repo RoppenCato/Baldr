@@ -6,7 +6,7 @@ might say, what is **ready** in the starter (a hook already in the code), what t
 it working, so it is copied and cut down rather than written again.
 
 MrDriver is at `C:\dev\MrDriver\Game Developer` (branch `main`); its `docs\state\*.md` say how each system stands and
-`docs\lessons.md` what went wrong. The template's `lessons\mrdriver-3d-real-towns.md` has the same lessons by number
+`docs\lessons.md` what went wrong. Baldr's `C:/dev/Baldr/lessons/driving-and-real-towns.md` has what holds for any game
 ("lesson 15" below is that file's). **Take the code, not the content**: MrDriver's own cars, songs, towns and words
 are MrDriver's. A new game makes its own with the same machinery, unless Robin says to take them.
 
@@ -122,7 +122,7 @@ walls; where boats are hired. **MrDriver:** `src/main.js` (how a boat is stepped
 own (`look` on its line); `?look=<name>` tries `public/looks/<name>.json` without a build; `?hour=21` sets the time.
 Night is already there (the lamps, the windows, the car's lights). **Add:** the Art Director's look as a third
 entry. Rain and snow are not built anywhere yet. **Watch out:** a light at bumper height does not light the road
-(lesson 37); paint a thing or draw it, never both (the template's `lessons\common-mistakes.md`).
+(lesson 37); paint a thing or draw it, never both (`C:/dev/Baldr/lessons/3d.md`).
 
 ### Things to knock over, and money that glitters
 
@@ -246,7 +246,7 @@ on screen in one list (`docs/names.md`) from the day the game has a name.
 
 `npm run build` makes `dist/`; any static host serves it (Cloudflare Pages is free). The account, the site's name
 and every publish are Robin's: publish only when he asks, check the live page on its second load (the first shows
-the old build from the phone's cache), and send him the link. `docs/platform.md` has the rest.
+the old build from the phone's cache), and send him the link. `C:/dev/Baldr/platforms/online.md` has the rest.
 
 ### When the script grows
 

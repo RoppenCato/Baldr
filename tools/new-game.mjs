@@ -10,6 +10,7 @@
 // A file that is already in the game's folder is left alone unless --force is given, so it can be run again after a stop.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const TEMPLATE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -123,7 +124,8 @@ const start = join(folder, 'START_HERE.md');
 if (existsSync(start)) rmSync(start);
 
 // 7. The names and the changelog in the template.
-if (!args['no-record']) {
+const trial = folder.toLowerCase().startsWith(resolve(tmpdir()).toLowerCase()); // a try in the computer's temporary folder is no game
+if (!args['no-record'] && !trial) {
   recordNames();
   appendLine(join(TEMPLATE, 'CHANGELOG.md'), `- ${date} · ${game} · Set up from Baldr (${from ? 'a concept on ' : ''}${platform}); ${args.gd}, GD; ${args.ad}, AD; ${args.sd}, SD.`);
 }

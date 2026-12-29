@@ -41,7 +41,7 @@ npm run icons      # remakes the placeholder icons (tools/make-icons.mjs)
 
 `npm run dev` prints a second address, `http://192.168.x.x:5173/`: a phone on the same Wi-Fi opens it. Installing
 ("Add to Home screen") needs the real build and HTTPS or localhost: `npm run build && npm run preview` on the PC, or
-the `dist/` folder on a static host (Cloudflare Pages is free). `docs/platform.md` has the phone's rules.
+the `dist/` folder on a static host (Cloudflare Pages is free). `C:/dev/Baldr/platforms/phone.md` has the phone's rules.
 
 ## Judge it at phone size
 
@@ -140,5 +140,5 @@ test/                   21 files: quality, purity, car, drift, cruise, hits, wal
 | The town Gridby and every name in it | Robin | `tools/towns.config.mjs` |
 | The words, the money, the pay | Robin | `index.html`, `src/ui/`, `src/rules/game.js` |
 
-Where it came from: the lessons of the game it was cut from are in the template, `lessons/mrdriver-3d-real-towns.md`
-(the felt numbers, what went wrong and its rule), and the platform's rules in `platforms/phone-3d.md`.
+Where it came from: the lessons of the game it was cut from are in `C:/dev/Baldr/lessons/driving-and-real-towns.md`
+(the felt numbers, what went wrong and its rule), and the platform's rules in `C:/dev/Baldr/platforms/both.md`.
