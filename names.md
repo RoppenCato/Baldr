@@ -29,6 +29,9 @@ new name here.
 | Victor | GD | Drok (C:\dev\Drok) | 2026-11-19 |
 | Leonard | AD | Drok | 2026-11-19 |
 | Hugh | SD | Drok | 2026-11-19 |
+| Wade | GD | Shooter (C:\dev\Shooter) | 2026-12-22 |
+| Virgil | AD | Shooter | 2026-12-22 |
+| Hank | SD | Shooter | 2026-12-22 |
 
 ## To pick from
 
