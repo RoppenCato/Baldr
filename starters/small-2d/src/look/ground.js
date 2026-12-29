@@ -3,7 +3,7 @@
 import { TAU, fbm, noise } from '../base/ease.js';
 import { spot } from '../base/rng.js';
 import { mix, rgb, see } from './colour.js';
-import { canvas, crisp, path, round, solid } from './ink.js';
+import { canvas, crisp, drawn, path, round, solid } from './ink.js';
 const SIDE = 160, N = 27;
 export class Ground {
   // over(ctx, x0, y0, side): what is laid on the bare ground before the grass (a road, a path); free(x, y): may something grow here
@@ -41,23 +41,24 @@ export class Ground {
     while (this.tiles.size > Math.max(this.keep, (c - a + 3) * (d - b + 3))) this.tiles.delete(this.tiles.keys().next().value);
   }
 }
-const stroke = (g, col, w, d) => { g.strokeStyle = col; g.lineWidth = w; g.stroke(new Path2D(d)); };
+const stroke = (g, x, y, col, w, d) => { g.strokeStyle = col; g.lineWidth = w; g.translate(x, y); g.stroke(drawn(d)); g.translate(-x, -y); }; // d lies about 0, 0: the same few shapes everywhere
+const some = (r) => Math.round(r * 8) / 8; // of nine sizes
 const dot = (g, x, y, rx, ry, col, a = 0) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, TAU); g.fill(); };
 export const DRAW = { // the small things about the feet
-  tuft: (g, x, y, L, r) => { const h = 4 + r * 4.5; stroke(g, L.shade(L.ground[1], 0.34), 1.5, `M${x - 2.4} ${y} Q${x - 3} ${y - h * 0.5} ${x - 4.4} ${y - h * 0.8} M${x + 2.2} ${y} Q${x + 2.6} ${y - h * 0.5} ${x + 4.2} ${y - h * 0.75}`); stroke(g, L.glow(L.ground[2], 0.12), 1.4, `M${x} ${y + 0.4} Q${x + 0.2} ${y - h * 0.6} ${x + 0.6} ${y - h}`); },
-  fern: (g, x, y, L, r) => { const c = L.shade(L.leaf[0], 0.1), h = 8 + r * 4; for (const a of [-0.9, -0.3, 0.4, 1]) stroke(g, c, 1.9, `M${x} ${y} Q${x + a * 4} ${y - h * 0.8} ${x + a * 9} ${y - h * 0.55}`); },
+  tuft: (g, x, y, L, r) => { const h = 4 + some(r) * 4.5; stroke(g, x, y, L.shade(L.ground[1], 0.34), 1.5, `M-2.4 0 Q-3 ${-h * 0.5} -4.4 ${-h * 0.8} M2.2 0 Q2.6 ${-h * 0.5} 4.2 ${-h * 0.75}`); stroke(g, x, y, L.glow(L.ground[2], 0.12), 1.4, `M0 0.4 Q0.2 ${-h * 0.6} 0.6 ${-h}`); },
+  fern: (g, x, y, L, r) => { const c = L.shade(L.leaf[0], 0.1), h = 8 + some(r) * 4; for (const a of [-0.9, -0.3, 0.4, 1]) stroke(g, x, y, c, 1.9, `M0 0 Q${a * 4} ${-h * 0.8} ${a * 9} ${-h * 0.55}`); },
   flower: (g, x, y, L, r) => { const c = L.on([L.accent, '#fff6e2', '#f7cf55', '#e889b4'][Math.floor(r * 4)]); dot(g, x + 0.8, y + 1.2, 2.6, 1.6, see(L.shadow, 0.25)); for (let i = 0; i < 5; i++) dot(g, x + Math.cos(i * 1.257 + r) * 1.75, y + Math.sin(i * 1.257 + r) * 1.5, 1.35, 1.2, c); dot(g, x, y, 1.05, 0.95, L.on(r > 0.5 ? '#f3b53a' : '#fff0c0')); },
   pebble: (g, x, y, L, r) => { const w = 2 + r * 2.6; dot(g, x + 1, y + 1.2, w * 1.1, w * 0.7, see(L.shadow, 0.3)); dot(g, x, y, w, w * 0.68, L.shade(L.stone, 0.22)); dot(g, x - w * 0.2, y - w * 0.2, w * 0.7, w * 0.42, L.glow(L.stone, 0.3)); },
-  dry: (g, x, y, L, r) => { const c = L.shade(L.earth[0], 0.2); for (const a of [-1, -0.4, 0.3, 0.9]) stroke(g, c, 1.1, `M${x} ${y} L${x + a * 5} ${y - 6 - r * 3 + Math.abs(a) * 2}`); },
-  bone: (g, x, y, L, r) => { if (r > 0.3) return; const c = L.on('#efe6d0'); stroke(g, see(L.shadow, 0.3), 2.4, `M${x - 3} ${y + 1.4} L${x + 5} ${y - 0.6}`); stroke(g, c, 2, `M${x - 4} ${y} L${x + 4} ${y - 2}`); dot(g, x - 4, y - 0.8, 1.5, 1.5, c); dot(g, x + 4, y - 1, 1.5, 1.5, c); },
+  dry: (g, x, y, L, r) => { const c = L.shade(L.earth[0], 0.2); for (const a of [-1, -0.4, 0.3, 0.9]) stroke(g, x, y, c, 1.1, `M0 0 L${a * 5} ${-6 - some(r) * 3 + Math.abs(a) * 2}`); },
+  bone: (g, x, y, L, r) => { if (r > 0.3) return; const c = L.on('#efe6d0'); stroke(g, x, y, see(L.shadow, 0.3), 2.4, `M-3 1.4 L5 -0.6`); stroke(g, x, y, c, 2, `M-4 0 L4 -2`); dot(g, x - 4, y - 0.8, 1.5, 1.5, c); dot(g, x + 4, y - 1, 1.5, 1.5, c); },
   drift: (g, x, y, L, r) => { const w = 9 + r * 14; dot(g, x, y + 1.6, w, w * 0.26, see(L.shadow, 0.13)); dot(g, x, y, w * 0.94, w * 0.22, L.ground[2]); },
   shroom: (g, x, y, L, r) => { if (r > 0.5) return DRAW.tuft(g, x, y, L, r); dot(g, x, y, 0.9, 2, L.on('#f0e2c6')); dot(g, x, y - 1.8, 2.7, 1.8, L.on(L.accent)); dot(g, x - 0.8, y - 2.3, 0.6, 0.45, '#fff2dc'); },
-  crack: (g, x, y, L, r) => { if (r > 0.6) return; stroke(g, see(L.shadow, 0.35), 1.1, `M${x} ${y} l${5 + r * 5} ${2 - r * 5} l${3} ${4 * r + 2} l5 ${-2 * r}`); },
+  crack: (g, x, y, L, r) => { if (r > 0.6) return; const q = some(r); stroke(g, x, y, see(L.shadow, 0.35), 1.1, `M0 0 l${5 + q * 5} ${2 - q * 5} l3 ${4 * q + 2} l5 ${-2 * q}`); },
   leaf: (g, x, y, L, r) => { if (r > 0.4) return; dot(g, x, y, 2.6, 1.4, L.on(['#d98a3a', '#c9b24a', '#b85a3a'][Math.floor(r * 7)]), r * 9); },
-  shaving: (g, x, y, L, r) => { if (r < 0.5) stroke(g, L.glow(L.ground[0], 0.45), 1.6, `M${x} ${y} q3 -4 6 -1 q1 3 -2 3`); },
-  nail: (g, x, y, L, r) => { if (r < 0.3) stroke(g, L.shade('#b9bfc8', 0.1), 1.2, `M${x} ${y} l4 2 M${x - 0.7} ${y - 0.9} l1 2`); },
-  shell: (g, x, y, L, r) => { if (r > 0.4) return; dot(g, x + 0.8, y + 1, 3, 2, see(L.shadow, 0.25)); dot(g, x, y, 2.9, 2.2, L.on('#f7c9ae')); stroke(g, L.on('#d98f76'), 0.8, `M${x} ${y + 2} l-1.6 -3.4 M${x} ${y + 2} l0 -4 M${x} ${y + 2} l1.6 -3.4`); },
-  weed: (g, x, y, L, r) => { const h = 8 + r * 7; for (const a of [-1, 0, 1]) stroke(g, L.leaf[a ? 1 : 0], 2, `M${x + a * 2} ${y} q${a * 4 - 3} ${-h * 0.5} ${a * 2} ${-h}`); },
+  shaving: (g, x, y, L, r) => { if (r < 0.5) stroke(g, x, y, L.glow(L.ground[0], 0.45), 1.6, `M0 0 q3 -4 6 -1 q1 3 -2 3`); },
+  nail: (g, x, y, L, r) => { if (r < 0.3) stroke(g, x, y, L.shade('#b9bfc8', 0.1), 1.2, `M0 0 l4 2 M-0.7 -0.9 l1 2`); },
+  shell: (g, x, y, L, r) => { if (r > 0.4) return; dot(g, x + 0.8, y + 1, 3, 2, see(L.shadow, 0.25)); dot(g, x, y, 2.9, 2.2, L.on('#f7c9ae')); stroke(g, x, y, L.on('#d98f76'), 0.8, `M0 2 l-1.6 -3.4 M0 2 l0 -4 M0 2 l1.6 -3.4`); },
+  weed: (g, x, y, L, r) => { const h = 8 + some(r) * 7; for (const a of [-1, 0, 1]) stroke(g, x, y, L.leaf[a ? 1 : 0], 2, `M${a * 2} 0 q${a * 4 - 3} ${-h * 0.5} ${a * 2} ${-h}`); },
   crater: (g, x, y, L, r) => { if (r > 0.35) return; const w = 7 + r * 26; dot(g, x, y, w, w * 0.6, see(L.shadow, 0.24)); dot(g, x + 1, y + w * 0.1, w * 0.82, w * 0.46, L.ground[1]); g.strokeStyle = see(L.lit, 0.4); g.lineWidth = 1.2; g.beginPath(); g.ellipse(x, y, w, w * 0.6, 0, 0.3, 2.6); g.stroke(); },
 };
 // Shadows of clouds that go over the land, for a place under an open sky

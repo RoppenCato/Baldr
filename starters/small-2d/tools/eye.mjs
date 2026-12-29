@@ -1,16 +1,18 @@
-// Looks at the running game with the Edge or Chrome that is on this computer, without a window. Used by shots.mjs and feel.mjs.
+// Looks at the running game with the Edge or Chrome that is on this computer, without a window. Used by shots.mjs, look.mjs and thumb.mjs.
 //   const eye = await open({ width, height, dpr, touch }); await eye.go(url); await eye.run('dev.step(60)'); await eye.shot('a.png'); await eye.close();
 // It stops what it started, also when it fails: a browser left running makes every later number wrong (MrDriver).
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 const PLACES = [process.env.CHROME, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function open({ width = 412, height = 915, dpr = 1, touch = false, port = 9391 } = {}) {
+export async function open({ width = 412, height = 915, dpr = 1, touch = false, port = 0 } = {}) {
   const exe = PLACES.find((p) => p && existsSync(p));
   if (!exe) throw new Error('no Edge or Chrome found: set CHROME to its path');
+  port ||= await new Promise((r) => { const q = createServer().listen(0, '127.0.0.1', () => { const n = q.address().port; q.close(() => r(n)); }); }); // a free one: two games may be looked at side by side
   const profile = mkdtempSync(join(tmpdir(), 'small2d-')), mark = basename(profile);
   const child = spawn(exe, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, `--window-size=${width},${height}`, '--no-first-run', '--mute-audio', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
   let closed = false;

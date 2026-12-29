@@ -1,13 +1,13 @@
 // What stands over the picture: hearts, the goal, the time, the thumb's stick and discs, the title and the cards. One panel, one line, one font.
 import { TAU, back, clamp, out } from '../base/ease.js';
 import { buttons, isHeld, stick } from '../base/hands.js';
-import { lines, path, round, solid, words } from './ink.js';
+import { box, drawn, lines, round, solid, words } from './ink.js';
 import { thing } from './things.js';
 import { mix, see } from './colour.js';
 
 export function panel(ctx, x, y, w, h, L, o = {}) {
-  const r = o.r ?? Math.min(14, h / 2), c = o.fill ?? L.panel, p = path((q) => round(q, x, y, w, h, r));
-  ctx.fillStyle = see('#0b0d18', 0.3); ctx.fill(path((q) => round(q, x + 1, y + 3.5, w, h, r)));
+  const r = o.r ?? Math.min(14, h / 2), c = o.fill ?? L.panel, p = box(x, y, w, h, r);
+  ctx.fillStyle = see('#0b0d18', 0.3); ctx.fill(box(x + 1, y + 3.5, w, h, r));
   ctx.fillStyle = see(c, o.a ?? 0.86); ctx.fill(p);
   ctx.save(); ctx.clip(p); ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fillRect(x, y, w, Math.min(h * 0.46, 16)); ctx.restore();
   ctx.strokeStyle = see(L.ink, 0.9); ctx.lineWidth = 1.8; ctx.stroke(p);
@@ -21,11 +21,11 @@ export function chip(ctx, x, y, L, o) { // a small panel with a picture and word
   return w;
 }
 export function hearts(ctx, x, y, n, most, L, lost = 0) { // lost: 1 just now, falling to 0
-  for (let i = 0; i < most; i++) { const full = i < n, k = i === n && lost > 0 ? 1 + lost * 0.6 : 1; ctx.save(); ctx.translate(x + 11 + i * 21, y + 13); ctx.scale(k, k); if (full) thing(ctx, 'heart', 0, 0, 9.4, { ...L, on: (c) => c }); else { ctx.globalAlpha = 0.5 + lost * 0.5; ctx.fillStyle = lost > 0 && i === n ? '#ffffff' : see(L.panel, 0.9); ctx.strokeStyle = L.ink; ctx.lineWidth = 1.6; const p = new Path2D('M0 8 C-14 -2 -8 -10 -3.6 -8.4 C-1.6 -7.8 0 -5.6 0 -5 C0 -5.6 1.6 -7.8 3.6 -8.4 C8 -10 14 -2 0 8Z'); ctx.fill(p); ctx.stroke(p); } ctx.restore(); }
+  for (let i = 0; i < most; i++) { const full = i < n, k = i === n && lost > 0 ? 1 + lost * 0.6 : 1; ctx.save(); ctx.translate(x + 11 + i * 21, y + 13); ctx.scale(k, k); if (full) thing(ctx, 'heart', 0, 0, 9.4, { ...L, on: (c) => c }); else { ctx.globalAlpha = 0.5 + lost * 0.5; ctx.fillStyle = lost > 0 && i === n ? '#ffffff' : see(L.panel, 0.9); ctx.strokeStyle = L.ink; ctx.lineWidth = 1.6; const p = drawn('M0 8 C-14 -2 -8 -10 -3.6 -8.4 C-1.6 -7.8 0 -5.6 0 -5 C0 -5.6 1.6 -7.8 3.6 -8.4 C8 -10 14 -2 0 8Z'); ctx.fill(p); ctx.stroke(p); } ctx.restore(); }
 }
 const GLYPH = { jump: 'M-9 4 L0 -7 L9 4 M0 -6 L0 10', strike: 'M-8 9 L7 -8 M-8 2 L-1 9 M7 -8 L8 -1 M7 -8 L0 -9', dash: 'M-9 -6 L-1 0 L-9 6 M1 -6 L9 0 L1 6', gas: 'M-8 5 L0 -5 L8 5', brake: 'M-6 -7 L-6 7 M6 -7 L6 7', fire: 'M-9 0 L9 0 M3 -6 L9 0 L3 6' };
 export function touch(ctx, view, L) { // the discs and the stick, faint until they are held
-  for (const b of buttons()) { const on = isHeld(b.id), r = b.r * (on ? 0.93 : 1); ctx.fillStyle = see(on ? L.accent : L.panel, on ? 0.75 : 0.42); ctx.strokeStyle = see('#ffffff', on ? 0.95 : 0.6); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, TAU); ctx.fill(); ctx.stroke(); ctx.save(); ctx.translate(b.x, b.y); ctx.lineWidth = 3.4; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = see('#ffffff', 0.92); ctx.stroke(new Path2D(GLYPH[b.label] ?? GLYPH.jump)); ctx.restore(); }
+  for (const b of buttons()) { const on = isHeld(b.id), r = b.r * (on ? 0.93 : 1); ctx.fillStyle = see(on ? L.accent : L.panel, on ? 0.75 : 0.42); ctx.strokeStyle = see('#ffffff', on ? 0.95 : 0.6); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, TAU); ctx.fill(); ctx.stroke(); ctx.save(); ctx.translate(b.x, b.y); ctx.lineWidth = 3.4; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = see('#ffffff', 0.92); ctx.stroke(drawn(GLYPH[b.label] ?? GLYPH.jump)); ctx.restore(); }
   const s = stick();
   if (s && s.moved > 5) { ctx.fillStyle = see(L.panel, 0.3); ctx.strokeStyle = see('#ffffff', 0.4); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s.bx, s.by, s.reach, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = see('#ffffff', 0.55); ctx.beginPath(); ctx.arc(s.bx + clamp(s.fx - s.bx, -s.reach, s.reach), s.by + (s.fy - s.by), 17, 0, TAU); ctx.fill(); }
 }
@@ -35,7 +35,7 @@ export function corner(ctx, view, L, what, t) { // pause, in the upper right cor
 }
 export function button(ctx, x, y, w, h, text, L, o = {}) {
   const k = 1 + (o.pulse ? Math.sin(o.pulse * 3.4) * 0.022 : 0); ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(k, k);
-  const c = o.quiet ? mix(L.panel, '#ffffff', 0.16) : L.accent; ctx.fillStyle = see('#0b0d18', 0.35); ctx.fill(path((p) => round(p, -w / 2, -h / 2 + 4, w, h, h / 2.4))); solid(ctx, path((p) => round(p, -w / 2, -h / 2, w, h, h / 2.4)), c, h / 2, { ...L, shade: (q, n) => mix(q, '#1a1020', n), glow: (q, n) => mix(q, '#ffffff', n) }, { line: 2, depth: 0.16, shade: 0.22 });
+  const c = o.quiet ? mix(L.panel, '#ffffff', 0.16) : L.accent; ctx.fillStyle = see('#0b0d18', 0.35); ctx.fill(box(-w / 2, -h / 2 + 4, w, h, h / 2.4)); solid(ctx, box(-w / 2, -h / 2, w, h, h / 2.4), c, h / 2, { ...L, shade: (q, n) => mix(q, '#1a1020', n), glow: (q, n) => mix(q, '#ffffff', n) }, { line: 2, depth: 0.16, shade: 0.22 });
   words(ctx, text, 0, 1, { size: o.size ?? 18, font: L.font, fill: o.quiet ? L.words : L.onAccent, max: w - 24 }); ctx.restore();
   return { id: o.id, x: x - 6, y: y - 6, w: w + 12, h: h + 12 };
 }

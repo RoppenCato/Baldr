@@ -1,5 +1,5 @@
 // A window without a screen, so that every picture can be drawn once in Node: a wrong name or a broken path is found here, not by a player.
-export const drawn = { calls: 0, bad: [] };
+export const drawn = { calls: 0, paths: 0, bad: [] };
 const numbers = (name, a) => { for (const v of a) if (typeof v === 'number' && !Number.isFinite(v)) { drawn.bad.push(`${name}(${a.join(', ')})`.slice(0, 120)); return; } };
 function context(c) {
   const own = { canvas: c, globalAlpha: 1, font: '10px x', measureText: (t) => ({ width: String(t).length * 7 }), createLinearGradient: grad, createRadialGradient: grad, createPattern: () => ({ setTransform() {} }), createImageData: (w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), getImageData: (x, y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) };
@@ -9,7 +9,7 @@ function context(c) {
 const canvas = () => { const c = { width: 300, height: 150, style: {}, on: {}, addEventListener(n, f) { (c.on[n] ??= []).push(f); }, setPointerCapture() {}, getContext: () => (c.g ??= context(c)) }; return c; };
 export function lay(w = 412, h = 915, search = '?mute=1&drive=1', pack = {}) {
   const game = canvas(), on = {}, store = {}; const fire = (n, e) => { for (const f of on[n] ?? []) f({ preventDefault() {}, ...e }); }, touch = (n, id, x, y) => { const e = { pointerId: id, clientX: x, clientY: y, pointerType: 'touch', preventDefault() {} }; for (const f of [...(game.on[n] ?? []), ...(on[n] ?? [])]) f(e); };
-  globalThis.Path2D = class { constructor() { return new Proxy(this, { get: (o, k) => (k in o ? o[k] : (...a) => numbers('path.' + String(k), a)) }); } };
+  globalThis.Path2D = class { constructor() { drawn.paths++; return new Proxy(this, { get: (o, k) => (k in o ? o[k] : (...a) => numbers('path.' + String(k), a)) }); } };
   globalThis.document = { hidden: false, title: '', documentElement: {}, createElement: canvas, getElementById: (id) => (id === 'game' ? game : null), querySelector: () => null, addEventListener() {} };
   globalThis.window = { innerWidth: w, innerHeight: h, devicePixelRatio: 1, location: { search, protocol: 'http:' }, PACK: pack, localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } }, addEventListener(n, f) { (on[n] ??= []).push(f); }, document: globalThis.document };
   Object.assign(globalThis, { location: globalThis.window.location, innerWidth: w, innerHeight: h, getComputedStyle: () => ({ getPropertyValue: () => '0px' }), requestAnimationFrame() {} }); return { fire, touch, store };

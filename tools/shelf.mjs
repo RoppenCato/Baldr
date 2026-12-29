@@ -23,7 +23,7 @@ export function concepts(folder) { // every folder that holds a game: { dir, nam
   return readdirSync(folder).filter((d) => !d.startsWith('.') && statSync(join(folder, d)).isDirectory()).map((dir) => {
     const at = join(folder, dir), has = (f) => existsSync(join(at, f)), idea = json(join(at, 'concept.json')) ?? json(join(at, 'data', 'game.json')) ?? json(join(at, 'game', 'data', 'game.json')) ?? {}, c = { dir, name: idea.name ?? json(join(at, 'package.json'))?.name ?? dir, line: idea.line ?? '', starter: idea.starter ?? '', when: statSync(at).mtimeMs };
     c.sky = colour([idea.look?.sky].flat()[0], SKY[idea.world?.kind] ?? '#4d6a8c'); c.accent = colour(idea.look?.accent, '#ffc857');
-    c.picture = ['shots/wide-play.png', 'pictures/wide-play.png', 'picture.png', 'preview.png'].find(has);
+    c.picture = ['shots/wide-doing.png', 'shots/wide-play.png', 'pictures/wide-play.png', 'picture.png', 'preview.png'].find(has);
     const vite = has('vite.config.js') || has('vite.config.ts'), built = has('dist/index.html') && !/(src|href)="\/(?!\/)/.test(readFileSync(join(at, 'dist', 'index.html'), 'utf8')); // a build that asks for "/assets" only runs from an address of its own
     if (has('game/project.godot') || has('project.godot')) c.how = [has('Play.bat') ? `"${join(at, 'Play.bat')}"` : `open the project in Godot: ${at}`]; else if (vite && built) c.play = `${encodeURIComponent(dir)}/dist/`; else if (vite) c.how = [`cd /d "${at}"`, ...(has('node_modules') ? [] : ['npm install']), 'npm run build', '(then it plays from here; or npm run dev)']; else if (has('index.html')) c.play = `${encodeURIComponent(dir)}/`; else return null;
     c.kind = c.how && !vite ? 'Godot, on the computer' : vite && !built ? 'needs a build' : 'plays here'; return c;

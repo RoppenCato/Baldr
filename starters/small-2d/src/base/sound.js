@@ -27,6 +27,9 @@ async function load() { // sounds/index.json: { name: { files, gain, loop } }; a
     })));
   } catch { /* the coded ones play */ }
 }
+// Where a recording begins to play. `skip` in sounds.js says it outright; else a sound that answers a press (`press`) begins just before it is loud
+// (`loud` in the library's index: seconds, one for all takes or one for each). A roar that draws breath first would come after the thumb.
+export function head(row, pack, take = 0) { if (row?.skip !== undefined) return row.skip; const l = Array.isArray(pack?.loud) ? pack.loud[take] ?? Math.min(...pack.loud) : pack?.loud; return row?.press && l > 0.03 ? l - 0.015 : 0; }
 let hiss = null;
 function noise() {
   if (!hiss) { hiss = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
@@ -44,7 +47,7 @@ export function play(name, { pitch = 1, vol = 1, wait = 0 } = {}) {
     if (b.length > 1 && n === last[name]?.n) n = (n + 1) % b.length; // never the same take twice in a row
     last[name] = { t: now, n };
     const s = ac.createBufferSource(), g = ac.createGain();
-    s.buffer = b[n]; s.playbackRate.value = pitch * (0.96 + Math.random() * 0.08); g.gain.value = (packs[name].gain ?? 1) * vol; s.connect(g).connect(out); s.start(now);
+    s.buffer = b[n]; s.playbackRate.value = pitch * (0.96 + Math.random() * 0.08); const v = (packs[name].gain ?? 1) * vol, skip = head(SOUNDS[name], packs[name], n); if (skip) { g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(v, now + 0.006); } else g.gain.value = v; s.connect(g).connect(out); s.start(now, Math.min(skip, b[n].duration * 0.8));
     return;
   }
   last[name] = { t: now };

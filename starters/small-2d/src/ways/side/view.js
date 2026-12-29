@@ -4,7 +4,7 @@ import { spot } from '../../base/rng.js';
 import { back } from '../../look/far.js';
 import { DRAW, SOFT, cap } from '../../look/ground.js';
 import { figure, dress } from '../../look/figure.js';
-import { canvas, crisp, glow, path, round, shadow, solid } from '../../look/ink.js';
+import { box, canvas, crisp, drawn, glow, path, round, shadow, solid } from '../../look/ink.js';
 import { lightOf, prop } from '../../look/props.js';
 import { colourOf, thing } from '../../look/things.js';
 import { dark } from '../../look/light.js';
@@ -66,7 +66,7 @@ export function scene() {
       s0 = s; const i0 = Math.floor(cam.x / W), i1 = Math.floor((cam.x + vw) / W); let fresh = false; for (let i = i0; i <= i1; i++) { let c = chunks.get(i); if (!c) { c = strip(i); fresh = true; } ctx.drawImage(c, i * W - 2, -40, W + 4, deep() + 40); } if (!fresh && --wait < 0) { const next = [1, -1, 2, 3, 4, 5, 6, 7, 8].map((n) => (n < 0 ? i0 + n : i1 + n)).find((i) => i >= 0 && i * W < s.W + W && !chunks.has(i)); if (next !== undefined) { strip(next); wait = 5; } }
       for (const m of s.movers) { const q = at(m, k); shadow(ctx, q.x + m.w / 2 + 3, q.y + 13, m.w / 2, 5, L, 0.2); ctx.save(); ctx.translate(q.x, q.y); plank(ctx, L, m.w); ctx.restore(); }
       if (l.flag) { const f = l.flag, up = s.end ? out(glad * 1.6) : s.taken >= s.need ? 0.35 : 0.12; prop(ctx, 'flag', f.x, f.y + 1, 1, L, { cast: false }); const y = f.y - 20 - up * 56, w = 30; ctx.save(); ctx.translate(f.x + 1.5, y); solid(ctx, path((p) => { p.moveTo(0, 0); for (let i = 1; i <= 6; i++) p.lineTo((i / 6) * w, Math.sin(time * 5 - i * 0.9) * (i / 6) * 3 + i * 0.4); for (let i = 6; i >= 0; i--) p.lineTo((i / 6) * w, 19 - i * 0.6 + Math.sin(time * 5 - i * 0.9) * (i / 6) * 3); p.closePath(); }), L.on(L.accent), 16, L, { line: 1.8, depth: 0.14 }); ctx.restore(); if (s.need && s.taken < s.need) thing(ctx, icon, f.x, f.y - 100 + Math.sin(time * 3) * 2, 9, L); }
-      for (const q of s.springs) { const h = 12 + Math.sin(q.t * 26) * q.t * 16; ctx.save(); ctx.translate(q.x, q.y); ctx.strokeStyle = L.ink; ctx.lineWidth = 5.4; ctx.lineCap = 'round'; const d = `M-9 0 L9 ${-h * 0.25} L-9 ${-h * 0.5} L9 ${-h * 0.75} L-9 ${-h}`; ctx.stroke(new Path2D(d)); ctx.strokeStyle = L.on('#cdd5dd'); ctx.lineWidth = 2.6; ctx.stroke(new Path2D(d)); solid(ctx, path((p) => round(p, -14, -h - 6, 28, 7, 3)), L.on(L.accent), 9, L, { line: 1.7 }); ctx.restore(); }
+      for (const q of s.springs) { const h = 12 + Math.sin(q.t * 26) * q.t * 16; ctx.save(); ctx.translate(q.x, q.y); ctx.strokeStyle = L.ink; ctx.lineWidth = 5.4; ctx.lineCap = 'round'; const d = `M-9 0 L9 ${-h * 0.25} L-9 ${-h * 0.5} L9 ${-h * 0.75} L-9 ${-h}`; ctx.stroke(drawn(d)); ctx.strokeStyle = L.on('#cdd5dd'); ctx.lineWidth = 2.6; ctx.stroke(drawn(d)); solid(ctx, box(-14, -h - 6, 28, 7, 3), L.on(L.accent), 9, L, { line: 1.7 }); ctx.restore(); }
       for (const q of s.things) if (q.on && q.x > cam.x - 30 && q.x < cam.x + vw + 30) { const y = q.y + Math.sin(time * 2.6 + q.x * 0.02) * 2.6; glow(ctx, q.x, y, 21, q.heart ? '#ff9aa4' : L.lit, 0.3 + L.night * 0.2); thing(ctx, q.heart ? 'heart' : icon, q.x, y, 11, L, { wide: icon === 'coin' ? Math.cos(time * 3 + q.x * 0.03) : 1 }); }
       for (const f of s.foes) {
         if (f.dead > 1.4 || f.x < cam.x - 80 || f.x > cam.x + vw + 80) continue; const q = at(f, f.dead ? 1 : k), tell = f.state === 'tell' ? 1 - f.wait / N.foe.charge.tell : 0; if (!f.dead) { const y = floorUnder(s, f.x, f.y - 1, 10, 300); if (y !== null) shadow(ctx, q.x, y + 1.5, f.w * 0.5, 3.6, L, 0.3); }

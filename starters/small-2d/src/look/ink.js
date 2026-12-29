@@ -23,13 +23,20 @@ export function kept(key, w, h, draw, k = crisp.k) { // draw(ctx) with 0, 0 in t
 }
 export function put(ctx, s, x, y, k = 1) { ctx.drawImage(s.c, x - s.w / 2 * k, y - s.h / 2 * k, s.w * k, s.h * k); }
 
-export function path(make) { const p = new Path2D(); make(p); return p; }
+// Paths are made once and kept: some hundred `new Path2D` in every frame give hitches that the average does not show (tools/thumb.mjs counts them).
+const made = new Map();
+function keepPath(key, make) { let p = made.get(key); if (!p) { if (made.size > 3000) made.delete(made.keys().next().value); made.set(key, p = make()); } return p; }
+export function path(make, key) { const f = () => { const p = new Path2D(); make(p); return p; }; return key ? keepPath(key, f) : f(); } // without a key: anew each time, for a shape that changes
+export const drawn = (d) => keepPath(d, () => new Path2D(d)); // from its words, 'M0 0 L9 4'
+export const box = (x, y, w, h, r) => path((p) => round(p, x, y, w, h, r), `${x} ${y} ${w} ${h} ${r}`);
+const outside = new WeakMap(); // all that is not the shape, for its shade and its light
+function around(p, r) { let q = outside.get(p); if (!q || q.r < r) { const not = new Path2D(); not.rect(-r * 9, -r * 9, r * 18, r * 18); not.addPath(p); outside.set(p, q = { r, not }); } return q.not; }
 // A shape with light and shade. r: about half its size.
 export function solid(ctx, p, fill, r, L, o = {}) {
   const line = o.line ?? Math.max(1.2, r * 0.13), d = r * (o.depth ?? 0.26);
   ctx.fillStyle = fill; ctx.fill(p);
   ctx.save(); ctx.clip(p);
-  const not = new Path2D(); not.rect(-r * 9, -r * 9, r * 18, r * 18); not.addPath(p);
+  const not = around(p, r);
   ctx.save(); ctx.translate(LIGHT.x * d, LIGHT.y * d); ctx.fillStyle = L.shade(fill, o.shade ?? 0.3); ctx.fill(not, 'evenodd'); ctx.restore();
   ctx.save(); ctx.translate(-LIGHT.x * d * 0.5, -LIGHT.y * d * 0.5); ctx.fillStyle = L.glow(fill, o.lit ?? 0.5); ctx.fill(not, 'evenodd'); ctx.restore();
   ctx.restore();

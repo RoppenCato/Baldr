@@ -1,6 +1,6 @@
 // The idea, data/game.json, made whole: what it leaves out takes the way's own value, what nobody here knows is said once and passed over.
 import { WAYS } from './ways/index.js';
-const COMMON = ['name', 'line', 'how', 'starter', 'view', 'play', 'world', 'look', 'hero', 'can', 'foes', 'things', 'goal', 'sound', 'levels', 'hearts'];
+const COMMON = ['name', 'line', 'how', 'starter', 'view', 'play', 'world', 'look', 'hero', 'can', 'foes', 'things', 'goal', 'sound', 'levels', 'hearts', 'rounds'];
 const PARTS = { world: ['kind', 'seed', 'hour', 'weather', 'day_minutes', 'props'], look: ['light', 'shadow', 'ink', 'mist', 'sky', 'ground', 'earth', 'leaf', 'air', 'accent', 'trunk', 'stone', 'dark', 'font', 'panel'], hero: ['name', 'body', 'weapon', 'shield', 'hp', 'run', 'size', 'jump', 'tint', 'wear', 'hat', 'hatTint', 'hair', 'skin', 'cape', 'beard', 'scarf', 'pack', 'long', 'legs', 'boots', 'force'], goal: ['kind', 'what', 'count', 'seconds', 'say', 'won', 'lost', 'at'], sound: ['music', 'place', 'step'] };
 export const said = [];
 export const say = (text) => { if (!said.includes(text)) { said.push(text); console.info('game.json: ' + text); } };
@@ -26,6 +26,7 @@ export function fill(raw = {}, want) {
   if (told) idea.goal = { ...way.words?.(idea), ...idea.goal };
   if (mine) for (const k in raw) if (!COMMON.includes(k) && !way.KNOWN.includes(k)) say(`"${k}" is not known to the way "${play}"`);
   for (const p in PARTS) for (const k in raw[p] ?? {}) if (!PARTS[p].includes(k)) say(`"${p}.${k}" is not known`);
+  if (idea.rounds !== undefined && idea.rounds !== 'one' && idea.rounds !== 'on') { say('"rounds" is "one" (a board after each, then the next) or "on" (they run on)'); idea.rounds = 'on'; }
   idea.play = play; measure(idea, way.BASE);
   return way.whole ? way.whole(idea) : idea;
 }

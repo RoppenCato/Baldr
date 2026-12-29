@@ -20,7 +20,7 @@ The same form; what only they know stands in each one's `README.md`, with every 
 
 | Starter | What it adds |
 | --- | --- |
-| `small-2d` | `play`: `side` `top` `tap` `grid` `car`, and one part of that name (`"tap": {...}`); `levels`, `hearts`, `how` |
+| `small-2d` | `play`: `side` `top` `tap` `grid` `car`, and one part of that name (`"tap": {...}`); `levels`, `hearts`, `how`, `rounds` (`"one"`: a board after each round, then the next; `"on"`: they run on) |
 | `side-scroller` | `level` or `levels` (a map drawn as rows of text, or `seed` and `length`), `take` (`name`, `body`; `stays`: true and it stands where it was and lights up when touched, as a lamp), `world.weather`, `world.kind` `city` (roofs, alleys, a tower) |
 | `browser-2.5d` | the 3D form as it is; `view` is always from above |
 | `phone-pwa` | `name`, `line`, `look`, a `gather` goal; the rest is built by hand |

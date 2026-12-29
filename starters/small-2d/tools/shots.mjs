@@ -11,7 +11,7 @@ mkdirSync(out, { recursive: true }); const server = createServer((q, r) => { if 
 try {
   for (const [name, w, h, d] of [['phone', 412, 915, 2], ['wide', 1920, 1080, 1], ['ultrawide', 3440, 1440, 1]]) {
     await eye.size(w, h, d, name === 'phone'); await eye.go(`http://127.0.0.1:${port}/?mute=1&drive=1&bot=1${play ? `&play=${play}` : ''}`); if (idea) await eye.run(`dev.load(${readFileSync(resolve(idea), 'utf8')})`);
-    await eye.run('dev.skip(4); dev.step(90)'); await eye.shot(join(out, `${name}-title.png`)); await eye.run(`dev.auto = true; dev.press('go'); dev.step(20); dev.skip(${at}); dev.step(45)`); await eye.shot(join(out, `${name}-play.png`));
+    await eye.run('localStorage.clear(); dev.skip(4); dev.step(90)'); await eye.shot(join(out, `${name}-title.png`)); await eye.run(`dev.auto = true; dev.press('go'); dev.step(20); dev.skip(${at}); dev.step(45)`); await eye.shot(join(out, `${name}-play.png`));
   }
   console.log(`six pictures in ${out}; faults: ${eye.faults.length ? eye.faults.join('\n') : 'none'}`);
 } finally { console.log(`browsers left: ${await eye.close()}`); server.close(); }

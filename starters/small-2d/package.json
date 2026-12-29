@@ -9,7 +9,8 @@
     "serve": "node tools/serve.mjs",
     "phone": "node tools/serve.mjs --lan",
     "lay": "node tools/lay.mjs",
-    "look": "node tools/shots.mjs",
+    "look": "node tools/look.mjs",
+    "thumb": "node tools/thumb.mjs",
     "test": "node --test"
   },
   "site": [
