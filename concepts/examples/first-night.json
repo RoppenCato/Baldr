@@ -1,0 +1,17 @@
+{
+  "name": "First Night",
+  "line": "Washed ashore with an axe and nothing else, he keeps the wolves off through one night, until the light comes back.",
+  "starter": "web-3d",
+  "view": "behind",
+  "world": { "kind": "forest", "seed": 21, "hour": 19, "day_minutes": 10, "weather": "clear" },
+  "look": { "light": "#ffcf9a", "mist": "#b9c4c0" },
+  "hero": { "name": "Joss", "weapon": "axe", "shield": false, "hp": 100, "run": 4.4, "tint": "#8a7a5c", "wear": "rags" },
+  "can": ["strike", "guard", "jump", "dodge", "sneak"],
+  "foes": [
+    { "name": "Boar", "body": "boar", "count": 1, "again": 60, "at": "far" },
+    { "name": "Wolf", "body": "wolf", "hp": 60, "blow": 21, "count": 3, "after": 60, "again": 45, "at": "round" },
+    { "name": "Grey Mother", "body": "wolf", "hp": 190, "blow": 34, "run": 5.4, "size": 1.35, "tint": "#6d7480", "count": 1, "after": 170, "at": "far" }
+  ],
+  "goal": { "kind": "last", "seconds": 240, "say": "Until the light comes back.", "won": "Morning. The shore looks smaller now.", "lost": "The wood was hungrier than he was." },
+  "sound": { "music": "calm", "place": "forest" }
+}
