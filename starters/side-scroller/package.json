@@ -10,5 +10,13 @@
     "test": "node tools/lay.mjs && node tools/parsecheck.js && node tools/dupcheck.js && node tests/run.js",
     "level": "node tools/level.mjs",
     "look": "node tools/look.mjs"
-  }
+  },
+  "site": [
+    "index.html",
+    "style.css",
+    "release.js",
+    "src",
+    "assets",
+    "data"
+  ]
 }

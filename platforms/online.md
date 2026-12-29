@@ -16,6 +16,7 @@ Prices, limits and pages were read on 2026-12-29.
 | A look for an hour, from a game still being made | 6. A tunnel | changes each time | yes: Zite |
 
 The tool for all of them says what it would do, and does nothing before it is told: `node C:\dev\Baldr\tools\publish.mjs --to cloudflare --project the-name --folder "C:\dev\The Name"`; `--build` builds and checks here; `--yes` sends.
+**Before anything goes out, the finished page is opened once in a hidden browser**, from a folder of its own as on the host; a file it asks for and does not get, or an error it throws, stops the publish. A game without a build step names what goes out in `package.json`, `"site": ["index.html", "src", "data", ...]`: a new folder the game reads from is added there.
 
 ## What only Robin can do
 

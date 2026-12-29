@@ -15,5 +15,12 @@
     "pack:sheet": "node tools/pack.js sheet",
     "pack:sounds": "node tools/pack.js sounds"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "site": [
+    "index.html",
+    "release.js",
+    "src",
+    "assets",
+    "data"
+  ]
 }

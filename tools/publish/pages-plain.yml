@@ -29,8 +29,8 @@ jobs:
         run: |
           npm test
           mkdir -p "$GITHUB_WORKSPACE/_site"
-          for f in index.html release.js src assets; do if [ -e "$f" ]; then cp -r "$f" "$GITHUB_WORKSPACE/_site/"; fi; done
-          sed -i 's/admin: true/admin: false/' "$GITHUB_WORKSPACE/_site/release.js"
+          for f in $(node -e "console.log(require('./package.json').site.join(' '))"); do cp -r "$f" "$GITHUB_WORKSPACE/_site/"; done
+          if [ -e release.js ]; then sed -i 's/admin: true/admin: false/' "$GITHUB_WORKSPACE/_site/release.js"; fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

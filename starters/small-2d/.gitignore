@@ -1,6 +1,3 @@
-# made by the tools, not kept: node tools/lay.mjs makes them anew
+# made by tools/lay.mjs and tools/shots.mjs
 play.html
 shots/
-sounds/*.ogg
-sounds/index.json
-sounds/CREDITS.md

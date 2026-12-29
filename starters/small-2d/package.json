@@ -11,5 +11,11 @@
     "lay": "node tools/lay.mjs",
     "look": "node tools/shots.mjs",
     "test": "node --test"
-  }
+  },
+  "site": [
+    "index.html",
+    "src",
+    "data",
+    "sounds"
+  ]
 }

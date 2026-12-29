@@ -20,3 +20,6 @@ reports/
 
 # What the other games answered, while Baldr is being built
 .lists/
+
+# The small starter fetches its recordings from the library here; a game made of it keeps its own
+starters/small-2d/sounds/

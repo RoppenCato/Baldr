@@ -21,6 +21,7 @@ import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findGodot, templatesFolder } from './publish/godot.mjs';
 import { zip } from './publish/zip.mjs';
+import { openOnce } from './publish/open.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MB = 1024 * 1024;
@@ -47,6 +48,11 @@ else {
   if (to === 'github') toGithub();
   else {
     const made = make(to);
+    if (made.web && does !== 'say') {
+      const o = await openOnce(made.at, { base: to === 'cloudflare' ? '/' : '/the-game/', seconds: game.kind === 'godot' ? 15 : 6 });
+      if (o.wrong.length) stop(`Not given out: opened in a hidden browser,\n  ${o.wrong.slice(0, 20).join('\n  ')}`);
+      console.log(`  ${o.note[0].toUpperCase()}${o.note.slice(1)}`);
+    }
     if (to === 'cloudflare') await toCloudflare(made);
     if (to === 'itch') toItch(made);
     if (to === 'zip') toZip(made);
@@ -68,12 +74,12 @@ function findGame(folder) {
     if (!existsSync(pkg)) continue;
     const p = JSON.parse(readFileSync(pkg, 'utf8'));
     if ({ ...p.devDependencies, ...p.dependencies }.vite) return { kind: 'vite', words: 'a browser game built with Vite', at, name: p.name, scripts: p.scripts ?? {} };
-    if (existsSync(join(at, 'release.js'))) {
-      const m = readFileSync(join(at, 'release.js'), 'utf8').match(/name: '([^']*)'/);
-      return { kind: 'plain', words: 'a browser game with no build step', at, name: m?.[1] ?? p.name, scripts: p.scripts ?? {} };
+    if (p.site) { // no build step: package.json's "site" names the files and folders that go out
+      const m = existsSync(join(at, 'release.js')) && readFileSync(join(at, 'release.js'), 'utf8').match(/name: '([^']*)'/);
+      return { kind: 'plain', words: 'a browser game with no build step', at, name: m?.[1] ?? p.name, scripts: p.scripts ?? {}, site: p.site };
     }
   }
-  return stop(`No game found in ${folder}: neither project.godot, nor a package.json with Vite, nor release.js, there or in its "Game Developer" folder.`);
+  return stop(`No game found in ${folder}: neither project.godot, nor a package.json with Vite in it or with "site": [the files that go out], there or in its "Game Developer" folder.`);
 }
 
 /** Tests and builds the game for this host. Gives back { at: the folder that is given out, web: true for a page }. */
@@ -88,9 +94,9 @@ function make(to) {
     const at = join(game.at, 'build', 'site');
     step(`The game alone, with no Admin board, into ${at}`, () => {
       fresh(at);
-      for (const f of ['index.html', 'release.js', 'src', 'assets']) if (existsSync(join(game.at, f))) cpSync(join(game.at, f), join(at, f), { recursive: true });
+      for (const f of game.site) if (!existsSync(join(game.at, f))) stop(`package.json, "site": ${f} is not there`); else cpSync(join(game.at, f), join(at, f), { recursive: true });
       const r = join(at, 'release.js');
-      writeFileSync(r, readFileSync(r, 'utf8').replace('admin: true', 'admin: false'));
+      if (existsSync(r)) writeFileSync(r, readFileSync(r, 'utf8').replace('admin: true', 'admin: false'));
     });
     return looked({ at, web: true }, to);
   }

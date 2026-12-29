@@ -35,6 +35,8 @@ The rule first, then what happened (the game). How to put a game online: `platfo
 - **The client asks, the server decides.** Send "roll", never "I rolled six". The same rules then run alone and together (`starters/phone-pwa`).
 - **Kept in a private place**: keys and the database never in the repo.
 
+- **A list of files is not a check of a page.** Two starters were packed "with nothing wrong found" without their data: the packer's list was older than the game. What goes out is opened as the visitor opens it, from the packed folder, and what it asks for in vain is counted (Baldr, 2026-12-29; `tools/publish/open.mjs`).
+
 ## Fetching from others' servers
 
 - **A free shared server is busy**: wait and try again with growing pauses (15 s to 8 min), keep the raw answer beside the tool, never fetch while the game runs (MrDriver).
