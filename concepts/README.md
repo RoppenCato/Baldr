@@ -14,8 +14,10 @@ It is not a small version of the whole game.
 | a figure in a 3D world, to be tried on a phone or sent as a link | `web-3d` | minutes |
 | a figure in a 3D world, on his computer, where the picture and the handling matter most | `godot-3d` | minutes |
 | driving | `driving-3d` | minutes |
-| cards, dice, a board, a puzzle, short rounds with the thumb | `phone-pwa` | under an hour |
-| seen from above or from the side, on a computer | `browser-2.5d` | under an hour |
+| 2D, small: catch or tap, a board or pairs, walk round seen from above, jump, a small car | `small-2d` | minutes |
+| running, jumping and fighting seen from the side | `side-scroller` | minutes |
+| cards, dice, long play with the thumb, to be installed on a phone | `phone-pwa` | under an hour |
+| a wide painted world seen from above, on a computer | `browser-2.5d` | under an hour |
 
 4. **Write the idea as a file** (the examples in `concepts/examples/`), then:
 ```
@@ -42,6 +44,10 @@ node C:\dev\Baldr\tools\concept.mjs --spec idea.json --folder "C:\dev\concepts\t
 Three ideas, or three ways to play one idea: one agent each, all started in one message (`communication/agents.md` has the brief to copy). Each gets a folder and a port of its own, the same hour, and the same three pictures to
 bring back: the first sight, the one thing being done, the moment of winning. You look at all of them yourself, then show them side by side with one line each: what is good, what is not, which you would take.
 Make them truly different: another view, another verb, another mood; not three colours of one idea.
+
+All concepts on one page, each with a Play button: `node C:\dev\Baldr\tools\shelf.mjs` (`--lan` for a phone on the home network).
+
+**When the way of playing is itself the question** (tap to fight or a stick, from above or from the side), the concepts are the ways: the smallest version of each on one link, and he picks after playing, not from words (Zite2).
 
 ## When he likes one
 

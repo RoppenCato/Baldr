@@ -5,7 +5,7 @@
 //   node "C:\dev\Baldr\tools\new-game.mjs" --game "The Name" --folder "C:\dev\The Name" --gd Arthur --ad Henry --sd Walter \
 //        --starter godot-3d [--port 5190] [--repo https://github.com/...] [--from "C:\dev\concepts\the-idea"] [--date 2026-12-29]
 //
-// --starter: godot-3d, web-3d, driving-3d, phone-pwa, browser-2.5d or none.   --from: a concept's folder (tools/concept.mjs) is taken instead of the
+// --starter: one of those in starters/README.md, or none.   --from: a concept's folder (tools/concept.mjs) is taken instead of the
 // bare starter.   --port: the web starters' own dev port, one no other game holds.   --no-record: names.md and CHANGELOG.md stay as they are (a trial).
 // A file that is already in the game's folder is left alone unless --force is given, so it can be run again after a stop.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -26,6 +26,8 @@ const STARTERS = {
   'driving-3d': { words: 'a phone and a computer, in the browser; low-poly 3D', engine: 'three.md', platform: 'both.md', config: 'vite.config.js', next: [...vite(5173), "read README.md, then MAPS.md for the game's own town and EXPAND.md for what to add"] },
   'phone-pwa': { words: 'a phone, in the browser, installable', engine: 'phaser.md', platform: 'phone.md', config: 'vite.config.ts', next: ['npm install', 'npm test', 'npm run typecheck', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1 at 412 by 915)'] },
   'browser-2.5d': { words: 'a computer, in the browser', engine: 'canvas.md', platform: 'computer.md', next: ['npm test', 'the launch config in .claude\\launch.json serves the page; walk with WASD'] },
+  'side-scroller': { words: 'a computer and a phone, in the browser, seen from the side', engine: 'canvas.md', platform: 'both.md', next: ['npm test', 'read README.md: how it runs, its levels, its numbers'] },
+  'small-2d': { words: 'a computer and a phone, in the browser', engine: 'canvas.md', platform: 'both.md', next: ['npm test', 'read README.md: how it runs, and how the ways to play that are not used are cut away'] },
   none: { words: '(to decide)', engine: 'README.md', platform: 'README.md', next: ['one room, one figure, one light on the screen in the first hour; then the rest'] },
 };
 const from = args.from ? resolve(args.from) : null;

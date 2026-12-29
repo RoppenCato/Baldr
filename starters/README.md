@@ -9,8 +9,10 @@ Small working games to copy and grow, never to work in here. Which engine and wh
 | `driving-3d/` | driving in real or made-up towns | three.js, Vite, JavaScript | phone and computer | a car with every felt number in one table, a town as one file from OpenStreetMap, squares of 600 m at three levels, chase eye, stick, pedals, tilt and keys, GPS, a delivery that pays, sounds made in code, 21 test files with the budgets among them. `MAPS.md` gets a town, `EXPAND.md` adds the next thing | `npm install`, `npm test`, `npm run dev` |
 | `phone-pwa/` | 2D for the thumb: board, cards, puzzle, arcade, idle | Phaser 4, Vite, TypeScript | phone first, computer | rules as one pure function tested in Node, a screen that answers taps, the log a player can save, a save with a version, installable | `npm install`, `npm test`, `npm run typecheck`, `npm run dev` |
 | `browser-2.5d/` | a wide painted 2D or 2.5D world | plain canvas, plain scripts | computer | a scene sorted by depth with an eye, a loader for the Art Director's sheets, input, rules as data, a save, an admin board (Escape) with logs, sounds with takes | `npm test`, `npm start`; nothing to install |
+| **`side-scroller/`** | running, jumping and fighting seen from the side | plain canvas, plain scripts | computer and phone | FapleGlory's handling with the numbers Robin has felt, levels as data with a check that the end can be reached, strips of background, a figure on a rig, a bot | `npm test`; nothing to install |
+| **`small-2d/`** | a quick 2D concept | plain canvas, plain scripts | computer and phone | five ways to play on one base: catch, a board, walk round, jump, drive; the idea's file picks one | `npm test`; nothing to install |
 
-`godot-3d` and `web-3d` are the new ones (2026-12-29): each folder's `README.md` says how far it stands and how it is changed.
+Those in bold are new (2026-12-29): each folder's `README.md` says how far it stands and how it is changed.
 Stand-ins (figures, one town, words, sounds) are free to use in a game of ours; where each comes from is written in the starter.
 
 ## How one is used
