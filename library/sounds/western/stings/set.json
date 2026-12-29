@@ -1,0 +1,51 @@
+{
+ "set": "stings",
+ "title": "Short tunes for finding and winning",
+ "how": "a star, a secret, a level done",
+ "game": "Shooter",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "star": {
+   "label": "star",
+   "files": ["star_1.ogg", "star_2.ogg"],
+   "gain": 0.243,
+   "seconds": [1.15, 1.15],
+   "peak_ms": [176, 156]
+  },
+  "star_last": {
+   "label": "star last",
+   "files": ["star_last.ogg"],
+   "gain": 0.216,
+   "seconds": [1.17, 1.17],
+   "peak_ms": [173]
+  },
+  "secret": {
+   "label": "secret",
+   "files": ["secret.ogg"],
+   "gain": 0.155,
+   "seconds": [1.31, 1.31],
+   "peak_ms": [348]
+  },
+  "cleared": {
+   "label": "cleared",
+   "files": ["cleared.ogg"],
+   "gain": 0.292,
+   "seconds": [3.22, 3.22],
+   "peak_ms": [1209]
+  },
+  "gallery_won": {
+   "label": "gallery won",
+   "files": ["gallery_won.ogg"],
+   "gain": 0.631,
+   "seconds": [2.08, 2.08],
+   "peak_ms": [1032]
+  },
+  "part_done": {
+   "label": "part done",
+   "files": ["part_done.ogg"],
+   "gain": 0.191,
+   "seconds": [0.92, 0.92],
+   "peak_ms": [172]
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "set": "calm",
+ "title": "Calm pieces that come and go",
+ "how": "play one, then rest for as many seconds as \"rest\" says, never the same twice running. Robin, 2026-12-28: \"do music a bit like in breath of the wild, where it comes and goes now and then\"",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "calm_day": {
+   "label": "a meadow by day",
+   "files": ["calm_day_1.ogg", "calm_day_2.ogg", "calm_day_3.ogg", "calm_day_4.ogg"],
+   "gain": 0.891,
+   "seconds": [51.96, 57.5],
+   "rest": [80, 200],
+   "from": "S"
+  },
+  "calm_dusk": {
+   "label": "a long evening",
+   "files": ["calm_dusk_1.ogg", "calm_dusk_2.ogg"],
+   "gain": 0.841,
+   "seconds": [53.18, 56.8],
+   "rest": [60, 150],
+   "from": "S"
+  },
+  "calm_night": {
+   "label": "night under the stars",
+   "files": ["calm_night_1.ogg", "calm_night_2.ogg", "calm_night_3.ogg"],
+   "gain": 0.708,
+   "seconds": [51.58, 57.38],
+   "rest": [110, 260],
+   "from": "S"
+  },
+  "calm_village": {
+   "label": "a village",
+   "files": ["calm_village_1.ogg", "calm_village_2.ogg", "calm_village_3.ogg"],
+   "gain": 0.841,
+   "seconds": [43.48, 50.28],
+   "rest": [45, 110],
+   "from": "S"
+  },
+  "calm_town": {
+   "label": "a great town",
+   "files": ["calm_town_1.ogg", "calm_town_2.ogg", "calm_town_3.ogg"],
+   "gain": 0.891,
+   "seconds": [40.6, 51.38],
+   "rest": [50, 130],
+   "from": "S"
+  },
+  "calm_mountain": {
+   "label": "high up, far to see",
+   "files": ["calm_mountain_1.ogg", "calm_mountain_2.ogg", "calm_mountain_3.ogg"],
+   "gain": 0.891,
+   "seconds": [55.54, 59.94],
+   "rest": [70, 180],
+   "from": "S"
+  },
+  "calm_sea": {
+   "label": "under sail",
+   "files": ["calm_sea_1.ogg", "calm_sea_2.ogg", "calm_sea_3.ogg"],
+   "gain": 0.944,
+   "seconds": [48.6, 56.76],
+   "rest": [70, 180],
+   "from": "S"
+  },
+  "calm_cave": {
+   "label": "in a cave",
+   "files": ["calm_cave_1.ogg", "calm_cave_2.ogg", "calm_cave_3.ogg"],
+   "gain": 0.562,
+   "seconds": [44.74, 47.26],
+   "rest": [60, 160],
+   "from": "S"
+  },
+  "calm_dark": {
+   "label": "somewhere deep and dangerous",
+   "files": ["calm_dark_1.ogg", "calm_dark_2.ogg", "calm_dark_3.ogg"],
+   "gain": 0.531,
+   "seconds": [45.94, 60.64],
+   "rest": [70, 180],
+   "from": "S"
+  },
+  "calm_fields": {
+   "label": "rich farmland",
+   "files": ["calm_fields_1.ogg", "calm_fields_2.ogg", "calm_fields_3.ogg"],
+   "gain": 0.944,
+   "seconds": [45.9, 59.22],
+   "rest": [70, 180],
+   "from": "S"
+  },
+  "calm_snow": {
+   "label": "open snow",
+   "files": ["calm_snow_1.ogg", "calm_snow_2.ogg", "calm_snow_3.ogg"],
+   "gain": 0.841,
+   "seconds": [53.84, 62.8],
+   "rest": [80, 210],
+   "from": "S"
+  },
+  "calm_snow_night": {
+   "label": "a winter night",
+   "files": ["calm_snow_night_1.ogg", "calm_snow_night_2.ogg"],
+   "gain": 0.708,
+   "seconds": [48.2, 51.02],
+   "rest": [110, 260],
+   "from": "S"
+  }
+ }
+}

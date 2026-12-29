@@ -1,6 +1,6 @@
 # The studio's fight kit: the voices and drums the fight pieces share. Load it after _lib.rb:
 #   eval File.read('{{GAME_FOLDER}}\Sound Director\music\_fight.rb')
-# Built from Robin's takes (docs/rules.md, "what Robin's ear taught us"): no drum-machine samples (bd_haus, sn_dolf, the hats), no
+# Built from Robin's takes (craft/music.md in Baldr): no drum-machine samples (bd_haus, sn_dolf, the hats), no
 # pulsing detuned saws ("80s retro cyber"), no triangle leads (they read as a flute), no flute, bells or harp (lullaby).
 # The blade synth carries about 10 dB less than a saw or a sine at the same amp, and turns harsh when pushed: strings
 # double the horn, they do not lead alone.

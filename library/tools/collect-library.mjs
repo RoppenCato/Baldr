@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// collect-library: fills the template's library\ with the sounds and rigs of Robin's games that are on this machine
-// (2026-12-22, at Robin's ask: "there should be easy accessible rigs, sounds, animations etc there").
+// collect-library: fills library/ with the sounds and rigs of the older 2D games (Survival, Zite, Drok) that are on this machine
+// (Robin, 2026-12-22: "there should be easy accessible rigs, sounds, animations etc there"). The newer games' best sounds and
+// music come by collect-sounds.mjs, beside this file.
 //
-//   node "C:\dev\2D game template\library\tools\collect-library.mjs"
+//   node library/tools/collect-library.mjs
 //
 // It only copies. An original is never moved, renamed or changed; a file already in the library is copied again only
 // when the original is newer or another size; nothing in the library is ever deleted. A game's folder that is not on
@@ -17,8 +18,8 @@ const DEV = 'C:/dev';
 const SG_GAME = DEV + '/SG/Game Developer';
 const SG_STUDIO = DEV + '/SG/Sound Director';
 
-// The three Blender files that hold Mixamo's skeleton and clips. They and the raw clips go to rigs\survival\mixamo\,
-// which the template's .gitignore keeps out of GitHub ("Never put raw Mixamo files in a public repository").
+// The three Blender files that hold Mixamo's skeleton and clips. They and the raw clips go to rigs/survival/mixamo/,
+// which .gitignore keeps out of GitHub for its size alone: Mixamo's movements may be used, also in a public repo (Robin, 2026-12-29).
 const MIXAMO_BLENDS = new Set(['hero2_mixamo.blend', 'people.blend', 'hero2_grip_test.blend']);
 
 // [from, to under library\, an optional test on the path inside "from"]

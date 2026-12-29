@@ -1,0 +1,89 @@
+{
+ "set": "songs",
+ "title": "Songs that go round",
+ "how": "whole songs without a seam, for a title, a place or an event",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "title": {
+   "label": "a title: broad, with strings and choir",
+   "files": ["title.ogg"],
+   "gain": 0.709,
+   "seconds": [160, 160],
+   "loop": true,
+   "from": "S, E"
+  },
+  "journey": {
+   "label": "on foot through birches",
+   "files": ["journey.ogg"],
+   "gain": 0.561,
+   "seconds": [115.2, 115.2],
+   "loop": true,
+   "from": "S"
+  },
+  "journey_sea": {
+   "label": "under way, fair wind",
+   "files": ["journey_sea.ogg"],
+   "gain": 0.631,
+   "seconds": [94.55, 94.55],
+   "loop": true,
+   "from": "S"
+  },
+  "village": {
+   "label": "a village",
+   "files": ["village.ogg"],
+   "gain": 0.631,
+   "seconds": [124.44, 124.44],
+   "loop": true,
+   "from": "S"
+  },
+  "night": {
+   "label": "a meadow by night",
+   "files": ["night.ogg"],
+   "gain": 0.667,
+   "seconds": [160, 160],
+   "loop": true,
+   "from": "S"
+  },
+  "mountain": {
+   "label": "the high fells",
+   "files": ["mountain.ogg"],
+   "gain": 0.698,
+   "seconds": [120, 120],
+   "loop": true,
+   "from": "S"
+  },
+  "cave": {
+   "label": "a cave that somebody lives in",
+   "files": ["cave.ogg"],
+   "gain": 0.595,
+   "seconds": [128, 128],
+   "loop": true,
+   "from": "S"
+  },
+  "danger": {
+   "label": "something huge passes",
+   "files": ["danger.ogg"],
+   "gain": 0.889,
+   "seconds": [87.27, 87.27],
+   "loop": true,
+   "from": "S"
+  },
+  "battle": {
+   "label": "a battle, drums and strings",
+   "files": ["battle.ogg"],
+   "gain": 0.694,
+   "seconds": [85.16, 85.16],
+   "loop": true,
+   "from": "S"
+  },
+  "rite": {
+   "label": "an offering: skins, horn and voices",
+   "files": ["rite.ogg"],
+   "gain": 0.72,
+   "seconds": [120, 120],
+   "loop": true,
+   "from": "S, reckoned voices"
+  }
+ }
+}

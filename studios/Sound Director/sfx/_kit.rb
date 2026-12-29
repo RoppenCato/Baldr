@@ -1,4 +1,4 @@
-# The strike kit: the layers every strike is built from, after docs/sfx-notes.md. A strike is a
+# The strike kit: the layers every strike is built from, after craft/sound.md in Baldr. A strike is a
 # transient (the first milliseconds), a body (what was hit), a sub (the weight, under its own low-pass), a detail that
 # lands a little late (the edge, the bite, the grit) and no room tail (the hits come fast). No oscillator in a strike:
 # samples and noise only. Times are in seconds (each sound runs at use_bpm 60). Load with

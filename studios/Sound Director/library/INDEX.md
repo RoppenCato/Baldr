@@ -1,30 +1,10 @@
-# The sound library: what Robin's games already have (Clive, GD, 2026-11-04)
+# The older sounds Robin picked by ear
 
-The Survival game's sounds, one list keyed by what a sound is for, so a new game takes a hit, a swing or a page turn by
-name instead of making it again. `tools/fetch-common-sounds.mjs` copies by these names. Zite's Sound Director keeps its
-own notes on the same sets in `C:\dev\Zite\Sound Director\docs\survival-library.md`.
+Baldr's library has 1,300 sounds; hear them all in `C:\dev\Baldr\library\sounds.html`, find and take them with `node tools\fetch-common-sounds.mjs` (its head says how). **Look first in its packs `world/`, `western/`,
+`driving/` and `music/`: they are newer than this list and better.** This page keeps what no measure can: which sounds of the 2D Survival game (`survival/`) Robin chose himself.
 
-Every sound: 48 kHz 16-bit mono WAV (a few in `free` are OGG), peak -1 dBFS, three or four variations `<name>_1.wav` ...,
-a `<name>.json` with its gain (levelled against the combat hit at 0 dB), its use and its variations. Recorded material is
-CC0 or "free for any use"; the credits are in each set's `ref/README.md` or the game's `assets/sfx/free/CREDITS.md`.
-**Never move or rename an original**: the Survival game's `assets/sfx/keep.txt` names them. Copy, then re-level the copy
-against the new game's own anchor.
-
-A **pick** is a sound Robin chose by ear and the Survival game plays; a **candidate** was delivered and not judged, or sits
-beside the pick. Where the name ends in `_a`, a `_v` (layered) and often a `_b` exist beside it; Robin picked the plain
-recording nearly every time.
-
-## Where the sets are
-
-| Set | Path | Holds |
-| --- | --- | --- |
-| `combat`, `chapter1`, `flesh`, `ui` | `C:\dev\SG\Sound Director\out\sfx\<set>\` | the studio's deliveries; the game bundles them and keeps no copy |
-| `free`, `bow`, `ships`, `weather`, `fishing`, `runes`, `robin` | `C:\dev\SG\Game Developer\assets\sfx\<set>\` | the game's own copies with their JSON and NOTES |
-| all eleven, as copies | `C:\dev\2D game template\library\sounds\survival\<set>\` | the template's own copies (Robin, 2026-12-22: "there should be easy accessible rigs, sounds, animations etc there"), so a machine without the Survival game has them; `fetch-common-sounds.mjs` falls back to these |
-| Zite's fourteen sets | `C:\dev\2D game template\library\sounds\zite\<set>\` | copies of Zite's deliveries: see "Zite's sounds" below |
-
-**To hear and find them:** open `C:\dev\2D game template\library\sounds.html` in Chrome or Edge (search, play, copy the
-path); a script reads `library\sounds\index.json`. `library\README.md` says how the copies are kept current.
+A **pick** is one he chose by ear; the others were delivered and play, or were never judged. A name ends in a letter for its recipe: `_a` a plain recording, `_v` a layered one, `_b` and on other
+candidates. He picked the plain recording nearly every time. What a list calls "Set" is the folder `survival/<set>/`.
 
 ## Fighting
 
@@ -113,39 +93,7 @@ path); a script reads `library\sounds\index.json`. `library\README.md` says how 
 | --- | --- | --- | --- |
 | his two sword swings (24 kbps MP3) | `swing_light`, `swing_heavy` | robin | his; the source and the licence are his to say |
 
-## Zite's sounds (added 2026-12-22; copies in the template's `library\sounds\zite\`)
+## Zite's sounds
 
-Zite's Sound Director delivered these for a phone board game; none is judged for another game yet. Each set folder has a
-`<name>.json` per sound (its use and gain), the Sonic Pi source `<name>.rb`, a `NOTES.md` and a `preview.mp3`; the files a
-game plays are the OGGs in the set's `game\` folder, named `<set>-<name>.ogg` (variations `-1`, `-2` ...).
-
-| Set | Holds |
-| --- | --- |
-| `ui` (123 files) | a tap and a refused tap, sheets opening and closing, buy and sell, gold gained and lost, a chip, a card, a die shaken, tumbling and landing, chests (a ding, a shimmer, a burst per rarity), level up, a quest done, a hint, steps on grass, mud, sand, snow, stone and wood, morning and night |
-| `fight`, `fight-classes` (133) | a swing, light and heavy hits, a miss, a crit, a dodge, guards, a heal, potions, effects (poison, burn, bleed, barrier, stun and more), impacts (fire, arcane, holy), lightning, victory, defeat, an ending sting |
-| `talents` (40) | the class talents' sounds |
-| `creatures`, `bogglemire`, `crown`, `forest`, `frostcrown`, `giants`, `honeyhill`, `kingswood`, `pirates`, `rootways` (211) | attack, hit, die and a boss's surge for 58 creatures |
-
-They are not in `fetch-common-sounds.mjs`: find the sound on `library\sounds.html`, copy its file, re-level the copy.
-
-## Not in the library
-
-Not in the Survival game's sets (Zite's sets above have many of them: dice, taps, chips, steps, chests, gold, level up,
-victory and defeat, potions, spell effects, creature voices): dice, taps and chips, grass and road steps, bells and
-tills and chimes, chests' shimmer, coins, fanfares (level up, victory, defeat), stings, spell ticks (chill, poison,
-heal, barrier), potions, creature voices beyond the four beasts, and all music: the Survival game's music is Viking and
-its own (`C:\dev\SG\Sound Director\out\music\`); its studies and Robin's rules carry over, not the tracks.
-
-## How to take sounds
-
-```
-node "studios/Sound Director/tools/fetch-common-sounds.mjs" --list                 the names, grouped
-node "studios/Sound Director/tools/fetch-common-sounds.mjs" hit heavyhit swing block --to assets/sfx/library
-node "studios/Sound Director/tools/fetch-common-sounds.mjs" --group fight ui --to assets/sfx/library
-```
-
-The script copies each sound's variations and JSON into the folder, flat, under its original name, and writes or updates
-`manifest.json` there (where each came from, its gain, its use, the set's NOTES and credits to read). Short aliases:
-`hit`, `heavyhit`, `swing`, `swing_heavy`, `block`, `shield_up`, `bow`, `chop`, `clink`, `treefall`, `ui_open`, `ui_next`,
-`page`, `thunder`, `rain`, `step_snow`, `creak`. Then the new game's Sound Director re-levels the copies against its own
-anchor and writes in its NOTES where they came from and Robin's verdict.
+`zite/` holds a phone board game's: menus, chips, cards, dice, chests, gold, steps (`ui`), a fight with its spells (`fight`, `fight-classes`, `talents`), and attack, hit, death and surge for 58 cartoon creatures. None is judged for
+another game yet.

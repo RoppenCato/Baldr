@@ -1,0 +1,65 @@
+{
+ "set": "menus",
+ "title": "Menus, books and quests",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "tap": {
+   "label": "a press in a menu",
+   "files": ["tap_1.ogg", "tap_2.ogg", "tap_3.ogg", "tap_4.ogg"],
+   "gain": 0.1411,
+   "seconds": [0.05, 0.05],
+   "from": "R, W"
+  },
+  "next": {
+   "label": "the next line of a talk",
+   "files": ["next_1.ogg", "next_2.ogg", "next_3.ogg", "next_4.ogg"],
+   "gain": 0.0654,
+   "seconds": [0.04, 0.05],
+   "from": "R, W"
+  },
+  "page": {
+   "label": "a page turned",
+   "files": ["page_1.ogg", "page_2.ogg", "page_3.ogg", "page_4.ogg"],
+   "gain": 0.2057,
+   "seconds": [0.19, 0.36],
+   "from": "K"
+  },
+  "book_open": {
+   "label": "a book or a window opens",
+   "files": ["book_open_1.ogg", "book_open_2.ogg", "book_open_3.ogg", "book_open_4.ogg"],
+   "gain": 0.8893,
+   "seconds": [0.37, 0.37],
+   "from": "K"
+  },
+  "book_shut": {
+   "label": "a book or a window shuts",
+   "files": ["book_shut_1.ogg", "book_shut_2.ogg", "book_shut_3.ogg", "book_shut_4.ogg"],
+   "gain": 0.8066,
+   "seconds": [0.23, 0.23],
+   "from": "K"
+  },
+  "quest_new": {
+   "label": "a quest is given (played on instruments)",
+   "files": ["quest_new_1.ogg", "quest_new_2.ogg", "quest_new_3.ogg", "quest_new_4.ogg"],
+   "gain": 0.1636,
+   "seconds": [3.08, 3.13],
+   "from": "S"
+  },
+  "quest_done": {
+   "label": "a quest is done (played on instruments)",
+   "files": ["quest_done_1.ogg", "quest_done_2.ogg", "quest_done_3.ogg", "quest_done_4.ogg"],
+   "gain": 0.2279,
+   "seconds": [4.09, 4.12],
+   "from": "S"
+  },
+  "vista": {
+   "label": "the land lies open below: a place found (played on instruments)",
+   "files": ["vista_1.ogg", "vista_2.ogg", "vista_3.ogg"],
+   "gain": 0.0759,
+   "seconds": [4.34, 4.37],
+   "from": "S"
+  }
+ }
+}

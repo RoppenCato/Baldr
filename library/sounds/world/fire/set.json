@@ -1,0 +1,73 @@
+{
+ "set": "fire",
+ "title": "Fire",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "fire": {
+   "label": "a campfire",
+   "files": ["fire.ogg"],
+   "gain": 4.9609,
+   "seconds": [12, 12],
+   "loop": true,
+   "from": "B"
+  },
+  "fire_pop": {
+   "label": "a log pops",
+   "files": ["fire_pop_1.ogg", "fire_pop_2.ogg", "fire_pop_3.ogg", "fire_pop_4.ogg", "fire_pop_5.ogg"],
+   "gain": 0.0668,
+   "seconds": [0.04, 0.04],
+   "from": "W"
+  },
+  "torch_on": {
+   "label": "a torch catches",
+   "files": ["torch_on_1.ogg", "torch_on_2.ogg", "torch_on_3.ogg"],
+   "gain": 0.2373,
+   "seconds": [1.48, 1.54],
+   "far": 8,
+   "from": "B, Q"
+  },
+  "torch_thrown": {
+   "label": "a torch flies",
+   "files": ["torch_thrown_1.ogg", "torch_thrown_2.ogg", "torch_thrown_3.ogg"],
+   "gain": 0.7464,
+   "seconds": [0.88, 0.9],
+   "far": 12,
+   "from": "B"
+  },
+  "roof_catches": {
+   "label": "fire takes the thatch",
+   "files": ["roof_catches_1.ogg", "roof_catches_2.ogg", "roof_catches_3.ogg"],
+   "gain": 0.6719,
+   "seconds": [2.9, 2.9],
+   "far": 18,
+   "from": "B, I, Q, W"
+  },
+  "house_burns": {
+   "label": "a house on fire",
+   "files": ["house_burns.ogg"],
+   "gain": 0.6767,
+   "seconds": [16, 16],
+   "loop": true,
+   "far": 16,
+   "from": "B, I"
+  },
+  "roof_falls": {
+   "label": "a burning roof falls in",
+   "files": ["roof_falls_1.ogg", "roof_falls_2.ogg", "roof_falls_3.ogg"],
+   "gain": 1.0114,
+   "seconds": [4.77, 4.91],
+   "far": 35,
+   "from": "B, I, K"
+  },
+  "water_on_fire": {
+   "label": "a bucket of water on the fire",
+   "files": ["water_on_fire_1.ogg", "water_on_fire_2.ogg", "water_on_fire_3.ogg", "water_on_fire_4.ogg"],
+   "gain": 0.4223,
+   "seconds": [1.14, 1.43],
+   "far": 10,
+   "from": "B, K"
+  }
+ }
+}

@@ -3,7 +3,7 @@
 The general part of what two studios learnt driving Sonic Pi 5 headless on Windows (2026-10-14 onward), from the
 installed tutorial (`C:\Program Files\Sonic Pi\etc\doc\tutorial`), the synth definitions
 (`app\server\ruby\lib\sonicpi\synths\synthinfo.rb`), the v5 changelog and the forum (in-thread.sonic-pi.net). The exact
-commands are in `docs\pipeline.md`; how Sonic Pi is installed and run on this PC is `docs\sonic-pi.md`.
+commands are in `docs\pipeline.md`; when to use Sonic Pi at all: `C:\dev\Baldr\craft\music.md`.
 
 ## How it is built, and how we drive it
 

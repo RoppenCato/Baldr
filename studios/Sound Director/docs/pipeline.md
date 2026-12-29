@@ -1,10 +1,31 @@
-# Pipeline: how a piece is made, rendered, checked and delivered
+# Pipeline: the commands, from a source to a delivery
 
-Sonic Pi 5.0.0 with its own Ruby, the engine at 48 kHz; Node 24 for the tools; ffmpeg for the encodes and the LUFS
-measure. `tools\paths.json` says where they are on this PC; `tools\README.md` lists every tool with its command. Nothing
-here touches `{{GAME_FOLDER}}\Game Developer`.
+What good sound is, and which way to make it: `C:\dev\Baldr\craft\sound.md` and `music.md`. This page only says how it is done here. `tools\README.md` lists every tool. Nothing here touches
+`{{GAME_FOLDER}}\Game Developer`.
 
-## The tools, in short
+## A set of effects from recordings (the usual way, in Node, no engine)
+
+1. `node tools\fetch-common-sounds.mjs --list <words>`, then `... <names> --to sfx\<set>\ref\library`.
+2. What the library lacks: recordings into `sfx\<set>\ref\<pack>\`, unchanged, with a README of whose they are; or soundbox into `work\`.
+3. **Measure each before using it:** `python C:\dev\Baldr\tools\soundbox.py measure FILES --against <one he likes>`, or `node tools\sfxkit.js env FILE` for its shape. Look for silence at its head.
+4. One that only needs cutting: `python C:\dev\Baldr\tools\soundbox.py finish IN OUT [--cut 0.2 1.4] [--loop]`; takes of it: `vary IN OUT --takes 4`.
+5. Layers: `sfx\<set>\build.js` with `tools\sfxkit.js` (`K.load, cut, onset, hp, lp, rate, mix, fade, norm, save`): one function a sound, three seeds, WAV masters to `out\sfx\<set>\`.
+6. **Level:** `node tools\sfx-level.js out\sfx\<set> sfx\<set>\_levels.json --weighted --anchor <file>:<gain>`. The spec: `{ "<name>": { "target": dB against the anchor, "max": seconds, "use": "..." } }`.
+   It writes a gain per sound into `<set>.json`; every file peaks at -1 dBFS. **This game's anchor: (write its path here with the date).**
+7. **Pack:** `node tools\sfx-ogg.js out\sfx\<set>` (one OGG a sound, with where its loudest moment lies), or for the web one file a wave: `node tools\sprite.js sfx\<set>\_sprite.json out\sfx\<set>\game`.
+8. **Check** a loop's packed file with `node tools\loop-joins.js FILE`, and the whole set's preview: `node tools\sfx-preview.js out\sfx\<set> out\sfx\<set>\preview.wav sfx\<set>\_tour.json`, then `tools\mp3.js`.
+
+## A song by the band (the usual way)
+
+1. Copy `music\band\songs\village.js` (calm) or `quick-hands.js` (quick) to `music\band\songs\<name>.js`: tempo, chords, rows, tune. The signs are explained at the top of `play.js`.
+2. `node music\band\play.js <name>`: 20 s, silent. It writes `work\music\<name>.wav` and `.ogg`, a loop of whole bars at -18 LUFS, and prints each bar's loudness: mend a bar 4 dB under its neighbours.
+3. `SOLO="flute" RAW=1` before it renders one player alone: to measure, or for soundbox to play anew
+   (`python C:\dev\Baldr\tools\soundbox.py cover work\music\<name>.wav "words" work\music\<name>-strings.ogg --stay 0.15 --bpm 84 --key "F major"`).
+4. `node tools\loop-joins.js work\music\<name>.ogg`, then `node tools\mp3.js` for the chat, and deliver.
+
+## Music or sound in Sonic Pi
+
+For electronic music and tones. Sonic Pi 5.0.0 with its own Ruby, the engine at 48 kHz, **real time, and it needs an awake sound device**. `tools\paths.json` says where it is.
 
 | Command | What it does |
 | --- | --- |
@@ -13,7 +34,6 @@ here touches `{{GAME_FOLDER}}\Game Developer`.
 | `node tools\render-track.js FILE.rb [--quick] [--deliver] [--out DIR]` | the track renderer: records two passes, cuts the seamless loop, measures, prints every bar's loudness, writes `manifest.json`; `--quick` one pass and no seam; `--deliver` copies into `out\music\<name>\`. |
 | `node tools\render-sfx.js FILE.rb [--deliver]` | records a sound file, splits it at the silences into its variations, trims and normalises each, writes `<name>_N.wav` and a manifest. |
 | `node tools\wavtool.js info\|onset\|loopcut\|cut\|seam\|bars\|trim\|split\|diff\|sum ...` | the measurements and cuts (run it bare for the list). |
-| `ffmpeg -i FILE -af ebur128 -f null -` | the LUFS of a file. |
 
 `tools\record.rb` is the recorder behind the renderers. Sonic Pi's own `headless-record.rb` writes nothing on Windows (it
 talks UDP to an engine that records over TCP), so ours asks the spider to record the way the app's Rec button does. The
@@ -27,7 +47,7 @@ unmutes it at the end; the record tap sits before the mute. Windows remembers an
 unmuting leaves the engine silent until `tools\unmute.cmd` is run with an engine running. Silent runs use the studio's
 own Sonic Pi home (`work\sp-home`) so their logs stay apart from Robin's.
 
-## A track
+### A track
 
 The source is `music\<place>\<name>.rb`, started from `music\_template.rb`. Its shape:
 
@@ -51,7 +71,7 @@ The source is `music\<place>\<name>.rb`, started from `music\_template.rb`. Its 
 
 The conventions learnt the hard way are in `docs\sonic-pi-notes.md`.
 
-## Rendering a loop
+### Rendering a loop
 
 `node tools\render-track.js music\<place>\<name>.rb`: rewrites `PASSES = 2`, records `2L + 5` seconds to
 `work\<name>\full_raw.wav`, finds the marker (the first sample above -40 dBFS) and cuts the second pass `[t0 + L, t0 + 2L)`
@@ -59,14 +79,14 @@ to `work\<name>\full.wav` as 16-bit, so the tails of the last bar lie under the 
 the seam step and the loudness of every bar. Two passes of a 90-second loop take about three and a half minutes, in real
 time. Run it in the background and read `work\<name>\render.log`.
 
-The numbers to pass (`docs\rules.md` section 2): peak under -1 dBFS, RMS -22 to -16 dBFS, the seam step under 0.5 %FS,
+The numbers to pass: peak under -1 dBFS, RMS -22 to -16 dBFS, the seam step under 0.5 %FS,
 the bar table showing the form (intro quiet, A, A' louder, B loudest, the bridge quiet, A again). A section quieter than
 its neighbour is a hole and goes back to the source. Then `ffmpeg -i work\<name>\full.wav -af ebur128 -f null -` for the
 LUFS against the GD's number.
 
 **The seam.** `loopcut` blends the loop's last 40 ms toward the end of pass one, which runs straight into the loop's
 first sample, so the step is small whatever is sounding. Still, write the last bar so nothing with a strong fundamental
-crosses the loop point (`docs\rules.md`). `--quick` renders one pass and cuts from the onset: for a first listen and
+crosses the loop point: the last note as `h. r:q`, not `w`. `--quick` renders one pass and cuts from the onset: for a first listen and
 the levels, in half the time; not seamless.
 
 **Many renders in a row.** Only one engine can run at a time. A small `work\queue.sh` runs the lines of
@@ -78,14 +98,9 @@ bar table before writing its notes.
 `--quick --out work\<name>-intro`) and `<name>.rb` (rendered with `--deliver`); the delivery holds both and a
 `listen.mp3` (the ramp, then the loop twice) so Robin hears the join.
 
-## A sound effect
+### A sound effect in Sonic Pi
 
-**The library first.** `node tools\fetch-common-sounds.mjs --list`, then
-`node tools\fetch-common-sounds.mjs <name> ... --to sfx\<category>\ref\library` copies the named sounds with their JSON
-(`library\INDEX.md` has the names and Robin's picks). A copy is re-levelled with the set (below), renamed as this game
-names it, and its origin, licence and Robin's verdict go in `NOTES.md`.
-
-**A new sound.** The source is `sfx\<category>\<name>.rb` from `sfx\_template.rb`: `use_bpm 60` (times in seconds), a
+The source is `sfx\<category>\<name>.rb` from `sfx\_template.rb`: `use_bpm 60` (times in seconds), a
 `define` per sound taking a variation number, three layers at most (`sfx\_kit.rb` has the strike layers; load it with
 `eval File.read('{{GAME_FOLDER}}\Sound Director\sfx\_kit.rb')`), and at the bottom the variations played in a row with
 a second of silence between them. The header has `# name:`, `# seconds:` (the whole run) and `# count:`.
@@ -102,24 +117,6 @@ kit and variation loop. `python -I sfx\<category>\_make.py`, then render each (t
 **Decoding recordings to measure them.** Sonic Pi plays WAV, FLAC and OGG (not MP3). Play the files one by one on a slot
 grid in a small file under `work\decode\` (`load_sample` them first, `sleep 2`, then `at [k * slot]`, slots of 3 s or
 more), render it with `render-sfx.js`, read piece N as recording N; cut the hits to layer into `ref\cut\`.
-
-**A set levelled against itself.** Copy the masters to `out\sfx\<category>\`, write the spec
-`sfx\<category>\_levels.json` (`{ "<name>": { "target": dB against the anchor, "max": seconds, "use": "..." } }`) and run
-`node tools\sfx-level.js out\sfx\<category> sfx\<category>\_levels.json --weighted --anchor <anchor file>:<its gain>`.
-It makes the files mono, holds each sound to its length, normalises every file to -1 dBFS and writes a gain per sound
-into `out\sfx\<category>\<category>.json`. **The anchor is the first set delivered for this game** (write its path here
-with the date: `out\sfx\<category>\<name>_1.wav:1.0`); when it moves to the archive, keep levelling against it there.
-`--only a,b` processes only those sounds and leaves the rest of a set the game already plays untouched.
-
-**A preview.** `node tools\sfx-preview.js out\sfx\<category> out\sfx\<category>\preview.wav sfx\<category>\_tour.json`
-(the timeline: `[[seconds, "name", variation, extra gain], ...]`, in the order the game would play them), then
-`node tools\mp3.js` on it.
-
-**The sprite for the game.** `node tools\sprite.js sfx\<category>\_sprite.json out\sfx\<category>\game` packs the
-levelled masters into one `<wave>.ogg` (48 kHz mono, quality 4, 50 ms gaps, the set's peak at -3 dBFS, 5 ms fades) with
-`<wave>.json` in the spritemap form the game loads, and every sound as a loose OGG beside them. The spec lists name,
-file, gain and loop per sound, the names as the game gives them. The sprite is scaled by a fixed -2 dB, never per
-sprite, so the levels between sprites hold.
 
 ## Delivery
 

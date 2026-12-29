@@ -1,0 +1,305 @@
+{
+ "set": "beasts",
+ "title": "Animals",
+ "how": "most are a model's, one take in three kept after measuring",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "wolf_howl": {
+   "label": "wolves howl",
+   "files": ["wolf_howl_1.ogg", "wolf_howl_2.ogg", "wolf_howl_3.ogg", "wolf_howl_4.ogg"],
+   "gain": 0.1444,
+   "seconds": [6, 8.15],
+   "from": "M"
+  },
+  "wolf": {
+   "label": "a wolf snarls",
+   "files": ["wolf_1.ogg", "wolf_2.ogg", "wolf_3.ogg", "wolf_4.ogg", "wolf_5.ogg"],
+   "gain": 0.2841,
+   "seconds": [0.09, 0.42],
+   "from": "M"
+  },
+  "boar": {
+   "label": "a boar",
+   "files": ["boar_1.ogg", "boar_2.ogg", "boar_3.ogg", "boar_4.ogg", "boar_5.ogg"],
+   "gain": 0.3661,
+   "seconds": [0.16, 0.55],
+   "from": "B, M"
+  },
+  "bear": {
+   "label": "a bear",
+   "files": ["bear_1.ogg", "bear_2.ogg", "bear_3.ogg", "bear_4.ogg", "bear_5.ogg"],
+   "gain": 0.4938,
+   "seconds": [0.75, 1.35],
+   "from": "M"
+  },
+  "deer": {
+   "label": "a deer",
+   "files": ["deer_1.ogg", "deer_2.ogg", "deer_3.ogg", "deer_4.ogg", "deer_5.ogg"],
+   "gain": 0.3158,
+   "seconds": [0.22, 0.57],
+   "from": "M"
+  },
+  "cow": {
+   "label": "a cow",
+   "files": ["cow_1.ogg", "cow_2.ogg", "cow_3.ogg", "cow_4.ogg", "cow_5.ogg", "cow_6.ogg"],
+   "gain": 0.1551,
+   "seconds": [1.17, 1.9],
+   "from": "M"
+  },
+  "cow_startled": {
+   "label": "a cow startled",
+   "files": ["cow_startled_1.ogg", "cow_startled_2.ogg", "cow_startled_3.ogg", "cow_startled_4.ogg", "cow_startled_5.ogg"],
+   "gain": 0.2677,
+   "seconds": [0.23, 0.39],
+   "from": "M"
+  },
+  "sheep": {
+   "label": "a sheep",
+   "files": ["sheep_1.ogg", "sheep_2.ogg", "sheep_3.ogg", "sheep_4.ogg", "sheep_5.ogg"],
+   "gain": 0.1203,
+   "seconds": [1.33, 1.6],
+   "from": "M"
+  },
+  "sheep_startled": {
+   "label": "a sheep startled",
+   "files": ["sheep_startled_1.ogg", "sheep_startled_2.ogg", "sheep_startled_3.ogg", "sheep_startled_4.ogg"],
+   "gain": 0.2003,
+   "seconds": [0.29, 0.57],
+   "from": "M"
+  },
+  "goat": {
+   "label": "a goat",
+   "files": ["goat_1.ogg", "goat_2.ogg", "goat_3.ogg", "goat_4.ogg", "goat_5.ogg", "goat_6.ogg"],
+   "gain": 0.2035,
+   "seconds": [0.5, 0.81],
+   "from": "M"
+  },
+  "goat_startled": {
+   "label": "a goat startled",
+   "files": ["goat_startled_1.ogg", "goat_startled_2.ogg", "goat_startled_3.ogg", "goat_startled_4.ogg"],
+   "gain": 0.2768,
+   "seconds": [0.25, 0.34],
+   "from": "M"
+  },
+  "dog": {
+   "label": "a dog barks",
+   "files": ["dog_1.ogg", "dog_2.ogg", "dog_3.ogg", "dog_4.ogg", "dog_5.ogg"],
+   "gain": 0.1781,
+   "seconds": [1.13, 1.89],
+   "far": 16,
+   "from": "B"
+  },
+  "dog_growl": {
+   "label": "a dog growls",
+   "files": ["dog_growl_1.ogg", "dog_growl_2.ogg", "dog_growl_3.ogg", "dog_growl_4.ogg"],
+   "gain": 0.1323,
+   "seconds": [0.86, 1.6],
+   "far": 8,
+   "from": "M"
+  },
+  "dog_whine": {
+   "label": "a dog whines",
+   "files": ["dog_whine_1.ogg", "dog_whine_2.ogg", "dog_whine_3.ogg", "dog_whine_4.ogg"],
+   "gain": 0.0604,
+   "seconds": [0.98, 1],
+   "far": 6,
+   "from": "M"
+  },
+  "dog_pant": {
+   "label": "a dog pants",
+   "files": ["dog_pant_1.ogg", "dog_pant_2.ogg", "dog_pant_3.ogg"],
+   "gain": 0.0729,
+   "seconds": [1.38, 1.7],
+   "far": 4,
+   "from": "M"
+  },
+  "dog_alarm": {
+   "label": "a dog has heard something",
+   "files": ["dog_alarm_1.ogg", "dog_alarm_2.ogg", "dog_alarm_3.ogg", "dog_alarm_4.ogg"],
+   "gain": 0.2365,
+   "seconds": [4.11, 4.75],
+   "far": 22,
+   "from": "B"
+  },
+  "cat": {
+   "label": "a cat",
+   "files": ["cat_1.ogg", "cat_2.ogg", "cat_3.ogg", "cat_4.ogg", "cat_5.ogg", "cat_6.ogg"],
+   "gain": 0.0601,
+   "seconds": [0.51, 0.8],
+   "far": 8,
+   "from": "M"
+  },
+  "cat_purr": {
+   "label": "a cat purrs",
+   "files": ["cat_purr_1.ogg", "cat_purr_2.ogg", "cat_purr_3.ogg"],
+   "gain": 0.0712,
+   "seconds": [3.59, 3.6],
+   "far": 2.5,
+   "from": "reckoned"
+  },
+  "cat_hiss": {
+   "label": "a cat hisses",
+   "files": ["cat_hiss_1.ogg", "cat_hiss_2.ogg", "cat_hiss_3.ogg"],
+   "gain": 0.0708,
+   "seconds": [0.6, 0.9],
+   "far": 6,
+   "from": "I"
+  },
+  "horse_snort": {
+   "label": "a horse snorts",
+   "files": ["horse_snort_1.ogg", "horse_snort_2.ogg", "horse_snort_3.ogg", "horse_snort_4.ogg"],
+   "gain": 0.3437,
+   "seconds": [1.18, 1.2],
+   "far": 14,
+   "from": "M"
+  },
+  "horse_call": {
+   "label": "a horse calls",
+   "files": ["horse_call_1.ogg", "horse_call_2.ogg", "horse_call_3.ogg"],
+   "gain": 0.1757,
+   "seconds": [2.9, 3.1],
+   "far": 26,
+   "from": "R"
+  },
+  "horse_step": {
+   "label": "a hoof",
+   "files": ["horse_step_1.ogg", "horse_step_2.ogg", "horse_step_3.ogg", "horse_step_4.ogg", "horse_step_5.ogg", "horse_step_6.ogg", "horse_step_7.ogg", "horse_step_8.ogg"],
+   "gain": 0.2069,
+   "seconds": [0.15, 0.16],
+   "far": 10,
+   "from": "B, K"
+  },
+  "pig": {
+   "label": "a pig",
+   "files": ["pig_1.ogg", "pig_2.ogg", "pig_3.ogg", "pig_4.ogg", "pig_5.ogg"],
+   "gain": 0.2174,
+   "seconds": [1.22, 1.26],
+   "far": 10,
+   "from": "M"
+  },
+  "pig_squeal": {
+   "label": "a pig, caught",
+   "files": ["pig_squeal_1.ogg", "pig_squeal_2.ogg", "pig_squeal_3.ogg"],
+   "gain": 0.182,
+   "seconds": [1.51, 1.69],
+   "far": 20,
+   "from": "M"
+  },
+  "reindeer": {
+   "label": "a reindeer",
+   "files": ["reindeer_1.ogg", "reindeer_2.ogg", "reindeer_3.ogg", "reindeer_4.ogg"],
+   "gain": 0.118,
+   "seconds": [0.91, 1.17],
+   "far": 10,
+   "from": "I, M"
+  },
+  "seal": {
+   "label": "a seal",
+   "files": ["seal_1.ogg", "seal_2.ogg", "seal_3.ogg", "seal_4.ogg", "seal_5.ogg"],
+   "gain": 0.1864,
+   "seconds": [2.32, 3.41],
+   "far": 22,
+   "from": "M"
+  },
+  "fox": {
+   "label": "a fox",
+   "files": ["fox_1.ogg", "fox_2.ogg", "fox_3.ogg", "fox_4.ogg"],
+   "gain": 0.1832,
+   "seconds": [1.63, 2.76],
+   "far": 26,
+   "from": "M"
+  },
+  "squirrel": {
+   "label": "a squirrel",
+   "files": ["squirrel_1.ogg", "squirrel_2.ogg", "squirrel_3.ogg", "squirrel_4.ogg"],
+   "gain": 0.1041,
+   "seconds": [0.57, 1.46],
+   "far": 14,
+   "from": "M"
+  },
+  "hedgehog": {
+   "label": "a hedgehog",
+   "files": ["hedgehog_1.ogg", "hedgehog_2.ogg", "hedgehog_3.ogg", "hedgehog_4.ogg"],
+   "gain": 0.0357,
+   "seconds": [1.28, 1.42],
+   "far": 4,
+   "from": "R, W"
+  },
+  "mouse": {
+   "label": "a mouse",
+   "files": ["mouse_1.ogg", "mouse_2.ogg", "mouse_3.ogg", "mouse_4.ogg", "mouse_5.ogg"],
+   "gain": 0.0238,
+   "seconds": [0.58, 0.62],
+   "far": 5,
+   "from": "W"
+  },
+  "rat": {
+   "label": "a rat",
+   "files": ["rat_1.ogg", "rat_2.ogg", "rat_3.ogg", "rat_4.ogg", "rat_5.ogg"],
+   "gain": 0.063,
+   "seconds": [0.86, 0.93],
+   "from": "K, R"
+  },
+  "rat_runs": {
+   "label": "a rat runs",
+   "files": ["rat_runs_1.ogg", "rat_runs_2.ogg", "rat_runs_3.ogg", "rat_runs_4.ogg", "rat_runs_5.ogg", "rat_runs_6.ogg"],
+   "gain": 0.2421,
+   "seconds": [0.93, 0.94],
+   "from": "K, W"
+  },
+  "bat": {
+   "label": "a bat",
+   "files": ["bat_1.ogg", "bat_2.ogg", "bat_3.ogg", "bat_4.ogg", "bat_5.ogg"],
+   "gain": 0.0591,
+   "seconds": [1.86, 2.06],
+   "from": "K, R"
+  },
+  "bats_burst": {
+   "label": "many bats burst out",
+   "files": ["bats_burst_1.ogg", "bats_burst_2.ogg", "bats_burst_3.ogg"],
+   "gain": 0.2341,
+   "seconds": [2.93, 2.97],
+   "from": "K, Q, R"
+  },
+  "frog_call": {
+   "label": "one frog",
+   "files": ["frog_call_1.ogg", "frog_call_2.ogg", "frog_call_3.ogg", "frog_call_4.ogg"],
+   "gain": 0.0904,
+   "seconds": [1.12, 1.18],
+   "far": 10,
+   "from": "M"
+  },
+  "frog_jumps": {
+   "label": "a frog into the water",
+   "files": ["frog_jumps_1.ogg", "frog_jumps_2.ogg", "frog_jumps_3.ogg", "frog_jumps_4.ogg"],
+   "gain": 0.0762,
+   "seconds": [0.86, 0.98],
+   "from": "B"
+  },
+  "scuttle": {
+   "label": "something small runs",
+   "files": ["scuttle_1.ogg", "scuttle_2.ogg", "scuttle_3.ogg", "scuttle_4.ogg"],
+   "gain": 0.1354,
+   "seconds": [0.72, 0.75],
+   "far": 5,
+   "from": "K, W"
+  },
+  "skitter": {
+   "label": "thin legs in the dark",
+   "files": ["skitter_1.ogg", "skitter_2.ogg", "skitter_3.ogg", "skitter_4.ogg", "skitter_5.ogg"],
+   "gain": 0.1566,
+   "seconds": [0.89, 1.02],
+   "far": 3,
+   "from": "K"
+  },
+  "crab": {
+   "label": "a crab over stones",
+   "files": ["crab_1.ogg", "crab_2.ogg", "crab_3.ogg", "crab_4.ogg", "crab_5.ogg"],
+   "gain": 0.142,
+   "seconds": [0.39, 0.39],
+   "far": 3,
+   "from": "K"
+  }
+ }
+}

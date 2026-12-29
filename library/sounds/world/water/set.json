@@ -1,0 +1,233 @@
+{
+ "set": "water",
+ "title": "Water and boats",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "wave": {
+   "label": "one wave on a shore",
+   "files": ["wave_1.ogg", "wave_2.ogg", "wave_3.ogg", "wave_4.ogg", "wave_5.ogg", "wave_6.ogg"],
+   "gain": 0.1445,
+   "seconds": [2.3, 4.39],
+   "from": "J"
+  },
+  "shore": {
+   "label": "the sea on a beach",
+   "files": ["shore.ogg"],
+   "gain": 1.5269,
+   "seconds": [18, 18],
+   "loop": true,
+   "from": "J"
+  },
+  "brook": {
+   "label": "a brook",
+   "files": ["brook.ogg"],
+   "gain": 3.5965,
+   "seconds": [14, 14],
+   "loop": true,
+   "from": "B"
+  },
+  "drop": {
+   "label": "drops in a cave",
+   "files": ["drop_1.ogg", "drop_2.ogg", "drop_3.ogg", "drop_4.ogg", "drop_5.ogg", "drop_6.ogg"],
+   "gain": 0.1204,
+   "seconds": [1.75, 1.97],
+   "from": "B"
+  },
+  "drop_near": {
+   "label": "one drop close by",
+   "files": ["drop_near_1.ogg", "drop_near_2.ogg", "drop_near_3.ogg", "drop_near_4.ogg", "drop_near_5.ogg", "drop_near_6.ogg"],
+   "gain": 0.1135,
+   "seconds": [1.22, 1.32],
+   "from": "B"
+  },
+  "plop": {
+   "label": "a small thing into water",
+   "files": ["plop_1.ogg", "plop_2.ogg", "plop_3.ogg", "plop_4.ogg"],
+   "gain": 0.1767,
+   "seconds": [0.34, 0.41],
+   "from": "B"
+  },
+  "fish_landed": {
+   "label": "a fish landed",
+   "files": ["fish_landed_1.ogg", "fish_landed_2.ogg", "fish_landed_3.ogg"],
+   "gain": 0.3727,
+   "seconds": [0.46, 0.58],
+   "from": "B, I"
+  },
+  "oar": {
+   "label": "one oar",
+   "files": ["oar_1.ogg", "oar_2.ogg", "oar_3.ogg", "oar_4.ogg", "oar_5.ogg", "oar_6.ogg"],
+   "gain": 0.279,
+   "seconds": [1.14, 1.2],
+   "from": "A, B"
+  },
+  "oars": {
+   "label": "a crew's oars",
+   "files": ["oars_1.ogg", "oars_2.ogg", "oars_3.ogg", "oars_4.ogg"],
+   "gain": 0.3012,
+   "seconds": [1.3, 1.35],
+   "from": "A, B"
+  },
+  "oars_two": {
+   "label": "two oars, a small boat",
+   "files": ["oars_two_1.ogg", "oars_two_2.ogg", "oars_two_3.ogg", "oars_two_4.ogg", "oars_two_5.ogg", "oars_two_6.ogg"],
+   "gain": 0.1523,
+   "seconds": [1.07, 1.19],
+   "far": 8,
+   "from": "A, B"
+  },
+  "oars_eight": {
+   "label": "eight oars",
+   "files": ["oars_eight_1.ogg", "oars_eight_2.ogg", "oars_eight_3.ogg", "oars_eight_4.ogg", "oars_eight_5.ogg"],
+   "gain": 0.2132,
+   "seconds": [1.38, 1.48],
+   "far": 16,
+   "from": "A, B, K"
+  },
+  "oars_twenty": {
+   "label": "twenty oars",
+   "files": ["oars_twenty_1.ogg", "oars_twenty_2.ogg", "oars_twenty_3.ogg", "oars_twenty_4.ogg", "oars_twenty_5.ogg"],
+   "gain": 0.2878,
+   "seconds": [2.07, 2.18],
+   "far": 30,
+   "from": "A, B, H, K"
+  },
+  "hull": {
+   "label": "water along a hull",
+   "files": ["hull.ogg"],
+   "gain": 1.5121,
+   "seconds": [14, 14],
+   "loop": true,
+   "from": "B, M"
+  },
+  "hull_small": {
+   "label": "under way, a small boat",
+   "files": ["hull_small.ogg"],
+   "gain": 0.2469,
+   "seconds": [14, 14],
+   "loop": true,
+   "from": "M"
+  },
+  "hull_middle": {
+   "label": "under way, a middling ship",
+   "files": ["hull_middle.ogg"],
+   "gain": 0.2992,
+   "seconds": [20, 20],
+   "loop": true,
+   "from": "B, M"
+  },
+  "hull_great": {
+   "label": "under way, a great ship",
+   "files": ["hull_great.ogg"],
+   "gain": 0.3242,
+   "seconds": [24, 24],
+   "loop": true,
+   "from": "B, K, M"
+  },
+  "hull_dips": {
+   "label": "a ship comes down off a wave",
+   "files": ["hull_dips_1.ogg", "hull_dips_2.ogg", "hull_dips_3.ogg", "hull_dips_4.ogg"],
+   "gain": 0.4872,
+   "seconds": [2.16, 2.29],
+   "far": 14,
+   "from": "B, J, K"
+  },
+  "hull_plunges": {
+   "label": "a great ship comes down off a wave",
+   "files": ["hull_plunges_1.ogg", "hull_plunges_2.ogg", "hull_plunges_3.ogg", "hull_plunges_4.ogg", "hull_plunges_5.ogg"],
+   "gain": 0.6247,
+   "seconds": [3.16, 3.39],
+   "far": 26,
+   "from": "B, J, K"
+  },
+  "sail_up": {
+   "label": "the sail goes up",
+   "files": ["sail_up_1.ogg", "sail_up_2.ogg", "sail_up_3.ogg"],
+   "gain": 0.1635,
+   "seconds": [3.15, 3.21],
+   "far": 16,
+   "from": "B"
+  },
+  "sail_down": {
+   "label": "the sail comes down",
+   "files": ["sail_down_1.ogg", "sail_down_2.ogg", "sail_down_3.ogg"],
+   "gain": 0.3241,
+   "seconds": [1.83, 1.95],
+   "far": 14,
+   "from": "B, K"
+  },
+  "sail_flaps": {
+   "label": "a sail flaps",
+   "files": ["sail_flaps_1.ogg", "sail_flaps_2.ogg", "sail_flaps_3.ogg", "sail_flaps_4.ogg", "sail_flaps_5.ogg"],
+   "gain": 0.2933,
+   "seconds": [1.43, 1.45],
+   "far": 14,
+   "from": "B, K"
+  },
+  "sail_fills": {
+   "label": "a sail fills",
+   "files": ["sail_fills_1.ogg", "sail_fills_2.ogg", "sail_fills_3.ogg", "sail_fills_4.ogg"],
+   "gain": 0.436,
+   "seconds": [1.09, 1.2],
+   "far": 16,
+   "from": "A, B, K"
+  },
+  "ship_creaks": {
+   "label": "a ship creaks",
+   "files": ["ship_creaks_1.ogg", "ship_creaks_2.ogg", "ship_creaks_3.ogg", "ship_creaks_4.ogg", "ship_creaks_5.ogg", "ship_creaks_6.ogg"],
+   "gain": 0.1712,
+   "seconds": [0.28, 1.14],
+   "far": 10,
+   "from": "B"
+  },
+  "ship_launched": {
+   "label": "she is launched",
+   "files": ["ship_launched_1.ogg", "ship_launched_2.ogg", "ship_launched_3.ogg"],
+   "gain": 0.441,
+   "seconds": [6.26, 6.36],
+   "far": 40,
+   "from": "B, H, J, K, M"
+  },
+  "ship_grounds": {
+   "label": "she takes the ground",
+   "files": ["ship_grounds_1.ogg", "ship_grounds_2.ogg", "ship_grounds_3.ogg"],
+   "gain": 0.2826,
+   "seconds": [2.32, 2.34],
+   "far": 18,
+   "from": "B, K, M"
+  },
+  "ship_bumps": {
+   "label": "hull against a pier",
+   "files": ["ship_bumps_1.ogg", "ship_bumps_2.ogg", "ship_bumps_3.ogg", "ship_bumps_4.ogg"],
+   "gain": 0.9815,
+   "seconds": [0.4, 0.7],
+   "far": 16,
+   "from": "B, K"
+  },
+  "ship_spray": {
+   "label": "water over the bow",
+   "files": ["ship_spray_1.ogg", "ship_spray_2.ogg", "ship_spray_3.ogg", "ship_spray_4.ogg"],
+   "gain": 0.2921,
+   "seconds": [1.07, 1.2],
+   "far": 12,
+   "from": "B, K"
+  },
+  "pushed_off": {
+   "label": "pushed off",
+   "files": ["pushed_off_1.ogg", "pushed_off_2.ogg", "pushed_off_3.ogg"],
+   "gain": 0.224,
+   "seconds": [1.67, 1.68],
+   "from": "A, B, J"
+  },
+  "crew_heaves": {
+   "label": "all together, heave",
+   "files": ["crew_heaves_1.ogg", "crew_heaves_2.ogg", "crew_heaves_3.ogg", "crew_heaves_4.ogg"],
+   "gain": 0.2659,
+   "seconds": [2.35, 2.53],
+   "far": 22,
+   "from": "B, H, R"
+  }
+ }
+}

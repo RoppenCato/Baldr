@@ -1,0 +1,33 @@
+{
+ "set": "western",
+ "title": "Snappy western songs that go round",
+ "how": "Robin, 2026-12-28, of these three: \"Yeah this is the kind of music I want.\"",
+ "game": "Shooter",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "quick_hands": {
+   "label": "fast hands and a whistle, 112 beats a minute",
+   "files": ["quick_hands.ogg"],
+   "gain": 0.26,
+   "seconds": [137.1429, 137.1429],
+   "loop": true,
+   "from": "S"
+  },
+  "rail_gang": {
+   "label": "the same kind, with hammers and men, 100 beats a minute",
+   "files": ["rail_gang.ogg"],
+   "gain": 0.26,
+   "seconds": [134.4, 134.4],
+   "loop": true,
+   "from": "S"
+  },
+  "ten_paces": {
+   "label": "the same kind, 116 beats a minute",
+   "files": ["ten_paces.ogg"],
+   "gain": 0.26,
+   "seconds": [132.4138, 132.4138],
+   "loop": true,
+   "from": "S"
+  }
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "set": "blades",
+ "title": "Knife, dynamite, lasso and harpoon",
+ "how": "",
+ "game": "Shooter",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "knife_draw": {
+   "label": "knife draw",
+   "files": ["knife_draw.ogg"],
+   "gain": 0.269,
+   "seconds": [0.22, 0.22],
+   "peak_ms": [58]
+  },
+  "knife_slash": {
+   "label": "knife slash",
+   "files": ["knife_slash_1.ogg", "knife_slash_2.ogg", "knife_slash_3.ogg"],
+   "gain": 0.176,
+   "seconds": [0.37, 0.42],
+   "peak_ms": [50, 48, 44]
+  },
+  "knife_cut": {
+   "label": "knife cut",
+   "files": ["knife_cut_1.ogg", "knife_cut_2.ogg", "knife_cut_3.ogg"],
+   "gain": 0.661,
+   "seconds": [0.19, 0.19],
+   "peak_ms": [10, 9, 7]
+  },
+  "knife_throw": {
+   "label": "knife throw",
+   "files": ["knife_throw_1.ogg", "knife_throw_2.ogg", "knife_throw_3.ogg"],
+   "gain": 0.316,
+   "seconds": [0.43, 0.5],
+   "peak_ms": [76, 48, 114]
+  },
+  "knife_stuck_man": {
+   "label": "knife stuck man",
+   "files": ["knife_stuck_man_1.ogg", "knife_stuck_man_2.ogg", "knife_stuck_man_3.ogg"],
+   "gain": 0.823,
+   "seconds": [0.33, 0.34],
+   "peak_ms": [11, 16, 11]
+  },
+  "knife_stuck_wood": {
+   "label": "knife stuck wood",
+   "files": ["knife_stuck_wood_1.ogg", "knife_stuck_wood_2.ogg", "knife_stuck_wood_3.ogg"],
+   "gain": 0.479,
+   "seconds": [0.3, 0.31],
+   "peak_ms": [8, 10, 9]
+  },
+  "knife_stuck_dirt": {
+   "label": "knife stuck dirt",
+   "files": ["knife_stuck_dirt_1.ogg", "knife_stuck_dirt_2.ogg", "knife_stuck_dirt_3.ogg"],
+   "gain": 0.257,
+   "seconds": [0.19, 0.2],
+   "peak_ms": [13, 4, 11]
+  },
+  "knife_wall_wood": {
+   "label": "knife wall wood",
+   "files": ["knife_wall_wood_1.ogg", "knife_wall_wood_2.ogg", "knife_wall_wood_3.ogg"],
+   "gain": 0.38,
+   "seconds": [0.08, 0.08],
+   "peak_ms": [2, 2, 3]
+  },
+  "knife_wall_stone": {
+   "label": "knife wall stone",
+   "files": ["knife_wall_stone_1.ogg", "knife_wall_stone_2.ogg", "knife_wall_stone_3.ogg"],
+   "gain": 0.331,
+   "seconds": [0.11, 0.11],
+   "peak_ms": [3, 3, 3]
+  },
+  "knife_clatter": {
+   "label": "knife clatter",
+   "files": ["knife_clatter_1.ogg", "knife_clatter_2.ogg", "knife_clatter_3.ogg"],
+   "gain": 0.408,
+   "seconds": [0.26, 0.27],
+   "peak_ms": [4, 3, 4]
+  },
+  "pickup_knife": {
+   "label": "pickup knife",
+   "files": ["pickup_knife_1.ogg", "pickup_knife_2.ogg"],
+   "gain": 0.285,
+   "seconds": [0.1, 0.1],
+   "peak_ms": [79, 77]
+  },
+  "dynamite_draw": {
+   "label": "dynamite draw",
+   "files": ["dynamite_draw.ogg"],
+   "gain": 0.207,
+   "seconds": [0.27, 0.27],
+   "peak_ms": [41]
+  },
+  "dynamite_match": {
+   "label": "dynamite match",
+   "files": ["dynamite_match_1.ogg", "dynamite_match_2.ogg"],
+   "gain": 0.355,
+   "seconds": [0.62, 0.62],
+   "peak_ms": [102, 100]
+  },
+  "dynamite_fuse": {
+   "label": "dynamite fuse",
+   "files": ["dynamite_fuse.ogg"],
+   "gain": 0.151,
+   "seconds": [2, 2],
+   "loop": true,
+   "peak_ms": [857]
+  },
+  "dynamite_throw": {
+   "label": "dynamite throw",
+   "files": ["dynamite_throw_1.ogg", "dynamite_throw_2.ogg"],
+   "gain": 0.295,
+   "seconds": [0.26, 0.27],
+   "peak_ms": [57, 62]
+  },
+  "dynamite_lay": {
+   "label": "dynamite lay",
+   "files": ["dynamite_lay_1.ogg", "dynamite_lay_2.ogg"],
+   "gain": 0.328,
+   "seconds": [0.21, 0.21],
+   "peak_ms": [49, 10]
+  },
+  "lasso_draw": {
+   "label": "lasso draw",
+   "files": ["lasso_draw.ogg"],
+   "gain": 0.12,
+   "seconds": [0.36, 0.36],
+   "peak_ms": [265]
+  },
+  "lasso_whirl": {
+   "label": "lasso whirl",
+   "files": ["lasso_whirl_1.ogg", "lasso_whirl_2.ogg"],
+   "gain": 0.151,
+   "seconds": [0.17, 0.18],
+   "peak_ms": [88, 88]
+  },
+  "lasso_throw": {
+   "label": "lasso throw",
+   "files": ["lasso_throw_1.ogg", "lasso_throw_2.ogg"],
+   "gain": 0.145,
+   "seconds": [0.26, 0.26],
+   "peak_ms": [66, 61]
+  },
+  "lasso_man": {
+   "label": "lasso man",
+   "files": ["lasso_man_1.ogg", "lasso_man_2.ogg"],
+   "gain": 0.412,
+   "seconds": [0.41, 0.42],
+   "peak_ms": [237, 4]
+  },
+  "lasso_miss": {
+   "label": "lasso miss",
+   "files": ["lasso_miss_1.ogg", "lasso_miss_2.ogg"],
+   "gain": 0.248,
+   "seconds": [0.34, 0.34],
+   "peak_ms": [12, 60]
+  },
+  "lasso_pull": {
+   "label": "lasso pull",
+   "files": ["lasso_pull_1.ogg", "lasso_pull_2.ogg"],
+   "gain": 0.385,
+   "seconds": [0.52, 0.54],
+   "peak_ms": [109, 58]
+  },
+  "lasso_wood": {
+   "label": "lasso wood",
+   "files": ["lasso_wood_1.ogg", "lasso_wood_2.ogg"],
+   "gain": 0.463,
+   "seconds": [0.44, 0.44],
+   "peak_ms": [8, 4]
+  },
+  "harpoon_load": {
+   "label": "harpoon load",
+   "files": ["harpoon_load.ogg"],
+   "gain": 0.479,
+   "seconds": [1.53, 1.53],
+   "peak_ms": [1466]
+  },
+  "harpoon_shot": {
+   "label": "harpoon shot",
+   "files": ["harpoon_shot_1.ogg", "harpoon_shot_2.ogg"],
+   "gain": 0.795,
+   "seconds": [1.34, 1.34],
+   "peak_ms": [26, 18]
+  },
+  "harpoon_man": {
+   "label": "harpoon man",
+   "files": ["harpoon_man_1.ogg", "harpoon_man_2.ogg"],
+   "gain": 0.882,
+   "seconds": [0.36, 0.36],
+   "peak_ms": [13, 13]
+  },
+  "harpoon_wood": {
+   "label": "harpoon wood",
+   "files": ["harpoon_wood_1.ogg", "harpoon_wood_2.ogg"],
+   "gain": 0.7,
+   "seconds": [0.34, 0.35],
+   "peak_ms": [22, 8]
+  },
+  "harpoon_under": {
+   "label": "harpoon under",
+   "files": ["harpoon_under.ogg"],
+   "gain": 0.624,
+   "seconds": [1.14, 1.14],
+   "peak_ms": [57]
+  }
+ }
+}

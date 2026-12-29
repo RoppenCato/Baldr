@@ -1,0 +1,162 @@
+{
+ "set": "doors",
+ "title": "Doors, chests, bags and coins",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "door_creak": {
+   "label": "a door",
+   "files": ["door_creak_1.ogg", "door_creak_2.ogg", "door_creak_3.ogg", "door_creak_4.ogg"],
+   "gain": 0.0794,
+   "seconds": [0.55, 1.44],
+   "from": "K, R"
+  },
+  "door_hit": {
+   "label": "an axe in a door",
+   "files": ["door_hit_1.ogg", "door_hit_2.ogg", "door_hit_3.ogg", "door_hit_4.ogg", "door_hit_5.ogg", "door_hit_6.ogg"],
+   "gain": 1.0616,
+   "seconds": [0.25, 0.32],
+   "far": 14,
+   "from": "K, R, W"
+  },
+  "door_crack": {
+   "label": "a board in the door splits",
+   "files": ["door_crack_1.ogg", "door_crack_2.ogg", "door_crack_3.ogg", "door_crack_4.ogg"],
+   "gain": 0.63,
+   "seconds": [1.51, 1.62],
+   "far": 16,
+   "from": "I, K, W"
+  },
+  "door_break": {
+   "label": "the door gives",
+   "files": ["door_break_1.ogg", "door_break_2.ogg", "door_break_3.ogg", "door_break_4.ogg"],
+   "gain": 1.0299,
+   "seconds": [1.37, 1.58],
+   "far": 18,
+   "from": "I, K, R, W"
+  },
+  "door_bar": {
+   "label": "a bar laid across",
+   "files": ["door_bar_1.ogg", "door_bar_2.ogg", "door_bar_3.ogg"],
+   "gain": 0.2762,
+   "seconds": [0.68, 0.76],
+   "far": 9,
+   "from": "K, R"
+  },
+  "door_warm": {
+   "label": "a door opens on a snowy street, warm within",
+   "files": ["door_warm_1.ogg", "door_warm_2.ogg", "door_warm_3.ogg"],
+   "gain": 0.2034,
+   "seconds": [4.27, 4.3],
+   "far": 9,
+   "from": "B, K, M"
+  },
+  "gate_open": {
+   "label": "a great gate opens",
+   "files": ["gate_open_1.ogg", "gate_open_2.ogg", "gate_open_3.ogg"],
+   "gain": 0.462,
+   "seconds": [3.6, 3.64],
+   "far": 30,
+   "from": "B, K, R"
+  },
+  "gate_shut": {
+   "label": "a great gate shuts",
+   "files": ["gate_shut_1.ogg", "gate_shut_2.ogg", "gate_shut_3.ogg"],
+   "gain": 0.9972,
+   "seconds": [2.69, 3],
+   "far": 34,
+   "from": "K, R"
+  },
+  "gate_crack": {
+   "label": "a gate begins to give",
+   "files": ["gate_crack_1.ogg", "gate_crack_2.ogg", "gate_crack_3.ogg"],
+   "gain": 1.0217,
+   "seconds": [2.5, 2.84],
+   "far": 32,
+   "from": "B, I, K, W"
+  },
+  "gate_break": {
+   "label": "a gate gives",
+   "files": ["gate_break_1.ogg", "gate_break_2.ogg", "gate_break_3.ogg"],
+   "gain": 1.0255,
+   "seconds": [3.49, 3.59],
+   "far": 40,
+   "from": "I, K, R, W"
+  },
+  "ram_hit": {
+   "label": "a battering ram",
+   "files": ["ram_hit_1.ogg", "ram_hit_2.ogg", "ram_hit_3.ogg", "ram_hit_4.ogg", "ram_hit_5.ogg"],
+   "gain": 1.0528,
+   "seconds": [1.81, 1.99],
+   "far": 30,
+   "from": "H, I, K, R"
+  },
+  "chest_force": {
+   "label": "a chest forced",
+   "files": ["chest_force_1.ogg", "chest_force_2.ogg", "chest_force_3.ogg"],
+   "gain": 0.4505,
+   "seconds": [1.14, 1.21],
+   "far": 10,
+   "from": "I, K, R"
+  },
+  "pry": {
+   "label": "a bar worked up with a blade",
+   "files": ["pry_1.ogg", "pry_2.ogg", "pry_3.ogg", "pry_4.ogg"],
+   "gain": 0.1002,
+   "seconds": [0.39, 0.4],
+   "far": 5,
+   "from": "B, K, R"
+  },
+  "coins": {
+   "label": "coins",
+   "files": ["coins_1.ogg", "coins_2.ogg", "coins_3.ogg", "coins_4.ogg", "coins_5.ogg"],
+   "gain": 0.1975,
+   "seconds": [0.43, 0.46],
+   "from": "K, R"
+  },
+  "coins_weighed": {
+   "label": "silver weighed at a stall",
+   "files": ["coins_weighed_1.ogg", "coins_weighed_2.ogg", "coins_weighed_3.ogg", "coins_weighed_4.ogg"],
+   "gain": 0.1928,
+   "seconds": [1.08, 1.15],
+   "from": "R"
+  },
+  "loot_small": {
+   "label": "into the bag",
+   "files": ["loot_small_1.ogg", "loot_small_2.ogg", "loot_small_3.ogg", "loot_small_4.ogg", "loot_small_5.ogg"],
+   "gain": 0.2731,
+   "seconds": [0.32, 0.37],
+   "from": "K, R"
+  },
+  "loot_heavy": {
+   "label": "a great thing lifted",
+   "files": ["loot_heavy_1.ogg", "loot_heavy_2.ogg", "loot_heavy_3.ogg", "loot_heavy_4.ogg"],
+   "gain": 0.3019,
+   "seconds": [0.72, 0.74],
+   "far": 8,
+   "from": "H, K, R"
+  },
+  "bag_open": {
+   "label": "a leather bag is opened",
+   "files": ["bag_open_1.ogg", "bag_open_2.ogg", "bag_open_3.ogg", "bag_open_4.ogg", "bag_open_5.ogg"],
+   "gain": 0.2772,
+   "seconds": [0.39, 0.41],
+   "from": "K, R"
+  },
+  "bag_shut": {
+   "label": "a leather bag is shut",
+   "files": ["bag_shut_1.ogg", "bag_shut_2.ogg", "bag_shut_3.ogg", "bag_shut_4.ogg", "bag_shut_5.ogg"],
+   "gain": 0.1778,
+   "seconds": [0.31, 0.33],
+   "from": "K, R"
+  },
+  "bag_hang": {
+   "label": "a bag is hung in its place",
+   "files": ["bag_hang_1.ogg", "bag_hang_2.ogg", "bag_hang_3.ogg", "bag_hang_4.ogg", "bag_hang_5.ogg"],
+   "gain": 0.2789,
+   "seconds": [0.54, 0.55],
+   "from": "K"
+  }
+ }
+}

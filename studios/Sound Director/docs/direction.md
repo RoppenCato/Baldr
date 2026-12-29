@@ -1,7 +1,7 @@
 # Sound direction
 
 The direction for {{GAME}}, distilled into rules to check work against. The sentence and the places are
-{{SD_NAME}}, SD's until Robin says yes; the general rules are his (`docs\rules.md`). Every "(decide with Robin: ...)" is
+{{SD_NAME}}, SD's until Robin says yes; the general rules are his (`C:\dev\Baldr\craft\music.md` and `sound.md`). Every "(decide with Robin: ...)" is
 a thing to settle in the first session and then write here with his name and the date.
 
 ## The sentence
@@ -12,7 +12,11 @@ the handful of instruments, the mood of the map, the towns, the fights, the boss
 theme and a key for every region of the map; the map itself wide and inviting, towns warm, fights quick and driving but
 never ugly, bosses big."
 
-## 1. The instruments (the map from the voices to Sonic Pi, in `music\_lib.rb`)
+## 1. The instruments
+
+**For the band** (the usual way): pick six to eight players from `music\band\README.md` and write here who leads where. **(decide with Robin: the lead voices, and any he bans.)**
+
+**For Sonic Pi** (in `music\_lib.rb`):
 
 | Voice | Studio instrument | How it is built |
 | --- | --- | --- |
@@ -70,7 +74,7 @@ all: one game had none.)**
 **Robin, 2026-10-14: the music will just be what it is.** A track renders to one file, exactly the loop length, seamless.
 No layer that reacts to the game; a fight has its own track. A boss is a ramp (`<name>-intro`) played once and a loop.
 
-## 5. Mixing and rendering
+## 5. Mixing and rendering (Sonic Pi; the band does this by itself)
 
 - Peak under -1 dBFS in every file; RMS of the full mix between -22 and -16 dBFS, about -18 LUFS. No limiter work. Fight
   pieces at master 1.0, place pieces at 0.6, then measure.

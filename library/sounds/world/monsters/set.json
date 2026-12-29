@@ -1,0 +1,425 @@
+{
+ "set": "monsters",
+ "title": "Monsters, five kinds",
+ "how": "a set for a kind: steps, breath, warning, blow, hurt, death. The brute is a big slow one, the crawler goes on all fours, the lurker is lean and laughs, the giant is of ice and stone, the ancient one is only hands in the dark",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "brute_roar": {
+   "label": "the brute roars",
+   "files": ["brute_roar_1.ogg", "brute_roar_2.ogg", "brute_roar_3.ogg", "brute_roar_4.ogg", "brute_roar_5.ogg"],
+   "gain": 0.4236,
+   "seconds": [2.28, 2.41],
+   "far": 26,
+   "from": "B, M, R"
+  },
+  "brute_grunt": {
+   "label": "the brute grunts",
+   "files": ["brute_grunt_1.ogg", "brute_grunt_2.ogg", "brute_grunt_3.ogg", "brute_grunt_4.ogg", "brute_grunt_5.ogg", "brute_grunt_6.ogg"],
+   "gain": 0.2218,
+   "seconds": [0.58, 1.11],
+   "far": 11,
+   "from": "M, R"
+  },
+  "brute_breath": {
+   "label": "the brute breathes",
+   "files": ["brute_breath_1.ogg", "brute_breath_2.ogg", "brute_breath_3.ogg", "brute_breath_4.ogg"],
+   "gain": 0.1023,
+   "seconds": [2.16, 2.29],
+   "far": 8,
+   "from": "B, M, R"
+  },
+  "brute_sniff": {
+   "label": "the brute sniffs the air",
+   "files": ["brute_sniff_1.ogg", "brute_sniff_2.ogg", "brute_sniff_3.ogg", "brute_sniff_4.ogg"],
+   "gain": 0.1022,
+   "seconds": [1.48, 1.7],
+   "far": 9,
+   "from": "B, M"
+  },
+  "brute_warn": {
+   "label": "the brute before its blow",
+   "files": ["brute_warn_1.ogg", "brute_warn_2.ogg", "brute_warn_3.ogg", "brute_warn_4.ogg"],
+   "gain": 0.1094,
+   "seconds": [0.46, 0.52],
+   "far": 8,
+   "from": "B, K, R"
+  },
+  "brute_hurt": {
+   "label": "the brute is hurt",
+   "files": ["brute_hurt_1.ogg", "brute_hurt_2.ogg", "brute_hurt_3.ogg", "brute_hurt_4.ogg", "brute_hurt_5.ogg"],
+   "gain": 0.2158,
+   "seconds": [0.88, 1.09],
+   "far": 14,
+   "from": "M, R"
+  },
+  "brute_die": {
+   "label": "the brute dies",
+   "files": ["brute_die_1.ogg", "brute_die_2.ogg", "brute_die_3.ogg"],
+   "gain": 0.2897,
+   "seconds": [2.93, 2.93],
+   "far": 20,
+   "from": "M, R"
+  },
+  "brute_step": {
+   "label": "the brute walks",
+   "files": ["brute_step_1.ogg", "brute_step_2.ogg", "brute_step_3.ogg", "brute_step_4.ogg", "brute_step_5.ogg", "brute_step_6.ogg"],
+   "gain": 0.4219,
+   "seconds": [0.36, 0.47],
+   "far": 10,
+   "from": "K, R, W"
+  },
+  "brute_slam": {
+   "label": "the brute strikes the ground",
+   "files": ["brute_slam_1.ogg", "brute_slam_2.ogg", "brute_slam_3.ogg", "brute_slam_4.ogg"],
+   "gain": 1.1663,
+   "seconds": [1.14, 1.23],
+   "far": 20,
+   "from": "B, K"
+  },
+  "brute_struck": {
+   "label": "a blow on thick hide",
+   "files": ["brute_struck_1.ogg", "brute_struck_2.ogg", "brute_struck_3.ogg", "brute_struck_4.ogg", "brute_struck_5.ogg", "brute_struck_6.ogg"],
+   "gain": 0.7744,
+   "seconds": [0.18, 0.25],
+   "far": 10,
+   "from": "B, K"
+  },
+  "crawler_nails": {
+   "label": "nails on stone in the dark",
+   "files": ["crawler_nails_1.ogg", "crawler_nails_2.ogg", "crawler_nails_3.ogg", "crawler_nails_4.ogg", "crawler_nails_5.ogg", "crawler_nails_6.ogg"],
+   "gain": 0.3551,
+   "seconds": [1.92, 2.25],
+   "far": 9,
+   "from": "B, K"
+  },
+  "crawler_click": {
+   "label": "clicking in the dark",
+   "files": ["crawler_click_1.ogg", "crawler_click_2.ogg", "crawler_click_3.ogg", "crawler_click_4.ogg", "crawler_click_5.ogg"],
+   "gain": 0.2191,
+   "seconds": [1.77, 2.2],
+   "far": 10,
+   "from": "I, R"
+  },
+  "crawler_breath": {
+   "label": "breath in the dark",
+   "files": ["crawler_breath_1.ogg", "crawler_breath_2.ogg", "crawler_breath_3.ogg", "crawler_breath_4.ogg"],
+   "gain": 0.1037,
+   "seconds": [2.08, 2.1],
+   "far": 6,
+   "from": "B, R"
+  },
+  "crawler_shriek": {
+   "label": "it shrieks",
+   "files": ["crawler_shriek_1.ogg", "crawler_shriek_2.ogg", "crawler_shriek_3.ogg", "crawler_shriek_4.ogg", "crawler_shriek_5.ogg"],
+   "gain": 0.5885,
+   "seconds": [2.37, 2.58],
+   "far": 24,
+   "from": "M, R"
+  },
+  "crawler_warn": {
+   "label": "before its spring",
+   "files": ["crawler_warn_1.ogg", "crawler_warn_2.ogg", "crawler_warn_3.ogg", "crawler_warn_4.ogg"],
+   "gain": 0.1317,
+   "seconds": [0.4, 0.4],
+   "far": 8,
+   "from": "B, K"
+  },
+  "crawler_drop": {
+   "label": "it drops down",
+   "files": ["crawler_drop_1.ogg", "crawler_drop_2.ogg", "crawler_drop_3.ogg", "crawler_drop_4.ogg"],
+   "gain": 0.8994,
+   "seconds": [0.55, 0.66],
+   "far": 12,
+   "from": "B, I, K, P"
+  },
+  "crawler_hurt": {
+   "label": "it is hurt",
+   "files": ["crawler_hurt_1.ogg", "crawler_hurt_2.ogg", "crawler_hurt_3.ogg", "crawler_hurt_4.ogg", "crawler_hurt_5.ogg"],
+   "gain": 0.3763,
+   "seconds": [0.45, 0.45],
+   "far": 14,
+   "from": "M, R"
+  },
+  "crawler_die": {
+   "label": "it dies",
+   "files": ["crawler_die_1.ogg", "crawler_die_2.ogg", "crawler_die_3.ogg"],
+   "gain": 0.3648,
+   "seconds": [3.11, 3.26],
+   "far": 16,
+   "from": "I, M, R"
+  },
+  "lurker_whisper": {
+   "label": "it whispers",
+   "files": ["lurker_whisper_1.ogg", "lurker_whisper_2.ogg", "lurker_whisper_3.ogg", "lurker_whisper_4.ogg", "lurker_whisper_5.ogg", "lurker_whisper_6.ogg"],
+   "gain": 0.085,
+   "seconds": [1.69, 2],
+   "far": 6,
+   "from": "M"
+  },
+  "lurker_chuckle": {
+   "label": "it chuckles",
+   "files": ["lurker_chuckle_1.ogg", "lurker_chuckle_2.ogg", "lurker_chuckle_3.ogg", "lurker_chuckle_4.ogg", "lurker_chuckle_5.ogg"],
+   "gain": 0.1804,
+   "seconds": [2.41, 2.79],
+   "far": 9,
+   "from": "M"
+  },
+  "lurker_laugh": {
+   "label": "it goes off laughing",
+   "files": ["lurker_laugh_1.ogg", "lurker_laugh_2.ogg", "lurker_laugh_3.ogg", "lurker_laugh_4.ogg"],
+   "gain": 0.164,
+   "seconds": [4.91, 4.96],
+   "far": 16,
+   "from": "K, M"
+  },
+  "lurker_fingers": {
+   "label": "long fingers on stone",
+   "files": ["lurker_fingers_1.ogg", "lurker_fingers_2.ogg", "lurker_fingers_3.ogg", "lurker_fingers_4.ogg"],
+   "gain": 0.262,
+   "seconds": [1.84, 2.59],
+   "far": 6,
+   "from": "B, K"
+  },
+  "lurker_step": {
+   "label": "it walks",
+   "files": ["lurker_step_1.ogg", "lurker_step_2.ogg", "lurker_step_3.ogg", "lurker_step_4.ogg", "lurker_step_5.ogg"],
+   "gain": 0.1292,
+   "seconds": [0.11, 0.11],
+   "far": 6,
+   "from": "B, K"
+  },
+  "lurker_swing": {
+   "label": "a long arm comes round",
+   "files": ["lurker_swing_1.ogg", "lurker_swing_2.ogg", "lurker_swing_3.ogg", "lurker_swing_4.ogg"],
+   "gain": 0.2631,
+   "seconds": [0.38, 0.4],
+   "far": 11,
+   "from": "K, Q"
+  },
+  "lurker_warn": {
+   "label": "before its blow",
+   "files": ["lurker_warn_1.ogg", "lurker_warn_2.ogg", "lurker_warn_3.ogg", "lurker_warn_4.ogg"],
+   "gain": 0.086,
+   "seconds": [0.26, 0.26],
+   "far": 6,
+   "from": "B, K"
+  },
+  "lurker_hurt": {
+   "label": "it is hurt",
+   "files": ["lurker_hurt_1.ogg", "lurker_hurt_2.ogg", "lurker_hurt_3.ogg", "lurker_hurt_4.ogg"],
+   "gain": 0.2603,
+   "seconds": [0.39, 0.44],
+   "far": 10,
+   "from": "B, R"
+  },
+  "lurker_die": {
+   "label": "it dies",
+   "files": ["lurker_die_1.ogg", "lurker_die_2.ogg"],
+   "gain": 0.2225,
+   "seconds": [2.57, 2.57],
+   "far": 12,
+   "from": "M, R"
+  },
+  "lurker_falls": {
+   "label": "it falls",
+   "files": ["lurker_falls_1.ogg", "lurker_falls_2.ogg", "lurker_falls_3.ogg"],
+   "gain": 0.77,
+   "seconds": [2.01, 2.12],
+   "far": 14,
+   "from": "B, I, K"
+  },
+  "lurker_light_out": {
+   "label": "it blows out the torch",
+   "files": ["lurker_light_out_1.ogg", "lurker_light_out_2.ogg", "lurker_light_out_3.ogg"],
+   "gain": 0.1737,
+   "seconds": [1.16, 1.6],
+   "far": 8,
+   "from": "B"
+  },
+  "giant_groan": {
+   "label": "the giant groans",
+   "files": ["giant_groan_1.ogg", "giant_groan_2.ogg", "giant_groan_3.ogg", "giant_groan_4.ogg"],
+   "gain": 0.5769,
+   "seconds": [6.63, 6.87],
+   "far": 45,
+   "from": "I, M"
+  },
+  "giant_roar": {
+   "label": "the giant roars",
+   "files": ["giant_roar_1.ogg", "giant_roar_2.ogg", "giant_roar_3.ogg"],
+   "gain": 0.6126,
+   "seconds": [6.66, 6.75],
+   "far": 50,
+   "from": "B, I, M"
+  },
+  "giant_step": {
+   "label": "the giant walks",
+   "files": ["giant_step_1.ogg", "giant_step_2.ogg", "giant_step_3.ogg", "giant_step_4.ogg", "giant_step_5.ogg"],
+   "gain": 0.977,
+   "seconds": [2.28, 2.45],
+   "far": 40,
+   "from": "B, I, K"
+  },
+  "giant_step_far": {
+   "label": "the giant walks, far off",
+   "files": ["giant_step_far_1.ogg", "giant_step_far_2.ogg", "giant_step_far_3.ogg", "giant_step_far_4.ogg"],
+   "gain": 0.7182,
+   "seconds": [4.26, 4.47],
+   "far": 300,
+   "from": "B, K"
+  },
+  "giant_warn": {
+   "label": "before its blow",
+   "files": ["giant_warn_1.ogg", "giant_warn_2.ogg", "giant_warn_3.ogg"],
+   "gain": 0.1627,
+   "seconds": [0.83, 0.85],
+   "far": 20,
+   "from": "B, I"
+  },
+  "giant_slam": {
+   "label": "it strikes",
+   "files": ["giant_slam_1.ogg", "giant_slam_2.ogg", "giant_slam_3.ogg", "giant_slam_4.ogg"],
+   "gain": 1.0557,
+   "seconds": [3.92, 3.99],
+   "far": 60,
+   "from": "B, I, K"
+  },
+  "giant_swing": {
+   "label": "a tree trunk comes round",
+   "files": ["giant_swing_1.ogg", "giant_swing_2.ogg", "giant_swing_3.ogg"],
+   "gain": 0.4571,
+   "seconds": [2.18, 2.25],
+   "far": 34,
+   "from": "Q"
+  },
+  "giant_throw": {
+   "label": "a boulder goes over",
+   "files": ["giant_throw_1.ogg", "giant_throw_2.ogg", "giant_throw_3.ogg"],
+   "gain": 0.5424,
+   "seconds": [2.49, 2.59],
+   "far": 34,
+   "from": "Q"
+  },
+  "giant_hurt": {
+   "label": "it is hurt",
+   "files": ["giant_hurt_1.ogg", "giant_hurt_2.ogg", "giant_hurt_3.ogg", "giant_hurt_4.ogg"],
+   "gain": 0.3155,
+   "seconds": [1.35, 1.4],
+   "far": 35,
+   "from": "B, I, M"
+  },
+  "giant_die": {
+   "label": "it falls",
+   "files": ["giant_die_1.ogg", "giant_die_2.ogg"],
+   "gain": 0.997,
+   "seconds": [9.11, 9.13],
+   "far": 60,
+   "from": "B, I, K, M"
+  },
+  "giant_ice": {
+   "label": "ice cracks on its back",
+   "files": ["giant_ice_1.ogg", "giant_ice_2.ogg", "giant_ice_3.ogg", "giant_ice_4.ogg", "giant_ice_5.ogg"],
+   "gain": 0.2181,
+   "seconds": [2.09, 2.41],
+   "far": 24,
+   "from": "B, I"
+  },
+  "giant_wakes": {
+   "label": "the hill gets up",
+   "files": ["giant_wakes_1.ogg", "giant_wakes_2.ogg"],
+   "gain": 0.9946,
+   "seconds": [8.56, 9.03],
+   "far": 60,
+   "from": "B, I, K, M"
+  },
+  "ancient_step": {
+   "label": "something huge walks below",
+   "files": ["ancient_step_1.ogg", "ancient_step_2.ogg", "ancient_step_3.ogg", "ancient_step_4.ogg"],
+   "gain": 0.2719,
+   "seconds": [7.38, 7.64],
+   "far": 220,
+   "from": "B, K"
+  },
+  "ancient_note": {
+   "label": "its one note",
+   "files": ["ancient_note_1.ogg", "ancient_note_2.ogg"],
+   "gain": 0.409,
+   "seconds": [11.93, 11.94],
+   "far": 400,
+   "from": "B, M"
+  },
+  "ancient_breath": {
+   "label": "it breathes",
+   "files": ["ancient_breath_1.ogg", "ancient_breath_2.ogg"],
+   "gain": 0.4593,
+   "seconds": [10.65, 10.66],
+   "far": 60,
+   "from": "B"
+  },
+  "ancient_hand": {
+   "label": "its hand comes down",
+   "files": ["ancient_hand_1.ogg", "ancient_hand_2.ogg", "ancient_hand_3.ogg", "ancient_hand_4.ogg"],
+   "gain": 1.0834,
+   "seconds": [5.35, 5.72],
+   "far": 90,
+   "from": "B, K"
+  },
+  "ancient_drag": {
+   "label": "the hand is drawn along the stone",
+   "files": ["ancient_drag_1.ogg", "ancient_drag_2.ogg", "ancient_drag_3.ogg"],
+   "gain": 1.0078,
+   "seconds": [4.88, 4.96],
+   "far": 60,
+   "from": "B"
+  },
+  "to_stone": {
+   "label": "something alive turns to stone",
+   "files": ["to_stone_1.ogg", "to_stone_2.ogg", "to_stone_3.ogg", "to_stone_4.ogg"],
+   "gain": 0.4396,
+   "seconds": [2.87, 2.95],
+   "far": 16,
+   "from": "B, I, K, M"
+  },
+  "far_call": {
+   "label": "somewhere in the mountain one calls",
+   "files": ["far_call_1.ogg", "far_call_2.ogg", "far_call_3.ogg", "far_call_4.ogg"],
+   "gain": 0.0841,
+   "seconds": [9.94, 10.95],
+   "far": 60,
+   "from": "M"
+  },
+  "gentle_hum": {
+   "label": "a friendly big one hums",
+   "files": ["gentle_hum_1.ogg", "gentle_hum_2.ogg", "gentle_hum_3.ogg", "gentle_hum_4.ogg"],
+   "gain": 0.0717,
+   "seconds": [11.53, 14.81],
+   "far": 6,
+   "from": "reckoned"
+  },
+  "gentle_mumble": {
+   "label": "he mumbles",
+   "files": ["gentle_mumble_1.ogg", "gentle_mumble_2.ogg", "gentle_mumble_3.ogg", "gentle_mumble_4.ogg", "gentle_mumble_5.ogg", "gentle_mumble_6.ogg"],
+   "gain": 0.0902,
+   "seconds": [1.56, 3.64],
+   "far": 5,
+   "from": "M"
+  },
+  "gentle_laugh": {
+   "label": "he laughs",
+   "files": ["gentle_laugh_1.ogg", "gentle_laugh_2.ogg", "gentle_laugh_3.ogg"],
+   "gain": 0.1327,
+   "seconds": [1.6, 1.95],
+   "far": 8,
+   "from": "M"
+  },
+  "gentle_child": {
+   "label": "a small one speaks",
+   "files": ["gentle_child_1.ogg", "gentle_child_2.ogg", "gentle_child_3.ogg", "gentle_child_4.ogg", "gentle_child_5.ogg"],
+   "gain": 0.0977,
+   "seconds": [0.73, 1.09],
+   "far": 6,
+   "from": "R"
+  }
+ }
+}

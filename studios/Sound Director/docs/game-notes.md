@@ -7,8 +7,8 @@ the game's list of every sound it needs, in waves, is its `docs\sound-demands.md
 ## The budgets ({{GD_NAME}}, GD confirms them; Robin, 2026-11-01: the GD confirms what sizes sounds and music can be)
 
 (Copy the confirmed numbers here with the date: the format and rate, the sprite's size and length, a loop's length by
-kind of piece, the first load's weight, the loudness the game wants, the fades. `docs\rules.md` section 2 has one game's
-numbers as a start.) Example row: **Format: OGG Vorbis at 48 kHz, quality 4; effects mono, music stereo**
+kind of piece, the first load's weight, the loudness the game wants, the fades. Sections 6 and 12 of
+`C:\dev\Baldr\craft\sound.md` have numbers to start from.) Example row: **Format: OGG Vorbis at 48 kHz, quality 4; effects mono, music stereo**
 ({{GD_NAME}}, GD, 2026-11-10). **The WAV masters stay in `work\`.**
 
 ## The names the code calls (the sprite's names must match)

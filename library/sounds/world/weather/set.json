@@ -1,0 +1,97 @@
+{
+ "set": "weather",
+ "title": "Weather",
+ "how": "the long ones go round; lay thunder over rain, never one file of both",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "wind": {
+   "label": "wind",
+   "files": ["wind.ogg"],
+   "gain": 1.1966,
+   "seconds": [27, 27],
+   "loop": true,
+   "from": "B"
+  },
+  "wind_rising": {
+   "label": "a wind that rises",
+   "files": ["wind_rising.ogg"],
+   "gain": 0.2602,
+   "seconds": [18, 18],
+   "loop": true,
+   "from": "B"
+  },
+  "gust_snow": {
+   "label": "a gust over open snow",
+   "files": ["gust_snow_1.ogg", "gust_snow_2.ogg", "gust_snow_3.ogg", "gust_snow_4.ogg"],
+   "gain": 0.1816,
+   "seconds": [5.82, 5.91],
+   "far": 40,
+   "from": "M"
+  },
+  "leaves": {
+   "label": "leaves in the wind",
+   "files": ["leaves.ogg"],
+   "gain": 4.1119,
+   "seconds": [15, 15],
+   "loop": true,
+   "from": "W"
+  },
+  "rain_light": {
+   "label": "light rain",
+   "files": ["rain_light.ogg"],
+   "gain": 0.2999,
+   "seconds": [20.5, 20.5],
+   "loop": true,
+   "from": "B"
+  },
+  "rain": {
+   "label": "rain",
+   "files": ["rain.ogg"],
+   "gain": 0.176,
+   "seconds": [20.5, 20.5],
+   "loop": true,
+   "from": "B"
+  },
+  "rain_hard": {
+   "label": "hard rain",
+   "files": ["rain_hard.ogg"],
+   "gain": 0.4556,
+   "seconds": [20.5, 20.5],
+   "loop": true,
+   "from": "B"
+  },
+  "rain_on_water": {
+   "label": "rain on water",
+   "files": ["rain_on_water.ogg"],
+   "gain": 0.217,
+   "seconds": [20.5, 20.5],
+   "loop": true,
+   "from": "B"
+  },
+  "thunder": {
+   "label": "thunder",
+   "files": ["thunder_1.ogg", "thunder_2.ogg", "thunder_3.ogg", "thunder_4.ogg", "thunder_5.ogg", "thunder_6.ogg", "thunder_7.ogg"],
+   "gain": 0.4803,
+   "seconds": [9.82, 10.99],
+   "far": 90,
+   "from": "B"
+  },
+  "lightning": {
+   "label": "lightning strikes close by",
+   "files": ["lightning_1.ogg", "lightning_2.ogg", "lightning_3.ogg", "lightning_4.ogg"],
+   "gain": 0.5245,
+   "seconds": [8.71, 9.02],
+   "far": 60,
+   "from": "B, I"
+  },
+  "snowfield": {
+   "label": "open snow, a quiet place",
+   "files": ["snowfield.ogg"],
+   "gain": 0.1401,
+   "seconds": [30, 30],
+   "loop": true,
+   "from": "B, M"
+  }
+ }
+}

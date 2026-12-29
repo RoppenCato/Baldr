@@ -1,0 +1,287 @@
+{
+ "set": "work",
+ "title": "Wood, stone, building and crafts",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "chop": {
+   "label": "an axe into wood",
+   "files": ["chop_1.ogg", "chop_2.ogg", "chop_3.ogg", "chop_4.ogg", "chop_5.ogg", "chop_6.ogg", "chop_7.ogg"],
+   "gain": 1.0377,
+   "seconds": [0.14, 0.45],
+   "from": "W"
+  },
+  "trunk_creaks": {
+   "label": "a trunk creaks",
+   "files": ["trunk_creaks_1.ogg", "trunk_creaks_2.ogg", "trunk_creaks_3.ogg", "trunk_creaks_4.ogg"],
+   "gain": 0.3037,
+   "seconds": [2.14, 2.85],
+   "from": "A, R"
+  },
+  "trunk_cracks": {
+   "label": "a trunk cracks through",
+   "files": ["trunk_cracks_1.ogg", "trunk_cracks_2.ogg", "trunk_cracks_3.ogg", "trunk_cracks_4.ogg"],
+   "gain": 1.0138,
+   "seconds": [0.96, 1.1],
+   "from": "I, R, W"
+  },
+  "tree_falls": {
+   "label": "a tree falls",
+   "files": ["tree_falls_1.ogg", "tree_falls_2.ogg", "tree_falls_3.ogg", "tree_falls_4.ogg"],
+   "gain": 1.0283,
+   "seconds": [4.76, 5.35],
+   "from": "A, I, W"
+  },
+  "trunk_lands": {
+   "label": "the trunk lands",
+   "files": ["trunk_lands_1.ogg", "trunk_lands_2.ogg", "trunk_lands_3.ogg", "trunk_lands_4.ogg"],
+   "gain": 0.9226,
+   "seconds": [1.57, 1.89],
+   "from": "B, I, W"
+  },
+  "log_lands": {
+   "label": "a log lands",
+   "files": ["log_lands_1.ogg", "log_lands_2.ogg", "log_lands_3.ogg", "log_lands_4.ogg", "log_lands_5.ogg"],
+   "gain": 0.4004,
+   "seconds": [0.11, 0.3],
+   "from": "K, R"
+  },
+  "wood_breaks": {
+   "label": "wood breaks",
+   "files": ["wood_breaks_1.ogg", "wood_breaks_2.ogg", "wood_breaks_3.ogg", "wood_breaks_4.ogg"],
+   "gain": 0.6259,
+   "seconds": [0.26, 0.62],
+   "from": "R, W"
+  },
+  "pick_rock": {
+   "label": "a pick on rock",
+   "files": ["pick_rock_1.ogg", "pick_rock_2.ogg", "pick_rock_3.ogg", "pick_rock_4.ogg", "pick_rock_5.ogg"],
+   "gain": 0.9336,
+   "seconds": [0.21, 0.27],
+   "from": "B, K"
+  },
+  "pick_rings": {
+   "label": "the pick rings on hard rock",
+   "files": ["pick_rings_1.ogg", "pick_rings_2.ogg", "pick_rings_3.ogg", "pick_rings_4.ogg"],
+   "gain": 0.6865,
+   "seconds": [0.87, 0.9],
+   "from": "B, K, R"
+  },
+  "ore": {
+   "label": "the pick finds ore",
+   "files": ["ore_1.ogg", "ore_2.ogg", "ore_3.ogg", "ore_4.ogg", "ore_5.ogg"],
+   "gain": 0.6522,
+   "seconds": [0.33, 0.49],
+   "far": 14,
+   "from": "B, K"
+  },
+  "plant_cut": {
+   "label": "a plant cut",
+   "files": ["plant_cut_1.ogg", "plant_cut_2.ogg", "plant_cut_3.ogg", "plant_cut_4.ogg"],
+   "gain": 0.4226,
+   "seconds": [0.2, 0.26],
+   "from": "W"
+  },
+  "bush": {
+   "label": "a bush brushed",
+   "files": ["bush_1.ogg", "bush_2.ogg", "bush_3.ogg", "bush_4.ogg", "bush_5.ogg", "bush_6.ogg"],
+   "gain": 0.637,
+   "seconds": [0.46, 0.47],
+   "from": "W"
+  },
+  "bush_picked": {
+   "label": "berries picked",
+   "files": ["bush_picked_1.ogg", "bush_picked_2.ogg", "bush_picked_3.ogg", "bush_picked_4.ogg", "bush_picked_5.ogg"],
+   "gain": 0.5956,
+   "seconds": [0.3, 0.32],
+   "from": "W"
+  },
+  "take": {
+   "label": "picked up",
+   "files": ["take_1.ogg", "take_2.ogg", "take_3.ogg", "take_4.ogg", "take_5.ogg"],
+   "gain": 0.2832,
+   "seconds": [0.19, 0.19],
+   "from": "K"
+  },
+  "stone": {
+   "label": "a stone set down",
+   "files": ["stone_1.ogg", "stone_2.ogg", "stone_3.ogg", "stone_4.ogg", "stone_5.ogg"],
+   "gain": 0.7595,
+   "seconds": [0.19, 0.23],
+   "from": "B, K"
+  },
+  "stone_lift": {
+   "label": "a great stone taken up or laid",
+   "files": ["stone_lift_1.ogg", "stone_lift_2.ogg", "stone_lift_3.ogg", "stone_lift_4.ogg", "stone_lift_5.ogg"],
+   "gain": 0.4072,
+   "seconds": [0.43, 0.69],
+   "far": 9,
+   "from": "B, K"
+  },
+  "build_place": {
+   "label": "a piece set in place",
+   "files": ["build_place_1.ogg", "build_place_2.ogg", "build_place_3.ogg", "build_place_4.ogg", "build_place_5.ogg"],
+   "gain": 0.3281,
+   "seconds": [0.09, 0.23],
+   "from": "K, R, W"
+  },
+  "build_remove": {
+   "label": "a piece taken up",
+   "files": ["build_remove_1.ogg", "build_remove_2.ogg", "build_remove_3.ogg"],
+   "gain": 0.2834,
+   "seconds": [0.35, 0.4],
+   "from": "R"
+  },
+  "build_falls": {
+   "label": "a piece falls",
+   "files": ["build_falls_1.ogg", "build_falls_2.ogg", "build_falls_3.ogg", "build_falls_4.ogg"],
+   "gain": 0.3494,
+   "seconds": [0.44, 0.6],
+   "from": "R"
+  },
+  "make_hand": {
+   "label": "made by hand",
+   "files": ["make_hand_1.ogg", "make_hand_2.ogg", "make_hand_3.ogg", "make_hand_4.ogg", "make_hand_5.ogg"],
+   "gain": 0.2288,
+   "seconds": [0.83, 0.89],
+   "from": "K, R"
+  },
+  "make_bench": {
+   "label": "made at a workbench",
+   "files": ["make_bench_1.ogg", "make_bench_2.ogg", "make_bench_3.ogg", "make_bench_4.ogg"],
+   "gain": 0.2313,
+   "seconds": [1.28, 1.33],
+   "from": "R, W"
+  },
+  "make_loom": {
+   "label": "made at a loom",
+   "files": ["make_loom_1.ogg", "make_loom_2.ogg", "make_loom_3.ogg", "make_loom_4.ogg"],
+   "gain": 0.2166,
+   "seconds": [1.22, 1.22],
+   "from": "B, K, R"
+  },
+  "make_done": {
+   "label": "it is done",
+   "files": ["make_done_1.ogg", "make_done_2.ogg", "make_done_3.ogg", "make_done_4.ogg"],
+   "gain": 0.202,
+   "seconds": [0.18, 0.18],
+   "from": "K, R"
+  },
+  "anvil": {
+   "label": "a smith's anvil",
+   "files": ["anvil_1.ogg", "anvil_2.ogg", "anvil_3.ogg", "anvil_4.ogg", "anvil_5.ogg"],
+   "gain": 0.2393,
+   "seconds": [2.66, 3.47],
+   "far": 26,
+   "from": "K"
+  },
+  "smith_strike": {
+   "label": "hammer on hot iron",
+   "files": ["smith_strike_1.ogg", "smith_strike_2.ogg", "smith_strike_3.ogg"],
+   "gain": 0.2144,
+   "seconds": [4.1, 4.21],
+   "far": 20,
+   "from": "K, R"
+  },
+  "furnace": {
+   "label": "a furnace",
+   "files": ["furnace.ogg"],
+   "gain": 0.2323,
+   "seconds": [16, 16],
+   "loop": true,
+   "far": 9,
+   "from": "B, I"
+  },
+  "metal_poured": {
+   "label": "metal poured",
+   "files": ["metal_poured_1.ogg", "metal_poured_2.ogg", "metal_poured_3.ogg"],
+   "gain": 0.165,
+   "seconds": [1.71, 1.75],
+   "far": 8,
+   "from": "B"
+  },
+  "quench": {
+   "label": "hot iron in water",
+   "files": ["quench_1.ogg", "quench_2.ogg", "quench_3.ogg"],
+   "gain": 0.2449,
+   "seconds": [1.22, 1.49],
+   "far": 14,
+   "from": "B"
+  },
+  "saw": {
+   "label": "a plank is sawn",
+   "files": ["saw_1.ogg", "saw_2.ogg", "saw_3.ogg", "saw_4.ogg"],
+   "gain": 0.1489,
+   "seconds": [3.32, 3.41],
+   "far": 14,
+   "from": "K"
+  },
+  "adze": {
+   "label": "an adze takes a chip",
+   "files": ["adze_1.ogg", "adze_2.ogg", "adze_3.ogg", "adze_4.ogg", "adze_5.ogg", "adze_6.ogg"],
+   "gain": 0.5027,
+   "seconds": [0.11, 0.12],
+   "far": 12,
+   "from": "K, W"
+  },
+  "rivet": {
+   "label": "a rivet knocked home",
+   "files": ["rivet_1.ogg", "rivet_2.ogg", "rivet_3.ogg", "rivet_4.ogg", "rivet_5.ogg", "rivet_6.ogg"],
+   "gain": 0.311,
+   "seconds": [0.14, 0.2],
+   "far": 14,
+   "from": "K"
+  },
+  "plank": {
+   "label": "a board clapped in place",
+   "files": ["plank_1.ogg", "plank_2.ogg", "plank_3.ogg", "plank_4.ogg"],
+   "gain": 0.3826,
+   "seconds": [0.19, 0.21],
+   "far": 14,
+   "from": "K, R"
+  },
+  "skinning": {
+   "label": "a beast is skinned",
+   "files": ["skinning_1.ogg", "skinning_2.ogg", "skinning_3.ogg", "skinning_4.ogg", "skinning_5.ogg"],
+   "gain": 0.5753,
+   "seconds": [0.63, 0.68],
+   "from": "B, K, P"
+  },
+  "ice_creaks": {
+   "label": "thin ice creaks",
+   "files": ["ice_creaks_1.ogg", "ice_creaks_2.ogg", "ice_creaks_3.ogg", "ice_creaks_4.ogg"],
+   "gain": 0.2148,
+   "seconds": [0.68, 0.98],
+   "from": "I, through a sheet of ice reckoned here (`through_ice`)"
+  },
+  "ice_cracks": {
+   "label": "ice cracks",
+   "files": ["ice_cracks_1.ogg", "ice_cracks_2.ogg", "ice_cracks_3.ogg", "ice_cracks_4.ogg"],
+   "gain": 0.5536,
+   "seconds": [0.51, 0.6],
+   "from": "I, through a sheet of ice reckoned here (`through_ice`)"
+  },
+  "ice_breaks": {
+   "label": "through the ice",
+   "files": ["ice_breaks_1.ogg", "ice_breaks_2.ogg", "ice_breaks_3.ogg", "ice_breaks_4.ogg"],
+   "gain": 0.6799,
+   "seconds": [1.38, 1.55],
+   "from": "B, I, P"
+  },
+  "ice_cut": {
+   "label": "a hole cut in the ice",
+   "files": ["ice_cut_1.ogg", "ice_cut_2.ogg", "ice_cut_3.ogg", "ice_cut_4.ogg", "ice_cut_5.ogg"],
+   "gain": 0.8926,
+   "seconds": [0.25, 0.29],
+   "from": "B, I, K"
+  },
+  "ice_sings": {
+   "label": "a frozen lake sings, far off",
+   "files": ["ice_sings_1.ogg", "ice_sings_2.ogg", "ice_sings_3.ogg", "ice_sings_4.ogg", "ice_sings_5.ogg"],
+   "gain": 0.0591,
+   "seconds": [4.36, 7.82],
+   "from": "I, through four kilometres of the same ice"
+  }
+ }
+}

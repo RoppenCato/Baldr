@@ -1,0 +1,423 @@
+{
+ "set": "magic",
+ "title": "Magic, powers and rites",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "power_ready": {
+   "label": "a power is ready",
+   "files": ["power_ready_1.ogg", "power_ready_2.ogg", "power_ready_3.ogg"],
+   "gain": 0.187,
+   "seconds": [1.41, 1.43],
+   "from": "B"
+  },
+  "power_let_go": {
+   "label": "a power let go",
+   "files": ["power_let_go_1.ogg", "power_let_go_2.ogg", "power_let_go_3.ogg", "power_let_go_4.ogg"],
+   "gain": 0.2271,
+   "seconds": [0.61, 0.62],
+   "from": "B, Q"
+  },
+  "power_chosen": {
+   "label": "a new power goes into him",
+   "files": ["power_chosen_1.ogg", "power_chosen_2.ogg", "power_chosen_3.ogg"],
+   "gain": 0.3018,
+   "seconds": [2.4, 2.41],
+   "from": "B, Q"
+  },
+  "power_grows": {
+   "label": "a step stronger",
+   "files": ["power_grows_1.ogg", "power_grows_2.ogg"],
+   "gain": 0.2939,
+   "seconds": [2.36, 2.36],
+   "from": "B"
+  },
+  "rune_fills": {
+   "label": "a carved sign fills with light",
+   "files": ["rune_fills_1.ogg", "rune_fills_2.ogg", "rune_fills_3.ogg"],
+   "gain": 0.1607,
+   "seconds": [1.99, 1.99],
+   "far": 7,
+   "from": "B, K"
+  },
+  "rune_wakes": {
+   "label": "a stone wakes",
+   "files": ["rune_wakes_1.ogg", "rune_wakes_2.ogg", "rune_wakes_3.ogg", "rune_wakes_4.ogg"],
+   "gain": 0.0691,
+   "seconds": [0.89, 0.89],
+   "far": 6,
+   "from": "K"
+  },
+  "stone_set": {
+   "label": "a stone set in place",
+   "files": ["stone_set_1.ogg", "stone_set_2.ogg", "stone_set_3.ogg", "stone_set_4.ogg"],
+   "gain": 0.2576,
+   "seconds": [0.71, 0.72],
+   "from": "B"
+  },
+  "ground_slam": {
+   "label": "the ground passes the blow on",
+   "files": ["ground_slam_1.ogg", "ground_slam_2.ogg", "ground_slam_3.ogg", "ground_slam_4.ogg"],
+   "gain": 1.1424,
+   "seconds": [0.76, 0.93],
+   "from": "B, K"
+  },
+  "long_leap": {
+   "label": "a long leap",
+   "files": ["long_leap_1.ogg", "long_leap_2.ogg", "long_leap_3.ogg", "long_leap_4.ogg"],
+   "gain": 0.2583,
+   "seconds": [0.68, 0.72],
+   "from": "K, Q"
+  },
+  "blink": {
+   "label": "gone, and there",
+   "files": ["blink_1.ogg", "blink_2.ogg", "blink_3.ogg", "blink_4.ogg"],
+   "gain": 0.1986,
+   "seconds": [0.46, 0.46],
+   "from": "K, Q"
+  },
+  "cold": {
+   "label": "cold",
+   "files": ["cold_1.ogg", "cold_2.ogg", "cold_3.ogg", "cold_4.ogg"],
+   "gain": 0.2942,
+   "seconds": [1.07, 1.08],
+   "far": 12,
+   "from": "B, I"
+  },
+  "burn": {
+   "label": "fire",
+   "files": ["burn_1.ogg", "burn_2.ogg", "burn_3.ogg", "burn_4.ogg"],
+   "gain": 0.2394,
+   "seconds": [1.34, 1.35],
+   "far": 14,
+   "from": "B, I, Q"
+  },
+  "fear": {
+   "label": "a roar that frightens",
+   "files": ["fear_1.ogg", "fear_2.ogg", "fear_3.ogg"],
+   "gain": 0.356,
+   "seconds": [3.33, 3.65],
+   "far": 26,
+   "from": "H"
+  },
+  "bleed": {
+   "label": "a wound that does not close",
+   "files": ["bleed_1.ogg", "bleed_2.ogg", "bleed_3.ogg", "bleed_4.ogg"],
+   "gain": 0.4773,
+   "seconds": [0.79, 0.79],
+   "far": 9,
+   "from": "B, I, P"
+  },
+  "spark": {
+   "label": "lightning leaps from one to the next",
+   "files": ["spark_1.ogg", "spark_2.ogg", "spark_3.ogg", "spark_4.ogg", "spark_5.ogg"],
+   "gain": 0.8075,
+   "seconds": [0.31, 0.31],
+   "far": 18,
+   "from": "I"
+  },
+  "water_power": {
+   "label": "water answers",
+   "files": ["water_power_1.ogg", "water_power_2.ogg", "water_power_3.ogg"],
+   "gain": 0.2933,
+   "seconds": [1.25, 1.28],
+   "from": "B"
+  },
+  "stone_rises": {
+   "label": "a stone breaks up out of the ground",
+   "files": ["stone_rises_1.ogg", "stone_rises_2.ogg", "stone_rises_3.ogg", "stone_rises_4.ogg", "stone_rises_5.ogg"],
+   "gain": 0.4642,
+   "seconds": [3.93, 4.15],
+   "far": 9,
+   "from": "B, I, K, W"
+  },
+  "stone_shatters": {
+   "label": "a stone shatters",
+   "files": ["stone_shatters_1.ogg", "stone_shatters_2.ogg", "stone_shatters_3.ogg", "stone_shatters_4.ogg", "stone_shatters_5.ogg"],
+   "gain": 0.7056,
+   "seconds": [2.5, 2.68],
+   "far": 14,
+   "from": "B, I, K"
+  },
+  "ground_breaks": {
+   "label": "the ground breaks in a line",
+   "files": ["ground_breaks_1.ogg", "ground_breaks_2.ogg", "ground_breaks_3.ogg", "ground_breaks_4.ogg"],
+   "gain": 0.948,
+   "seconds": [1.5, 1.55],
+   "far": 20,
+   "from": "B, I, K"
+  },
+  "whirl": {
+   "label": "all the way round",
+   "files": ["whirl_1.ogg", "whirl_2.ogg", "whirl_3.ogg", "whirl_4.ogg"],
+   "gain": 0.4222,
+   "seconds": [0.74, 0.79],
+   "far": 14,
+   "from": "K, Q, W"
+  },
+  "long_sweep": {
+   "label": "the blow goes on through them all",
+   "files": ["long_sweep_1.ogg", "long_sweep_2.ogg", "long_sweep_3.ogg", "long_sweep_4.ogg"],
+   "gain": 0.4175,
+   "seconds": [1.26, 1.33],
+   "far": 22,
+   "from": "Q, W"
+  },
+  "thunder_blow": {
+   "label": "lightning on the struck",
+   "files": ["thunder_blow_1.ogg", "thunder_blow_2.ogg", "thunder_blow_3.ogg"],
+   "gain": 0.8876,
+   "seconds": [2.46, 2.48],
+   "far": 45,
+   "from": "B, I, K"
+  },
+  "stoop_up": {
+   "label": "up for a blow from above",
+   "files": ["stoop_up_1.ogg", "stoop_up_2.ogg", "stoop_up_3.ogg"],
+   "gain": 0.4671,
+   "seconds": [0.71, 0.72],
+   "far": 16,
+   "from": "K, M, Q"
+  },
+  "stoop_down": {
+   "label": "down on him",
+   "files": ["stoop_down_1.ogg", "stoop_down_2.ogg", "stoop_down_3.ogg"],
+   "gain": 1.0658,
+   "seconds": [1.15, 1.19],
+   "far": 30,
+   "from": "B, I, K, Q, R"
+  },
+  "charge": {
+   "label": "a charge behind the shield",
+   "files": ["charge_1.ogg", "charge_2.ogg", "charge_3.ogg", "charge_4.ogg"],
+   "gain": 0.5416,
+   "seconds": [0.89, 0.89],
+   "far": 16,
+   "from": "K, M, Q"
+  },
+  "charge_hit": {
+   "label": "the charge strikes home",
+   "files": ["charge_hit_1.ogg", "charge_hit_2.ogg", "charge_hit_3.ogg"],
+   "gain": 1.2143,
+   "seconds": [0.43, 0.46],
+   "far": 26,
+   "from": "B, I, K, R"
+  },
+  "chain_hook": {
+   "label": "a chain runs out and is hauled in",
+   "files": ["chain_hook_1.ogg", "chain_hook_2.ogg", "chain_hook_3.ogg", "chain_hook_4.ogg"],
+   "gain": 0.397,
+   "seconds": [0.87, 0.89],
+   "far": 16,
+   "from": "B, K, Q, R"
+  },
+  "shield_thrown": {
+   "label": "a shield flies and spins",
+   "files": ["shield_thrown_1.ogg", "shield_thrown_2.ogg", "shield_thrown_3.ogg"],
+   "gain": 0.3526,
+   "seconds": [1.24, 1.25],
+   "far": 20,
+   "from": "K, Q"
+  },
+  "hare_leap": {
+   "label": "a light leap",
+   "files": ["hare_leap_1.ogg", "hare_leap_2.ogg", "hare_leap_3.ogg", "hare_leap_4.ogg", "hare_leap_5.ogg"],
+   "gain": 0.3793,
+   "seconds": [0.36, 0.38],
+   "far": 9,
+   "from": "K, Q"
+  },
+  "vanish": {
+   "label": "gone from their eyes",
+   "files": ["vanish_1.ogg", "vanish_2.ogg", "vanish_3.ogg"],
+   "gain": 0.1631,
+   "seconds": [1.46, 1.48],
+   "far": 8,
+   "from": "B, K, Q"
+  },
+  "vanish_blow": {
+   "label": "the blow nobody saw",
+   "files": ["vanish_blow_1.ogg", "vanish_blow_2.ogg", "vanish_blow_3.ogg"],
+   "gain": 1.0853,
+   "seconds": [0.47, 0.9],
+   "far": 14,
+   "from": "B, I, K, N, P, Q"
+  },
+  "glide": {
+   "label": "a cloak opens, he glides",
+   "files": ["glide_1.ogg", "glide_2.ogg", "glide_3.ogg"],
+   "gain": 0.5365,
+   "seconds": [2.27, 2.29],
+   "far": 18,
+   "from": "B, K, M"
+  },
+  "light_road": {
+   "label": "a road of lights",
+   "files": ["light_road_1.ogg", "light_road_2.ogg"],
+   "gain": 0.3083,
+   "seconds": [4.72, 4.77],
+   "far": 20,
+   "from": "I"
+  },
+  "great_shot": {
+   "label": "a great arrow",
+   "files": ["great_shot_1.ogg", "great_shot_2.ogg", "great_shot_3.ogg"],
+   "gain": 0.8083,
+   "seconds": [0.4, 0.4],
+   "far": 18,
+   "from": "A, N, Q, R, U"
+  },
+  "great_shot_hits": {
+   "label": "it goes in",
+   "files": ["great_shot_hits_1.ogg", "great_shot_hits_2.ogg", "great_shot_hits_3.ogg"],
+   "gain": 1.0914,
+   "seconds": [0.72, 0.72],
+   "far": 20,
+   "from": "B, I, K, P, W"
+  },
+  "arrow_rain": {
+   "label": "many arrows up",
+   "files": ["arrow_rain_1.ogg", "arrow_rain_2.ogg", "arrow_rain_3.ogg"],
+   "gain": 0.6615,
+   "seconds": [0.81, 0.82],
+   "far": 18,
+   "from": "N, Q, R, U"
+  },
+  "arrow_rain_falls": {
+   "label": "they fall",
+   "files": ["arrow_rain_falls_1.ogg", "arrow_rain_falls_2.ogg", "arrow_rain_falls_3.ogg"],
+   "gain": 0.3582,
+   "seconds": [1.48, 1.52],
+   "far": 26,
+   "from": "Q"
+  },
+  "comes_home": {
+   "label": "thrown, and it will come back",
+   "files": ["comes_home_1.ogg", "comes_home_2.ogg", "comes_home_3.ogg"],
+   "gain": 0.4596,
+   "seconds": [0.7, 0.75],
+   "far": 16,
+   "from": "Q"
+  },
+  "comes_home_turns": {
+   "label": "it turns back",
+   "files": ["comes_home_turns_1.ogg", "comes_home_turns_2.ogg", "comes_home_turns_3.ogg"],
+   "gain": 0.4639,
+   "seconds": [0.85, 0.88],
+   "far": 18,
+   "from": "K, Q"
+  },
+  "fire_shot": {
+   "label": "a fire arrow",
+   "files": ["fire_shot_1.ogg", "fire_shot_2.ogg", "fire_shot_3.ogg"],
+   "gain": 0.4871,
+   "seconds": [0.62, 0.66],
+   "far": 16,
+   "from": "B, N, Q, R, U"
+  },
+  "fire_shot_bursts": {
+   "label": "it bursts into flame",
+   "files": ["fire_shot_bursts_1.ogg", "fire_shot_bursts_2.ogg", "fire_shot_bursts_3.ogg"],
+   "gain": 0.6273,
+   "seconds": [1.76, 1.76],
+   "far": 30,
+   "from": "B, I, K, Q"
+  },
+  "line_shot": {
+   "label": "a rope runs out",
+   "files": ["line_shot_1.ogg", "line_shot_2.ogg", "line_shot_3.ogg"],
+   "gain": 0.764,
+   "seconds": [0.59, 0.59],
+   "far": 16,
+   "from": "K, N, R, U"
+  },
+  "line_pulls": {
+   "label": "it takes him with it",
+   "files": ["line_pulls_1.ogg", "line_pulls_2.ogg", "line_pulls_3.ogg"],
+   "gain": 0.3545,
+   "seconds": [0.79, 0.88],
+   "far": 14,
+   "from": "B, K, Q"
+  },
+  "heavy_landing": {
+   "label": "landing like a giant",
+   "files": ["heavy_landing_1.ogg", "heavy_landing_2.ogg", "heavy_landing_3.ogg"],
+   "gain": 1.1701,
+   "seconds": [1.06, 1.09],
+   "far": 26,
+   "from": "B, K"
+  },
+  "stone_guard": {
+   "label": "skin of stone",
+   "files": ["stone_guard_1.ogg", "stone_guard_2.ogg", "stone_guard_3.ogg"],
+   "gain": 0.7379,
+   "seconds": [0.27, 0.59],
+   "far": 12,
+   "from": "B, K"
+  },
+  "not_dead_yet": {
+   "label": "he gets up again",
+   "files": ["not_dead_yet_1.ogg", "not_dead_yet_2.ogg"],
+   "gain": 0.9982,
+   "seconds": [5.28, 5.43],
+   "far": 40,
+   "from": "B, H, K, R"
+  },
+  "keen_sight": {
+   "label": "seeing what is hidden",
+   "files": ["keen_sight_1.ogg", "keen_sight_2.ogg", "keen_sight_3.ogg"],
+   "gain": 0.1222,
+   "seconds": [2.36, 2.36],
+   "from": "B, M"
+  },
+  "rite_rise": {
+   "label": "the rise before the strike",
+   "files": ["rite_rise_1.ogg", "rite_rise_2.ogg"],
+   "gain": 0.2252,
+   "seconds": [7.9, 7.9],
+   "far": 60,
+   "from": "B, S"
+  },
+  "rite_voice": {
+   "label": "a voice after it",
+   "files": ["rite_voice_1.ogg", "rite_voice_2.ogg", "rite_voice_3.ogg"],
+   "gain": 0.1105,
+   "seconds": [15.44, 16.25],
+   "far": 40,
+   "from": "M"
+  },
+  "horn": {
+   "label": "a great horn",
+   "files": ["horn_1.ogg", "horn_2.ogg", "horn_3.ogg"],
+   "gain": 0.1652,
+   "seconds": [5.07, 5.52],
+   "far": 30,
+   "from": "S"
+  },
+  "horn_war": {
+   "label": "the horn of alarm",
+   "files": ["horn_war_1.ogg", "horn_war_2.ogg", "horn_war_3.ogg"],
+   "gain": 0.3616,
+   "seconds": [5.2, 5.41],
+   "far": 70,
+   "from": "S"
+  },
+  "horn_answer": {
+   "label": "a horn answers from over the hill",
+   "files": ["horn_answer_1.ogg", "horn_answer_2.ogg"],
+   "gain": 0.1418,
+   "seconds": [6.61, 6.82],
+   "far": 260,
+   "from": "S"
+  },
+  "drum": {
+   "label": "a great drum",
+   "files": ["drum_1.ogg", "drum_2.ogg", "drum_3.ogg", "drum_4.ogg"],
+   "gain": 0.3554,
+   "seconds": [2.21, 2.27],
+   "far": 16,
+   "from": "S"
+  }
+ }
+}

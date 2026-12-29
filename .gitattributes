@@ -14,3 +14,5 @@
 *.res binary
 *.ttf binary
 *.woff2 binary
+*.flac binary
+*.mid binary

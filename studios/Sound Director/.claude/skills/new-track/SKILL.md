@@ -1,12 +1,12 @@
 ---
 name: new-track
-description: Compose a music track for {{GAME}} in Sonic Pi (a region, a town, a shop, a fight, a boss, the title, a menu) and finish it as a seamless loop the game can play. Use to finish the candidate Robin picked after three-songs, or when he asks for exactly one piece ("just make the shop loop", "write the ramp for the boss"). Writes the source under music/, renders one mix to out/music/<name>/ and delivers with notes, an MP3, the game's file and the phone page. A new song request with no versions yet starts with three-songs, not here.
+description: Compose a music track for {{GAME}} (a region, a town, a shop, a fight, a boss, the title, a menu) and finish it as a seamless loop the game can play. Use to finish the candidate Robin picked after three-songs, or when he asks for exactly one piece ("just make the shop loop", "write the ramp for the boss"). Writes the song for the band (or for Sonic Pi), renders one mix to out/music/<name>/ and delivers with notes, an MP3, the game's file and the phone page. A new song request with no versions yet starts with three-songs, not here.
 ---
 
 # A new track
 
-Never touch `{{GAME_FOLDER}}\Game Developer`. Read `docs\direction.md`, `docs\rules.md` (section 3 is Robin's own rules
-from his verdicts) and `docs\pipeline.md` first. If Robin asked for a song and no versions exist, the skill `three-songs`
+Never touch `{{GAME_FOLDER}}\Game Developer`. Read `docs\direction.md`, `C:\dev\Baldr\craft\music.md`
+(sections 1, 2 and 4: which way, the band, the tune) and `docs\pipeline.md` first. If Robin asked for a song and no versions exist, the skill `three-songs`
 comes first; this skill finishes the pick.
 
 ## 1. The place before the notes
@@ -27,7 +27,13 @@ comes first; this skill finishes the pick.
 - **The length is the budget's** (`docs\game-notes.md`): a title loop 30 to 45 s, a fight 45 to 60 s, a main theme up to
   2.5 minutes, unless {{GD_NAME}}, GD says otherwise.
 
-## 2. Write it in the template
+## 2. Write it
+
+**For the band (the usual way):** copy `music\band\songs\village.js` or `quick-hands.js` to `music\band\songs\<name>.js`, put the plan in its head, write chords, rows and tune, and run
+`node music\band\play.js <name>` (20 s, silent). Read its table: a bar 4 dB under its neighbours is a hole. If it should be grand, let soundbox play the tune as strings or choir over it (section 3 of `craft\music.md`).
+Then go on at step 4.
+
+**In Sonic Pi** (electronic music):
 
 - Copy `music\_template.rb` to `music\<place>\<name>.rb`; load `music\_lib.rb` (and `music\_fight.rb` for a fight). Keep
   `STEM` and `PASSES` as they are: the renderer rewrites them. One mix, no layers (Robin, 2026-10-14).
@@ -36,7 +42,7 @@ comes first; this skill finishes the pick.
 - Humanise from the seeded stream (`use_random_seed` once at the top); drums tight, the lead loose.
 - Write the last bar so nothing with a strong fundamental crosses the loop point.
 
-## 3. Hear and measure
+## 3. Render and measure (Sonic Pi)
 
 - `tools\sonicpi-play.cmd music\<place>\<name>.rb 30 --silent` to check for errors (audible only when Robin wants to hear).
 - `node tools\render-track.js music\<place>\<name>.rb` renders the mix and prints the per-bar loudness. A section
@@ -45,7 +51,8 @@ comes first; this skill finishes the pick.
 
 ## 4. Deliver
 
-- `--deliver` copies the loop and `manifest.json` into `out\music\<name>\`; encode `full.mp3` (`tools\mp3.js`) and the
+- **The band's** `.wav` and `.ogg` lie in `work\music\`: check the join (`node tools\loop-joins.js`), copy them with the song's source and an MP3 (`tools\mp3.js`) to `out\music\<name>\`, and write `manifest.json` by hand: bpm, bars, loop_seconds, sample_rate, peak, lufs.
+- **Sonic Pi's:** `--deliver` copies the loop and `manifest.json` into `out\music\<name>\`; encode `full.mp3` (`tools\mp3.js`) and the
   game's file in the format {{GD_NAME}}, GD confirmed (`ffmpeg -i full.wav -c:a libvorbis -q:a 4 <name>.ogg`); check the
   size against the budget.
 - `NOTES.md`: what it is for, the form and the hook in words, the loop length in seconds and samples, the measurements,

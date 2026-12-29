@@ -1,0 +1,372 @@
+{
+ "set": "fight",
+ "title": "Blades, shields and blows",
+ "how": "hits and blocks are cut to begin at once; play the warning well before the blow",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "swish": {
+   "label": "a swing",
+   "files": ["swish_1.ogg", "swish_2.ogg", "swish_3.ogg", "swish_4.ogg", "swish_5.ogg", "swish_6.ogg"],
+   "gain": 0.2705,
+   "seconds": [0.31, 0.32],
+   "from": "Q"
+  },
+  "swish_heavy": {
+   "label": "a heavy swing",
+   "files": ["swish_heavy_1.ogg", "swish_heavy_2.ogg", "swish_heavy_3.ogg", "swish_heavy_4.ogg"],
+   "gain": 0.2509,
+   "seconds": [0.42, 0.44],
+   "from": "Q"
+  },
+  "swish_spear": {
+   "label": "a spear's thrust",
+   "files": ["swish_spear_1.ogg", "swish_spear_2.ogg", "swish_spear_3.ogg", "swish_spear_4.ogg"],
+   "gain": 0.2341,
+   "seconds": [0.23, 0.23],
+   "from": "Q"
+  },
+  "swish_great": {
+   "label": "a two-handed swing",
+   "files": ["swish_great_1.ogg", "swish_great_2.ogg", "swish_great_3.ogg", "swish_great_4.ogg"],
+   "gain": 0.3262,
+   "seconds": [0.55, 0.57],
+   "from": "Q"
+  },
+  "hit": {
+   "label": "a blow lands on a body",
+   "files": ["hit_1.ogg", "hit_2.ogg", "hit_3.ogg", "hit_4.ogg", "hit_5.ogg", "hit_6.ogg"],
+   "gain": 1.0689,
+   "seconds": [0.27, 0.28],
+   "from": "B, I, P"
+  },
+  "hit_club": {
+   "label": "a club lands",
+   "files": ["hit_club_1.ogg", "hit_club_2.ogg", "hit_club_3.ogg", "hit_club_4.ogg"],
+   "gain": 0.7156,
+   "seconds": [0.28, 0.29],
+   "from": "B, I, P, R"
+  },
+  "hit_great": {
+   "label": "a two-handed blow lands",
+   "files": ["hit_great_1.ogg", "hit_great_2.ogg", "hit_great_3.ogg", "hit_great_4.ogg", "hit_great_5.ogg"],
+   "gain": 1.0735,
+   "seconds": [0.43, 0.5],
+   "from": "B, I, K, P, R, W"
+  },
+  "hit_maul": {
+   "label": "a great hammer lands",
+   "files": ["hit_maul_1.ogg", "hit_maul_2.ogg", "hit_maul_3.ogg", "hit_maul_4.ogg", "hit_maul_5.ogg"],
+   "gain": 0.9273,
+   "seconds": [0.15, 0.23],
+   "from": "B, I, K, P, R"
+  },
+  "hit_spikes": {
+   "label": "a morning star lands",
+   "files": ["hit_spikes_1.ogg", "hit_spikes_2.ogg", "hit_spikes_3.ogg", "hit_spikes_4.ogg", "hit_spikes_5.ogg"],
+   "gain": 1.0679,
+   "seconds": [0.26, 0.36],
+   "from": "B, I, P, R"
+  },
+  "hit_mace": {
+   "label": "a mace lands",
+   "files": ["hit_mace_1.ogg", "hit_mace_2.ogg", "hit_mace_3.ogg", "hit_mace_4.ogg", "hit_mace_5.ogg"],
+   "gain": 0.8975,
+   "seconds": [0.08, 0.14],
+   "far": 14,
+   "from": "B, I, K"
+  },
+  "hit_axe": {
+   "label": "an axe bites",
+   "files": ["hit_axe_1.ogg", "hit_axe_2.ogg", "hit_axe_3.ogg", "hit_axe_4.ogg", "hit_axe_5.ogg"],
+   "gain": 0.8142,
+   "seconds": [0.3, 0.36],
+   "far": 14,
+   "from": "B, I, K, P, W"
+  },
+  "hit_knife": {
+   "label": "a knife goes in",
+   "files": ["hit_knife_1.ogg", "hit_knife_2.ogg", "hit_knife_3.ogg", "hit_knife_4.ogg", "hit_knife_5.ogg"],
+   "gain": 0.9184,
+   "seconds": [0.24, 0.26],
+   "far": 9,
+   "from": "B, I, N, P"
+  },
+  "hit_iron": {
+   "label": "iron on iron",
+   "files": ["hit_iron_1.ogg", "hit_iron_2.ogg", "hit_iron_3.ogg", "hit_iron_4.ogg", "hit_iron_5.ogg"],
+   "gain": 0.5354,
+   "seconds": [0.2, 0.34],
+   "far": 14,
+   "from": "B, K, R"
+  },
+  "hit_mail": {
+   "label": "on mail",
+   "files": ["hit_mail_1.ogg", "hit_mail_2.ogg", "hit_mail_3.ogg", "hit_mail_4.ogg", "hit_mail_5.ogg"],
+   "gain": 0.6837,
+   "seconds": [0.23, 0.24],
+   "far": 14,
+   "from": "B, K, R"
+  },
+  "hit_scales": {
+   "label": "on small plates",
+   "files": ["hit_scales_1.ogg", "hit_scales_2.ogg", "hit_scales_3.ogg", "hit_scales_4.ogg", "hit_scales_5.ogg"],
+   "gain": 0.6305,
+   "seconds": [0.18, 0.18],
+   "far": 14,
+   "from": "B, K, R"
+  },
+  "hit_padded": {
+   "label": "on a padded coat",
+   "files": ["hit_padded_1.ogg", "hit_padded_2.ogg", "hit_padded_3.ogg", "hit_padded_4.ogg", "hit_padded_5.ogg"],
+   "gain": 0.7445,
+   "seconds": [0.22, 0.22],
+   "far": 14,
+   "from": "B, K"
+  },
+  "hit_helmet": {
+   "label": "on a helmet",
+   "files": ["hit_helmet_1.ogg", "hit_helmet_2.ogg", "hit_helmet_3.ogg", "hit_helmet_4.ogg", "hit_helmet_5.ogg"],
+   "gain": 1.0949,
+   "seconds": [0.11, 0.14],
+   "from": "B, K, R"
+  },
+  "hit_shield": {
+   "label": "on a shield",
+   "files": ["hit_shield_1.ogg", "hit_shield_2.ogg", "hit_shield_3.ogg", "hit_shield_4.ogg", "hit_shield_5.ogg"],
+   "gain": 1.1362,
+   "seconds": [0.09, 0.21],
+   "from": "R, W"
+  },
+  "hit_shield_painted": {
+   "label": "on a painted shield",
+   "files": ["hit_shield_painted_1.ogg", "hit_shield_painted_2.ogg", "hit_shield_painted_3.ogg", "hit_shield_painted_4.ogg", "hit_shield_painted_5.ogg"],
+   "gain": 0.9136,
+   "seconds": [0.11, 0.21],
+   "far": 14,
+   "from": "K, R"
+  },
+  "hit_shield_bound": {
+   "label": "on a shield bound with iron",
+   "files": ["hit_shield_bound_1.ogg", "hit_shield_bound_2.ogg", "hit_shield_bound_3.ogg", "hit_shield_bound_4.ogg", "hit_shield_bound_5.ogg"],
+   "gain": 0.8448,
+   "seconds": [0.17, 0.31],
+   "far": 14,
+   "from": "K, R"
+  },
+  "block": {
+   "label": "blocked",
+   "files": ["block_1.ogg", "block_2.ogg", "block_3.ogg", "block_4.ogg", "block_5.ogg"],
+   "gain": 1.0921,
+   "seconds": [0.13, 0.24],
+   "from": "P, R, W"
+  },
+  "parry_clear": {
+   "label": "parried, clear",
+   "files": ["parry_clear_1.ogg", "parry_clear_2.ogg", "parry_clear_3.ogg", "parry_clear_4.ogg"],
+   "gain": 1.0565,
+   "seconds": [0.64, 0.73],
+   "from": "K"
+  },
+  "parry_singing": {
+   "label": "parried, the blade sings",
+   "files": ["parry_singing_1.ogg", "parry_singing_2.ogg", "parry_singing_3.ogg", "parry_singing_4.ogg"],
+   "gain": 0.9258,
+   "seconds": [1.01, 1.02],
+   "from": "B, K"
+  },
+  "parry_iron_oak": {
+   "label": "parried, iron and oak",
+   "files": ["parry_iron_oak_1.ogg", "parry_iron_oak_2.ogg", "parry_iron_oak_3.ogg", "parry_iron_oak_4.ogg"],
+   "gain": 0.9892,
+   "seconds": [0.68, 0.7],
+   "from": "K, R"
+  },
+  "parry_dry": {
+   "label": "parried, dry",
+   "files": ["parry_dry_1.ogg", "parry_dry_2.ogg", "parry_dry_3.ogg", "parry_dry_4.ogg"],
+   "gain": 1.0542,
+   "seconds": [0.19, 0.28],
+   "from": "K, R"
+  },
+  "guard_broken": {
+   "label": "the guard is broken",
+   "files": ["guard_broken_1.ogg", "guard_broken_2.ogg", "guard_broken_3.ogg"],
+   "gain": 0.3852,
+   "seconds": [0.6, 0.6],
+   "from": "R, W"
+  },
+  "shield_up": {
+   "label": "the shield goes up: boards and straps",
+   "files": ["shield_up_1.ogg", "shield_up_2.ogg", "shield_up_3.ogg", "shield_up_4.ogg", "shield_up_5.ogg"],
+   "gain": 0.5839,
+   "seconds": [0.16, 0.17],
+   "from": "K, R, U"
+  },
+  "shield_up_firm": {
+   "label": "the shield goes up: a firm snap",
+   "files": ["shield_up_firm_1.ogg", "shield_up_firm_2.ogg", "shield_up_firm_3.ogg", "shield_up_firm_4.ogg", "shield_up_firm_5.ogg"],
+   "gain": 0.5325,
+   "seconds": [0.09, 0.11],
+   "from": "R"
+  },
+  "shield_up_straps": {
+   "label": "the shield goes up: straps pulled tight",
+   "files": ["shield_up_straps_1.ogg", "shield_up_straps_2.ogg", "shield_up_straps_3.ogg", "shield_up_straps_4.ogg", "shield_up_straps_5.ogg"],
+   "gain": 0.592,
+   "seconds": [0.1, 0.13],
+   "from": "K, R, U"
+  },
+  "shield_stop": {
+   "label": "your blow stops on a shield",
+   "files": ["shield_stop_1.ogg", "shield_stop_2.ogg", "shield_stop_3.ogg", "shield_stop_4.ogg", "shield_stop_5.ogg"],
+   "gain": 1.0803,
+   "seconds": [0.12, 0.13],
+   "from": "K, R"
+  },
+  "shield_break": {
+   "label": "a shield beaten aside",
+   "files": ["shield_break_1.ogg", "shield_break_2.ogg", "shield_break_3.ogg", "shield_break_4.ogg"],
+   "gain": 1.0821,
+   "seconds": [0.3, 0.3],
+   "from": "K, Q, R"
+  },
+  "shields_close": {
+   "label": "a line of shields shuts",
+   "files": ["shields_close_1.ogg", "shields_close_2.ogg", "shields_close_3.ogg", "shields_close_4.ogg"],
+   "gain": 0.8689,
+   "seconds": [1.55, 1.66],
+   "far": 18,
+   "from": "K, R"
+  },
+  "shields_beat": {
+   "label": "blades beaten on shields",
+   "files": ["shields_beat_1.ogg", "shields_beat_2.ogg", "shields_beat_3.ogg"],
+   "gain": 0.6538,
+   "seconds": [4.58, 4.65],
+   "far": 30,
+   "from": "H, K, R"
+  },
+  "shield_wall_breaks": {
+   "label": "the wall of shields breaks",
+   "files": ["shield_wall_breaks_1.ogg", "shield_wall_breaks_2.ogg", "shield_wall_breaks_3.ogg"],
+   "gain": 0.7998,
+   "seconds": [2.71, 2.84],
+   "far": 24,
+   "from": "H, K, R"
+  },
+  "dodge": {
+   "label": "a dodge",
+   "files": ["dodge_1.ogg", "dodge_2.ogg", "dodge_3.ogg", "dodge_4.ogg"],
+   "gain": 0.2462,
+   "seconds": [0.31, 0.32],
+   "from": "K, Q"
+  },
+  "weapon_drawn": {
+   "label": "taken in hand",
+   "files": ["weapon_drawn_1.ogg", "weapon_drawn_2.ogg", "weapon_drawn_3.ogg", "weapon_drawn_4.ogg", "weapon_drawn_5.ogg"],
+   "gain": 0.9774,
+   "seconds": [0.19, 0.28],
+   "from": "K, N"
+  },
+  "leap_slam": {
+   "label": "a leap, the blow into the ground",
+   "files": ["leap_slam_1.ogg", "leap_slam_2.ogg", "leap_slam_3.ogg", "leap_slam_4.ogg"],
+   "gain": 0.8363,
+   "seconds": [0.19, 0.33],
+   "from": "B, K, U, W"
+  },
+  "leap_stab": {
+   "label": "a leap, the point first",
+   "files": ["leap_stab_1.ogg", "leap_stab_2.ogg", "leap_stab_3.ogg", "leap_stab_4.ogg"],
+   "gain": 0.4109,
+   "seconds": [0.24, 0.24],
+   "from": "K, Q, U"
+  },
+  "kill_unheard": {
+   "label": "from behind, unheard",
+   "files": ["kill_unheard_1.ogg", "kill_unheard_2.ogg", "kill_unheard_3.ogg"],
+   "gain": 0.3778,
+   "seconds": [1.08, 1.1],
+   "from": "B, H, I, K, P, R"
+  },
+  "arms_dropped": {
+   "label": "he throws down his arms",
+   "files": ["arms_dropped_1.ogg", "arms_dropped_2.ogg", "arms_dropped_3.ogg", "arms_dropped_4.ogg"],
+   "gain": 0.3819,
+   "seconds": [0.63, 0.9],
+   "far": 10,
+   "from": "K, R"
+  },
+  "armour_on": {
+   "label": "armour put on",
+   "files": ["armour_on_1.ogg", "armour_on_2.ogg", "armour_on_3.ogg"],
+   "gain": 0.1512,
+   "seconds": [1.36, 1.48],
+   "from": "B, K"
+  },
+  "helmet_on": {
+   "label": "a helmet put on",
+   "files": ["helmet_on_1.ogg", "helmet_on_2.ogg", "helmet_on_3.ogg"],
+   "gain": 0.1702,
+   "seconds": [0.66, 0.66],
+   "from": "K, R"
+  },
+  "hurt": {
+   "label": "being hit",
+   "files": ["hurt_1.ogg", "hurt_2.ogg", "hurt_3.ogg", "hurt_4.ogg", "hurt_5.ogg"],
+   "gain": 0.9195,
+   "seconds": [0.26, 0.28],
+   "from": "B, I, K, P"
+  },
+  "hurt_voice": {
+   "label": "being hit, with a voice",
+   "files": ["hurt_voice_1.ogg", "hurt_voice_2.ogg", "hurt_voice_3.ogg", "hurt_voice_4.ogg", "hurt_voice_5.ogg"],
+   "gain": 0.6353,
+   "seconds": [0.28, 0.38],
+   "from": "B, H, I, K, P"
+  },
+  "falls_dead": {
+   "label": "a body falls dead",
+   "files": ["falls_dead_1.ogg", "falls_dead_2.ogg", "falls_dead_3.ogg", "falls_dead_4.ogg"],
+   "gain": 0.3489,
+   "seconds": [0.33, 0.51],
+   "from": "B, K, P"
+  },
+  "warn": {
+   "label": "a blow is coming (quiet, as Robin wants it)",
+   "files": ["warn_1.ogg", "warn_2.ogg", "warn_3.ogg", "warn_4.ogg", "warn_5.ogg"],
+   "gain": 0.0721,
+   "seconds": [0.21, 0.21],
+   "from": "B, K"
+  },
+  "warn_man": {
+   "label": "a blow is coming, a man",
+   "files": ["warn_man_1.ogg", "warn_man_2.ogg", "warn_man_3.ogg", "warn_man_4.ogg", "warn_man_5.ogg", "warn_man_6.ogg"],
+   "gain": 0.0602,
+   "seconds": [0.21, 0.21],
+   "from": "B, K"
+  },
+  "warn_wolf": {
+   "label": "a blow is coming, a wolf",
+   "files": ["warn_wolf_1.ogg", "warn_wolf_2.ogg", "warn_wolf_3.ogg", "warn_wolf_4.ogg", "warn_wolf_5.ogg"],
+   "gain": 0.0637,
+   "seconds": [0.2, 0.2],
+   "from": "B, M, K"
+  },
+  "warn_boar": {
+   "label": "a blow is coming, a boar",
+   "files": ["warn_boar_1.ogg", "warn_boar_2.ogg", "warn_boar_3.ogg", "warn_boar_4.ogg", "warn_boar_5.ogg"],
+   "gain": 0.0815,
+   "seconds": [0.13, 0.26],
+   "from": "M, K"
+  },
+  "warn_bear": {
+   "label": "a blow is coming, a bear",
+   "files": ["warn_bear_1.ogg", "warn_bear_2.ogg", "warn_bear_3.ogg", "warn_bear_4.ogg", "warn_bear_5.ogg"],
+   "gain": 0.0959,
+   "seconds": [0.19, 0.36],
+   "from": "M, K"
+  }
+ }
+}

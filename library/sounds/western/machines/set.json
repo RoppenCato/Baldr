@@ -1,0 +1,206 @@
+{
+ "set": "machines",
+ "title": "Trains, engines and horses",
+ "how": "the long ones go round",
+ "game": "Shooter",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "train_bed": {
+   "label": "train bed",
+   "files": ["train_bed.ogg"],
+   "gain": 0.18,
+   "seconds": [38.4, 38.4],
+   "loop": true
+  },
+  "train_engine": {
+   "label": "train engine",
+   "files": ["train_engine.ogg"],
+   "gain": 0.15,
+   "seconds": [9.6, 9.6],
+   "loop": true,
+   "peak_ms": [3920]
+  },
+  "train_whistle": {
+   "label": "train whistle",
+   "files": ["train_whistle_1.ogg", "train_whistle_2.ogg", "train_whistle_3.ogg"],
+   "gain": 0.232,
+   "seconds": [1.55, 2.82],
+   "peak_ms": [366, 353, 1394]
+  },
+  "train_wind": {
+   "label": "train wind",
+   "files": ["train_wind.ogg"],
+   "gain": 0.15,
+   "seconds": [36, 36],
+   "loop": true
+  },
+  "car_rattle": {
+   "label": "car rattle",
+   "files": ["car_rattle.ogg"],
+   "gain": 0.056,
+   "seconds": [4.8, 4.8],
+   "loop": true,
+   "peak_ms": [4211]
+  },
+  "coupling": {
+   "label": "coupling",
+   "files": ["coupling_1.ogg", "coupling_2.ogg", "coupling_3.ogg"],
+   "gain": 0.313,
+   "seconds": [0.29, 0.4],
+   "peak_ms": [42, 40, 45]
+  },
+  "engine_start": {
+   "label": "engine start",
+   "files": ["engine_start.ogg"],
+   "gain": 0.485,
+   "seconds": [5, 5],
+   "peak_ms": [1890]
+  },
+  "steam_engine": {
+   "label": "steam engine",
+   "files": ["steam_engine.ogg"],
+   "gain": 0.214,
+   "seconds": [4, 4],
+   "loop": true,
+   "peak_ms": [1365]
+  },
+  "steam_off": {
+   "label": "steam off",
+   "files": ["steam_off_1.ogg", "steam_off_2.ogg"],
+   "gain": 0.188,
+   "seconds": [1.14, 1.56],
+   "peak_ms": [26, 16]
+  },
+  "ore_bed": {
+   "label": "ore bed",
+   "files": ["ore_bed.ogg"],
+   "gain": 0.2,
+   "seconds": [14, 14],
+   "loop": true
+  },
+  "ore_start": {
+   "label": "ore start",
+   "files": ["ore_start.ogg"],
+   "gain": 0.398,
+   "seconds": [2.9, 2.9],
+   "peak_ms": [810]
+  },
+  "ore_stop": {
+   "label": "ore stop",
+   "files": ["ore_stop.ogg"],
+   "gain": 0.563,
+   "seconds": [0.49, 0.49],
+   "peak_ms": [5]
+  },
+  "ore_brake": {
+   "label": "ore brake",
+   "files": ["ore_brake.ogg"],
+   "gain": 0.531,
+   "seconds": [2.6, 2.6],
+   "peak_ms": [395]
+  },
+  "winch": {
+   "label": "winch",
+   "files": ["winch.ogg"],
+   "gain": 0.38,
+   "seconds": [3, 3],
+   "loop": true,
+   "peak_ms": [27]
+  },
+  "winch_stop": {
+   "label": "winch stop",
+   "files": ["winch_stop.ogg"],
+   "gain": 0.398,
+   "seconds": [0.52, 0.52],
+   "peak_ms": [5]
+  },
+  "clockwork": {
+   "label": "clockwork",
+   "files": ["clockwork.ogg"],
+   "gain": 0.137,
+   "seconds": [6, 6],
+   "loop": true,
+   "peak_ms": [572]
+  },
+  "carousel": {
+   "label": "carousel",
+   "files": ["carousel.ogg"],
+   "gain": 0.224,
+   "seconds": [8, 8],
+   "loop": true,
+   "peak_ms": [2164]
+  },
+  "water_wheel": {
+   "label": "water wheel",
+   "files": ["water_wheel.ogg"],
+   "gain": 0.174,
+   "seconds": [8, 8],
+   "loop": true,
+   "peak_ms": [4556]
+  },
+  "horse_step": {
+   "label": "horse step",
+   "files": ["horse_step_1.ogg", "horse_step_2.ogg", "horse_step_3.ogg", "horse_step_4.ogg"],
+   "gain": 0.257,
+   "seconds": [0.15, 0.15],
+   "peak_ms": [9, 10, 10, 10]
+  },
+  "horse_step_wood": {
+   "label": "horse step wood",
+   "files": ["horse_step_wood_1.ogg", "horse_step_wood_2.ogg", "horse_step_wood_3.ogg", "horse_step_wood_4.ogg"],
+   "gain": 0.216,
+   "seconds": [0.18, 0.19],
+   "peak_ms": [7, 10, 8, 7]
+  },
+  "horse_snort": {
+   "label": "horse snort",
+   "files": ["horse_snort_1.ogg", "horse_snort_2.ogg", "horse_snort_3.ogg", "horse_snort_4.ogg"],
+   "gain": 0.191,
+   "seconds": [0.5, 0.63],
+   "peak_ms": [157, 238, 435, 189]
+  },
+  "horse_cry": {
+   "label": "horse cry",
+   "files": ["horse_cry_1.ogg", "horse_cry_2.ogg", "horse_cry_3.ogg"],
+   "gain": 0.221,
+   "seconds": [0.93, 1.47],
+   "peak_ms": [1021, 684, 838]
+  },
+  "horse_paw": {
+   "label": "horse paw",
+   "files": ["horse_paw_1.ogg", "horse_paw_2.ogg", "horse_paw_3.ogg"],
+   "gain": 0.32,
+   "seconds": [0.47, 0.47],
+   "peak_ms": [10, 10, 10]
+  },
+  "horse_pull": {
+   "label": "horse pull",
+   "files": ["horse_pull_1.ogg", "horse_pull_2.ogg", "horse_pull_3.ogg"],
+   "gain": 0.403,
+   "seconds": [0.54, 0.6],
+   "peak_ms": [144, 171, 292]
+  },
+  "horse_drink": {
+   "label": "horse drink",
+   "files": ["horse_drink_1.ogg", "horse_drink_2.ogg", "horse_drink_3.ogg"],
+   "gain": 0.045,
+   "seconds": [1.22, 1.26],
+   "peak_ms": [176, 193, 255]
+  },
+  "horse_chew": {
+   "label": "horse chew",
+   "files": ["horse_chew_1.ogg", "horse_chew_2.ogg", "horse_chew_3.ogg"],
+   "gain": 0.082,
+   "seconds": [1.5, 1.7],
+   "peak_ms": [91, 755, 172]
+  },
+  "mare_canter": {
+   "label": "mare canter",
+   "files": ["mare_canter.ogg"],
+   "gain": 0.16,
+   "seconds": [4.96, 4.96],
+   "loop": true,
+   "peak_ms": [4126]
+  }
+ }
+}

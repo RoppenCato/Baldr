@@ -1,0 +1,234 @@
+{
+ "set": "places",
+ "title": "Places and crowds",
+ "how": "beds that go round, and single things to lay over them at random; the crowds are several laid over each other, so that no word is heard",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "harbour": {
+   "label": "a harbour by day",
+   "files": ["harbour.ogg"],
+   "gain": 0.3167,
+   "seconds": [26, 26],
+   "loop": true,
+   "from": "B, K, M"
+  },
+  "harbour_night": {
+   "label": "a harbour by night",
+   "files": ["harbour_night.ogg"],
+   "gain": 0.1717,
+   "seconds": [24, 24],
+   "loop": true,
+   "from": "B, K, M"
+  },
+  "market": {
+   "label": "a market",
+   "files": ["market.ogg"],
+   "gain": 0.2045,
+   "seconds": [28, 28],
+   "loop": true,
+   "from": "K, M, R"
+  },
+  "street": {
+   "label": "a street in a town",
+   "files": ["street.ogg"],
+   "gain": 0.1933,
+   "seconds": [26, 26],
+   "loop": true,
+   "from": "B, K, M"
+  },
+  "town_night": {
+   "label": "a town by night",
+   "files": ["town_night.ogg"],
+   "gain": 0.0568,
+   "seconds": [28, 28],
+   "loop": true,
+   "from": "B, K, M"
+  },
+  "tavern": {
+   "label": "a tavern",
+   "files": ["tavern.ogg"],
+   "gain": 0.1325,
+   "seconds": [26, 26],
+   "loop": true,
+   "from": "B, I, K, M"
+  },
+  "church": {
+   "label": "within a church",
+   "files": ["church.ogg"],
+   "gain": 0.0609,
+   "seconds": [26, 26],
+   "loop": true,
+   "from": "K"
+  },
+  "castle": {
+   "label": "up at a castle",
+   "files": ["castle.ogg"],
+   "gain": 0.1786,
+   "seconds": [26, 26],
+   "loop": true,
+   "from": "B, K, M, R"
+  },
+  "winter_town": {
+   "label": "a small town in the snow",
+   "files": ["winter_town.ogg"],
+   "gain": 0.0706,
+   "seconds": [30, 30],
+   "loop": true,
+   "from": "B, I, K, M"
+  },
+  "winter_market": {
+   "label": "a market in the snow",
+   "files": ["winter_market.ogg"],
+   "gain": 0.1473,
+   "seconds": [28, 28],
+   "loop": true,
+   "from": "B, I, K, M"
+  },
+  "warm_room": {
+   "label": "a warm room, storm outside",
+   "files": ["warm_room.ogg"],
+   "gain": 0.108,
+   "seconds": [26, 26],
+   "loop": true,
+   "from": "B, I, K"
+  },
+  "frozen_shore": {
+   "label": "a frozen fjord",
+   "files": ["frozen_shore.ogg"],
+   "gain": 0.0574,
+   "seconds": [30, 30],
+   "loop": true,
+   "from": "B, I"
+  },
+  "deep_cave": {
+   "label": "a deep cave",
+   "files": ["deep_cave.ogg"],
+   "gain": 0.0851,
+   "seconds": [32, 32],
+   "loop": true,
+   "from": "B, K, M"
+  },
+  "town_awake": {
+   "label": "the whole place is up and arming",
+   "files": ["town_awake.ogg"],
+   "gain": 0.0926,
+   "seconds": [18, 18],
+   "loop": true,
+   "far": 40,
+   "from": "B, H, K, R"
+  },
+  "bell_great": {
+   "label": "a great bell",
+   "files": ["bell_great_1.ogg", "bell_great_2.ogg", "bell_great_3.ogg"],
+   "gain": 0.2835,
+   "seconds": [11.5, 11.55],
+   "far": 90,
+   "from": "K"
+  },
+  "bell_small": {
+   "label": "a small bell",
+   "files": ["bell_small_1.ogg", "bell_small_2.ogg", "bell_small_3.ogg"],
+   "gain": 0.1114,
+   "seconds": [2.34, 2.37],
+   "far": 22,
+   "from": "K"
+  },
+  "cart": {
+   "label": "a cart goes by",
+   "files": ["cart_1.ogg", "cart_2.ogg", "cart_3.ogg"],
+   "gain": 0.362,
+   "seconds": [6.59, 6.75],
+   "far": 20,
+   "from": "B, K, M"
+  },
+  "sleigh": {
+   "label": "a horse and sledge",
+   "files": ["sleigh_1.ogg", "sleigh_2.ogg", "sleigh_3.ogg"],
+   "gain": 0.1499,
+   "seconds": [6.88, 6.91],
+   "far": 24,
+   "from": "B, K"
+  },
+  "children": {
+   "label": "children at play",
+   "files": ["children_1.ogg", "children_2.ogg", "children_3.ogg", "children_4.ogg"],
+   "gain": 0.0832,
+   "seconds": [6.34, 6.42],
+   "far": 24,
+   "from": "M"
+  },
+  "chant": {
+   "label": "monks sing",
+   "files": ["chant_1.ogg", "chant_2.ogg", "chant_3.ogg"],
+   "gain": 0.1162,
+   "seconds": [15.49, 15.6],
+   "far": 30,
+   "from": "reckoned"
+  },
+  "lyre": {
+   "label": "somebody plays a lyre indoors",
+   "files": ["lyre_1.ogg", "lyre_2.ogg", "lyre_3.ogg"],
+   "gain": 0.0732,
+   "seconds": [11.14, 11.58],
+   "far": 30,
+   "from": "S"
+  },
+  "loom_far": {
+   "label": "somebody weaves behind the wall",
+   "files": ["loom_far_1.ogg", "loom_far_2.ogg", "loom_far_3.ogg", "loom_far_4.ogg"],
+   "gain": 0.1182,
+   "seconds": [5.22, 6.71],
+   "far": 9,
+   "from": "B, K"
+  },
+  "neighbours": {
+   "label": "two talk over a fence",
+   "files": ["neighbours_1.ogg", "neighbours_2.ogg", "neighbours_3.ogg", "neighbours_4.ogg", "neighbours_5.ogg"],
+   "gain": 0.0754,
+   "seconds": [7.9, 9.96],
+   "far": 8,
+   "from": "M"
+  },
+  "seller_calls": {
+   "label": "a seller calls",
+   "files": ["seller_calls_1.ogg", "seller_calls_2.ogg", "seller_calls_3.ogg", "seller_calls_4.ogg", "seller_calls_5.ogg", "seller_calls_6.ogg"],
+   "gain": 0.1905,
+   "seconds": [2.66, 3.43],
+   "far": 22,
+   "from": "H, M"
+  },
+  "quay_call": {
+   "label": "a ship calls to the quay",
+   "files": ["quay_call_1.ogg", "quay_call_2.ogg", "quay_call_3.ogg", "quay_call_4.ogg"],
+   "gain": 0.1884,
+   "seconds": [3.37, 3.4],
+   "far": 26,
+   "from": "H"
+  },
+  "quay_load": {
+   "label": "a load is set down on the quay",
+   "files": ["quay_load_1.ogg", "quay_load_2.ogg", "quay_load_3.ogg", "quay_load_4.ogg"],
+   "gain": 0.5173,
+   "seconds": [3.69, 5.02],
+   "far": 18,
+   "from": "B, K, W"
+  },
+  "night_watch": {
+   "label": "the watchman's round",
+   "files": ["night_watch_1.ogg", "night_watch_2.ogg", "night_watch_3.ogg"],
+   "gain": 0.1613,
+   "seconds": [5.21, 6.47],
+   "far": 30,
+   "from": "B, H, K, R"
+  },
+  "snore": {
+   "label": "a man asleep",
+   "files": ["snore_1.ogg", "snore_2.ogg", "snore_3.ogg"],
+   "gain": 0.1377,
+   "seconds": [1.85, 1.86],
+   "far": 4,
+   "from": "R"
+  }
+ }
+}

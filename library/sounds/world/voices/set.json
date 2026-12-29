@@ -1,0 +1,135 @@
+{
+ "set": "voices",
+ "title": "Men's voices, without words",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "man_struck": {
+   "label": "a man struck",
+   "files": ["man_struck_1.ogg", "man_struck_2.ogg", "man_struck_3.ogg", "man_struck_4.ogg", "man_struck_5.ogg", "man_struck_6.ogg"],
+   "gain": 0.2268,
+   "seconds": [0.21, 0.45],
+   "from": "H"
+  },
+  "war_cry": {
+   "label": "a war cry",
+   "files": ["war_cry_1.ogg", "war_cry_2.ogg", "war_cry_3.ogg", "war_cry_4.ogg", "war_cry_5.ogg", "war_cry_6.ogg"],
+   "gain": 0.3102,
+   "seconds": [0.46, 1.09],
+   "from": "H"
+  },
+  "war_cry_great": {
+   "label": "a great war cry",
+   "files": ["war_cry_great_1.ogg", "war_cry_great_2.ogg", "war_cry_great_3.ogg"],
+   "gain": 0.6305,
+   "seconds": [3.95, 4.03],
+   "far": 45,
+   "from": "H, M"
+  },
+  "shout_warn": {
+   "label": "who is there?",
+   "files": ["shout_warn_1.ogg", "shout_warn_2.ogg", "shout_warn_3.ogg", "shout_warn_4.ogg", "shout_warn_5.ogg", "shout_warn_6.ogg"],
+   "gain": 0.2476,
+   "seconds": [1.41, 1.67],
+   "far": 12,
+   "from": "H"
+  },
+  "shout_alarm": {
+   "label": "to arms",
+   "files": ["shout_alarm_1.ogg", "shout_alarm_2.ogg", "shout_alarm_3.ogg", "shout_alarm_4.ogg", "shout_alarm_5.ogg", "shout_alarm_6.ogg", "shout_alarm_7.ogg"],
+   "gain": 0.4155,
+   "seconds": [2.81, 4.07],
+   "far": 22,
+   "from": "H"
+  },
+  "shout_order": {
+   "label": "an order",
+   "files": ["shout_order_1.ogg", "shout_order_2.ogg", "shout_order_3.ogg", "shout_order_4.ogg", "shout_order_5.ogg", "shout_order_6.ogg"],
+   "gain": 0.3558,
+   "seconds": [1.49, 2.15],
+   "far": 16,
+   "from": "H"
+  },
+  "shout_charge": {
+   "label": "they come",
+   "files": ["shout_charge_1.ogg", "shout_charge_2.ogg", "shout_charge_3.ogg", "shout_charge_4.ogg", "shout_charge_5.ogg", "shout_charge_6.ogg", "shout_charge_7.ogg", "shout_charge_8.ogg"],
+   "gain": 0.4493,
+   "seconds": [1.82, 3.16],
+   "far": 20,
+   "from": "H"
+  },
+  "shout_pain": {
+   "label": "in pain",
+   "files": ["shout_pain_1.ogg", "shout_pain_2.ogg", "shout_pain_3.ogg", "shout_pain_4.ogg", "shout_pain_5.ogg", "shout_pain_6.ogg", "shout_pain_7.ogg", "shout_pain_8.ogg"],
+   "gain": 0.245,
+   "seconds": [1.21, 1.53],
+   "far": 11,
+   "from": "H"
+  },
+  "shout_die": {
+   "label": "a man falls",
+   "files": ["shout_die_1.ogg", "shout_die_2.ogg", "shout_die_3.ogg", "shout_die_4.ogg", "shout_die_5.ogg", "shout_die_6.ogg"],
+   "gain": 0.279,
+   "seconds": [1.62, 2.2],
+   "far": 13,
+   "from": "H, R"
+  },
+  "shout_flee": {
+   "label": "he runs for it",
+   "files": ["shout_flee_1.ogg", "shout_flee_2.ogg", "shout_flee_3.ogg", "shout_flee_4.ogg", "shout_flee_5.ogg"],
+   "gain": 0.2734,
+   "seconds": [2.11, 2.62],
+   "far": 14,
+   "from": "B, H"
+  },
+  "shout_mutter": {
+   "label": "a mutter out of the dark",
+   "files": ["shout_mutter_1.ogg", "shout_mutter_2.ogg", "shout_mutter_3.ogg", "shout_mutter_4.ogg"],
+   "gain": 0.1898,
+   "seconds": [1.14, 1.57],
+   "far": 9,
+   "from": "H"
+  },
+  "shout_crew": {
+   "label": "your men answer",
+   "files": ["shout_crew_1.ogg", "shout_crew_2.ogg", "shout_crew_3.ogg", "shout_crew_4.ogg"],
+   "gain": 0.4302,
+   "seconds": [2.43, 2.86],
+   "far": 24,
+   "from": "H, M"
+  },
+  "cheer": {
+   "label": "they live, and shout",
+   "files": ["cheer_1.ogg", "cheer_2.ogg", "cheer_3.ogg"],
+   "gain": 0.4563,
+   "seconds": [4.11, 4.31],
+   "far": 30,
+   "from": "H, K"
+  },
+  "cry_fear": {
+   "label": "a cry of fear",
+   "files": ["cry_fear_1.ogg", "cry_fear_2.ogg", "cry_fear_3.ogg", "cry_fear_4.ogg", "cry_fear_5.ogg", "cry_fear_6.ogg"],
+   "gain": 0.2395,
+   "seconds": [1.56, 2.88],
+   "far": 15,
+   "from": "H, M"
+  },
+  "crowd_fear": {
+   "label": "people fleeing, some way off",
+   "files": ["crowd_fear_1.ogg", "crowd_fear_2.ogg", "crowd_fear_3.ogg"],
+   "gain": 0.1779,
+   "seconds": [7.82, 8.15],
+   "far": 28,
+   "from": "K, M"
+  },
+  "crowd_breath": {
+   "label": "a crowd draws its breath",
+   "files": ["crowd_breath_1.ogg", "crowd_breath_2.ogg", "crowd_breath_3.ogg"],
+   "gain": 0.1805,
+   "seconds": [1.65, 1.79],
+   "far": 10,
+   "from": "B"
+  }
+ }
+}

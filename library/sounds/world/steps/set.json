@@ -1,0 +1,153 @@
+{
+ "set": "steps",
+ "title": "Steps, jumping and swimming",
+ "how": "one foot a file, five to eight takes: never the same twice running",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "step_grass": {
+   "label": "on grass",
+   "files": ["step_grass_1.ogg", "step_grass_2.ogg", "step_grass_3.ogg", "step_grass_4.ogg", "step_grass_5.ogg", "step_grass_6.ogg", "step_grass_7.ogg", "step_grass_8.ogg"],
+   "gain": 0.108,
+   "seconds": [0.15, 0.17],
+   "from": "K, W"
+  },
+  "step_sand": {
+   "label": "on dry sand",
+   "files": ["step_sand_1.ogg", "step_sand_2.ogg", "step_sand_3.ogg", "step_sand_4.ogg", "step_sand_5.ogg", "step_sand_6.ogg", "step_sand_7.ogg", "step_sand_8.ogg"],
+   "gain": 0.0478,
+   "seconds": [0.2, 0.25],
+   "from": "B, K"
+  },
+  "step_wetsand": {
+   "label": "on wet sand",
+   "files": ["step_wetsand_1.ogg", "step_wetsand_2.ogg", "step_wetsand_3.ogg", "step_wetsand_4.ogg", "step_wetsand_5.ogg", "step_wetsand_6.ogg", "step_wetsand_7.ogg", "step_wetsand_8.ogg"],
+   "gain": 0.1397,
+   "seconds": [0.21, 0.22],
+   "from": "B, K"
+  },
+  "step_mud": {
+   "label": "in mud",
+   "files": ["step_mud_1.ogg", "step_mud_2.ogg", "step_mud_3.ogg", "step_mud_4.ogg", "step_mud_5.ogg", "step_mud_6.ogg"],
+   "gain": 0.2103,
+   "seconds": [0.3, 0.3],
+   "from": "B, K"
+  },
+  "step_snow": {
+   "label": "in snow",
+   "files": ["step_snow_1.ogg", "step_snow_2.ogg", "step_snow_3.ogg", "step_snow_4.ogg", "step_snow_5.ogg", "step_snow_6.ogg", "step_snow_7.ogg", "step_snow_8.ogg"],
+   "gain": 0.1121,
+   "seconds": [0.28, 0.36],
+   "from": "B"
+  },
+  "step_rock": {
+   "label": "on rock",
+   "files": ["step_rock_1.ogg", "step_rock_2.ogg", "step_rock_3.ogg", "step_rock_4.ogg", "step_rock_5.ogg", "step_rock_6.ogg", "step_rock_7.ogg", "step_rock_8.ogg"],
+   "gain": 0.0915,
+   "seconds": [0.09, 0.09],
+   "from": "B, K"
+  },
+  "step_stone": {
+   "label": "a hard foot on bare stone",
+   "files": ["step_stone_1.ogg", "step_stone_2.ogg", "step_stone_3.ogg", "step_stone_4.ogg", "step_stone_5.ogg", "step_stone_6.ogg", "step_stone_7.ogg", "step_stone_8.ogg"],
+   "gain": 0.3206,
+   "seconds": [0.14, 0.14],
+   "far": 9,
+   "from": "B, K"
+  },
+  "step_gravel": {
+   "label": "on gravel",
+   "files": ["step_gravel_1.ogg", "step_gravel_2.ogg", "step_gravel_3.ogg", "step_gravel_4.ogg", "step_gravel_5.ogg", "step_gravel_6.ogg", "step_gravel_7.ogg", "step_gravel_8.ogg"],
+   "gain": 0.0407,
+   "seconds": [0.2, 0.2],
+   "from": "B, K"
+  },
+  "step_wood": {
+   "label": "on boards",
+   "files": ["step_wood_1.ogg", "step_wood_2.ogg", "step_wood_3.ogg", "step_wood_4.ogg", "step_wood_5.ogg", "step_wood_6.ogg", "step_wood_7.ogg", "step_wood_8.ogg"],
+   "gain": 0.1165,
+   "seconds": [0.1, 0.19],
+   "from": "K"
+  },
+  "step_cobble": {
+   "label": "on cobbles",
+   "files": ["step_cobble_1.ogg", "step_cobble_2.ogg", "step_cobble_3.ogg", "step_cobble_4.ogg", "step_cobble_5.ogg", "step_cobble_6.ogg", "step_cobble_7.ogg", "step_cobble_8.ogg"],
+   "gain": 0.1044,
+   "seconds": [0.11, 0.11],
+   "from": "B, K"
+  },
+  "step_ice": {
+   "label": "on ice",
+   "files": ["step_ice_1.ogg", "step_ice_2.ogg", "step_ice_3.ogg", "step_ice_4.ogg", "step_ice_5.ogg", "step_ice_6.ogg", "step_ice_7.ogg", "step_ice_8.ogg"],
+   "gain": 0.123,
+   "seconds": [0.14, 0.17],
+   "from": "B, I, K"
+  },
+  "step_water": {
+   "label": "in shallow water",
+   "files": ["step_water_1.ogg", "step_water_2.ogg", "step_water_3.ogg", "step_water_4.ogg", "step_water_5.ogg", "step_water_6.ogg", "step_water_7.ogg", "step_water_8.ogg"],
+   "gain": 0.0992,
+   "seconds": [0.41, 0.42],
+   "from": "B"
+  },
+  "step_mail": {
+   "label": "mail and buckles, laid over a step",
+   "files": ["step_mail_1.ogg", "step_mail_2.ogg", "step_mail_3.ogg", "step_mail_4.ogg", "step_mail_5.ogg", "step_mail_6.ogg", "step_mail_7.ogg", "step_mail_8.ogg"],
+   "gain": 0.0355,
+   "seconds": [0.2, 0.22],
+   "far": 7,
+   "from": "B, K"
+  },
+  "feet_many": {
+   "label": "many feet running",
+   "files": ["feet_many_1.ogg", "feet_many_2.ogg", "feet_many_3.ogg", "feet_many_4.ogg"],
+   "gain": 0.7215,
+   "seconds": [3.03, 3.11],
+   "far": 14,
+   "from": "K"
+  },
+  "snow_walker": {
+   "label": "somebody goes by in the snow",
+   "files": ["snow_walker_1.ogg", "snow_walker_2.ogg", "snow_walker_3.ogg", "snow_walker_4.ogg"],
+   "gain": 0.1857,
+   "seconds": [3.9, 3.95],
+   "far": 8,
+   "from": "B"
+  },
+  "jump": {
+   "label": "a jump",
+   "files": ["jump_1.ogg", "jump_2.ogg", "jump_3.ogg", "jump_4.ogg"],
+   "gain": 0.3064,
+   "seconds": [0.21, 0.21],
+   "from": "K"
+  },
+  "land": {
+   "label": "landing",
+   "files": ["land_1.ogg", "land_2.ogg", "land_3.ogg", "land_4.ogg"],
+   "gain": 0.5682,
+   "seconds": [0.3, 0.42],
+   "from": "B, K, W"
+  },
+  "swim": {
+   "label": "a swimming stroke",
+   "files": ["swim_1.ogg", "swim_2.ogg", "swim_3.ogg", "swim_4.ogg", "swim_5.ogg"],
+   "gain": 0.2361,
+   "seconds": [0.95, 1.03],
+   "from": "B"
+  },
+  "splash": {
+   "label": "into the water",
+   "files": ["splash_1.ogg", "splash_2.ogg", "splash_3.ogg", "splash_4.ogg", "splash_5.ogg"],
+   "gain": 0.4332,
+   "seconds": [0.19, 0.95],
+   "from": "B, P"
+  },
+  "puddle": {
+   "label": "through a puddle",
+   "files": ["puddle_1.ogg", "puddle_2.ogg", "puddle_3.ogg", "puddle_4.ogg", "puddle_5.ogg", "puddle_6.ogg"],
+   "gain": 0.2217,
+   "seconds": [0.16, 0.42],
+   "from": "B"
+  }
+ }
+}

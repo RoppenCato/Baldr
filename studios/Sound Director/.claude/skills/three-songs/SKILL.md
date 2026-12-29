@@ -5,8 +5,8 @@ description: Answer any request for a song with three different one-minute versi
 
 # Three songs
 
-Never touch `{{GAME_FOLDER}}\Game Developer`. Read `docs\rules.md` (section 3: what Robin's ear taught us),
-`docs\direction.md` and `docs\pipeline.md` first. The place and the energy come from the `new-track` skill's step 1;
+Never touch `{{GAME_FOLDER}}\Game Developer`. Read `C:\dev\Baldr\craft\music.md` (what Robin's ear has liked and
+turned down, the band, soundbox), `docs\direction.md` and `docs\pipeline.md` first. The place and the energy come from the `new-track` skill's step 1;
 this skill says how three candidates differ, how they are delivered and how the pick is finished.
 
 ## 1. Three that really differ (Robin, 2026-11-03: "Use different instruments")
@@ -19,13 +19,14 @@ a piano), the meter or feel (4/4 straight, 6/8, a march, a waltz, a 3+3+2), the 
 piano's off-beats, a plucked gallop, a drum, a walking bass). All three keep the place's energy numbers and the game's
 sentence; none is calm by emptying. One may quote the title's hook if the game has one.
 
-Each is a real piece of about a minute (a hook said twice, a second idea, the hook back), full from bar one, in the
-template with its own file `music\<place>\<name>-a.rb`, `-b.rb`, `-c.rb` and a header that says what makes it A, B or C.
+Each is a real piece of about a minute (a hook said twice, a second idea, the hook back), full from bar one, written for
+the band in its own file `music\band\songs\<name>-a.js`, `-b.js`, `-c.js` (or, for electronic music, `music\<place>\<name>-a.rb` ...) with a head that says what makes it A, B or C.
 
 ## 2. Render and check
 
-As `new-track` steps 2 and 3: `tools\sonicpi-play.cmd FILE.rb 30 --silent` for errors, then
-`node tools\render-track.js FILE.rb --deliver` for each (the queue runs the three in a row). The bar table of each must
+As `new-track` steps 2 to 4: `node music\band\play.js <name>-a <name>-b <name>-c` (a minute for all three), or for each Sonic Pi file
+`node tools\render-track.js FILE.rb --deliver`. When only the *kind* of music is to be settled, three sketches from
+soundbox (a sentence each) may stand in; say that they are sketches. The bar table of each must
 show no hole; peak and RMS in the numbers; the three within about 1 dB LUFS of each other, so the louder one does not
 win by being louder. Each to `out\music\<name>-a\` and so on with `full.mp3` and a `NOTES.md`.
 
@@ -40,13 +41,14 @@ win by being louder. Each to `out\music\<name>-a\` and so on with `full.mp3` and
 
 ## 4. Finish the pick
 
-- **A letter:** that source becomes `music\<place>\<name>.rb`, written out to the length the budget allows (the
+- **A letter:** that source becomes `<name>`, written out to the length the budget allows (the
   `new-track` skill: the hook back in new colours with something new between, never emptied; whole bars; seamless),
   rendered with `--deliver`, encoded for the game, delivered under the game's name with the notes, the chat and the page
   as in `new-track` step 4. The row on the page becomes `current`; the two others move to `out\_archive\<name>-candidates-<date>\`
   and come off the page.
 - **"A, but with B's drums":** combine, and say in the notes what came from where.
 - **"Keep what we had":** all three to the archive, the old piece stays, the page cleared; no regret (Robin, 2026-11-03).
-- **"None of them":** read his words against `docs\rules.md`, write what each missed, and make three new ones; do not
+- **"None of them":** read his words against `craft\music.md`, write what each missed, and make three new ones; do not
   re-dress the same three.
-- Write his words and the date in `docs\feedback.md`; a rule, if one shows, in `docs\rules.md` section 3.
+- Write his words and the date in `docs\feedback.md`; a rule that holds for every game is marked there for the
+  next harvest into Baldr's `craft\`.

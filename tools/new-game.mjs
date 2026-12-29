@@ -187,6 +187,7 @@ function copyTree(from, to) {
   for (const file of walk(from)) {
     const rel = file.slice(from.length + 1);
     if (rel.split(/[\\/]/).includes('node_modules')) continue;
+    if (rel.replace(/\\/g, '/').startsWith('music/band/notes/')) continue; // 12 MB of recorded notes: the band reads them out of Baldr
     copyFile(file, join(to, rel));
   }
 }

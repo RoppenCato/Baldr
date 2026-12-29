@@ -4,6 +4,12 @@ One line and the command for each. `tools\paths.json` says where Sonic Pi and ff
 
 | Tool | What it does | Command |
 | --- | --- | --- |
+| `fetch-common-sounds.mjs` | takes sounds and music out of Baldr's library with their levels and credit lines | `node tools\fetch-common-sounds.mjs --list wolf`, then `... wolf_howl world/steps --to DIR` |
+| soundbox, in Baldr | a sound or a song from a sentence, our tune played anew; also cuts, levels, varies and measures any file | `python C:\dev\Baldr\tools\soundbox.py --help` |
+| `music\band\play.js` | a song written as rows of signs, played on recorded instruments | `node music\band\play.js village` |
+| `sfxkit.js` | the kit an effect is built with in Node: cut, filter, pitch, mix, fade, level, save; also measures | `node tools\sfxkit.js env FILE`; in a `build.js`: `require('../../tools/sfxkit.js')` |
+| `sfx-ogg.js` | a levelled set as the game's files, one OGG a sound, with where its loudest moment lies | `node tools\sfx-ogg.js out\sfx\<set>` |
+| `loop-joins.js` | whether a packed loop ticks where it closes | `node tools\loop-joins.js FILE.ogg ...` |
 | `sonicpi-play.cmd` (+ `.rb`) | plays a Sonic Pi file through a headless engine, audibly, for N seconds; prints every log and error line; exit 1 on an error. `--silent` to check for errors without sound. | `tools\sonicpi-play.cmd FILE.rb [SECONDS] [--silent]`, `-e "play 60"`, `-` for stdin |
 | `sonicpi-gui.cmd` (+ `.rb`) | sends code into Robin's open Sonic Pi app (ports and token from its `gui.log`); use it while his app is open, since two engines fight over the sound device | `tools\sonicpi-gui.cmd FILE.rb`, `-e CODE`, `--stop` |
 | `sonicpi-record.cmd` | records a file to a 48 kHz 24-bit WAV in real time through `record.rb` | `tools\sonicpi-record.cmd OUT.wav SECONDS FILE.rb [SEED]` |
@@ -24,7 +30,5 @@ One line and the command for each. `tools\paths.json` says where Sonic Pi and ff
 | `recreate.js` | a study's notes played with the studio's own voices, to hear a transcription | `node tools\recreate.js work\study\<slug>` |
 | `transcribe-all.cmd` | transcribes and studies every track in `Inspiration\` not yet done | `tools\transcribe-all.cmd` |
 | `test-hello.rb` | four bell notes: the smallest test that the engine works | `tools\sonicpi-play.cmd tools\test-hello.rb 3` |
-| `fetch-common-sounds.mjs` | fetches sounds from the common library (`library\INDEX.md`); written by Clive, GD | see its header |
-| soundbox (now Mirli), not in this folder | makes a sound or a song from a sentence, on the own graphics card; https://github.com/mirli-ai/soundbox | `docs\soundbox.md` |
 
 Not in this folder: `work\queue.sh` (made per game, `docs\pipeline.md`) runs renders one after another, since only one engine can run at a time.

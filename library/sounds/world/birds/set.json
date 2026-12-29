@@ -1,0 +1,203 @@
+{
+ "set": "birds",
+ "title": "Birds and insects",
+ "how": "most are a model's; swallow, tern, wagtail and the bees are reckoned",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "gull": {
+   "label": "a gull",
+   "files": ["gull_1.ogg", "gull_2.ogg", "gull_3.ogg", "gull_4.ogg"],
+   "gain": 0.0685,
+   "seconds": [1.15, 2.19],
+   "from": "M"
+  },
+  "geese": {
+   "label": "geese pass over",
+   "files": ["geese_1.ogg", "geese_2.ogg", "geese_3.ogg", "geese_4.ogg"],
+   "gain": 0.1197,
+   "seconds": [7.69, 8.15],
+   "from": "M"
+  },
+  "crow": {
+   "label": "a crow",
+   "files": ["crow_1.ogg", "crow_2.ogg", "crow_3.ogg", "crow_4.ogg"],
+   "gain": 0.0687,
+   "seconds": [0.5, 1.6],
+   "from": "M"
+  },
+  "raven": {
+   "label": "a raven",
+   "files": ["raven_1.ogg", "raven_2.ogg", "raven_3.ogg", "raven_4.ogg"],
+   "gain": 0.1922,
+   "seconds": [0.51, 1.65],
+   "from": "M"
+  },
+  "blackbird": {
+   "label": "a blackbird sings",
+   "files": ["blackbird_1.ogg", "blackbird_2.ogg", "blackbird_3.ogg", "blackbird_4.ogg", "blackbird_5.ogg", "blackbird_6.ogg"],
+   "gain": 0.1708,
+   "seconds": [1.5, 2.37],
+   "from": "M"
+  },
+  "warbler": {
+   "label": "a warbler sings",
+   "files": ["warbler_1.ogg", "warbler_2.ogg", "warbler_3.ogg", "warbler_4.ogg", "warbler_5.ogg", "warbler_6.ogg"],
+   "gain": 0.1093,
+   "seconds": [1.67, 4.1],
+   "from": "M"
+  },
+  "skylark": {
+   "label": "a skylark",
+   "files": ["skylark_1.ogg", "skylark_2.ogg", "skylark_3.ogg", "skylark_4.ogg"],
+   "gain": 0.0911,
+   "seconds": [6.19, 6.31],
+   "far": 30,
+   "from": "M"
+  },
+  "swallow": {
+   "label": "swallows",
+   "files": ["swallow_1.ogg", "swallow_2.ogg", "swallow_3.ogg", "swallow_4.ogg", "swallow_5.ogg"],
+   "gain": 0.0492,
+   "seconds": [1.68, 2],
+   "far": 18,
+   "from": "reckoned"
+  },
+  "jackdaw": {
+   "label": "jackdaws",
+   "files": ["jackdaw_1.ogg", "jackdaw_2.ogg", "jackdaw_3.ogg", "jackdaw_4.ogg", "jackdaw_5.ogg"],
+   "gain": 0.1046,
+   "seconds": [1.43, 2.31],
+   "far": 24,
+   "from": "M"
+  },
+  "pigeon": {
+   "label": "a dove",
+   "files": ["pigeon_1.ogg", "pigeon_2.ogg", "pigeon_3.ogg", "pigeon_4.ogg", "pigeon_5.ogg"],
+   "gain": 0.0597,
+   "seconds": [3.79, 4.45],
+   "far": 12,
+   "from": "M"
+  },
+  "robin": {
+   "label": "a robin",
+   "files": ["robin_1.ogg", "robin_2.ogg", "robin_3.ogg", "robin_4.ogg", "robin_5.ogg"],
+   "gain": 0.1215,
+   "seconds": [1.46, 1.79],
+   "far": 9,
+   "from": "M"
+  },
+  "wagtail": {
+   "label": "a wagtail",
+   "files": ["wagtail_1.ogg", "wagtail_2.ogg", "wagtail_3.ogg", "wagtail_4.ogg", "wagtail_5.ogg"],
+   "gain": 0.0421,
+   "seconds": [0.39, 0.81],
+   "far": 8,
+   "from": "reckoned"
+  },
+  "rooster": {
+   "label": "a cock crows",
+   "files": ["rooster_1.ogg", "rooster_2.ogg", "rooster_3.ogg", "rooster_4.ogg"],
+   "gain": 0.2263,
+   "seconds": [3.3, 4.16],
+   "far": 45,
+   "from": "M"
+  },
+  "hen": {
+   "label": "a hen",
+   "files": ["hen_1.ogg", "hen_2.ogg", "hen_3.ogg", "hen_4.ogg", "hen_5.ogg", "hen_6.ogg"],
+   "gain": 0.1624,
+   "seconds": [0.88, 1.63],
+   "from": "M"
+  },
+  "hen_startled": {
+   "label": "a hen startled",
+   "files": ["hen_startled_1.ogg", "hen_startled_2.ogg", "hen_startled_3.ogg", "hen_startled_4.ogg"],
+   "gain": 0.1763,
+   "seconds": [0.52, 0.83],
+   "from": "K, M"
+  },
+  "duck": {
+   "label": "ducks",
+   "files": ["duck_1.ogg", "duck_2.ogg", "duck_3.ogg", "duck_4.ogg", "duck_5.ogg"],
+   "gain": 0.1608,
+   "seconds": [1.06, 1.89],
+   "far": 16,
+   "from": "M"
+  },
+  "eider": {
+   "label": "eiders",
+   "files": ["eider_1.ogg", "eider_2.ogg", "eider_3.ogg", "eider_4.ogg", "eider_5.ogg"],
+   "gain": 0.0987,
+   "seconds": [1.98, 2.88],
+   "far": 22,
+   "from": "M"
+  },
+  "tern": {
+   "label": "a tern",
+   "files": ["tern_1.ogg", "tern_2.ogg", "tern_3.ogg", "tern_4.ogg"],
+   "gain": 0.0877,
+   "seconds": [1.69, 2.41],
+   "far": 24,
+   "from": "reckoned"
+  },
+  "puffin": {
+   "label": "puffins",
+   "files": ["puffin_1.ogg", "puffin_2.ogg", "puffin_3.ogg"],
+   "gain": 0.0993,
+   "seconds": [1.59, 2.67],
+   "far": 12,
+   "from": "M"
+  },
+  "ptarmigan": {
+   "label": "a ptarmigan",
+   "files": ["ptarmigan_1.ogg", "ptarmigan_2.ogg", "ptarmigan_3.ogg", "ptarmigan_4.ogg"],
+   "gain": 0.2078,
+   "seconds": [2.46, 2.52],
+   "far": 22,
+   "from": "K"
+  },
+  "wings": {
+   "label": "small wings",
+   "files": ["wings_1.ogg", "wings_2.ogg", "wings_3.ogg", "wings_4.ogg"],
+   "gain": 0.1939,
+   "seconds": [0.7, 0.85],
+   "far": 9,
+   "from": "K"
+  },
+  "bees": {
+   "label": "bees in an orchard",
+   "files": ["bees.ogg"],
+   "gain": 0.038,
+   "seconds": [20, 20],
+   "loop": true,
+   "far": 9,
+   "from": "reckoned"
+  },
+  "bee": {
+   "label": "one bumblebee",
+   "files": ["bee_1.ogg", "bee_2.ogg", "bee_3.ogg", "bee_4.ogg"],
+   "gain": 0.043,
+   "seconds": [1, 1.6],
+   "far": 3,
+   "from": "reckoned"
+  },
+  "grasshopper": {
+   "label": "a grasshopper leaps",
+   "files": ["grasshopper_1.ogg", "grasshopper_2.ogg", "grasshopper_3.ogg", "grasshopper_4.ogg", "grasshopper_5.ogg"],
+   "gain": 0.0741,
+   "seconds": [0.23, 0.23],
+   "far": 3,
+   "from": "K"
+  },
+  "frogs": {
+   "label": "many frogs in a pond",
+   "files": ["frogs.ogg"],
+   "gain": 0.0791,
+   "seconds": [24, 24],
+   "loop": true,
+   "far": 14,
+   "from": "M"
+  }
+ }
+}

@@ -25,7 +25,7 @@ snd("knock_wood", "a small hard object on wood (a die, a chip): a bright knock, 
   grains 2, 96, 0.08, 0.012, 0.01""", 124)
 
 TEMPLATE = """# %(name)s: %(desc)s.
-# Written by sfx/<category>/_make.py; change it there, not here. Layers from sfx/_kit.rb (docs/sfx-notes.md): samples
+# Written by sfx/<category>/_make.py; change it there, not here. Layers from sfx/_kit.rb (craft/sound.md in Baldr): samples
 # and noise only in a strike, no room tail.
 # name: %(name)s
 # seconds: %(secs).1f

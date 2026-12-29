@@ -1,0 +1,107 @@
+{
+ "set": "bow",
+ "title": "Bows, crossbows and thrown things",
+ "how": "",
+ "game": "Skargard",
+ "credits": "../../CREDITS.md",
+ "sounds": {
+  "bow_draw": {
+   "label": "the string drawn",
+   "files": ["bow_draw_1.ogg", "bow_draw_2.ogg", "bow_draw_3.ogg", "bow_draw_4.ogg", "bow_draw_5.ogg"],
+   "gain": 0.6968,
+   "seconds": [0.47, 0.85],
+   "from": "N"
+  },
+  "bow_loose": {
+   "label": "loosed",
+   "files": ["bow_loose_1.ogg", "bow_loose_2.ogg", "bow_loose_3.ogg", "bow_loose_4.ogg", "bow_loose_5.ogg", "bow_loose_6.ogg"],
+   "gain": 1.0637,
+   "seconds": [0.17, 0.22],
+   "from": "N, R, U"
+  },
+  "arrow_hits": {
+   "label": "the arrow strikes",
+   "files": ["arrow_hits_1.ogg", "arrow_hits_2.ogg", "arrow_hits_3.ogg", "arrow_hits_4.ogg", "arrow_hits_5.ogg"],
+   "gain": 0.9903,
+   "seconds": [0.23, 0.23],
+   "from": "R, W"
+  },
+  "crossbow_loose": {
+   "label": "the crossbow loosed",
+   "files": ["crossbow_loose_1.ogg", "crossbow_loose_2.ogg", "crossbow_loose_3.ogg", "crossbow_loose_4.ogg", "crossbow_loose_5.ogg"],
+   "gain": 1.0613,
+   "seconds": [0.17, 0.2],
+   "from": "N, R"
+  },
+  "crossbow_load": {
+   "label": "the crossbow spanned",
+   "files": ["crossbow_load_1.ogg", "crossbow_load_2.ogg", "crossbow_load_3.ogg"],
+   "gain": 0.6417,
+   "seconds": [1.98, 2.04],
+   "from": "K, N, R"
+  },
+  "throw_spear": {
+   "label": "a spear thrown",
+   "files": ["throw_spear_1.ogg", "throw_spear_2.ogg", "throw_spear_3.ogg", "throw_spear_4.ogg"],
+   "gain": 0.2777,
+   "seconds": [0.3, 0.32],
+   "from": "K, Q"
+  },
+  "throw_axe": {
+   "label": "an axe thrown",
+   "files": ["throw_axe_1.ogg", "throw_axe_2.ogg", "throw_axe_3.ogg", "throw_axe_4.ogg"],
+   "gain": 0.5548,
+   "seconds": [0.59, 0.62],
+   "from": "K, N, Q, U"
+  },
+  "stick_wood": {
+   "label": "a thrown thing in wood",
+   "files": ["stick_wood_1.ogg", "stick_wood_2.ogg", "stick_wood_3.ogg", "stick_wood_4.ogg", "stick_wood_5.ogg"],
+   "gain": 0.9954,
+   "seconds": [0.24, 0.31],
+   "from": "R, W"
+  },
+  "stick_ground": {
+   "label": "a thrown thing in the ground",
+   "files": ["stick_ground_1.ogg", "stick_ground_2.ogg", "stick_ground_3.ogg", "stick_ground_4.ogg", "stick_ground_5.ogg"],
+   "gain": 0.5089,
+   "seconds": [0.19, 0.25],
+   "from": "K, R"
+  },
+  "stick_flesh": {
+   "label": "a thrown thing in a body",
+   "files": ["stick_flesh_1.ogg", "stick_flesh_2.ogg", "stick_flesh_3.ogg", "stick_flesh_4.ogg", "stick_flesh_5.ogg"],
+   "gain": 1.0581,
+   "seconds": [0.28, 0.3],
+   "from": "B, I, P, R, W"
+  },
+  "stick_shield": {
+   "label": "a thrown thing in a shield",
+   "files": ["stick_shield_1.ogg", "stick_shield_2.ogg", "stick_shield_3.ogg", "stick_shield_4.ogg", "stick_shield_5.ogg"],
+   "gain": 1.0118,
+   "seconds": [0.24, 0.29],
+   "from": "R, W"
+  },
+  "pull_loose": {
+   "label": "pulled loose again",
+   "files": ["pull_loose_1.ogg", "pull_loose_2.ogg", "pull_loose_3.ogg", "pull_loose_4.ogg"],
+   "gain": 0.3606,
+   "seconds": [0.35, 0.35],
+   "from": "K, R"
+  },
+  "axe_comes_back": {
+   "label": "the axe comes back",
+   "files": ["axe_comes_back_1.ogg", "axe_comes_back_2.ogg", "axe_comes_back_3.ogg", "axe_comes_back_4.ogg"],
+   "gain": 0.2566,
+   "seconds": [0.67, 0.74],
+   "from": "Q"
+  },
+  "axe_caught": {
+   "label": "the axe is caught",
+   "files": ["axe_caught_1.ogg", "axe_caught_2.ogg", "axe_caught_3.ogg", "axe_caught_4.ogg"],
+   "gain": 0.4431,
+   "seconds": [0.18, 0.18],
+   "from": "B, K, R"
+  }
+ }
+}

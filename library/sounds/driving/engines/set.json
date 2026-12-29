@@ -1,0 +1,565 @@
+{
+ "set": "engines",
+ "title": "Recorded engines",
+ "how": "one engine is one to six loops at steady revs: play them all, speed each to the engine's revs, let the two nearest be heard (engine.js beside this set does it)",
+ "sounds": {
+  "diesel": {
+   "label": "a diesel four: a BMW 120d standing, recorded outside at four speeds (GiocoSound)",
+   "files": [
+    "diesel_1.ogg",
+    "diesel_2.ogg",
+    "diesel_3.ogg",
+    "diesel_4.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    1.63,
+    2.45
+   ],
+   "loop": true,
+   "idle": 840,
+   "redline": 4300,
+   "layers": [
+    {
+     "file": "diesel_1.ogg",
+     "rpm": 840,
+     "gain": 0.9
+    },
+    {
+     "file": "diesel_2.ogg",
+     "rpm": 1476
+    },
+    {
+     "file": "diesel_3.ogg",
+     "rpm": 2010
+    },
+    {
+     "file": "diesel_4.ogg",
+     "rpm": 2550
+    }
+   ]
+  },
+  "small_four": {
+   "label": "a small petrol four: a small car at idle (seth-m), a Hyundai Kona standing at 2200 and 2900 revs (KVV_Audio)",
+   "files": [
+    "small_four_1.ogg",
+    "small_four_2.ogg",
+    "small_four_3.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.05,
+    2.91
+   ],
+   "loop": true,
+   "idle": 850,
+   "redline": 6200,
+   "layers": [
+    {
+     "file": "small_four_1.ogg",
+     "rpm": 882,
+     "gain": 0.9
+    },
+    {
+     "file": "small_four_2.ogg",
+     "rpm": 2235
+    },
+    {
+     "file": "small_four_3.ogg",
+     "rpm": 2913
+    }
+   ]
+  },
+  "rally_four": {
+   "label": "a loud petrol four: a rally car at idle, low, middle and high revs (Pól)",
+   "files": [
+    "rally_four_1.ogg",
+    "rally_four_2.ogg",
+    "rally_four_3.ogg",
+    "rally_four_4.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.92,
+    3
+   ],
+   "loop": true,
+   "idle": 900,
+   "redline": 7200,
+   "layers": [
+    {
+     "file": "rally_four_1.ogg",
+     "rpm": 800,
+     "gain": 0.9
+    },
+    {
+     "file": "rally_four_2.ogg",
+     "rpm": 2256,
+     "load": "off"
+    },
+    {
+     "file": "rally_four_3.ogg",
+     "rpm": 2256,
+     "load": "on"
+    },
+    {
+     "file": "rally_four_4.ogg",
+     "rpm": 3306
+    }
+   ]
+  },
+  "v8": {
+   "label": "an American V8: an old eight at a lumpy idle (Lumamorph), a muscle car low and revving (FreeCarSoundsGaming), a Corvette LS6 held at 2900 (cr4sht3st)",
+   "files": [
+    "v8_1.ogg",
+    "v8_2.ogg",
+    "v8_3.ogg",
+    "v8_4.ogg",
+    "v8_5.ogg",
+    "v8_6.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    1.72,
+    3.07
+   ],
+   "loop": true,
+   "idle": 650,
+   "redline": 6400,
+   "layers": [
+    {
+     "file": "v8_1.ogg",
+     "rpm": 548,
+     "gain": 0.9
+    },
+    {
+     "file": "v8_2.ogg",
+     "rpm": 1620
+    },
+    {
+     "file": "v8_3.ogg",
+     "rpm": 2121
+    },
+    {
+     "file": "v8_4.ogg",
+     "rpm": 2865
+    },
+    {
+     "file": "v8_5.ogg",
+     "rpm": 5442
+    },
+    {
+     "file": "v8_6.ogg",
+     "rpm": 5982
+    }
+   ]
+  },
+  "v10": {
+   "label": "a V10: an Audi R8 (the engine of the Huracán) standing, at idle and held at 2800, 3200 and 4100 revs (Jonas_Jocys)",
+   "files": [
+    "v10_1.ogg",
+    "v10_2.ogg",
+    "v10_3.ogg",
+    "v10_4.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.94,
+    3.1
+   ],
+   "loop": true,
+   "idle": 850,
+   "redline": 8500,
+   "layers": [
+    {
+     "file": "v10_1.ogg",
+     "rpm": 833,
+     "gain": 0.9
+    },
+    {
+     "file": "v10_2.ogg",
+     "rpm": 2774
+    },
+    {
+     "file": "v10_3.ogg",
+     "rpm": 3230
+    },
+    {
+     "file": "v10_4.ogg",
+     "rpm": 4068
+    }
+   ]
+  },
+  "diesel_small": {
+   "label": "a small modern diesel four held at five speeds (Mihacappy)",
+   "files": [
+    "diesel_small_1.ogg",
+    "diesel_small_2.ogg",
+    "diesel_small_3.ogg",
+    "diesel_small_4.ogg",
+    "diesel_small_5.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.09,
+    2.63
+   ],
+   "loop": true,
+   "idle": 820,
+   "redline": 4400,
+   "layers": [
+    {
+     "file": "diesel_small_1.ogg",
+     "rpm": 822,
+     "gain": 0.9
+    },
+    {
+     "file": "diesel_small_2.ogg",
+     "rpm": 1938
+    },
+    {
+     "file": "diesel_small_3.ogg",
+     "rpm": 2412
+    },
+    {
+     "file": "diesel_small_4.ogg",
+     "rpm": 2820
+    },
+    {
+     "file": "diesel_small_5.ogg",
+     "rpm": 3384
+    }
+   ]
+  },
+  "van": {
+   "label": "an old diesel van: a Volkswagen T4 1.9 TD at 2000 revs, one loop (grauxonen)",
+   "files": [
+    "van_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    1.92,
+    1.92
+   ],
+   "loop": true,
+   "idle": 900,
+   "redline": 4300,
+   "layers": [
+    {
+     "file": "van_1.ogg",
+     "rpm": 2000
+    }
+   ]
+  },
+  "turbo_four": {
+   "label": "a turbo petrol four: an Audi 2.0 TFSI standing, at idle and run slowly up to 5400 revs (Soundholder)",
+   "files": [
+    "turbo_four_1.ogg",
+    "turbo_four_2.ogg",
+    "turbo_four_3.ogg",
+    "turbo_four_4.ogg",
+    "turbo_four_5.ogg",
+    "turbo_four_6.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    1.72,
+    2.63
+   ],
+   "loop": true,
+   "idle": 813,
+   "redline": 6600,
+   "layers": [
+    {
+     "file": "turbo_four_1.ogg",
+     "rpm": 813,
+     "gain": 0.9
+    },
+    {
+     "file": "turbo_four_2.ogg",
+     "rpm": 1026
+    },
+    {
+     "file": "turbo_four_3.ogg",
+     "rpm": 3576
+    },
+    {
+     "file": "turbo_four_4.ogg",
+     "rpm": 4308
+    },
+    {
+     "file": "turbo_four_5.ogg",
+     "rpm": 4932
+    },
+    {
+     "file": "turbo_four_6.ogg",
+     "rpm": 5424
+    }
+   ]
+  },
+  "old_four": {
+   "label": "an old petrol four with a carburettor: a Renault 19, recorded under the bonnet at idle, 2400 and 3500 revs (lovretta)",
+   "files": [
+    "old_four_1.ogg",
+    "old_four_2.ogg",
+    "old_four_3.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.28,
+    2.96
+   ],
+   "loop": true,
+   "idle": 780,
+   "redline": 5800,
+   "layers": [
+    {
+     "file": "old_four_1.ogg",
+     "rpm": 768,
+     "gain": 0.9
+    },
+    {
+     "file": "old_four_2.ogg",
+     "rpm": 2445
+    },
+    {
+     "file": "old_four_3.ogg",
+     "rpm": 3531
+    }
+   ]
+  },
+  "motorbike": {
+   "label": "a motorbike four: a Honda CB400 standing (AlexanderChe) and a Hornet 600 ridden at 7500 revs (martian)",
+   "files": [
+    "motorbike_1.ogg",
+    "motorbike_2.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.31,
+    2.34
+   ],
+   "loop": true,
+   "idle": 1500,
+   "redline": 12000,
+   "layers": [
+    {
+     "file": "motorbike_1.ogg",
+     "rpm": 2385
+    },
+    {
+     "file": "motorbike_2.ogg",
+     "rpm": 7500
+    }
+   ]
+  },
+  "harley": {
+   "label": "a big V-twin at its slow idle: a Harley (allencote)",
+   "files": [
+    "harley_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.03,
+    3.03
+   ],
+   "loop": true,
+   "idle": 1032,
+   "redline": 2700,
+   "layers": [
+    {
+     "file": "harley_1.ogg",
+     "rpm": 1032
+    }
+   ]
+  },
+  "scooter": {
+   "label": "a scooter: one cylinder, one loop (Dmitry_mansurev64)",
+   "files": [
+    "scooter_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.1,
+    3.1
+   ],
+   "loop": true,
+   "idle": 1700,
+   "redline": 8200,
+   "layers": [
+    {
+     "file": "scooter_1.ogg",
+     "rpm": 3408
+    }
+   ]
+  },
+  "quad": {
+   "label": "a quad bike: one big cylinder at idle (Alex_hears_things)",
+   "files": [
+    "quad_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.04,
+    3.04
+   ],
+   "loop": true,
+   "idle": 1266,
+   "redline": 3200,
+   "layers": [
+    {
+     "file": "quad_1.ogg",
+     "rpm": 1266
+    }
+   ]
+  },
+  "bus": {
+   "label": "a bus: a diesel six at idle and at 1900 revs (Mihacappy)",
+   "files": [
+    "bus_1.ogg",
+    "bus_2.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.31,
+    3
+   ],
+   "loop": true,
+   "idle": 600,
+   "redline": 2600,
+   "layers": [
+    {
+     "file": "bus_1.ogg",
+     "rpm": 600,
+     "gain": 0.9
+    },
+    {
+     "file": "bus_2.ogg",
+     "rpm": 1896
+    }
+   ]
+  },
+  "outboard": {
+   "label": "an outboard motor on a river boat at a steady speed (nomadas)",
+   "files": [
+    "outboard_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.28,
+    3.28
+   ],
+   "loop": true,
+   "idle": 1500,
+   "redline": 4700,
+   "layers": [
+    {
+     "file": "outboard_1.ogg",
+     "rpm": 3000
+    }
+   ]
+  },
+  "outboard_fast": {
+   "label": "an outboard motor flat out, recorded on board (kyles)",
+   "files": [
+    "outboard_fast_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.32,
+    3.32
+   ],
+   "loop": true,
+   "idle": 1400,
+   "redline": 3900,
+   "layers": [
+    {
+     "file": "outboard_fast_1.ogg",
+     "rpm": 3000
+    }
+   ]
+  },
+  "speedboat": {
+   "label": "a speedboat, one loop (morganpurkis)",
+   "files": [
+    "speedboat_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.21,
+    3.21
+   ],
+   "loop": true,
+   "idle": 1500,
+   "redline": 4500,
+   "layers": [
+    {
+     "file": "speedboat_1.ogg",
+     "rpm": 3000
+    }
+   ]
+  },
+  "marine": {
+   "label": "a marine diesel (AugustSandberg)",
+   "files": [
+    "marine_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.28,
+    3.28
+   ],
+   "loop": true,
+   "idle": 800,
+   "redline": 2300,
+   "layers": [
+    {
+     "file": "marine_1.ogg",
+     "rpm": 1200
+    }
+   ]
+  },
+  "jetski": {
+   "label": "a jet ski held at speed (wjauch)",
+   "files": [
+    "jetski_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    2.08,
+    2.08
+   ],
+   "loop": true,
+   "idle": 1700,
+   "redline": 5400,
+   "layers": [
+    {
+     "file": "jetski_1.ogg",
+     "rpm": 3600
+    }
+   ]
+  },
+  "airboat": {
+   "label": "an airboat: an aero engine and its propeller (Watchforsnakes)",
+   "files": [
+    "airboat_1.ogg"
+   ],
+   "gain": 1,
+   "seconds": [
+    3.13,
+    3.13
+   ],
+   "loop": true,
+   "idle": 1500,
+   "redline": 3900,
+   "layers": [
+    {
+     "file": "airboat_1.ogg",
+     "rpm": 2700
+    }
+   ]
+  }
+ },
+ "game": "MrDriver",
+ "credits": "../CREDITS.md"
+}
