@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apply, makeRng, migrate, newGame, resumeRng, STATE_VERSION, type Action, type GameState } from '../src/index.ts';
+import { apply, full, makeRng, migrate, newGame, packSave, resumeRng, STATE_VERSION, unpackSave, type Action, type GameState } from '../src/index.ts';
 
 const P = 'p1';
 const NOW = 1_000_000;
@@ -105,16 +105,54 @@ describe('a tick', () => {
   });
 });
 
+describe('a space that has been searched', () => {
+  it('is empty until it has rested, and looking again does not make it wait longer', () => {
+    const rng = makeRng('spring');
+    let state = fresh();
+    const found: number[] = [];
+    // To b1 and back, over and over: nothing more there, until enough steps have been taken.
+    for (const [i, to] of ['b1', 'a1', 'b1', 'a1', 'b1', 'a1', 'b1', 'a1', 'b1'].entries()) {
+      const r = apply(state, move(to, `m${i}`), rng, NOW);
+      state = r.state;
+      for (const e of r.events) if (e.type === 'moved') found.push(e.found);
+    }
+    expect(found.slice(0, 7)).toEqual([1, 0, 0, 0, 0, 0, 0]);
+    expect(found[7]).toBeGreaterThan(0); // a1, where he began, has rested long enough
+    expect(found[8]).toBeGreaterThan(0);
+    expect(full(state, 'b1')).toBe(false);
+    expect(full(state, 'c3')).toBe(true);
+  });
+});
+
+describe('the end', () => {
+  it('comes with the gold that was asked for, and then nobody moves', () => {
+    const rng = makeRng('spring');
+    const start = newGame({ seed: 'spring', player: P, goal: 5 });
+    const one = apply(start, move('b1'), rng, NOW);
+    expect(one.state.won).toBe(false);
+    const two = apply(one.state, move('b2', 'm2'), rng, NOW);
+    expect(two.events).toEqual([
+      { type: 'moved', action: 'm2', player: P, from: 'b1', to: 'b2', found: 4 },
+      { type: 'won', action: 'm2', player: P, gold: 5, moves: 2 },
+    ]);
+    expect(apply(two.state, move('c2', 'm3'), rng, NOW).events).toEqual([{ type: 'rejected', action: 'm3', player: P, reason: 'the game is won' }]);
+  });
+});
+
 describe('a save', () => {
   it('comes back as it was, at today\'s version', () => {
     const s = walk('spring', ['b1']).state;
     expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
+    expect(unpackSave(packSave(s, 42))).toEqual({ state: s, rng: 42 });
   });
 
-  it('is brought up from an old version: version 1 had no gold', () => {
-    const { version: _today, ...rest } = fresh();
-    const old = { ...rest, version: 1, players: { [P]: { id: P, space: 'b2' } } };
-    expect(migrate(old)).toEqual({ ...rest, version: STATE_VERSION, players: { [P]: { id: P, space: 'b2', gold: 0 } } });
+  it('is brought up from version 1 (no gold) and version 2 (no end), a step at a time', () => {
+    const { version: _v, goal: _g, won: _w, moves: _m, searched: _s, ...rest } = fresh();
+    const one = { ...rest, version: 1, players: { [P]: { id: P, space: 'b2' } } };
+    const two = { ...rest, version: 2, players: { [P]: { id: P, space: 'b2', gold: 7 } } };
+    const today = (gold: number): GameState => ({ ...fresh(), searched: {}, players: { [P]: { id: P, space: 'b2', gold } } });
+    expect(migrate(one)).toEqual(today(0));
+    expect(migrate(two)).toEqual(today(7));
   });
 
   it('is null when broken, so the holder starts fresh instead of crashing', () => {
@@ -124,5 +162,12 @@ describe('a save', () => {
     expect(migrate({ ...fresh(), version: 99 })).toBeNull();
     expect(migrate({ version: STATE_VERSION, seed: 'x' })).toBeNull();
     expect(migrate({ version: 1, players: {} })).toBeNull();
+  });
+
+  it('says when a newer build wrote it, so it is kept and not played over', () => {
+    expect(unpackSave(JSON.stringify({ state: { ...fresh(), version: STATE_VERSION + 1 }, rng: 1 }))).toBe('newer');
+    expect(unpackSave('{')).toBe('broken');
+    expect(unpackSave('null')).toBe('broken');
+    expect(unpackSave(JSON.stringify({ state: fresh() }))).toBe('broken');
   });
 });

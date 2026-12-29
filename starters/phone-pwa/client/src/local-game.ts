@@ -2,9 +2,10 @@
 // client that calls the rules. When friends play together, a holder that talks to a server takes this one's place:
 // the scenes send the same intents and get the same events back, so they need not change.
 
-import { apply, makeRng, migrate, newGame, resumeRng, type Action, type GameEvent, type GameState, type Player, type Rng } from '../../rules/src/index.ts';
+import { apply, makeRng, newGame, packSave, resumeRng, unpackSave, type Action, type GameEvent, type GameState, type Player, type Rng } from '../../rules/src/index.ts';
+import { IDEA } from './idea.ts';
+import { putAside, SAVE_KEY } from './move.ts';
 
-export const SAVE_KEY = 'newgame.save';
 /** The one local player. Accounts come with a server. */
 export const PLAYER = 'local';
 /** How often the world ticks while the page is open. */
@@ -12,12 +13,6 @@ export const TICK_MS = 60_000;
 
 /** An action before the holder gives it its id: what a scene sends. */
 export type Intent = { [T in Action['type']]: Omit<Extract<Action, { type: T }>, 'id'> }[Action['type']];
-
-/** What is written to localStorage: the state, which carries its version, and where the dice are. */
-interface Save {
-  state: GameState;
-  rng: number;
-}
 
 export class LocalGame {
   state: GameState;
@@ -31,24 +26,19 @@ export class LocalGame {
     this.storage = storage;
   }
 
-  /** The saved game, brought up to today's version; null when there is none or it is broken, so a new one starts. */
+  /** The saved game, brought up to today's version; null when there is none. A broken one is put aside, never played over. */
   static load(storage: Storage | null): LocalGame | null {
-    try {
-      const raw = storage?.getItem(SAVE_KEY);
-      if (raw) {
-        const save = JSON.parse(raw) as Partial<Save>;
-        const state = migrate(save.state);
-        if (state && typeof save.rng === 'number') return new LocalGame(state, resumeRng(save.rng), storage);
-      }
-    } catch {
-      // A broken save: start fresh.
-    }
+    const text = storage?.getItem(SAVE_KEY);
+    if (!text) return null;
+    const save = unpackSave(text);
+    if (typeof save !== 'string') return new LocalGame(save.state, resumeRng(save.rng), storage);
+    putAside(storage);
     return null;
   }
 
-  /** A fresh game, saved at once. The seed is new each time unless one is given (a script in the pane gives one). */
+  /** A fresh game, saved at once. The seed is new each time unless one is given (?seed=… in the address). */
   static create(storage: Storage | null, seed = newId()): LocalGame {
-    const game = new LocalGame(newGame({ seed, player: PLAYER }), makeRng(seed), storage);
+    const game = new LocalGame(newGame({ seed, player: PLAYER, goal: IDEA.goal }), makeRng(seed), storage);
     game.save();
     return game;
   }
@@ -81,6 +71,11 @@ export class LocalGame {
     return this.actNow({ type: 'tick', player: 'world' });
   }
 
+  /** The save as text: what lies on the phone, and what the save board hands out. */
+  text(): string {
+    return packSave(this.state, this.rng.state);
+  }
+
   /** Throw the save away: the next load starts a new game. */
   reset(): void {
     try {
@@ -92,8 +87,7 @@ export class LocalGame {
 
   private save(): void {
     try {
-      const save: Save = { state: this.state, rng: this.rng.state };
-      this.storage?.setItem(SAVE_KEY, JSON.stringify(save));
+      this.storage?.setItem(SAVE_KEY, this.text());
     } catch {
       // Storage full or blocked: the game goes on, unsaved.
     }

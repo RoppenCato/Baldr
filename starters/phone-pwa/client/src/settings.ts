@@ -1,4 +1,4 @@
-// The player's settings: sound off (for the sound layer to come) and fewer effects (the "fast and snappy" switch: no
+// The player's settings: sound off and fewer effects (the "fast and snappy" switch: no
 // tweens, things jump into place). Kept in localStorage; read where they matter.
 
 const KEY = 'newgame.settings';

@@ -57,6 +57,11 @@ export class GameLog {
     if (this.errors.length > MAX_ERRORS) this.errors.shift();
   }
 
+  /** The game's name as a file name wants it. */
+  get slug(): string {
+    return this.name.replace(/[^a-z0-9]+/gi, '').toLowerCase() || 'game';
+  }
+
   get errorCount(): number {
     return this.errors.length;
   }
@@ -84,12 +89,11 @@ export class GameLog {
 
   /** Hand the log to the player as a text file. */
   download(): void {
-    const slug = this.name.replace(/[^a-z0-9]+/gi, '').toLowerCase() || 'game';
     const blob = new Blob([this.text()], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${slug}-log-${new Date().toISOString().replace(/[:.]/g, '-')}.txt`;
+    a.download = `${this.slug}-log-${new Date().toISOString().replace(/[:.]/g, '-')}.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();

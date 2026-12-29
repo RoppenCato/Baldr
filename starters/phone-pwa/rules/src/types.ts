@@ -30,6 +30,12 @@ export interface GameState {
   players: Record<string, Player>;
   /** Whose turn it is. */
   turn: string;
+  /** The gold that ends the game, and whether somebody has it. */
+  goal: number;
+  won: boolean;
+  /** Steps taken by all, and the step at which each space was last searched: one that has rested has gold again. */
+  moves: number;
+  searched: Record<string, number>;
   /** How often the world has ticked, and the holder's clock at the last tick (ms). */
   ticks: number;
   time: number;
@@ -46,12 +52,13 @@ export type Action =
   /** A step to a space next to the one you stand on. */
   | { type: 'move'; id: string; player: string; to: string };
 
-export type RejectReason = 'unknown player' | 'not your turn' | 'no such space' | 'already there' | 'not next to you';
+export type RejectReason = 'unknown player' | 'not your turn' | 'the game is won' | 'no such space' | 'already there' | 'not next to you';
 
 /** What happened. `action` is the id of the action that caused it. */
 export type GameEvent =
   | { type: 'ticked'; action: string; player: string; ticks: number }
   | { type: 'moved'; action: string; player: string; from: string; to: string; found: number }
+  | { type: 'won'; action: string; player: string; gold: number; moves: number }
   /** The action did nothing, and why. The client shows the reason; the state is as it was. */
   | { type: 'rejected'; action: string; player: string; reason: RejectReason };
 

@@ -2,19 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- A phone's screen edge to edge, no pinch zoom: the game scales itself to fit. -->
+    <!-- A phone's screen edge to edge, no pinch zoom: the game scales itself to fit. The names in %…% come from data/game.json (vite.config.ts). -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#1b1f2a" />
+    <meta name="theme-color" content="%GAME_SKY%" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="icon" href="/pwa-192x192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
-    <title>{{GAME}}</title>
+    <title>%GAME_NAME%</title>
     <style>
       html,
       body {
         margin: 0;
         height: 100%;
-        background: #1b1f2a;
+        background: %GAME_SKY%;
+        color: %GAME_INK%;
+        font: 600 17px/1.4 system-ui, 'Segoe UI', Roboto, sans-serif;
         overflow: hidden;
         overscroll-behavior: none;
       }
@@ -30,10 +32,85 @@
       canvas {
         display: block;
       }
+      /* What the page says itself (src/note.ts): the whole screen before the game stands, a strip at the top after. */
+      #note {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 24px;
+        text-align: center;
+      }
+      #note.strip {
+        inset: calc(env(safe-area-inset-top) + 8px) 8px auto;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: #14202a;
+        color: #f6f2e6;
+      }
+      #note[hidden],
+      .sheet[hidden] {
+        display: none;
+      }
+      button {
+        min-height: 46px;
+        padding: 8px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: #2e4152;
+        color: #f6f2e6;
+        font: inherit;
+      }
+      button:active {
+        transform: scale(0.95);
+      }
+      button:disabled {
+        opacity: 0.4;
+      }
+      /* The save board (src/save-panel.ts). */
+      .sheet {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 4;
+        max-width: 412px;
+        max-height: 92%;
+        overflow: auto;
+        margin: 0 auto;
+        padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px);
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-radius: 18px 18px 0 0;
+        background: #14202a;
+        color: #f6f2e6;
+      }
+      .sheet > :is(h2, p, textarea, .wide) {
+        grid-column: 1 / -1;
+        margin: 0;
+      }
+      .sheet textarea {
+        height: 72px;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px;
+        background: #0c141b;
+        color: inherit;
+        font: 13px/1.4 ui-monospace, monospace;
+        resize: none;
+      }
     </style>
   </head>
   <body>
     <div id="game"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="note"><span>%GAME_NAME%</span></div>
+    <script type="module" src="/src/boot.ts"></script>
   </body>
 </html>

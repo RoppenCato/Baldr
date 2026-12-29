@@ -17,7 +17,7 @@ For `starters/phone-pwa`, from Zite. A game board, cards, a puzzle, arcade, idle
 - **Intents, not results.** The client sends "I tap square 7"; the rules answer with events or `rejected` and a reason; the screen shows the events. Then the whole game is played by bots in Node, and playing together over the net is a later chapter, not a rewrite (`platforms/online.md`, "Friends in the same world").
 - **Fixed design size, scaled**: 412 by 915, `Scale.FIT`. Art drawn at two or three times that size.
 - **A tap is answered within a frame**: the thing squashes and pops with a tick (Robin, 2026-11-01), before the rules have said anything.
-- **Bots before balance.** A sensible player goes through the whole game with many seeds and prints where it gets stuck and what it earned. Every change of numbers runs them (Zite; the starter has the rules for it, not the bots).
+- **Bots before balance.** A sensible player goes through the whole game with many seeds and prints where it gets stuck and what it earned. Every change of numbers runs them (Zite; the starter has them: `npm run balance`).
 - **Few atlases, every frame trimmed.** What counts is the opened picture in memory: width times height times four, not the file's size.
 - **Fetch by place**: the art and music of a later part when he comes near it.
 
@@ -35,4 +35,4 @@ Phaser is about 1.4 MB (360 kB packed). First load under 3 MB with art and sound
 - **Take away listeners and tweens in `shutdown`**, or the second visit answers each tap twice.
 - **Each text is a canvas of its own**: change it only when the words change (many numbers that change want a bitmap font; not tried).
 - **Sound begins only after the first touch.** Start the music in the first tap, not before.
-- **New data files need plain names and must be in the service worker's list** (`globPatterns` with json, jpg, ogg), or the installed game asks for a file it has not (Zite; `platforms/online.md`, "The old page stays").
+- **A new file must be in the installed copy**, or the installed game asks for a file it has not (Zite). The starter's build takes every kind of file by itself and fails when one is missing or unused; in another setup name the kinds in `globPatterns` (`platforms/online.md`, "Updating").

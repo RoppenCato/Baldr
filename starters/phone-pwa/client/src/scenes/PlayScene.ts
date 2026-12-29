@@ -1,29 +1,39 @@
 import Phaser from 'phaser';
-import type { GameEvent } from '../../../rules/src/index.ts';
+import { full, type GameEvent } from '../../../rules/src/index.ts';
 import type { GameLog } from '../game-log.ts';
-import { COLORS, DESIGN_WIDTH, FONT, GAME_NAME } from '../layout.ts';
+import { IDEA } from '../idea.ts';
+import { COLORS, DESIGN_HEIGHT, DESIGN_WIDTH, hex, sharp } from '../layout.ts';
 import type { LocalGame } from '../local-game.ts';
-import { settings } from '../settings.ts';
+import { openSavePanel } from '../save-panel.ts';
+import { settings, storageOrNull } from '../settings.ts';
+import { sounds } from '../sound.ts';
+import { anim, button, clip, floatUp, frame, ms, words } from '../view/pieces.ts';
 
-const SQUARE = 96;
+const SQUARE = 104;
 const GAP = 14;
-const BOARD_TOP = 250;
+const BOARD_TOP = 236;
+const MIDDLE = DESIGN_WIDTH / 2;
+/** A square he cannot step to from here: half way to the ground's colour. */
+const FAR = Phaser.Display.Color.ObjectToColor(Phaser.Display.Color.Interpolate.ColorWithColor(Phaser.Display.Color.ValueToColor(COLORS.ground), Phaser.Display.Color.ValueToColor(COLORS.leaf), 100, 45)).color;
+
+interface Square {
+  back: Phaser.GameObjects.Graphics;
+  coins: Phaser.GameObjects.Image;
+}
 
 /**
- * The one screen: the game's name, the small board to tap, a hint line and the small buttons. A tap becomes an intent
- * for the holder; what the rules answer (moved, rejected) is drawn from the events, never guessed here.
+ * The one screen: the game's name, the small board to tap, a hint line and the buttons. A tap becomes an intent for the
+ * holder; what the rules answer (moved, won, rejected) is drawn from the events, never guessed here.
  */
 export class PlayScene extends Phaser.Scene {
   private readonly holder: LocalGame;
   private readonly log: GameLog;
-  private readonly squares = new Map<string, Phaser.GameObjects.Rectangle>();
-  private left = 0;
-  private marker!: Phaser.GameObjects.Arc;
+  // Made anew in create(), which runs again each time he comes back from another scene.
+  private squares!: Map<string, Square>;
+  private hero!: Phaser.GameObjects.Sprite;
   private gold!: Phaser.GameObjects.Text;
   private hint!: Phaser.GameObjects.Text;
-  // Named for what they are: a scene already has `sound` (its sound manager).
-  private effectsButton!: Phaser.GameObjects.Text;
-  private soundButton!: Phaser.GameObjects.Text;
+  private left = 0;
 
   constructor(o: { holder: LocalGame; log: GameLog }) {
     super({ key: 'play' });
@@ -32,48 +42,66 @@ export class PlayScene extends Phaser.Scene {
   }
 
   create(): void {
-    const spaces = Object.values(this.holder.state.board.spaces);
+    sharp(this);
+    const { state } = this.holder;
+    this.add.image(MIDDLE, DESIGN_HEIGHT / 2, 'ground').setDisplaySize(DESIGN_WIDTH, DESIGN_HEIGHT).setTint(hex(COLORS.ground));
+    this.add.graphics().fillStyle(hex(COLORS.sky)).fillRect(0, 0, DESIGN_WIDTH, 172).fillEllipse(MIDDLE, 172, DESIGN_WIDTH * 1.25, 44, 64);
+    words(this, MIDDLE, 44, IDEA.name, 32, COLORS.onSky);
+    words(this, MIDDLE, 102, IDEA.line, 16, COLORS.onSky, 360).setFontStyle('600');
+    this.gold = words(this, MIDDLE, 164, '', 22, COLORS.count);
+
+    const spaces = Object.values(state.board.spaces);
     const columns = Math.max(...spaces.map((s) => s.col)) + 1;
     this.left = (DESIGN_WIDTH - (columns * SQUARE + (columns - 1) * GAP)) / 2 + SQUARE / 2;
-
-    this.add.text(DESIGN_WIDTH / 2, 90, GAME_NAME, { fontFamily: FONT, fontSize: '34px', fontStyle: 'bold', color: COLORS.text }).setOrigin(0.5);
-    this.gold = this.add.text(DESIGN_WIDTH / 2, 150, '', { fontFamily: FONT, fontSize: '20px', color: COLORS.gold }).setOrigin(0.5);
-
+    this.squares = new Map();
     for (const space of spaces) {
-      const { x, y } = this.centre(space.col, space.row);
-      const square = this.add.rectangle(x, y, SQUARE, SQUARE, COLORS.square).setStrokeStyle(2, COLORS.border);
-      square.setInteractive({ useHandCursor: true });
-      square.on('pointerdown', () => this.tap(space.id));
-      this.add.text(x, y + SQUARE / 2 - 14, space.id, { fontFamily: FONT, fontSize: '13px', color: COLORS.dim }).setOrigin(0.5);
-      this.squares.set(space.id, square);
+      const { x, y } = this.centre(space.id);
+      const back = this.add.graphics({ x, y });
+      const coins = this.add.image(x, y + 10, 'things', frame('coins')).setScale(0.9);
+      this.squares.set(space.id, { back, coins });
+      this.add.zone(x, y, SQUARE + GAP, SQUARE + GAP).setInteractive().on('pointerdown', () => this.tap(space.id));
     }
-    const here = this.holder.state.board.spaces[this.holder.me.space]!;
-    const at = this.centre(here.col, here.row);
-    this.marker = this.add.circle(at.x, at.y, 22, COLORS.player);
 
-    this.hint = this.add.text(DESIGN_WIDTH / 2, 640, '', { fontFamily: FONT, fontSize: '18px', color: COLORS.text, align: 'center', wordWrap: { width: DESIGN_WIDTH - 60 } }).setOrigin(0.5);
-    this.say('Tap a square next to you.', COLORS.dim);
+    const at = this.centre(this.holder.me.space);
+    this.hero = this.add.sprite(at.x, at.y + 36, 'things').setScale(0.72);
+    this.stand();
 
-    // The small buttons: the log for Robin's phone, the two settings, and a way to start over while testing.
-    this.button(DESIGN_WIDTH / 2, 790, 'New game', () => {
+    this.hint = words(this, MIDDLE, 624, '', 18, COLORS.onGround, 350);
+    this.say(state.won ? IDEA.won : IDEA.say);
+
+    const [a, b, c] = [76, 206, 336];
+    button(this, a, 740, 118, 'New game', () => {
       this.holder.reset();
       location.reload();
     });
-    this.button(62, 860, 'Log', () => this.log.download());
-    this.effectsButton = this.button(190, 860, '', () => {
+    button(this, b, 740, 118, 'Thumbs', () => this.scene.start('thumbs'));
+    button(this, c, 740, 118, 'Save', () => {
+      const storage = storageOrNull();
+      if (storage) openSavePanel({ save: this.holder.text(), slug: this.log.slug, storage, note: (line) => this.log.note(line) });
+    });
+    button(this, a, 800, 118, 'Log', () => this.log.download());
+    const effects = button(this, b, 800, 118, '', () => {
       settings.set({ fewerEffects: !settings.get().fewerEffects });
-      this.words();
+      label();
     });
-    this.soundButton = this.button(328, 860, '', () => {
+    const sound = button(this, c, 800, 118, '', () => {
       settings.set({ mute: !settings.get().mute });
-      this.words();
+      label();
     });
-    this.words();
+    const label = (): void => {
+      effects.setText(`Effects: ${settings.get().fewerEffects ? 'few' : 'all'}`);
+      sound.setText(`Sound: ${settings.get().mute ? 'off' : 'on'}`);
+    };
+    label();
+    // Which build he has: the first question when something is wrong on his phone.
+    words(this, MIDDLE, 868, `Build ${__BUILT__.slice(0, 16).replace('T', ' ')}`, 13, COLORS.onGround).setAlpha(0.7);
     this.refresh();
   }
 
-  /** A square tapped: ask the rules. */
+  /** A square tapped: it answers the finger at once, then the rules are asked. */
   private tap(to: string): void {
+    const { back } = this.squares.get(to)!;
+    this.tweens.add({ targets: back, scale: { from: 0.93, to: 1 }, duration: ms(140), ease: 'Back.easeOut' });
     void this.holder.act({ type: 'move', player: this.holder.player, to }).then((events) => this.show(events));
   }
 
@@ -81,47 +109,66 @@ export class PlayScene extends Phaser.Scene {
   private show(events: GameEvent[]): void {
     for (const e of events) {
       if (e.type === 'moved') {
-        const space = this.holder.state.board.spaces[e.to]!;
-        const { x, y } = this.centre(space.col, space.row);
-        // With fewer effects the marker jumps: settings.ms gives 0.
-        this.tweens.add({ targets: this.marker, x, y, duration: settings.ms(180), ease: 'Quad.easeOut' });
-        this.say(`Found ${e.found} gold on ${e.to}.`, COLORS.text);
+        this.walk(e.from, e.to);
+        sounds.play('step');
+        const { x, y } = this.centre(e.to);
+        if (e.found) {
+          this.time.delayedCall(ms(200), () => {
+            sounds.play('coins');
+            floatUp(this, x, y - 30, `+${e.found}`, COLORS.light);
+          });
+        }
+        this.say(e.found ? `${e.found} ${IDEA.what} there.` : 'Nothing there yet: it has just been searched.');
         this.log.note(`moved ${e.from} to ${e.to}, found ${e.found}`);
+      } else if (e.type === 'won') {
+        sounds.play('won');
+        this.say(IDEA.won);
+        this.log.note(`won with ${e.gold} in ${e.moves} steps`);
       } else if (e.type === 'rejected') {
-        this.say(`No: ${e.reason}.`, COLORS.warn);
+        sounds.play('no');
+        this.say(`No: ${e.reason}.`);
         this.log.note(`rejected: ${e.reason}`);
       }
     }
     this.refresh();
   }
 
+  private walk(from: string, to: string): void {
+    const a = this.centre(from);
+    const b = this.centre(to);
+    const run = b.x !== a.x ? clip('hero/run/e') : b.y > a.y ? clip('hero/run/s') : clip('hero/run/n');
+    // The sheet has him going right; going left is the same picture turned over.
+    this.hero.setFlipX(b.x < a.x).play(anim(this, run, 360, true));
+    this.tweens.killTweensOf(this.hero);
+    this.tweens.add({ targets: this.hero, x: b.x, y: b.y + 36, duration: ms(260), ease: 'Sine.easeInOut', onComplete: () => this.stand() });
+  }
+
+  private stand(): void {
+    this.hero.setFlipX(false).play(anim(this, clip('hero/stand'), 900, true));
+  }
+
   /** The numbers and the squares as the state has them now. */
   private refresh(): void {
-    const me = this.holder.me;
-    this.gold.setText(`Gold: ${me.gold}`);
-    const near = this.holder.state.board.spaces[me.space]?.links ?? [];
-    for (const [id, square] of this.squares) square.setFillStyle(near.includes(id) ? COLORS.squareNear : COLORS.square);
+    const { state, me } = this.holder;
+    this.gold.setText(`${me.gold} of ${state.goal} ${IDEA.what}`);
+    const near = state.won ? [] : state.board.spaces[me.space]!.links;
+    for (const [id, { back, coins }] of this.squares) {
+      const reach = near.includes(id);
+      const half = SQUARE / 2;
+      back.clear();
+      back.fillStyle(hex(COLORS.dark), 0.22).fillRoundedRect(-half, -half + 5, SQUARE, SQUARE, 20);
+      back.fillStyle(reach ? hex(COLORS.leaf) : FAR).fillRoundedRect(-half, -half, SQUARE, SQUARE, 20);
+      if (reach) back.lineStyle(3, 0xffffff, 0.9).strokeRoundedRect(-half, -half, SQUARE, SQUARE, 20);
+      coins.setVisible(full(state, id) && id !== me.space).setAlpha(reach ? 1 : 0.75);
+    }
   }
 
-  private say(text: string, color: string): void {
-    this.hint.setText(text).setColor(color);
+  private say(text: string): void {
+    this.hint.setText(text);
   }
 
-  private words(): void {
-    const s = settings.get();
-    this.effectsButton.setText(`Effects: ${s.fewerEffects ? 'fewer' : 'full'}`);
-    this.soundButton.setText(`Sound: ${s.mute ? 'off' : 'on'}`);
-  }
-
-  private centre(col: number, row: number): { x: number; y: number } {
+  private centre(id: string): { x: number; y: number } {
+    const { col, row } = this.holder.state.board.spaces[id]!;
     return { x: this.left + col * (SQUARE + GAP), y: BOARD_TOP + SQUARE / 2 + row * (SQUARE + GAP) };
-  }
-
-  /** A text button with padding, so a thumb has something to hit. */
-  private button(x: number, y: number, text: string, onTap: () => void): Phaser.GameObjects.Text {
-    const t = this.add.text(x, y, text, { fontFamily: FONT, fontSize: '16px', fontStyle: 'bold', color: COLORS.text, backgroundColor: COLORS.button, padding: { x: 14, y: 10 } }).setOrigin(0.5);
-    t.setInteractive({ useHandCursor: true });
-    t.on('pointerdown', onTap);
-    return t;
   }
 }

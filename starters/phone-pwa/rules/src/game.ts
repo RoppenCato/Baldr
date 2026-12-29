@@ -4,6 +4,7 @@
 // refuses it). That is what lets the same code run in the browser for solo play, on a server for play together, and
 // headless in the tests.
 
+import N from '../data/numbers.json';
 import type { Rng } from './rng.ts';
 import { STATE_VERSION } from './save.ts';
 import type { Action, ApplyResult, Board, GameState, Player, RejectReason, Space } from './types.ts';
@@ -14,6 +15,8 @@ export interface NewGameOptions {
   player: string;
   /** The board to play on. Left out, the small example board. */
   board?: Board;
+  /** The gold that ends the game. Left out, the one in rules/data/numbers.json. */
+  goal?: number;
 }
 
 /** The example board: three by three squares, a1 to c3, each linked to its neighbours up, down, left and right. */
@@ -46,9 +49,20 @@ export function newGame(o: NewGameOptions): GameState {
     board,
     players: { [o.player]: { id: o.player, space: board.start, gold: 0 } },
     turn: o.player,
+    goal: o.goal ?? N.goal,
+    won: false,
+    moves: 0,
+    // Where you stand is searched already: it fills like the others.
+    searched: { [board.start]: 0 },
     ticks: 0,
     time: 0,
   };
+}
+
+/** Is there gold on this space? One nobody has searched has it, and one that has rested long enough has it again. */
+export function full(state: GameState, space: string): boolean {
+  const last = state.searched[space];
+  return last === undefined || state.moves - last >= N.rest;
 }
 
 export function apply(state: GameState, action: Action, rng: Rng, now = 0): ApplyResult {
@@ -68,6 +82,7 @@ function tick(state: GameState, action: Action, now: number): ApplyResult {
 function move(state: GameState, action: Extract<Action, { type: 'move' }>, rng: Rng): ApplyResult {
   const player = state.players[action.player];
   if (!player) return reject(state, action, 'unknown player');
+  if (state.won) return reject(state, action, 'the game is won');
   if (state.turn !== player.id) return reject(state, action, 'not your turn');
   const to = state.board.spaces[action.to];
   if (!to) return reject(state, action, 'no such space');
@@ -75,10 +90,22 @@ function move(state: GameState, action: Extract<Action, { type: 'move' }>, rng: 
   const here = state.board.spaces[player.space];
   if (!here || !here.links.includes(to.id)) return reject(state, action, 'not next to you');
   // The example's one die: what you find on arrival. The rules roll it, never the client.
-  const found = rng.int(6);
+  const found = full(state, to.id) ? rng.int(N.die) : 0;
   const moved: Player = { ...player, space: to.id, gold: player.gold + found };
-  const next: GameState = { ...state, players: { ...state.players, [player.id]: moved }, turn: nextTurn(state) };
-  return { state: next, events: [{ type: 'moved', action: action.id, player: player.id, from: here.id, to: to.id, found }] };
+  const moves = state.moves + 1;
+  const won = moved.gold >= state.goal;
+  const next: GameState = {
+    ...state,
+    players: { ...state.players, [player.id]: moved },
+    turn: nextTurn(state),
+    moves,
+    // Looking in an empty place does not make it wait longer.
+    searched: found > 0 ? { ...state.searched, [to.id]: moves } : state.searched,
+    won,
+  };
+  const events: ApplyResult['events'] = [{ type: 'moved', action: action.id, player: player.id, from: here.id, to: to.id, found }];
+  if (won) events.push({ type: 'won', action: action.id, player: player.id, gold: moved.gold, moves });
+  return { state: next, events };
 }
 
 /** The turn goes round the players in the order they came; alone, it comes straight back to you. */

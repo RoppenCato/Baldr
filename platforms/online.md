@@ -85,7 +85,7 @@ A page of the kind HTML plays in the browser (a zip with `index.html`, 1,000 fil
 
 ## Updating, and the old page that stays
 
-An installed game answers from its own store and fetches the new one behind his back: **the first opening after a publish shows the old build, the second the new.** Tell him: close it fully, open it again. To do better (Zite):
+An installed game answers from its own store and fetches the new one behind his back: **by itself the first opening after a publish shows the old build, the second the new**, and in between it may ask for files that are gone (empty pictures, Zite). `starters/phone-pwa` has the cure, proved by `npm run installed`: take its `client/src/boot.ts`, `update.ts` and the service worker's part of `vite.config.ts`. In a game without it tell him: close it fully, open it again. What the cure does:
 
 - Before the game starts, ask `registration.update()` and wait 4 s at most; when there is a newer one, show "Getting the new version", wait until it is in (45 s at most), reload once, never twice within two minutes.
 - Show the build's time in the settings, so that "which one do you see?" has an answer.

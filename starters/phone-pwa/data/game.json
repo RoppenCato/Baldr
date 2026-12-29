@@ -1,0 +1,8 @@
+{
+  "name": "{{GAME}}",
+  "line": "Walk from square to square and gather coins; a square you have searched needs a while before there is more.",
+  "starter": "phone-pwa",
+  "look": { "sky": "#1f5f7a", "ground": "#8fcf62", "leaf": "#c4e88a", "light": "#ffd873" },
+  "hero": { "name": "" },
+  "goal": { "kind": "gather", "what": "coins", "count": 60, "say": "Sixty coins, and the day is done.", "won": "Sixty coins. The day is done." }
+}

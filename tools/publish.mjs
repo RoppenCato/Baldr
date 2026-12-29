@@ -210,7 +210,7 @@ async function toCloudflare(made) {
   console.log(`\nThe address: ${address}`);
   if (does === 'yes') await checkOnline(address);
   else console.log('Then it waits until that address gives out the new build, every script the same to the letter as here.');
-  console.log('Then open it twice in the browser: an installed game shows the old build once more. And a line in the playtest book: the build, how fast it ran, what was not tried.');
+  console.log('Then open it in the browser and look at the time of the build: a game without the cure of starters/phone-pwa (client/src/update.ts) shows the old build once more, so open it twice. And a line in the playtest book: the build, how fast it ran, what was not tried.');
 }
 
 function toGithub() {

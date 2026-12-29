@@ -1,0 +1,12 @@
+{
+  "tap": { "files": ["tap_1", "tap_2"], "volume": 0.14 },
+  "no": { "files": ["no_1"], "volume": 0.5 },
+  "step": { "files": ["step_1", "step_2", "step_3"], "volume": 0.11 },
+  "coins": { "files": ["coins_1", "coins_2", "coins_3"], "volume": 0.2 },
+  "won": { "files": ["won_1"], "volume": 0.23 },
+  "swing": { "files": ["swing_1", "swing_2", "swing_3"], "volume": 0.27 },
+  "hit": { "files": ["hit_1", "hit_2", "hit_3"], "volume": 0.9 },
+  "block": { "files": ["block_1", "block_2", "block_3"], "volume": 0.9 },
+  "hurt": { "files": ["hurt_1", "hurt_2", "hurt_3"], "volume": 0.8 },
+  "warn": { "files": ["warn_1", "warn_2", "warn_3"], "volume": 0.07 }
+}
