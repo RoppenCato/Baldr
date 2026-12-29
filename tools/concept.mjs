@@ -32,6 +32,9 @@ idea.starter = starter;
 const folder = resolve(args.folder);
 if (folder.toLowerCase().startsWith(BALDR.toLowerCase())) fail('not inside Baldr itself: give a folder of its own, say C:\\dev\\concepts\\the-idea');
 if (existsSync(folder) && readdirSync(folder).length && !args.force) fail(`${folder} is not empty; another name, or --force`);
+const port = args.port === undefined ? null : Number(args.port); // looked at before anything is copied
+if (port !== null && !(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
+if (port !== null && !['vite.config.js', 'vite.config.ts', 'tools/serve.mjs'].some((f) => existsSync(join(from, f)))) fail(`--port is for the starters that run in a browser with a server of their own, not for ${starter}`);
 mkdirSync(folder, { recursive: true });
 let n = 0;
 copy(from, folder);
@@ -45,13 +48,8 @@ if (game) writeFileSync(game, text);
 const lay = ['lay.mjs', 'idea.js'].map((f) => join(folder, 'tools', f)).find(existsSync);
 
 // Its own port and name.
-const port = args.port === undefined ? null : Number(args.port);
 const serve = existsSync(join(folder, 'tools', 'serve.mjs')) ? `node tools/serve.mjs --port ${port ?? 5211}` : '';
 const web = ['vite.config.js', 'vite.config.ts'].map((f) => join(folder, f)).find(existsSync);
-if (port !== null) {
-  if (!(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
-  if (!web && !serve) fail('--port is for the starters that run in a browser');
-}
 if (port !== null && web) {
   let k = 0;
   writeFileSync(web, readFileSync(web, 'utf8').replace(/\bport:\s*\d+/g, () => `port: ${k++ === 0 ? port : port - 1000}`));
@@ -64,6 +62,9 @@ if (existsSync(pkg)) {
   p.name = idea.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'concept';
   writeFileSync(pkg, JSON.stringify(p, null, 2) + '\n');
 }
+// Godot keeps a game's saves in a folder of the project's name: two games of one name would share them.
+const godot = join(folder, 'game', 'project.godot');
+if (existsSync(godot)) writeFileSync(godot, readFileSync(godot, 'utf8').replace(/^config\/name=.*$/m, () => `config/name=${JSON.stringify(idea.name)}`));
 for (const f of walk(folder)) if (/\.(md|json|js|mjs|ts|html|gd|godot|cmd|bat|sh|webmanifest)$/.test(f)) {
   const s = readFileSync(f, 'utf8');
   if (s.includes('{{GAME}}')) writeFileSync(f, s.split('{{GAME}}').join(idea.name));

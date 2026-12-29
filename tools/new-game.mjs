@@ -8,6 +8,7 @@
 // --starter: one of those in starters/README.md, or none.   --from: a concept's folder (tools/concept.mjs) is taken instead of the
 // bare starter.   --port: the web starters' own dev port, one no other game holds.   --no-record: names.md and CHANGELOG.md stay as they are (a trial).
 // A file that is already in the game's folder is left alone unless --force is given, so it can be run again after a stop.
+import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -25,9 +26,9 @@ const STARTERS = {
   'web-3d': { words: 'a computer and a phone, in the browser, 3D', engine: 'three.md', platform: 'both.md', config: 'vite.config.js', next: vite(5173) },
   'driving-3d': { words: 'a phone and a computer, in the browser; low-poly 3D', engine: 'three.md', platform: 'both.md', config: 'vite.config.js', next: [...vite(5173), "read README.md, then MAPS.md for the game's own town and EXPAND.md for what to add"] },
   'phone-pwa': { words: 'a phone, in the browser, installable', engine: 'phaser.md', platform: 'phone.md', config: 'vite.config.ts', next: ['npm install', 'npm test', 'npm run typecheck', 'npm run build', 'npm run dev   (then open http://localhost:5173/?mute=1 at 412 by 915)'] },
-  'browser-2.5d': { words: 'a computer, in the browser', engine: 'canvas.md', platform: 'computer.md', next: ['npm test', 'the launch config in .claude\\launch.json serves the page; walk with WASD'] },
-  'side-scroller': { words: 'a computer and a phone, in the browser, seen from the side', engine: 'canvas.md', platform: 'both.md', next: ['npm test', 'read README.md: how it runs, its levels, its numbers'] },
-  'small-2d': { words: 'a computer and a phone, in the browser', engine: 'canvas.md', platform: 'both.md', next: ['npm test', 'read README.md: how it runs, and how the ways to play that are not used are cut away'] },
+  'browser-2.5d': { words: 'a computer, in the browser', engine: 'canvas.md', platform: 'computer.md', serves: { with: 'python', port: 8791 }, next: ['npm test', 'the launch config in .claude\\launch.json serves the page; walk with WASD'] },
+  'side-scroller': { words: 'a computer and a phone, in the browser, seen from the side', engine: 'canvas.md', platform: 'both.md', serves: { with: 'node', port: 5212 }, next: ['npm test', 'read README.md: how it runs, its levels, its numbers'] },
+  'small-2d': { words: 'a computer and a phone, in the browser', engine: 'canvas.md', platform: 'both.md', serves: { with: 'node', port: 5211 }, next: ['npm test', 'read README.md: how it runs, and how the ways to play that are not used are cut away'] },
   none: { words: '(to decide)', engine: 'README.md', platform: 'README.md', next: ['one room, one figure, one light on the screen in the first hour; then the rest'] },
 };
 const from = args.from ? resolve(args.from) : null;
@@ -53,6 +54,12 @@ const fills = {
   PLATFORM_PAGE: join(HOME, 'platforms', PLATFORMS[platform].platform),
 };
 
+// What is asked for is checked before anything is copied: a wrong port once left half a game behind.
+const port = args.port === undefined ? null : Number(args.port);
+if (port !== null && !(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
+const viteConfig = PLATFORMS[platform].config, serves = PLATFORMS[platform].serves;
+if (port !== null && !viteConfig && !serves) fail('--port is for the web starters');
+
 mkdirSync(folder, { recursive: true });
 const copied = [];
 
@@ -69,13 +76,13 @@ if (from) copyTree(from, join(folder, 'Game Developer'));
 else if (platform !== 'none') copyTree(join(TEMPLATE, 'starters', platform), join(folder, 'Game Developer'));
 // The browser pane reads .claude\launch.json in the chat's folder, and the Game Developer's chat keeps the game's root
 // (FapleGlory, 2026-11-04): a root config that serves the Game Developer folder.
-if (platform === 'browser-2.5d') writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: 'python', runtimeArgs: ['-m', 'http.server', '8791', '--directory', 'Game Developer'], port: 8791 }] }, null, 2) + '\n');
+// The starters without a build are served by python or by their own tools/serve.mjs.
+if (serves) {
+  const at = port ?? serves.port, args = serves.with === 'python' ? ['-m', 'http.server', String(at), '--directory', 'Game Developer'] : ['Game Developer/tools/serve.mjs', '--port', String(at)];
+  writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: serves.with, runtimeArgs: args, port: at }] }, null, 2) + '\n');
+}
 // The Vite starters' dev server is `npm run dev` in the Game Developer folder; the root's
 // config calls it from the root, on the game's own port when one is given (Drok, 2026-11-20: Zite's server held 5173).
-const port = args.port === undefined ? null : Number(args.port);
-if (port !== null && !(Number.isInteger(port) && port >= 2024 && port <= 65535)) fail('--port must be a whole number from 2024 to 65535');
-const viteConfig = PLATFORMS[platform].config;
-if (port !== null && !viteConfig) fail('--port is for the web starters');
 if (viteConfig) {
   writeText(join(folder, '.claude', 'launch.json'), JSON.stringify({ version: '0.0.1', configurations: [{ name: 'game', runtimeExecutable: 'npm', runtimeArgs: ['--prefix', 'Game Developer', 'run', 'dev'], port: port ?? 5173 }] }, null, 2) + '\n');
   if (port !== null) {
@@ -121,6 +128,16 @@ if (existsSync(pkg)) {
   const p = JSON.parse(readFileSync(pkg, 'utf8'));
   p.name = slug(game);
   writeFileSync(pkg, JSON.stringify(p, null, 2) + '\n');
+}
+// The game's own name in its first rows, and in Godot, which keeps the saves in a folder of the project's name: two games of one name would share them.
+const own = join(folder, 'Game Developer');
+for (const f of ['data/game.json', 'src/data/game.json', 'game/data/game.json'].map((x) => join(own, x)).filter(existsSync)) writeFileSync(f, readFileSync(f, 'utf8').replace(/^(\s*"name":\s*)"(?:[^"\\]|\\.)*"/m, (_, k) => k + JSON.stringify(game)));
+const project = join(own, 'game', 'project.godot');
+if (existsSync(project)) writeFileSync(project, readFileSync(project, 'utf8').replace(/^config\/name=.*$/m, () => `config/name=${JSON.stringify(game)}`));
+// Some starters keep the idea as a script too, so that the page opens off the disk: laid anew by a tool of their own.
+for (const f of ['lay.mjs', 'idea.js']) if (existsSync(join(own, 'tools', f))) {
+  const r = spawnSync(process.execPath, [join('tools', f)], { cwd: own, encoding: 'utf8' });
+  if (r.status) console.error(`tools/${f} failed:\n${r.stderr || r.stdout}`);
 }
 const start = join(folder, 'START_HERE.md');
 if (existsSync(start)) rmSync(start);
