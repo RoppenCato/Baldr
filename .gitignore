@@ -17,3 +17,6 @@ engine/
 reports/
 !modules/report/
 .wrangler/
+
+# What the other games answered, while Baldr is being built
+.lists/
