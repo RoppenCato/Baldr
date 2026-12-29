@@ -1,0 +1,13 @@
+export { KNOWN, OWN } from './numbers.js';
+export { make, step } from './rules.js';
+export { bot } from './bot.js';
+export { hud, scene } from './view.js';
+export const LEVEL = 'Board';
+export const hands = () => ({ stick: 'none', buttons: [] });
+export const how = (i) => (i.board === 'pairs' ? { touch: 'Turn two cards and find the like.', keys: 'Click two cards; or arrows to choose and Space to turn.' } : { touch: 'Tap where like ones touch. Six at once leave a bright one.', keys: 'Click where like ones touch; or arrows and Space. Six at once leave a bright one.' });
+export const whole = (i) => { i.things = (i.things ?? []).map((q) => (typeof q === 'string' ? { thing: q } : q)); return i; };
+export const keep = (s) => ({ score: s.score });
+export const best = (s) => ({ id: 'score', is: s.score });
+export const bestLine = (b) => (b.score ? `Best: ${b.score}` : '');
+export const rows = (s, sum) => [['star', `${s.score} points`], ['moon', `${Math.floor(sum.time / 60)}:${String(Math.floor(sum.time % 60)).padStart(2, '0')}`]];
+export const words = (i) => ({ kind: i.goal.kind ?? 'gather', say: i.board === 'pairs' ? 'Find every pair!' : `Bring me ${i.goal.count ?? 16} of these!`, won: 'Well done.', lost: 'Once more?' });

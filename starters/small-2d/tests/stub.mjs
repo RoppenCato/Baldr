@@ -1,0 +1,16 @@
+// A window without a screen, so that every picture can be drawn once in Node: a wrong name or a broken path is found here, not by a player.
+export const drawn = { calls: 0, bad: [] };
+const numbers = (name, a) => { for (const v of a) if (typeof v === 'number' && !Number.isFinite(v)) { drawn.bad.push(`${name}(${a.join(', ')})`.slice(0, 120)); return; } };
+function context(c) {
+  const own = { canvas: c, globalAlpha: 1, font: '10px x', measureText: (t) => ({ width: String(t).length * 7 }), createLinearGradient: grad, createRadialGradient: grad, createPattern: () => ({ setTransform() {} }), createImageData: (w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), getImageData: (x, y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) };
+  function grad(...a) { numbers('gradient', a); return { addColorStop(k, col) { if (!(k >= 0 && k <= 1)) throw new Error(`a colour stop at ${k}`); if (typeof col !== 'string' || /NaN|undefined/.test(col)) throw new Error(`a colour that is none: ${col}`); } }; }
+  return new Proxy(own, { get(o, k) { if (k in o) return o[k]; return (...a) => { drawn.calls++; numbers(String(k), a); if (k === 'arc' && a[2] < 0) throw new Error('a circle of a negative radius'); if (k === 'ellipse' && (a[2] < 0 || a[3] < 0)) throw new Error('an ellipse of a negative radius'); if (k === 'drawImage' && !a[0]) throw new Error('no picture to draw'); }; }, set(o, k, v) { if ((k === 'fillStyle' || k === 'strokeStyle') && (v === undefined || v === null || (typeof v === 'string' && /NaN|undefined/.test(v)))) throw new Error(`${String(k)} = ${v}`); o[k] = v; return true; } });
+}
+const canvas = () => { const c = { width: 300, height: 150, style: {}, on: {}, addEventListener(n, f) { (c.on[n] ??= []).push(f); }, setPointerCapture() {}, getContext: () => (c.g ??= context(c)) }; return c; };
+export function lay(w = 412, h = 915, search = '?mute=1&drive=1', pack = {}) {
+  const game = canvas(), on = {}, store = {}; const fire = (n, e) => { for (const f of on[n] ?? []) f({ preventDefault() {}, ...e }); }, touch = (n, id, x, y) => { const e = { pointerId: id, clientX: x, clientY: y, pointerType: 'touch', preventDefault() {} }; for (const f of [...(game.on[n] ?? []), ...(on[n] ?? [])]) f(e); };
+  globalThis.Path2D = class { constructor() { return new Proxy(this, { get: (o, k) => (k in o ? o[k] : (...a) => numbers('path.' + String(k), a)) }); } };
+  globalThis.document = { hidden: false, title: '', documentElement: {}, createElement: canvas, getElementById: (id) => (id === 'game' ? game : null), querySelector: () => null, addEventListener() {} };
+  globalThis.window = { innerWidth: w, innerHeight: h, devicePixelRatio: 1, location: { search, protocol: 'http:' }, PACK: pack, localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } }, addEventListener(n, f) { (on[n] ??= []).push(f); }, document: globalThis.document };
+  Object.assign(globalThis, { location: globalThis.window.location, innerWidth: w, innerHeight: h, getComputedStyle: () => ({ getPropertyValue: () => '0px' }), requestAnimationFrame() {} }); return { fire, touch, store };
+}

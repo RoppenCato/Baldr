@@ -1,0 +1,13 @@
+export { KNOWN, OWN } from './numbers.js';
+export { make, step } from './rules.js';
+export { bot } from './bot.js';
+export { hud, scene } from './view.js';
+export const LEVEL = 'Road';
+export const hands = () => ({ stick: 'sideways', buttons: [{ id: 'a', label: 'brake' }, { id: 'b', label: 'dash' }] });
+export const how = () => ({ touch: 'The gas is on by itself: steer with your left thumb, brake with the right. The arrows throw the tail out.', keys: 'Arrows or W A S D. Space throws the tail out for the tight bends.' });
+export const whole = (i) => { i.car = { kind: 'sport', ...i.car }; return i; };
+export const keep = (s) => ({ score: s.score });
+export const best = (s) => ({ id: 'lap', is: s.best ?? 999, less: true });
+export const bestLine = (b) => (b.lap && b.lap < 999 ? `Best lap: ${b.lap.toFixed(1)}` : '');
+export const rows = (s) => [['crown', `${s.me.place} of ${s.cars.length}`], ['moon', s.best ? `${s.best.toFixed(1)} best lap` : 'no lap']];
+export const words = (i) => { const k = i.goal.kind ?? ((i.rivals?.length ?? i.rivals) ? 'race' : 'time'), n = i.laps ?? 3; return { kind: k, say: k === 'gather' ? `Take ${i.goal.count ?? 12} on the way!` : k === 'race' ? `${n} laps. Be ${(i.goal.place ?? 1) === 1 ? 'first' : 'among the first ' + i.goal.place}!` : `${n} laps, as fast as you can.`, won: 'Well driven.', lost: 'Once more?' }; };

@@ -1,0 +1,15 @@
+import { N } from './numbers.js';
+export { KNOWN, OWN } from './numbers.js';
+export { make, step } from './rules.js';
+export { bot } from './bot.js';
+export { hud, scene } from './view.js';
+export const LEVEL = 'Level';
+export const hands = (idea) => ({ stick: 'sideways', buttons: [{ id: 'a', label: 'jump' }, ...(idea.hero.weapon && idea.hero.weapon !== 'none' ? [{ id: 'b', label: 'strike' }] : [])] });
+export const how = (idea) => ({ touch: `Left thumb runs, right thumb jumps${idea.hero.weapon ? ' and strikes' : ''}. Hold for a high jump.`, keys: `Arrows or A D to run, Space to jump (hold it for a high one)${idea.hero.weapon ? ', K or Shift to strike' : ''}.` });
+export const whole = (i) => { i.foes = i.foes ?? []; if (Array.isArray(i.map)) i.levels = [i.map]; return i; };
+export const keep = (s) => ({ hearts: s.hearts, score: s.score });
+export const best = (s, sum) => ({ id: 'score', is: s.score });
+export const bestLine = (b) => (b.score ? `Best: ${b.score}` : '');
+export const rows = (s, sum) => [['star', `${s.score} points`], ['moon', `${Math.floor(sum.time / 60)}:${String(Math.floor(sum.time % 60)).padStart(2, '0')}`]];
+export const words = (i) => ({ kind: i.goal.kind ?? 'reach', say: i.goal.kind === 'gather' ? `Bring ${i.goal.count ?? 'every'} ${i.thing ?? 'star'} to the flag!` : 'To the flag!', won: 'Well done.', lost: 'Once more?' });
+export const BASE = { run: N.run, jump: 73, foe: N.foe.run, size: N.foe.size };

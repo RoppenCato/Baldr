@@ -1,0 +1,7 @@
+{
+  "name": "{{GAME}}",
+  "line": "Run and jump over the hills, take what shines, and get to the flag before the evening is over.",
+  "play": "side",
+  "world": { "kind": "meadow", "seed": 7, "hour": 15 },
+  "goal": { "kind": "reach", "say": "To the flag!", "won": "Home before dark.", "lost": "So close. Once more?" }
+}

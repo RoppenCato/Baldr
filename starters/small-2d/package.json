@@ -1,0 +1,15 @@
+{
+  "name": "small-2d-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "{{GAME}}: a small 2D game in the browser, phone and computer, plain scripts, nothing to install",
+  "scripts": {
+    "start": "node tools/serve.mjs --open",
+    "serve": "node tools/serve.mjs",
+    "phone": "node tools/serve.mjs --lan",
+    "lay": "node tools/lay.mjs",
+    "look": "node tools/shots.mjs",
+    "test": "node --test"
+  }
+}

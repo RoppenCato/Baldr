@@ -13,3 +13,17 @@ One form for both 3D starters (`web-3d`, `godot-3d`): each reads it as `data/gam
 | `foes` | rows: `name`, `body` (a figure the starter has), `mood` (`web-3d`: `hunts`, `guards`, `flees`), `see` (from how far), `hp`, `blow`, `run`, `size`, `tint`, `count`, `again` (seconds until it is back), `after` (seconds before it first comes), `at` (`round`, `far`, `[x, z]`, or a place's name) |
 | `goal` | `fell` or `gather` (`what`, `count`), `reach` (`at`), `last` (`seconds`); a time limit in `seconds`; `say`, `won`, `lost`; `web-3d`: `tint` for what is gathered |
 | `sound` | `music` and `place`, names in the starter's sounds |
+
+## The 2D starters
+
+The same form; what only they know stands in each one's `README.md`, with every value a field may take.
+
+| Starter | What it adds |
+| --- | --- |
+| `small-2d` | `play`: `side` `top` `tap` `grid` `car`, and one part of that name (`"tap": {...}`); `levels`, `hearts`, `how` |
+| `side-scroller` | `level` or `levels` (a map drawn as rows of text, or `seed` and `length`), `take`, `world.weather` |
+| `browser-2.5d` | the 3D form as it is; `view` is always from above |
+| `phone-pwa` | `name`, `line`, `look`, a `gather` goal; the rest is built by hand |
+| `driving-3d` | nothing is read: the idea is built from `concept.json` |
+
+A field a starter does not know is named once in its log and passed over: look there first when something is missing.
