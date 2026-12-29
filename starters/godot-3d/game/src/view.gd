@@ -9,6 +9,7 @@ const LOOK := 0.0032        ## how far it turns for a pixel of the mouse
 const EYE := 1.62           ## what it turns round: this high over his feet
 const WIDE := 54.0          ## the angle it sees, up and down (Save.settings.lens, if the player chose another), and how much of it goes with the bow up
 const AIM := 9.0
+const WIDE_OWN := 64.0      ## and through his own eyes: 96 degrees across on a screen of 16 to 9
 const CLOSE := 8.0          ## and how much wider it sees with a wall at its back, so that he stays in the picture in a small room
 const BEFORE := 0.20        ## seen through his eyes: so far before the middle of his neck, so that his own chest and hair are not in the way
 const NEAREST := 1.2
@@ -61,7 +62,7 @@ func tick(dt: float, h: Hero, foe: Foe = null) -> void:
 	var I: Hands = Main.it.hands
 	over = Hero.toward(over, 1.0 if I.aim else 0.0, 10.0, dt)
 	far = Hero.toward(far, minf(want, 2.9) if I.aim else want, 9.0, dt)
-	cam.fov = clampf(float(Save.settings.get("lens", WIDE)), 45.0, 90.0) + CLOSE * tight * (1.0 - smoothstep(0.6, 1.3, got)) - AIM * over
+	cam.fov = clampf(float(Save.settings.get("lens", WIDE)) + (WIDE_OWN - WIDE if eyes else 0.0), 45.0, 90.0) + CLOSE * tight * (1.0 - smoothstep(0.6, 1.3, got)) - AIM * over
 	var eye := h.at.y + EYE
 	var follows := 5.0 if h.swim else 11.0 if h.ground else 24.0
 	y = eye if is_nan(y) or absf(y - eye) > 2.5 else Hero.toward(y, eye, follows, dt)
@@ -94,6 +95,8 @@ func tick(dt: float, h: Hero, foe: Foe = null) -> void:
 	if eyes != _headless:      # his own head is out of the way, and casts its shadow still
 		_headless = eyes
 		h.fig.headless(eyes)
+		cam.near = 0.05 if eyes else 0.12
+		RenderingServer.global_shader_parameter_set("uInHim", 1.0 if eyes else 0.0)
 
 ## How far off it can be, looking that way. Not only what stands right behind him counts: what stands to either side of that draws it nearer already before it gets there, so that it goes softly in and
 ## out as he turns by a house's corner or runs past one; it leapt up to 4.5 m in one frame without this, which felt like a stutter. A thin post alone does not draw it in.

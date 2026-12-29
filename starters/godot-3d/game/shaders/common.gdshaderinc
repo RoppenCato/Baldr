@@ -10,7 +10,7 @@ global uniform vec3 uSunP; global uniform vec3 uTop; global uniform vec3 uHor; g
 /* the clouds' shadows: how far they have come, how hard they are */
 global uniform vec2 uCs; global uniform float uShade;
 /* the weather. uWx: wet, snow lying, how hard the clouds' shadows are, rain. uMist: how much, how high it lies. uFlash: lightning, which way (x, z) and how bright. The seasons 0..1 (none: summer) */
-global uniform vec4 uWx; global uniform vec2 uMist; global uniform vec4 uFlash; global uniform float uAutumn; global uniform float uWinter; global uniform float uSpring;
+global uniform vec4 uWx; global uniform vec2 uMist; global uniform vec4 uFlash; global uniform float uAutumn; global uniform float uWinter; global uniform float uInHim; /* 1: seen through his own eyes, nothing near the eye melts away */ global uniform float uSpring;
 /* the land's map of shade: r how much leaf stands over a place, g bare of grass, b leaves on the ground; uLeafB where the map lies: x, z, wide, deep */
 global uniform sampler2D uLeaf : filter_linear, repeat_disable; global uniform vec4 uLeafB;
 

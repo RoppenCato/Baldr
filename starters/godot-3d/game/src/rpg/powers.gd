@@ -127,7 +127,7 @@ func took(f: Foe, n: float, c: bool) -> void:
 	var S := K.sheet.stats()
 	if S.sum.leech > 0.0: Hero.it.heal(minf(n * S.sum.leech, S.hp * 0.02))
 	_side = -_side      # one to the left, the next to the right, so that two quick blows are both read
-	Ui.number(f.at + Vector3(0, f.K.tall + 0.25, 0) + (View.cam.global_basis.x * 0.38 * _side if View.cam else Vector3.ZERO), str(roundi(n)), "crit" if c else "hit")
+	Ui.number(f.at + Vector3(0, f.K.tall * 0.8 if f.K.boss else f.K.tall + 0.25, 0) + (View.cam.global_basis.x * 0.38 * _side if View.cam else Vector3.ZERO), str(roundi(n)), "crit" if c else "hit")
 
 # ---- a key is pressed ----
 
@@ -236,15 +236,15 @@ func _strike(s: Dictionary, L: Dictionary, up: float) -> bool:
 
 func _cut_light(q: Foe, reach: float, i: int, c: Color, bash: bool) -> void:
 	var h := Hero.it
-	var there := h.at + Vector3(sin(h.yaw) * reach * 0.8, 1.15, cos(h.yaw) * reach * 0.8)
-	var big := 1.0
-	if q != null:
-		if not is_instance_valid(q): return
-		there = q.at + Vector3(0, q.K.tall * 0.55, 0)
-		big = clampf(q.K.tall, 0.8, 2.2)
-		if View.cam: there += (View.cam.global_position - there).normalized() * (q.K.r + 0.25)      # before its hide, not in it
-	if bash: RpgShine.thud(there, 0.9 + 0.5 * big, c)
-	else: RpgShine.slash(there, -0.62 if i == 0 else 0.62, 1.5 + 0.9 * big, c)
+	var last := {"at": h.at + Vector3(sin(h.yaw) * reach * 0.8, 1.15, cos(h.yaw) * reach * 0.8)}
+	var big := clampf(q.K.tall, 0.8, 2.2) if is_instance_valid(q) else 1.0
+	var there := func() -> Vector3:      # on its breast, before its hide and not in it, for as long as there is one
+		if is_instance_valid(q):
+			last.at = q.at + Vector3(0, q.K.tall * 0.5, 0)
+			if View.cam: last.at += (View.cam.global_position - last.at).normalized() * (q.K.r + 0.25)
+		return last.at
+	if bash: RpgShine.thud(there, 0.6 + 0.4 * big, c)
+	else: RpgShine.slash(there, -0.62 if i == 0 else 0.62, 1.1 + 0.8 * big, c)
 
 func _sweep(s: Dictionary, L: Dictionary, up: float) -> bool:
 	var h := Hero.it

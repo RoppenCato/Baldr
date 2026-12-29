@@ -100,15 +100,18 @@ static func pillar(at: Vector3, hue: Color, r := 0.95, high := 4.2, secs := 1.5,
 	it._lay(c, mat(2, hue, 0.9), at + Vector3(0, high * 0.5, 0), secs, func(n: Node3D, _t: float, _dt: float) -> void: if is_instance_valid(follow): n.position = follow.position + Vector3(0, high * 0.5, 0))
 
 static var _pane := QuadMesh.new()
-## The cut a blade leaves in the air: whole as it lands, gone in a third of a second. It is turned to the eye and stands where it is put. tip: how it leans, in radians.
-static func slash(at: Vector3, tip: float, long: float, hue: Color, secs := 0.34) -> void: _face(8, at, tip, Vector2(long, long * 0.30), hue, secs, 1.7)
+## The cut a blade leaves in the air: whole as it lands, gone in a third of a second. It is turned to the eye and stays on whom it struck. at: a place, or a Callable that gives one. tip: how it leans, in radians.
+static func slash(at: Variant, tip: float, long: float, hue: Color, secs := 0.34) -> void: _face(8, at, tip, Vector2(long, long * 0.30), hue, secs, 1.7)
 
 ## A blow with something blunt: a ring that opens towards the eye.
-static func thud(at: Vector3, r: float, hue: Color, secs := 0.32) -> void: _face(9, at, 0.0, Vector2(r, r) * 2.0, hue, secs, 1.4)
+static func thud(at: Variant, r: float, hue: Color, secs := 0.32) -> void: _face(9, at, 0.0, Vector2(r, r) * 2.0, hue, secs, 1.4)
 
-static func _face(way: int, at: Vector3, tip: float, size: Vector2, hue: Color, secs: float, power: float) -> void:
+static func _face(way: int, at: Variant, tip: float, size: Vector2, hue: Color, secs: float, power: float) -> void:
 	if it == null: return
-	var n := it._lay(_pane, mat(way, hue, power), at, secs, func(m: Node3D, _t: float, _dt: float) -> void: _to_eye(m, tip, size))
+	var goes := at is Callable
+	var n := it._lay(_pane, mat(way, hue, power), at.call() if goes else at, secs, func(m: Node3D, _t: float, _dt: float) -> void:
+		if goes: m.position = at.call()
+		_to_eye(m, tip, size))
 	_to_eye(n, tip, size)
 
 static func _to_eye(n: Node3D, tip: float, size: Vector2) -> void:

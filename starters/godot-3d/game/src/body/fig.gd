@@ -243,10 +243,10 @@ func melt(much: float) -> void:
 	for n in parts: (parts[n] as MeshInstance3D).set_instance_shader_parameter("melt", much)
 	for w in held: (held[w] as Node3D).visible = much < 0.5
 
-## The game is seen through his eyes: head and hair only cast their shadow.
+## The game is seen through his eyes: head and hair only cast their shadow (the hero's `body` is his head, neck and hair).
 func headless(on: bool) -> void:
 	for n: String in parts:
-		if n in ["face", "hair", "beard", "brows"] or n.begins_with("head") or n.begins_with("hair"):
+		if n in ["body", "face", "hair", "beard", "brows"] or n.begins_with("head") or n.begins_with("hair"):
 			(parts[n] as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if on else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 func pale(dt: float) -> void:

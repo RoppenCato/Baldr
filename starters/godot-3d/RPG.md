@@ -43,7 +43,7 @@ These are the kit's own and never fetched: `arms`, `bodies`, `looks`, `lands`, `
 | --- | --- |
 | A class | `classes.json`: health, mana, stats, weapon, where its points go. Its colour: `looks.json`, `classes` |
 | A skill | `skills.json`: power, mana, wait, targets, level. How it looks and moves: the same id in `looks.json`. A new one is a row in each, as long as its kind is one of the eleven |
-| A beast | `beasts.json`: level, way of fighting, body, zone. Its look: `bodies.json`, `bodies` for all of a sort, `kinds` for one (size, tint, `light` for a brighter one) |
+| A beast | `beasts.json`: level, way of fighting, body, zone. Its look: `bodies.json`, `bodies` for all of a sort, `kinds` for one (size, tint, `light` for a brighter one, `marks`: tusks, scars, stumps, so far with places on the boar only) |
 | How hard, how long | `CURVE.hit` in `rules.mjs`, `minutes` in `levels.json`; then `node check.mjs --fit` beside them, which works out the rest of `levels.json`, then `numbers.mjs`. `rules.gd` reads the table and needs no change |
 | A zone | `zones.json`: levels, beasts, size, back. Which land it lies in: `lands.json` |
 | A shop | `shops.json`: kinds, prices, how often the stall changes. Who stands there and what they say: `folk.json` |
@@ -85,7 +85,7 @@ It never stops to look, so a person will be slower. If the beasts are too tame, 
 - **Clothes:** one tunic, dyed by the metal of the piece; helms, gloves and rings are not seen on him.
 - **The staff** is swung as a sword is: with the spear's thrust its foot went through his back. A movement of its own would be better.
 - **The bow** in a skill: the arrow flies while he only lifts his arm. The plain shot has not been looked at with the kit on.
-- **Gems** share one picture.
+- **Gems** share one picture. A weapon or a shield is pictured as the shape he carries: after a new shape in `arms.json`, `python game/data/rpg/pictures.py <shape>`, then `sh tools/check.sh`.
 
 ## Not built
 

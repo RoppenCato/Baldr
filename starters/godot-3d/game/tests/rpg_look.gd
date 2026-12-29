@@ -251,12 +251,11 @@ func _boss() -> void:
 	await secs(5.0)
 	var f: Foe = p.get("foe")
 	if not want(is_instance_valid(f), "he stands there"): return
-	var other := kit().herds.nearest(hero().at, "bristle_piglet")
 	real = true
 	f.yaw = atan2(hero().at.x - f.at.x, hero().at.z - f.at.z) + 1.2
 	look_at_(f.at.x, f.at.z)
 	await secs(0.5)
-	say("%s, %.1f m off, %.2f m high at the back; a piglet is %.2f" % [f.name_, f.d, f.K.tall, other.K.tall if other else 0.0])
+	say("%s, %.1f m off, %.2f m high at the back" % [f.name_, f.d, f.K.tall])
 	await pic("boss_far")
 	Main.it.view.want = 4.0
 	await tp(f.at.x + sin(f.yaw + 1.2) * 3.2, f.at.z + cos(f.yaw + 1.2) * 3.2, f.at.x, f.at.z)
@@ -267,13 +266,13 @@ func _boss() -> void:
 	kit().herds.wake(f)
 	hero().hp = hero().hp_max
 	await secs(0.5)
-	if other:      # one that stands nearer and is after him too
-		other.at = World.push(hero().at + Vector3(1.6, 0, 1.0), 0.4)
-		kit().herds.wake(other)
+	var other := Foes.add("wolf", World.push(hero().at + Vector3(1.2, 0, 0.8), 0.4), {"name": "A stray", "level": 1, "hp": 9999.0, "blow": 1.0})      # one that stands nearer and is after him too
+	other.wake()
+	other.set_about("close")
 	for i in 3:
 		act("strike")
 		await secs(0.4)
 		hero().hp = hero().hp_max
-	want(Fight.near == f, "the bar at the top is his: %s (the nearest is %s)" % [Fight.near.name_ if Fight.near else "nobody's", kit().herds.nearest(hero().at).name_])
+	want(Fight.near == f, "the bar at the top is his: %s (he %.1f m off, the stray %.1f m)" % [Fight.near.name_ if Fight.near else "nobody's", f.d, other.d])
 	await pic("boss_fight")
 	real = false

@@ -195,8 +195,8 @@ static func mark(foe: Foe, body: String, marks: Array) -> void:
 				var p: Vector2 = (c[2] as Vector2).lerp(c[3], k / 4.0)
 				var x := 0.0
 				for v in hide: if absf(v.y - p.x) < 0.05 and absf(v.z - p.y) < 0.05: x = maxf(x, v.x * c[1])
-				l.append(Vector3((x + 0.004) * c[1], p.x, p.y))
-			_hang(foe, "scar %d" % i, c[0], _tube(l, 0.016, 0.005, "e2b7a4", "e2b7a4"))
+				l.append(Vector3((x - 0.002) * c[1], p.x, p.y))
+			_hang(foe, "scar %d" % i, c[0], _tube(l, 0.010, 0.003, "a87868", "c79a88"))
 			i += 1
 	if "stumps" in marks:
 		var i := 0

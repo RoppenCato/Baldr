@@ -77,6 +77,12 @@ WASD run, Shift sprint, Space jump, Q dodge, C sneak, X walk, left mouse strike 
 
 **A system of your own:** a folder in `src/` with a `kit.gd` that extends Node and has `step(dt)`; `"kit": "<folder>"` loads it, its `const IDEA := {"hero": ["class"]}` names the words of the idea file that it reads. It hears of the fight by signals and `Fight.his`, `Fight.theirs`; it changes nothing in the scripts above.
 
+**Without the role-playing kit** (tried: the rest parses, plays and passes its tests): delete `game/src/rpg`, `game/data/rpg`, `game/tests/rpg_*` and `RPG.md`; nothing else names them but the last row in `TESTING.md`. Left in and not asked for, it is never loaded.
+
+## Making another game of it
+
+Change in this order and look after each (`run.sh looks=` or `play=`): the land (`world.kind`, then colours in `look`), the hero (`hero`: weapon, dye, speed), the foes and the goal, the title, the sound. All of that is `game.json`, no code. Then the numbers (`data/foes.json`, `data/weapons.json`), then the one new thing that makes it this game: a kit folder of its own, so that the starter's scripts stay as they are. Through his own eyes: `"view": "eyes"`; where he carries his weapon then is `SEEN` in `src/body/stance.gd`, the lens `WIDE_OWN` in `src/view.gd`.
+
 ## The feel is measured: keep it
 
 He goes as in Skargard, compared key for key (2026-12-29): run 4.40 m/s, sprint 6.80, sneak 1.60, on guard 2.20, swim 2.90; jump 1.33 m high; dodge 5.5 m, 11.2 m/s at its quickest; the eye 5.9 m behind and 54 degrees wide, 45 with the bow drawn; the same stroke times; head, hands and feet within 1.3 cm. **Turn a number only because a player asked for it.** What was left out of Skargard: thrown spears and axes, two-handed swords, climbing.

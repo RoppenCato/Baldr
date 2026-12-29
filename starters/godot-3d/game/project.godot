@@ -146,6 +146,10 @@ uAutumn={
 "type": "float",
 "value": 0.0
 }
+uInHim={
+"type": "float",
+"value": 0.0
+}
 uWinter={
 "type": "float",
 "value": 0.0

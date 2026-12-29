@@ -19,6 +19,9 @@ static var SIDEHURT := _slab(Vector3(0.80, 0.0, 0.60), Vector3(-0.60, 0.0, 0.80)
 ## As he runs the hand is by his hip with the thing forward, and has a share of the arm's swing (with): an arm that carries something swings less.
 const LOW := {"y": Vector3(-0.12, -0.42, 0.90), "x": Vector3(0, -0.90, -0.42), "k": 14.0, "m": 0.75}
 const HIGH := {"p": Vector3(-0.33, 1.02, 0.17), "y": Vector3(-0.13, 0.22, 0.97), "x": Vector3(0, -0.97, 0.22), "k": 14.0, "m": 0.80, "e": Vector3(-0.55, -0.45, -0.8), "with": 0.45}
+## Seen through his own eyes he carries them where he sees them: the blade up at the right, the shield's edge low at the left. Higher or nearer is a larger `p.y` or a smaller `p.z`.
+const SEEN := {"p": Vector3(-0.29, 1.20, 0.50), "y": Vector3(0.16, 0.74, 0.65), "x": Vector3(0, -0.66, 0.75), "k": 14.0, "e": Vector3(-0.6, -0.7, -0.3), "bob": 0.5, "sway": 1.0}
+static var SEEN_L := _seen_board(0.42, 1.10, 0.44)
 const UPR := {"p": Vector3(-0.36, 1.06, 0.20), "y": Vector3(-0.04, 0.98, 0.18), "x": Vector3(0, -0.18, 0.98), "k": 14.0, "e": Vector3(-0.7, -0.6, -0.4), "bob": 0.4, "sway": 1.0}
 const UPRUN := {"p": Vector3(-0.36, 0.98, 0.12), "y": Vector3(0.02, 0.30, 0.95), "x": Vector3(0, -0.95, 0.30), "k": 14.0, "e": Vector3(-0.6, -0.2, -0.8), "bob": 1.0}
 const HOPR := {"p": Vector3(-0.36, 1.00, 0.22), "y": Vector3(-0.25, 0.45, 0.86), "x": Vector3(0, -0.88, 0.46), "k": 30.0, "e": Vector3(-0.7, -0.6, -0.4)}
@@ -83,7 +86,11 @@ static func carried(h: Hero, I: Hands, k: String, aware: bool) -> void:
 		else: h.reach.R = HIGH if fast else LOW
 	if own and arm and not (h.is_("root") and not o.has("track")):
 		h.reach.L = SIDEHURT if h.is_("hurt") else SIDELOW if I.sneak and h.ground else SIDEW if hopping else _by_hip(h) if dashing else SIDERUN if fast or not h.ground else SIDEW if h.speed > 0.4 else SIDE
-	if own and not dashing and aware and k != "bow" and not I.sneak and h.speed <= 0.4:
+	var eyes: bool = Main.it.view.eyes
+	if eyes and own and not dashing and not h.is_("root") and not h.is_("hurt"):
+		if h.in_hand.has("R"): h.reach.R = SEEN
+		if arm: h.reach.L = SEEN_L
+	if own and not eyes and not dashing and aware and k != "bow" and not I.sneak and h.speed <= 0.4:
 		h.stance = Strokes.without(Strokes.POSE.readyBare, "RL") if not h.in_hand.has("R") else Strokes.POSE.ready if arm else Strokes.POSE.readyBare
 	if o.get("kind") == "spear" and not o.has("track"): _thrust(h, o, not arm)
 	elif o.get("kind") == "fist": _punch(h, o)
@@ -155,16 +162,25 @@ static func guard(h: Hero, k: String, give: Dictionary) -> void:
 	var arm := h.in_hand.has("arm")
 	h.guarding = true
 	h.stance = Strokes.POSE.wall if arm else Strokes.POSE.spear if k == "spear" else Strokes.POSE.fists if not h.in_hand.has("R") else Strokes.POSE.blade
+	if arm and Main.it.view.eyes and h.in_hand.has("R"):      # behind the board he sees his blade beside it, not before his eyes
+		h.stance = Strokes.without(Strokes.POSE.wall, "R")
+		h.reach.R = SEEN
 	if give.is_empty(): return
 	var b := Strokes.board_at(give.K, minf(1.0, give.t / give.dur))
 	if arm:
-		h.stance = Strokes.without(Strokes.POSE.wall, "L")
+		h.stance = Strokes.without(Strokes.POSE.wall, "RL" if Main.it.view.eyes else "L")
 		h.reach.L = b
 		h.reach.L.k = 140.0
 	elif h.in_hand.has("R"):
 		var z: float = b.p.z - 0.42
 		h.stance = Strokes.without(h.stance, "R")
 		h.reach.R = {"p": Vector3(-0.16, 1.08, 0.44 + z * 0.8), "y": Vector3(0.50, 0.84, 0.22 - z), "x": Vector3(0.1, -0.3, 1), "k": 140.0, "e": Vector3(-0.7, -0.6, -0.4)}
+
+static func _seen_board(x: float, y: float, z: float) -> Dictionary:
+	var b := Strokes.board(x, y, z, 24.0, 8.0)
+	for n in b: b[n] = Vector3(b[n][0], b[n][1], b[n][2])
+	b.merge({"k": 14.0, "sway": 1.0, "bob": 0.5})
+	return b
 
 ## The great blow gathered. t: how long it has been wound up; full: when it is as hard as it gets.
 static func wound(h: Hero, k: String, t := 1.0, full := 0.35) -> void:
