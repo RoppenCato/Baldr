@@ -13,7 +13,7 @@ Art Director/out/**/frames/
 Sound Director/out/**/*.wav
 Sound Director/work/
 
-# Raw Mixamo files never go into a public repo (Robin downloads them on his own account)
+# Mixamo's files as downloaded are big; the clips a game uses lie in its own .glb files
 **/mixamo/*.fbx
 **/mixamo/*.dae
 

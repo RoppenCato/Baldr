@@ -7,7 +7,7 @@ dev-dist/
 Thumbs.db
 .DS_Store
 
-# The Mixamo clips and the Blender files that hold them stay on this machine (never in a public repository).
+# The big source files of the Mixamo clips stay on this computer, for their size; the clips themselves are in library/models/.
 library/rigs/survival/mixamo/
 __pycache__/
 

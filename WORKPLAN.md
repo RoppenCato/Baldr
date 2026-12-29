@@ -32,7 +32,7 @@ Edit only what is yours. Need something in another's files: write it in your rep
 - Work in `C:\dev\Baldr-build` only. **Every other folder is read only**: `C:\dev\SG 3D` (Skargard in 3D, the newest and largest source), `C:\dev\SG`, `Shooter`, `MrDriver`,
   `Drok`, `Zite`, `Zite2`, `FapleGlory`, `C:\dev\soundbox`, `C:\dev\2D game template`. Chats are at work in `Shooter` and maybe others.
 - **Do not commit, stash, switch branch or push.** Angus commits each part by its paths.
-- **The repo is public.** Nothing private: no email, no home, no family, no reports, saves or recordings of Robin's voice. No raw Mixamo clip, and nothing made from one. Everything
+- **The repo is public.** Nothing private: no email, no home, no family, no reports, saves or recordings of Robin's voice. Mixamo's movements may be used (Robin, 2026-12-29: "It is ok to use the mixamo things that are good"). Everything
   from outside has a licence that lets it lie in a public repo, written in the credits of its folder. When the licence cannot be found, leave the thing out.
 - No downloads from the net, no installs, no accounts. Something is missing on this computer: write what, how large and from where in your report.
 - Nothing of a game's own story, people or places goes into a starter; its bodies, sounds, shaders and code may.

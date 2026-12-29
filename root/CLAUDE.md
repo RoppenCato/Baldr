@@ -59,7 +59,7 @@ the names). Robin may rename anyone; write the new name here and in the template
 - **Nobody here sees or hears as Robin does.** A sound starts from a reference he likes, a look from a board he picks;
   everything is judged at the game's size in the real scene; the AI tests with `?mute=1`.
 - **Take from Baldr first** (`C:\dev\Baldr\library`: sounds, music, models, rigs, tools), then make: copied, never moved or
-  renamed there, re-levelled or re-finished here, origin and licence in the notes. Never raw Mixamo files in a public repo.
+  renamed there, re-levelled or re-finished here, origin and licence in the notes. Mixamo's movements may be used (Robin, 2026-12-29).
 - **Split what can be split** between helpers with files of their own (`C:\dev\Baldr\communication\agents.md`).
 - **When Robin is away**, the Game Developer works through `docs\autonomous.md`, asks the studios, commits each item
   and leaves a morning report; the studios answer and deliver; what needs Robin waits in a list for the morning.

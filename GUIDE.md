@@ -92,7 +92,7 @@ and give him something to play at the end of every round.
 - Finished work is committed, and pushed when the game has a repo of its own, unless he says otherwise. Never a forced push.
 - Publishing puts the game before anyone with the link: only when he asks for it in his own words, each time. A refusal of the app is told to him plainly, with the command; never a way round it.
 - Test with the sound off and the windows out of his way. Never touch his own saves or a page he is playing on.
-- Nothing private in a public repo, no raw Mixamo files, no copied names, art or sound of a real game. Another game is a reference for how something feels.
+- Nothing private in a public repo; no copied names, art or sound of a real game. Mixamo's movements may be used (Robin, 2026-12-29). Another game is a reference for how something feels.
 - A page here that does not fit the game: do what fits, say so, and mend the page.
 
 ## Giving back
