@@ -219,7 +219,7 @@ function copyTree(from, to) {
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name === '.git' || name === 'dist' || name === 'cache' || name === '.godot' || name === 'reports') continue;
+    if (name === 'node_modules' || name === '.git' || name === 'dist' || name === 'cache' || name === '.godot' || name === 'reports' || name === 'shots') continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) yield* walk(p);
     else yield p;

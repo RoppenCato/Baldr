@@ -94,7 +94,7 @@ for (const s of steps) console.log(`  ${s}`);
 
 function fail(m) { console.error(m); process.exit(1); }
 function taken(p) { return new Promise((ok) => { const c = connect({ port: p, host: 'localhost' }); c.on('connect', () => { c.destroy(); ok(true); }); c.on('error', () => ok(false)); setTimeout(() => { c.destroy(); ok(false); }, 700); }); }
-function skip(name) { return ['node_modules', '.git', 'dist', '.godot', 'reports', 'engine', 'standin'].includes(name); }
+function skip(name) { return ['node_modules', '.git', 'dist', '.godot', 'reports', 'engine', 'standin', 'shots'].includes(name); }
 function copy(a, b) {
   mkdirSync(b, { recursive: true });
   for (const name of readdirSync(a)) {
