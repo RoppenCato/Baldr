@@ -8,6 +8,11 @@ description: Make the art kit for a new area of {{GAME}} (a region, a level, a m
 The look is `docs\direction.md`; the pieces, counts and sizes the game needs are in its `..\Game Developer\docs\art-demands.md`.
 Never work in `{{GAME_FOLDER}}\Game Developer`.
 
+**In a 3D game:** part 1 is the same. The kit is then: the ground's kinds and their colours, three to six shapes of each
+tree, stone and plant (near and far), what people left there, one great thing seen from afar, the light of its hours, how
+it sounds told to {{SD_NAME}}, SD. How: `C:\dev\Baldr\craft\look-of-the-world.md` (its order of building) and `light.md`;
+judged and delivered by `docs\3d.md`.
+
 ## 1. The idea before any piece
 
 - Find the place in the brief and the game's docs: what it is for, its level band, what the player does there, which

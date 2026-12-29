@@ -9,12 +9,17 @@ Two halves: the list to pick from, then the build. Stop after the list unless Ro
 `docs\direction.md`; the game's `..\Game Developer\docs\art-demands.md` says which creatures are needed, at what size
 and in what order. Never work in `{{GAME_FOLDER}}\Game Developer`.
 
+**In a 3D game:** the list and the three concepts are the same, with a picture of each made from a rough shape. Before
+building, look whether `C:\dev\Baldr\library\models\` has it or something near. Then part 3 is: `craft\models.md` for the
+body (outline in black first), `craft\animation.md` for its movements (stand, go, run, a telling, a blow, struck, dead),
+`docs\3d.md` for judging and the delivery. Each kind of beast gets proportions and a gait of its own.
+
 ## 1. The list (what Robin picks from)
 
 - Read the brief and the game's docs for the place: its mood, its level band, what lives there already
   (`docs\inventory.md` and the game's `art-demands.md`), and the game's idea bank for creatures Robin has noted.
 - Offer five to eight, **each with a picture**: a quick still of the silhouette and colour beside our player, on one
-  page with a number and a caption each (`sites\pick.html`, or `tools\concepts.js` for one picture). Robin picks from
+  page with a number and a caption each (`viewer\pick.html`, or `tools\concepts.js` for one picture). Robin picks from
   pictures, never from names. For each, in three lines:
   1. **Name and what it is**, in one sentence. What it does in a fight is {{GD_NAME}}, GD's; say only what the look
      promises (slow and heavy, quick and bouncy, a caster with a glow).
@@ -43,7 +48,7 @@ A main creature, a boss that fills the screen, a class character, anything that 
 - Build, quick check (one action, a few frames), look; iterate; the full set; pack with `tools\pack.js`; the frame data
   (origin at the feet, delay, hit box, head, fades) in the meta.json.
 - Judge: next to our player for scale (`tools\compare.js`); on its own place's background; the animation at real delays
-  on the moving page (`sites\moving.html`); the check in `docs\direction.md`, each point answered in the notes.
+  on the moving page (`viewer\moving.html`); the check in `docs\direction.md`, each point answered in the notes.
 - Shrink to palette PNGs (`tools\shrink.py`), check the budget in the game's `docs\state\art.md`.
 - Deliver into `out\<name>\` with the data and `NOTES.md` (what it is, the scale the game draws it at, the blow frame,
   what was not tested); the log; the inventory row. Send the picture and the moving page into the chat. Tell Robin

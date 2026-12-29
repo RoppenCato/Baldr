@@ -1,5 +1,7 @@
 # From Blender to sprites: the pipeline, and when to use it (Clive, GD, 2026-11-04)
 
+**For flat games.** A game whose engine draws the models themselves needs none of this: `docs\3d.md`. Models to render from: `C:\dev\Baldr\library\models\` opens in Blender.
+
 How the Survival game's Art Director (Colin, AD, `C:\dev\SG\Art Director`) makes the characters and creatures, when a
 thing is modelled and rendered and when it is drawn, where Mixamo fits, which tools exist and how a new game gets them
 without copying gigabytes. Robin decided on 2026-10-09 to make characters and creatures in Blender rendered to sprite
@@ -107,7 +109,7 @@ The studio showed the options on one board at Robin's screen size, with the game
 
 - **Three options for anything big** (the hero, a map, a look, a significant set piece): the studio renders a board with
   three candidates side by side on the game's own ground at Robin's screen size, with a line on each, and Robin picks. Small
-  things (a random monster, a button) are just made. In the template this is `sites/pick.html`.
+  things (a random monster, a button) are just made. That page is `viewer\pick.html`.
 - **Judge at the player's size.** The studio's `compare.js` lays a before and after on the game's own ground with the hero
   for scale, because the pane's canvas is smaller than Robin's screen.
 - **A drop is a whole folder**: `out/<name>/` with `sheets/` (the packed sheets and the JSON), `build/` (the scripts that made

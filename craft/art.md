@@ -59,7 +59,7 @@ Then `light.md` (where most of the beauty is), `models.md`, `look-of-the-world.m
 1. Take it at the player's size, at three hours of the day, from where he stands. Not from a pretty angle he never has.
 2. **Say the worst thing first.** Then the next. Mend the worst, look again. Three rounds do more than thirty small ones.
 3. Beside it: a picture of the real thing or of the reference. What do they have that this lacks? Answer in things one can do ("the shadow side is as bright as the lit one"), not in feelings.
-4. **For something big, three reviewers who have not seen each other's notes**, twenty findings each, then they argue twice and agree on ten (Skargard: this found what one eye had stopped seeing). `studios/Art Director/docs/rules.md` has more on it.
+4. **For something big, three reviewers who have not seen each other's notes**, twenty findings each, then they argue twice and agree on ten (Skargard: this found what one eye had stopped seeing).
 5. Never say "looks good" of a picture that was not opened. Never judge one that was made smaller.
 
 ## What Robin has liked and turned down

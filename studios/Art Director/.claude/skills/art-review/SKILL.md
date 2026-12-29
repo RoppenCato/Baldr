@@ -9,6 +9,10 @@ An honest ranked list with pictures, not a wish list. Rank by how much of the sc
 first, then the fight or level, then the panels) and how far it sits from the direction (`docs\direction.md`), in that
 order.
 
+**In a 3D game:** the pictures come out of the running game, the same places each time, in four lights (`docs\3d.md`, Judging),
+and there is a row of moments of the hero walking, running and striking. When something is large, three reviewers who have
+not seen each other's notes (`C:\dev\Baldr\craft\art.md`).
+
 ## 1. Look, at the judging size
 
 - Open the game in the browser pane at the judging size (`docs\direction.md`: the mobile preset for a phone game, the

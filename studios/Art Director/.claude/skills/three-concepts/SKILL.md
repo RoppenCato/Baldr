@@ -8,6 +8,10 @@ description: Three real and different concept stills for a significant piece of 
 The procedure for anything that matters a lot. Robin picks from pictures; words do not converge (`docs\rules.md` 38
 to 40). Nothing is rigged, rendered as a set or wired in before he has picked.
 
+**In a 3D game** the three stills are made in the engine, from the library's shapes and rough ones: its light is what he
+will see. A drawn still is only for a thing by itself (a face, a coat, a board), and the picked one is shown again from the
+engine before it is finished.
+
 ## 1. Decide whether it is big work
 
 Big: the look of the game, the hero, a class character, a world map, a title screen, a main creature or boss, the
@@ -29,7 +33,7 @@ enough for three concepts; I will make them unless you say go straight to it."
 
 ## 3. Show them
 
-- One page, a big number by each, a label and one line: `sites\pick.html` from the template, copied beside the
+- One page, a big number by each, a label and one line: `viewer\pick.html`, copied beside the
   pictures with its JSON block filled, published as an artifact; and the pictures themselves sent into the chat
   (SendUserFile), the pick page's link with them. `tools\concepts.js` makes the same as one picture when a page is
   too much.

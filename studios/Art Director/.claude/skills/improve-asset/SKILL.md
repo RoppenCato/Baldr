@@ -7,6 +7,10 @@ description: Improve one of {{GAME}}'s art assets (a monster, a character, a bac
 
 The copy-work-judge-deliver loop. Never touch `{{GAME_FOLDER}}\Game Developer`.
 
+**In a 3D game** the "before" is the same view in the running game, same hour, same place; the "after" is that view again.
+Look for the fault in this order: outline, proportion, light on it, colours, detail (`C:\dev\Baldr\craft\art.md`). All old
+names of meshes, bones and movements stay (`docs\3d.md`).
+
 ## 1. Know what is wrong before touching anything
 
 - Read the asset's row in `docs\inventory.md`, and Robin's own words about it: take them literally, find out what made
@@ -34,7 +38,7 @@ The copy-work-judge-deliver loop. Never touch `{{GAME_FOLDER}}\Game Developer`.
   frames at 2x. Read it. Then the check, each point answered in the notes, honestly.
 - Shrink to a quarter (the thumbnail test) and look again.
 - Beside the player, on its background, tiled 3 by 3 if it repeats, played at real delays on the moving page
-  (`sites\moving.html` with before and after as the two atlases, so the switch shows the difference) if it moves.
+  (`viewer\moving.html` with before and after as the two atlases, so the switch shows the difference) if it moves.
 - The weight: not heavier than before without a reason; within the budgets in the game's `docs\state\art.md`.
 
 ## 4. Deliver

@@ -3,7 +3,7 @@
 Condensed from the Survival game's and the board world game's studios (2026). Each item says where it came from; what
 it meant in practice is marked **In practice**. Reddit cannot be read from the studio (it blocks the search tool and
 the browser), so the practitioner threads are from Blender Artists, Polycount, Blender Stack Exchange and the Klei
-forums. The lessons we learnt ourselves are in `docs\rules.md`.
+forums. The lessons we learnt ourselves are in `docs\rules.md`. For flat, drawn art; a game in an engine: `docs\3d.md`.
 
 ## 1. Readability (what makes a sprite read in a game)
 

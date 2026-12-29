@@ -28,6 +28,16 @@ colour with one soft shade, big simple faces." Written in Robin's words once he 
 - **The interface.** (decide with Robin: wood, parchment, stone, glass; how much of the screen it takes.) It belongs to
   the world: the same line and palette as what stands behind it.
 
+## In 3D
+
+*(only for a game in an engine; strike it otherwise)*
+
+- **The eye.** (decide with Robin: how far behind him, how high, how wide the lens.) How large the hero stands in the picture at Robin's size.
+- **The hours.** (decide with Robin: which hours there are, how dark a night is.) A picture of each: noon, low sun, night, rain.
+- **The line.** (decide with Robin: a drawn line round things or none; how far off it ends.)
+- **How real.** (decide with Robin: painted in few steps, or smooth; hair as locks or strands; leaves as shapes.)
+- **What is the library's and what is this game's own**: the list, so that the game gets a face of its own.
+
 ## The judging size and screen
 
 (decide with Robin: the design size in CSS pixels and whether portrait or landscape, for example 412 by 915 portrait on

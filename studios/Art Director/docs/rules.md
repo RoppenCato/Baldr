@@ -2,7 +2,8 @@
 
 Numbered so a note can point at one. From Robin's Survival game (Colin, AD, 2026), his board world game Zite (Perry, AD
 and Mitch, AD, 2026) and FapleGlory (Harold, AD, 2026). Each lesson carries its why, because the why is what carries to the next game. Robin's words are
-quoted; they were exact descriptions every time.
+quoted; they were exact descriptions every time. Most come from flat games: `docs\3d.md` says which hold in 3D, and the
+lessons of the 3D games are in Baldr (`lessons\3d.md`, `craft\`).
 
 ## Construction
 

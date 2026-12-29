@@ -10,6 +10,9 @@ artifact with its files alongside. `tools\new-game.mjs` copies them into a new g
 | `moving.html` | `<game>\Art Director\viewer\moving.html` | the AD | one or two atlases moving at their real delays on a stage picture, a switch to compare, speed, size, boxes |
 | `pick.html` | `<game>\Art Director\viewer\pick.html` | the AD | numbered pictures with a label and a line, for the three-concepts pick |
 
+A 3D game has no atlases: its figures are shown as sheets of moments (`library/tools/sculpt/look.py`, a picture into the chat), or the game itself is put online
+(`platforms/online.md`). `pick.html` serves both.
+
 ## Publishing (the Artifact tool)
 
 1. Put the page beside the files it shows (the atlases' json and png, the MP3s), fill the JSON block at its top.

@@ -9,7 +9,7 @@ files' scale, where the canvas library is, the player's atlas, the stage picture
 | `rig.js` | a figure on a skeleton: fixed bone lengths, the solver for elbows and knees, limbs as one shape round their joints, a breath and a walk from one formula, the clips written as sheets with `meta.json` (a module; the game's own draw function paints the parts; FapleGlory's `tools\rig\mage.js` is the worked example; rules.md 52) | `const R = require('./rig.js')` |
 | `pack.js` | frames with a `meta.json` into the game's atlas form: trimmed, hard edges, origin at the feet, delay, hit box, head, fades, `meta.filePx` | `node tools/pack.js <name> <render dir> <out dir>` |
 | `shrink.py` | every PNG of a delivery to a palette PNG, about a third the size; skip glows and fades | `python tools/shrink.py out/<name> [--skip glow] [--dry]` |
-| `anim_gif.js` | a packed figure moving at its real delays on the stage, as a GIF (for the PC; the phone gets `sites\moving.html`) | `node tools/anim_gif.js out/<name>/<name>.json out/<name>/<name>.gif` |
+| `anim_gif.js` | a packed figure moving at its real delays on the stage, as a GIF (for the PC; the phone gets `viewer\moving.html`) | `node tools/anim_gif.js out/<name>/<name>.json out/<name>/<name>.gif` |
 | `gif.py` | a GIF from a JSON spec of layered frames at real delays (what `anim_gif.js` calls) | `python tools/gif.py spec.json out.gif` |
 | `compare.js` | the judging picture: the figure beside our player on the stage at the judging size, every action's key pose, the telling ones at 2x | `node tools/compare.js out/<name>/<name>.json work/<name>/compare.png` |
 | `look.js` | a quick judging picture: pictures on a ground line beside our player at the real size and at a zoom | `node tools/look.js out.png [--bg file.png] [--zoom 2] a.png b.png` |
@@ -48,7 +48,7 @@ files' scale, where the canvas library is, the player's atlas, the stage picture
 
 ## The two pages
 
-`C:\dev\2D game template\sites\moving.html` (atlases moving at their delays on a stage, a switch to compare
-two, play and pause, speed, size, an action picker, the hit boxes) and `sites\pick.html` (numbered pictures to pick
+`viewer\moving.html` (atlases moving at their delays on a stage, a switch to compare
+two, play and pause, speed, size, an action picker, the hit boxes) and `viewer\pick.html` (numbered pictures to pick
 from). Copy the page beside the files it shows, fill the JSON block at its top, and publish the folder as an artifact
 with the files under `files`. GIFs show as stills on Robin's phone; the moving page is how he sees motion.

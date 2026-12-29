@@ -24,12 +24,14 @@ per clip and layer, a row per facing, a column per frame, `<name>.json`). It fin
 ## Ready rigs to open and learn from (added 2026-12-22)
 
 Robin, 2026-12-22: "there should be easy accessible rigs, sounds, animations etc there." The Survival game's rigged models
-are copied into `C:\dev\2D game template\library\rigs\`; `library\README.md` lists each file with its skeleton and clips.
+are copied into `C:\dev\Baldr\library\rigs\`; `library\README.md` lists each file with its skeleton and clips.
+**Newer and better are the 249 models in `C:\dev\Baldr\library\models\`** (`.glb`, Blender opens them: File, Import, glTF): the hero
+with 44 movements, folk, eleven beasts.
 
 - `library\rigs\survival\`: the beasts (boar, bear, moose, wolf, deer, snake), the trolls, the draugr, the huldra, the
   nacken, the bysen and the first hero, each a `.blend` with its rig and its clips, ready for `render.py`.
 - `library\rigs\survival\mixamo\`: the hero and the people bound to Mixamo's skeleton with 20 and 25 clips, and the 18
-  clips as downloaded. On this machine only: git ignores the folder (never put raw Mixamo files in a public repository).
+  clips as downloaded. On a computer that has the Survival game only: git leaves the folder out, for its size.
 - `library\rigs\builders\`: the Survival game's and Drok's builder scripts, the worked examples beyond `quad_build.py`.
 - Blender's own Rigify add-on gives ready skeletons with controls (human, quadruped, wolf, cat, horse, bird, shark) and
   no motion.
