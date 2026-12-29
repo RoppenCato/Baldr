@@ -1,49 +1,10 @@
-// The engine's voice, on the road and on the water (Robin, 2026-11-30: "The airboat and the other boats still sound
+// The sounds made in code (what plays until a recorded file has come): the engine's voice, on the road and on the water (Robin, 2026-11-30: "The airboat and the other boats still sound
 // like cars": a boat's four voices are kept in the sound file for the day the game gets a boat). The sound runs here
 // on a made-up sound device that only remembers what it was told.
 import { describe, expect, it } from 'vitest';
 import { createSound } from '../src/audio/sound.js';
+import { fakeContext, gone } from './fakeSound.js';
 import { CARS, engineOf } from '../src/data/cars.js';
-
-/** A sound device that plays nothing: every part remembers the last value each of its dials was set to. */
-function fakeContext() {
-  const made = [];
-  const param = (v = 0) => ({
-    value: v,
-    setValueAtTime(x) { this.value = x; },
-    setTargetAtTime(x) { this.value = x; },
-    linearRampToValueAtTime(x) { this.value = x; },
-    exponentialRampToValueAtTime(x) { this.value = x; },
-    cancelScheduledValues() {},
-  });
-  const node = (kind, extra = {}) => {
-    const n = { kind, connect: (to) => to, disconnect() {}, start() {}, stop() {}, ...extra };
-    made.push(n);
-    return n;
-  };
-  return {
-    made,
-    currentTime: 1,
-    sampleRate: 8000,
-    state: 'running',
-    destination: node('out'),
-    resume() {},
-    suspend() {},
-    createGain: () => node('gain', { gain: param(1) }),
-    createOscillator: () => node('osc', { type: 'sine', frequency: param(440), detune: param(0) }),
-    createBiquadFilter: () => node('filter', { type: 'lowpass', frequency: param(350), Q: param(1), gain: param(0) }),
-    createDynamicsCompressor: () => node('limit', { threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }),
-    createBufferSource: () => node('source', { buffer: null, loop: false, playbackRate: param(1) }),
-    createBuffer: (ch, len) => ({ getChannelData: () => new Float32Array(len) }),
-    createDelay: () => node('delay', { delayTime: param(0) }),
-    createConvolver: () => node('convolver', { buffer: null }),
-    createStereoPanner: () => node('pan', { pan: param(0) }),
-    createWaveShaper: () => node('shaper', { curve: null }),
-  };
-}
-
-/** The loudest a looping noise of this band is, after a drive. */
-const noiseAt = (ctx, freq0) => ctx.made.filter((n) => n.kind === 'filter' && n.type === 'bandpass');
 
 describe('the engine on the water', () => {
   it('every vehicle of the list has a voice the sound knows, and no car has a voice of the water', () => {
@@ -52,10 +13,9 @@ describe('the engine on the water', () => {
   });
 
   it('runs every kind without a fault, at rest, flat out and paused', () => {
-    void noiseAt;
     for (const kind of ['small', 'sporty', 'big', 'electric', 'moped', 'none', 'outboard', 'jet', 'fan', 'paddle', 'unknown']) {
       const ctx = fakeContext();
-      const sound = createSound({ context: ctx });
+      const sound = createSound({ context: ctx, fetcher: gone });
       sound.unlock();
       expect(sound.ready, kind).toBe(true);
       sound.setEngine(kind, { pitch: 1.1, bright: 1.2 });
@@ -71,7 +31,7 @@ describe('the engine on the water', () => {
   it('an airboat roars and a hull washes; a car does neither, and a boat has no tyres to squeal', () => {
     const run = (kind) => {
       const ctx = fakeContext();
-      const sound = createSound({ context: ctx });
+      const sound = createSound({ context: ctx, fetcher: gone });
       sound.unlock();
       sound.setEngine(kind);
       sound.drive({ speed: 20, top: 25, pull: 0.8, drift: 0.6, offRoad: true, running: true });
@@ -99,7 +59,7 @@ describe('the engine on the water', () => {
 describe('the engine in the gear he chose', () => {
   const engine = (kind = 'sporty') => {
     const ctx = fakeContext();
-    const sound = createSound({ context: ctx });
+    const sound = createSound({ context: ctx, fetcher: gone });
     sound.unlock();
     sound.setEngine(kind);
     const drive = (speed, gearTop, extra = {}) => {

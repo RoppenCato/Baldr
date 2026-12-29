@@ -2,6 +2,10 @@
 // thumb. The words are placeholders.
 import { QUALITY } from '../view/quality.js';
 import { CARS } from '../data/cars.js';
+import { STATIONS } from '../audio/stations.js';
+
+/** The hour held still from the settings, or 'clock': the day goes round. */
+export const SKY_HOURS = [['clock', 'Clock'], ['13', 'Day'], ['20.5', 'Sunset'], ['23.5', 'Night']];
 
 function sheet(id) {
   const el = document.createElement('div');
@@ -14,13 +18,14 @@ function sheet(id) {
   return el;
 }
 
-/** The pause menu: back to the road, onto the road when stuck, the map, the settings, the start screen. */
+/** The pause menu: back to the road, onto the road when stuck, the map, the test ground, the settings, the start screen. */
 export function createPauseMenu(handlers) {
   const el = sheet('pauseMenu');
   const items = [
     ['resume', '▶️', 'Drive on'],
     ['rescue', '🛟', 'Back to the road'],
     ['map', '🗺️', 'Map'],
+    ['range', '🧪', 'Test ground'],
     ['settings', '⚙️', 'Settings'],
     ['start', '🏠', 'Start screen'],
   ];
@@ -46,9 +51,10 @@ export function createPauseMenu(handlers) {
 /**
  * The settings: the car (the stand-ins, all free to try), the sound's volumes, the quality, the controls, the
  * navigation, starting over, the log. `get()` gives the settings, `set(patch)` saves a change; `car()` the car
- * driven and `onCar(id)` another one; `onReset` a new game.
+ * driven and `onCar(id)` another one; `sky()` the hour held (one of `SKY_HOURS`) and `onSky(h)` another; `station()`
+ * the station playing and `onStation(id)` another ('off' for none); `onReset` a new game.
  */
-export function createSettings({ get, set, car, onCar, onReset, onLog, onClose, onTilt }) {
+export function createSettings({ get, set, car, onCar, sky, onSky, station, onStation, onReset, onLog, onClose, onTilt }) {
   const el = sheet('settings');
   let resetArmed = 0;
 
@@ -64,6 +70,10 @@ export function createSettings({ get, set, car, onCar, onReset, onLog, onClose, 
       <h4>Sound</h4>
       ${slider('volume.master', 'Everything', s.volume.master)}
       ${slider('volume.sfx', 'The car and the town', s.volume.sfx)}
+      ${STATIONS.length ? `${slider('volume.music', 'Music', s.volume.music)}
+      ${seg('station', [['off', 'Off'], ...STATIONS.map((t) => [t.id, t.name])], station())}` : ''}
+      <h4>Time of day</h4>
+      ${seg('sky', SKY_HOURS, sky())}
       <h4>Picture</h4>
       ${seg('quality', [['auto', 'Auto'], ...Object.keys(QUALITY).map((k) => [k, QUALITY[k].name])], s.quality)}
       <h4>Controls</h4>
@@ -87,6 +97,8 @@ export function createSettings({ get, set, car, onCar, onReset, onLog, onClose, 
       const key = b.dataset.set;
       const v = b.dataset.v;
       if (key === 'car') onCar(v);
+      else if (key === 'sky') onSky(v);
+      else if (key === 'station') onStation(v);
       else {
         if (key === 'steering' && v === 'tilt' && onTilt) onTilt();
         set({ [key]: v });

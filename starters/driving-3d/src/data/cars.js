@@ -12,11 +12,15 @@
 // stats: top (km/h), accel and brake (m/s²), grip and steer (1 is ordinary), mass (1 is an ordinary car).
 // offRoad (0..1, optional): how much of its speed it keeps off the road; from 0.5 up it is at home on sand too.
 
-/** The classes: the word on screen and the engine's voice (audio/sound.js: small | sporty | big | electric). */
+/**
+ * The classes: the word on screen; the engine's voice made in code (audio/sound.js: small | sporty | big | electric);
+ * the recorded one that plays over it (`recorded`: a set of audio/recordings.js, how it is tuned and how loud); the
+ * recorded horn; and how readily the exhaust pops when the gas is let up (0..1).
+ */
 export const CAR_CLASSES = {
-  small: { name: 'Small car', engine: 'small' },
-  sports: { name: 'Sports car', engine: 'sporty' },
-  pickup: { name: 'Pickup', engine: 'big' },
+  small: { name: 'Small car', engine: 'small', recorded: { set: 'old_four' }, horn: 'small' },
+  sports: { name: 'Sports car', engine: 'sporty', recorded: { set: 'rally_four' }, horn: 'big', pops: 0.22 },
+  pickup: { name: 'Pickup', engine: 'big', recorded: { set: 'diesel', tune: 0.93 }, horn: 'big' },
 };
 
 export const CARS = [
@@ -40,6 +44,11 @@ export const CARS = [
 export const CAR_BY_ID = Object.fromEntries(CARS.map((c) => [c.id, c]));
 /** The engine's voice for a vehicle: its own (`engine`), or its class's. */
 export const engineOf = (model) => model.engine || CAR_CLASSES[model.cls].engine;
+/** What the sound needs of a vehicle: { recorded, horn, pops }, its own where it says any, else its class's. */
+export function soundOf(model) {
+  const { recorded = null, horn = null, pops = 0 } = { ...CAR_CLASSES[model.cls], ...model.sound };
+  return { recorded, horn, pops };
+}
 
 /** A car's look as it comes: its own paint, plain rims, nothing fitted (view/car/build.js reads every field). */
 export function defaultLook(model) {

@@ -18,6 +18,8 @@ export function createPlayerCar(env) {
   let night = 0;
   let full = false;
   let len = 3.5;
+  let entryKind = null; // a car has none (data/cars.js)
+  const motion = { speed: null, accel: 0 }; // how fast its speed changes, smoothed
   // Headlights at night: one spot light ahead of the car (no shadow, cheap).
   const beam = new THREE.SpotLight(0xfff1cf, 0, 60, 0.55, 0.6, 1.2);
   const target = new THREE.Object3D();
@@ -36,8 +38,9 @@ export function createPlayerCar(env) {
       }
       model = (MAKERS[entry.kind] || createCarModel)(entry, look, { env });
       group.add(model.group);
-      const L = entry.shape.L;
-      len = L;
+      len = entry.shape.L;
+      entryKind = entry.kind || null;
+      motion.speed = null;
       beam.target = target;
       api.setBeam(full);
       model.setNight(night);
@@ -66,7 +69,7 @@ export function createPlayerCar(env) {
     },
     /**
      * Moves the car to its place; `heightAt(x, z)` gives the ground so it sits and tilts on hills. Over a crest at
-     * speed it leaves the ground and lands with a bounce (step 15); returns how hard it landed (m/s), or 0.
+     * speed it leaves the ground and lands with a bounce; returns how hard it landed (m/s), or 0.
      */
     update(car, dt, heightAt = () => 0) {
       if (!model) return 0;
@@ -102,24 +105,50 @@ export function createPlayerCar(env) {
             air.flying = air.vy > 0.3;
             air.squash = Math.min(0.14, landed * 0.025);
           } else {
-            // (The ground can rise under it only as fast as it drives up a steep ramp: driving onto a ramp from
-            // its side is a step up, not a leap into the sky.)
-            air.vy = Math.min(Math.abs(car.speed) * 0.75 + 1.5, Math.max(0, (ground - air.y) / dt));
+            // The ground lifts it only as fast as it drives up a slope, and a slope is what rises all along the
+            // half of the car that has passed: a step (a kerb, a dock, a ramp taken from its side) lies in one
+            // piece of it, is stepped onto, and gives no speed upward at all (Robin, 2026-12-22: "its like the
+            // character just jumps automatically when touching a ramp"). Never judge it by how far the ground
+            // rose in one picture: on a screen of 144 a kerb of 9 cm then threw the car 1.6 m up (test/flight.test.js).
+            const back = car.speed < 0 ? 1 : -1;
+            const mid = heightAt(car.x + (fx * half * back) / 2, car.z + (fz * half * back) / 2);
+            const slope = Math.max(0, Math.min(y - mid, mid - (car.speed < 0 ? ahead : behind)) / (half / 2));
+            air.vy = Math.min(Math.abs(car.speed) * slope * 1.1, Math.max(0, (ground - air.y) / dt));
             air.y = ground;
             air.flying = false;
           }
         } else {
           air.vy = vy;
           air.y = ny;
-          air.flying = ny > ground + 0.05;
+          // (Once off the ground it flies until it touches it, so no landing is missed however short a picture is.)
+          air.flying = air.flying || ny > ground + 0.05;
         }
       }
       air.squash = Math.max(0, (air.squash || 0) - dt * 0.6);
       group.position.set(car.x, air.y - air.squash, car.z);
       let pitch = Math.atan2(ahead - behind, sh.wb);
-      // In the air the nose keeps its angle, dipping slowly.
-      if (air.flying) pitch = air.pitch = (air.pitch || pitch) * 0.98 - dt * 0.15;
-      else air.pitch = pitch;
+      // A jump: the nose points the way the car is moving. Up the ramp that is the ramp's slope; past the lip,
+      // where the ground under the front wheels is gone but the car still rises, it stays up; in the air it comes
+      // level at the top and tips forward on the way down, a little behind the fall (Robin, 2026-12-22: "it should
+      // tilt up in the direction its driving up the ramp and then slowly tilt forward to go down").
+      const way = Math.atan2(air.vy, Math.max(4, Math.abs(car.speed))) * (car.speed < 0 ? -1 : 1);
+      if (air.flying) {
+        const want = Math.max(-0.45, Math.min(0.6, way > 0 ? way : way * 0.75));
+        air.pitch += (want - air.pitch) * Math.min(1, dt * 4);
+        pitch = air.pitch;
+      } else {
+        // (Leaving the lip: still rising, so the nose does not drop with the ground ahead.)
+        if (air.vy > 1 && Math.abs(car.speed) > 3 && pitch * Math.sign(car.speed) < way * Math.sign(car.speed)) pitch = Math.abs(way) < Math.abs(air.pitch) ? air.pitch : way;
+        air.pitch = pitch;
+      }
+      // Slowing hard dips the nose, pulling away sits the tail down: read off the speed, so the rules know nothing
+      // of it.
+      if (dt > 0 && dt < 0.08) {
+        const a = (car.speed - (motion.speed ?? car.speed)) / dt;
+        motion.accel += (Math.max(-14, Math.min(14, a)) - motion.accel) * Math.min(1, dt * 7);
+      }
+      motion.speed = car.speed;
+      if (!air.flying && !entryKind) pitch += Math.max(-0.028, Math.min(0.022, motion.accel * 0.0021));
       const roll = Math.atan2(right - left, side * 2);
       // The body leans a little out of a fast corner and shivers on a hit.
       const lean = (car.drift || 0) * 0.25 + car.steer * Math.min(1, Math.abs(car.speed) / 25) * 0.035;
@@ -128,6 +157,14 @@ export function createPlayerCar(env) {
       // A car shivers on a hit; a model with a `lean` of its own (a bicycle) leans into its turn instead.
       model.group.children[0].rotation.z = model.lean !== undefined ? model.lean : car.crash * 0.06 * Math.sin(performance.now() * 0.05);
       return landed;
+    },
+    /** How fast the speed changes (m/s², smoothed; under 0 slowing when going forward). */
+    get accel() {
+      return motion.accel;
+    },
+    /** The nose's angle now, radians (over 0: up). */
+    get pitch() {
+      return group.rotation.x;
     },
     /** The body's height now and its speed upward. */
     get height() {

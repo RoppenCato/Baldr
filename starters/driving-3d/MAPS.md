@@ -16,7 +16,7 @@ npm test                      # every listed town is checked: whole, a start on 
 Any place on Earth that OpenStreetMap has. One line in `tools/towns.config.mjs`:
 
 ```js
-{ id: 'knivsta', name: 'Knivsta', country: 'Sweden', center: [59.7256, 17.7876], radius: 700 },
+{ id: 'visby', name: 'Visby', country: 'Sweden', center: [57.635, 18.297], radius: 700 },
 ```
 
 - `id`: small letters, digits and dashes; it is the file's name and what the save remembers.
@@ -25,7 +25,7 @@ Any place on Earth that OpenStreetMap has. One line in `tools/towns.config.mjs`:
 - `radius`: metres. The town is the **square** of 2 × radius round the centre. 700 is a 1.4 km square, about 2 km²:
   a town centre. 1 100 is about 5 km². 4 000 and more is the whole of a city (see "A big town" below).
 
-Then `npm run town knivsta`. What happens:
+Then `npm run town visby`. What happens:
 
 1. One question to the Overpass API (`overpass-api.de`, free, no key, no account) for the square: every road, every
    building, rails, water, parks, woods, parking, shops, stations, addresses. The answer is saved in

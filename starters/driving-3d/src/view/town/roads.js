@@ -6,8 +6,27 @@ import { ribbon, dedupe, walkLine, distPointSeg, bbox } from '../../sim/geom.js'
 import { deckHeight } from '../../sim/world.js';
 import { UP, scaled, subdivide } from './kit.js';
 
-// Heights above the ground: every drivable road at one height, every pavement 2 cm under it, paths and rails lower.
+// Heights above the ground: every drivable road at one height; a pavement stands a kerb's height over it along a
+// street and comes down to 2 cm under it towards a junction (a dropped kerb), so no pavement ever lies over a road
+// that crosses. Paths and rails lower.
+export const KERB = 0.09;
 export const Y = { parking: 0.08, plaza: 0.08, rail: 0.1, path: 0.12, service: 0.17, street: 0.17, major: 0.17 };
+
+/**
+ * How high a pavement stands over its road at (x, z): `KERB` on the strip beside a street, nothing on the road, in a
+ * junction (the kerb is dropped there), on a bridge or anywhere else. The car is drawn on it, a wheel at a time, so
+ * it climbs the kerb with a small bump and no wheel sinks into the stones; the driving does not feel it. `index` is
+ * the town's `roadIndex` (sim/geom.js).
+ */
+export function kerbLift(index, x, z) {
+  const n = index && index.nearest(x, z, 12);
+  if (!n) return 0;
+  const r = n.road;
+  if (r.b || (r.k !== 'street' && r.k !== 'major')) return 0;
+  const half = r.w / 2;
+  if (n.d < half || n.d > half + 1.6) return 0;
+  return index.otherRoadNear(x, z, r, half + 7) ? 0 : KERB;
+}
 
 /** A ribbon (paths and rails), each piece into the tile of its middle. */
 function addRibbon(tiles, kind, line, width, yOff, color, hAt, deck = null) {
@@ -40,6 +59,9 @@ function addRoadStrips(tiles, road, hAt, deck, yRoad, pave, look, index) {
   const half = road.w / 2;
   const outer = half + 1.6;
   const yPave = yRoad - 0.02;
+  // How much of the kerb stands at each point of the road: all of it, or none near a junction.
+  const up = [];
+  for (let v = 0; v < n; v++) up.push(pave && !deck && !index.otherRoadNear(p[2 * v], p[2 * v + 1], road, half + 7) ? KERB : 0);
   let along = null;
   if (deck) {
     along = [0];
@@ -82,6 +104,8 @@ function addRoadStrips(tiles, road, hAt, deck, yRoad, pave, look, index) {
     return [vx + dz * o, vz - dx * o];
   };
   const roadColor = look.road;
+  const kerbFace = scaled(look.kerb, 0.72);
+  const paveSide = scaled(look.pavement, 0.78);
   for (let i = 0; i < n - 1; i++) {
     const mx = (p[2 * i] + p[2 * i + 2]) / 2;
     const mz = (p[2 * i + 1] + p[2 * i + 3]) / 2;
@@ -92,16 +116,32 @@ function addRoadStrips(tiles, road, hAt, deck, yRoad, pave, look, index) {
       const [a0x, a0z] = corner(i, o0, i);
       const [b0x, b0z] = corner(i + 1, o0, i);
       const [b1x, b1z] = corner(i + 1, o1, i);
-      target.quad(pt(i, a1x, a1z, y), pt(i, a0x, a0z, y), pt(i + 1, b0x, b0z, y), pt(i + 1, b1x, b1z, y), color);
+      const [ya, yb] = Array.isArray(y) ? y : [y, y];
+      target.quad(pt(i, a1x, a1z, ya), pt(i, a0x, a0z, ya), pt(i + 1, b0x, b0z, yb), pt(i + 1, b1x, b1z, yb), color);
+    };
+    // An upright face along the road at the offset `o`, from y0 up to ya and yb, facing the side `s` of the road.
+    const face = (o, y0, ya, yb, color, target, s) => {
+      const [ax, az] = corner(i, o, i);
+      const [bx, bz] = corner(i + 1, o, i);
+      const [dx, dz] = dirs[i];
+      target.quad(pt(i, ax, az, y0), pt(i + 1, bx, bz, y0), pt(i + 1, bx, bz, yb), pt(i, ax, az, ya), color, [dz * s, 0, -dx * s]);
     };
     strip(-half, half, yRoad, roadColor, roadMb);
     if (pave) {
-      strip(half, outer, yPave, look.pavement, paveMb);
-      strip(-outer, -half, yPave, look.pavement, paveMb);
-      // A light kerb along the road's edges, but not across a junction.
-      if (!index.otherRoadNear(mx, mz, road, half + 7)) {
-        strip(half, half + 0.24, yRoad + 0.006, look.kerb, roadMb);
-        strip(-half - 0.24, -half, yRoad + 0.006, look.kerb, roadMb);
+      const ua = up[i];
+      const ub = up[i + 1];
+      strip(half, outer, [yPave + ua, yPave + ub], look.pavement, paveMb);
+      strip(-outer, -half, [yPave + ua, yPave + ub], look.pavement, paveMb);
+      // The kerb along the road's edges, but not across a junction: a light stone on top, its face down to the
+      // road in shade, and the pavement's outer edge down into the ground.
+      if (ua || ub) {
+        const top = [yRoad + 0.006 + ua, yRoad + 0.006 + ub];
+        strip(half, half + 0.24, top, look.kerb, roadMb);
+        strip(-half - 0.24, -half, top, look.kerb, roadMb);
+        for (const s of [1, -1]) {
+          face(s * half, yRoad - 0.02, top[0], top[1], kerbFace, roadMb, -s);
+          face(s * outer, yPave - 0.3, yPave + ua, yPave + ub, paveSide, roadMb, s);
+        }
       }
     }
     if (deck) addBridgePiece(roadMb, i, corner, half, pt, hAt, groundOrDeck, p, dirs, look, road, index);
@@ -132,7 +172,13 @@ function addRoadStrips(tiles, road, hAt, deck, yRoad, pave, look, index) {
       if (pave) {
         const [ox0, oz0] = q(outer, t0);
         const [ox1, oz1] = q(outer, t1);
-        paveMb.quad(pt(i, x0, z0, yPave), pt(i, ox0, oz0, yPave), pt(i, ox1, oz1, yPave), pt(i, x1, z1, yPave), look.pavement);
+        const yP = yPave + up[i];
+        paveMb.quad(pt(i, x0, z0, yP), pt(i, ox0, oz0, yP), pt(i, ox1, oz1, yP), pt(i, x1, z1, yP), look.pavement);
+        if (up[i]) {
+          const mid = (t0 + t1) / 2;
+          roadMb.wall(pt(i, x0, z0, yRoad - 0.02), pt(i, x1, z1, yRoad - 0.02), up[i] + 0.02, [-Math.cos(mid), 0, -Math.sin(mid)], kerbFace);
+          roadMb.wall(pt(i, ox0, oz0, yPave - 0.3), pt(i, ox1, oz1, yPave - 0.3), up[i] + 0.3, [Math.cos(mid), 0, Math.sin(mid)], paveSide);
+        }
       }
     }
   }

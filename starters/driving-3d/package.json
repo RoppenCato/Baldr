@@ -14,7 +14,10 @@
     "towns": "node tools/fetch-town.mjs --all",
     "icons": "node tools/make-icons.mjs",
     "weigh": "node tools/dev/weigh.mjs",
-    "headless": "node tools/dev/headless.mjs"
+    "headless": "node tools/dev/headless.mjs",
+    "frames": "node tools/dev/frames.mjs",
+    "blocked": "node tools/dev/blocked.mjs",
+    "stuck": "node tools/dev/stuck.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

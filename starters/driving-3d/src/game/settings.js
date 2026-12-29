@@ -14,6 +14,7 @@ export function defaultSettings() {
     volume: { master: 0.8, music: 0.6, sfx: 0.9 },
     controls: 'stick', // 'stick' (one thumb on a pad: its height the speed, sideways the steering) | 'pedals'
     stickSide: 'right', // where the stick's pad sits: 'left' | 'middle' | 'right'
+    rangeLayout: 'race', // what stands on the test ground: 'race' | 'ramps' (sim/range.js)
     navMode: 'full', // the navigation: 'full' (the line on the road and the turn sign) | 'simple' (the sign near a turn) | 'off'
     startHints: 0, // how many times the driving hint was shown at a start (three, then no more)
     steering: 'touch', // 'touch' | 'tilt'

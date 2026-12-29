@@ -1,7 +1,8 @@
 // The chase camera: behind and above the car, looking a little ahead of it, eased so a turn swings the view
 // rather than snapping it. A phone held upright sits higher and further back to see more of the street. With
 // speed the camera drops lower and the lens widens, so 90 km/h feels like 90 (Robin, 2026-11-04: "make it feel
-// nicer"); in a corner it leans a touch. On a hill the camera rides the ground and never sinks into it.
+// nicer"); in a corner it leans a touch. On a hill the camera rides the ground and never sinks into it. It never
+// shakes: the weight of a bump is in the sparks, the sound and the car's own shiver.
 import * as THREE from 'three';
 
 const ROOF_GAP = 1.6; // metres the camera keeps under an open roof's underside, so the roof does not fill the view
@@ -13,8 +14,6 @@ export function createChase(camera) {
   let ready = false;
   let lean = 0;
 
-  let shakeAmp = 0;
-  let shakeT = 0;
   let near = 1; // 1 for a car; under it for a bicycle or a board, which is a quarter of a car's size
   // The view from inside (Robin, 2026-11-21: "Try a first person driving also, from inside the car"): the eye at
   // the driver's place, over the bonnet for a car and at the rider's head for a small vehicle, looking where the
@@ -32,11 +31,6 @@ export function createChase(camera) {
       const y = (bodyY !== null && Math.abs(bodyY - ground) < 8 ? bodyY : ground) + inside.up;
       const slope = Math.atan2(heightAt(car.x + fx * 2, car.z + fz * 2) - heightAt(car.x - fx * 2, car.z - fz * 2), 4);
       camera.position.set(car.x + fx * inside.fwd, y, car.z + fz * inside.fwd);
-      if (shakeAmp > 0.001) {
-        shakeT += dt * 60;
-        camera.position.y += Math.sin(shakeT * 2.3 + 1) * shakeAmp * 0.5;
-        shakeAmp *= Math.exp(-dt * 7);
-      }
       camera.up.set(0, 1, 0);
       camera.lookAt(camera.position.x + fx * 20, y + Math.tan(slope) * 20 - 1.2, camera.position.z + fz * 20);
       const wantLean = -car.steer * sp * 0.05 - (car.drift || 0) * 0.15;
@@ -63,7 +57,7 @@ export function createChase(camera) {
     if (roof && want.y > roof.under - ROOF_GAP && want.y < roof.top + 1.5) want.y = Math.max(carY + 1.6, roof.under - ROOF_GAP);
     // An open roof between the camera and the car (the car at a petrol station's pumps, the camera outside the
     // canopy): the camera comes down until it looks in under the roof's edge, never at its side or through its
-    // slab (at St1 in Norrköping the red sign band filled the screen and hid the car).
+    // slab (the red sign band filled the screen and hid the car).
     if (ceilingAt) {
       const over = ceilingAt(car.x, car.z);
       for (let k = 1; k <= 8; k++) {
@@ -101,13 +95,6 @@ export function createChase(camera) {
     want.set(lx, heightAt(lx, lz) + 1.2, lz);
     look.lerp(want, ready ? 1 - Math.exp(-dt * 7) : 1);
     camera.position.copy(pos);
-    // A shake on a bump, dying away fast.
-    if (shakeAmp > 0.001) {
-      shakeT += dt * 60;
-      camera.position.x += Math.sin(shakeT * 1.7) * shakeAmp;
-      camera.position.y += Math.sin(shakeT * 2.3 + 1) * shakeAmp * 0.7;
-      shakeAmp *= Math.exp(-dt * 7);
-    }
     camera.up.set(0, 1, 0);
     camera.lookAt(look);
     // A lean into the corner, and a wider lens with speed.
@@ -125,10 +112,6 @@ export function createChase(camera) {
 
   return {
     update,
-    /** A shake of `amount` metres (a bump: 0.05 to 0.3). */
-    shake(amount) {
-      shakeAmp = Math.max(shakeAmp, amount);
-    },
     /** The view from inside ({ fwd, up }), or null for the view from behind. */
     setInside(spec) {
       inside = spec;

@@ -4,9 +4,9 @@
 // found out so the game can say it: no graphics card (`softwareGraphics`), a slowed script (`scriptSpeed`).
 
 export const QUALITY = {
-  high: { name: 'Hög', shadows: true, shadowSize: 2048, pixelRatio: 2, antialias: true, drawDistance: 760, density: 1, traffic: 26, people: 40 },
-  medium: { name: 'Mellan', shadows: true, shadowSize: 1024, pixelRatio: 1.5, antialias: true, drawDistance: 560, density: 0.7, traffic: 16, people: 24 },
-  low: { name: 'Låg', shadows: false, shadowSize: 512, pixelRatio: 1, antialias: false, drawDistance: 400, density: 0.45, traffic: 8, people: 12 },
+  high: { name: 'High', shadows: true, shadowSize: 2048, pixelRatio: 2, antialias: true, drawDistance: 760, density: 1, traffic: 26, people: 40 },
+  medium: { name: 'Medium', shadows: true, shadowSize: 1024, pixelRatio: 1.5, antialias: true, drawDistance: 560, density: 0.7, traffic: 16, people: 24 },
+  low: { name: 'Low', shadows: false, shadowSize: 512, pixelRatio: 1, antialias: false, drawDistance: 400, density: 0.45, traffic: 8, people: 12 },
 };
 export const LEVELS = ['high', 'medium', 'low'];
 

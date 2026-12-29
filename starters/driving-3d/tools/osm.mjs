@@ -622,7 +622,7 @@ export function processOsm(elements, cfg, { fetched = null, coast = null } = {})
       const b = buildings[bi];
       if (b.n) {
         if (b.n.toLowerCase() === pt.n.toLowerCase() || b.t === pt.t) {
-          // The building already says it; a whole name beats a cut one ("Norrköping C" over "Norrköpings …").
+          // The building already says it; a whole name beats a cut one ("Nystad C" over "Nystads …").
           const mine = marks.find((m) => m.b === bi);
           if (mine && mine.cut && !pt.cut) {
             mine.n = pt.n;

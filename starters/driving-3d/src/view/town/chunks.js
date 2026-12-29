@@ -1,6 +1,5 @@
-// A big town, built a square at a time (Robin, 2026-11-20: "we need to expand the map. You should be able to drive
-// all the way to Haga, Hageby, Ingelsta, stadiumlagret, eneby"). The whole of Norrköping is ten thousand houses:
-// built at once it was six million triangles and over a gigabyte in memory. So the town's file is read whole (the
+// A big town, built a square at a time (Robin, 2026-11-20: "we need to expand the map"). The
+// whole of a city is ten thousand houses: built at once it was six million triangles and over a gigabyte in memory. So the town's file is read whole (the
 // walls, the road network and the places are small), but its picture is made in chunks of 600 m as the camera
 // comes near, a chunk a frame at most, and a chunk left far behind is freed. Each chunk is built by the same
 // `buildTownGroup` as before, from the features that reach into its square; only the 200 m tiles inside the square

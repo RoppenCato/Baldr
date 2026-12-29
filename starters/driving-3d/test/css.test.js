@@ -20,6 +20,15 @@ describe('the page styles', () => {
     expect(loose).toEqual([]);
   });
 
+  it('give every button of the HUD its own touch, though the HUD lets touches through to the road', () => {
+    // (Robin, 2026-12-22, of a round button added later: "that button doesnt work". It inherited `pointer-events:
+    // none` from the HUD, and a script's click() works all the same: only a real press where it stands shows it,
+    // which is `npm run headless -- --press "#rangeBtn"`.)
+    const rule = (sel) => (css.match(new RegExp(`(?:^|[}\\s,])${sel}\\s*\\{([^}]*)\\}`)) || [])[1] || '';
+    expect(rule('#hud')).toMatch(/pointer-events:\s*none/);
+    expect(rule('#hud button')).toMatch(/pointer-events:\s*auto/);
+  });
+
   it('keep the shared names "rows" and "row" inside their own part of the screen', () => {
     // Inside an id, the stick's own zone, or a sheet (the sheets' rows are meant to look alike).
     const loose = selectors.filter((s) => /\.rows?(?![\w-])/.test(s) && !/^(#[\w-]+|\.zone\.stick|\.sheet)\s/.test(s));

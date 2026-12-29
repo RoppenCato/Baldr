@@ -110,8 +110,8 @@ export async function fetchTerrain(cfg, cacheDir, { margin = 240, step = 10 } = 
       const d = mosaic[(vi + 1) * W + ui + 1];
       const h = (a * (1 - fu) + b * fu) * (1 - fv) + (c * (1 - fu) + d * fu) * fv;
       const dm = Math.round(h * 10);
-      // Nothing under 2 m below the sea: the source has a few cells of nonsense (a pit of 185 m north of
-      // Norrköping), and the ground of a town by the water is never lower than its shore.
+      // Nothing under 2 m below the sea: the source has a few cells of nonsense (a pit of 185 m by
+      // one town), and the ground of a town by the water is never lower than its shore.
       heights[j * cols + i] = Math.max(-20, Math.min(32767, dm));
       if (Math.max(-2, h) < min) min = Math.max(-2, h);
       if (h > max) max = h;

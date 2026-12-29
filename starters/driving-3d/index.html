@@ -350,7 +350,7 @@
       #fps {
         position: absolute;
         right: 10px;
-        top: max(14px, env(safe-area-inset-top));
+        top: calc(max(10px, env(safe-area-inset-top)) + 44px); /* under the money */
         font-size: 12px;
         opacity: 0.7;
         font-family: monospace;
@@ -733,15 +733,6 @@
       #pauseMenu .grid button[data-k='rescue'] {
         background: #ff8a1f;
       }
-      #pauseMenu .grid button[data-k='start'] {
-        grid-column: span 2;
-        flex-direction: row;
-        justify-content: center;
-        padding: 12px 8px;
-      }
-      #pauseMenu .grid button[data-k='start'] span {
-        font-size: 20px;
-      }
       #settings .seg {
         display: flex;
         gap: 6px;
@@ -1041,6 +1032,111 @@
       .sheet[hidden] {
         display: none;
       }
+      /* The HUD lets a touch through to the road (`pointer-events: none` on it), and what stands in it inherits that: a
+         button would show and take no press. So every button of the HUD takes its own, whoever adds it. */
+      #hud button {
+        pointer-events: auto;
+      }
+      /* The test ground: its round button under the little map, and its panel. */
+      #rangeBtn {
+        position: absolute;
+        top: calc(max(10px, env(safe-area-inset-top)) + 174px);
+        left: calc(max(10px, env(safe-area-inset-left)) + 30px);
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(124, 58, 237, 0.92);
+        font-size: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        touch-action: manipulation;
+      }
+      #rangeBtn[hidden] {
+        display: none;
+      }
+      #rangePanel .rsum {
+        opacity: 0.75;
+        font-size: 13px;
+        margin: 4px 0;
+      }
+      #rangePanel .seg {
+        display: flex;
+        gap: 8px;
+      }
+      #rangePanel .seg button {
+        flex: 1;
+        padding: 14px 6px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.08);
+        font-weight: 800;
+      }
+      #rangePanel .seg button.on,
+      #rangePanel .rtabs button.on,
+      #rangePanel .rv.on {
+        background: #7c3aed;
+      }
+      #rangePanel .rnow {
+        color: #c4b5fd;
+      }
+      #rangePanel .rtabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+        scrollbar-width: none;
+      }
+      #rangePanel .rtabs button {
+        flex: none;
+        padding: 10px 8px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        font-weight: 800;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      #rangePanel .rtabs i {
+        font-style: normal;
+        opacity: 0.6;
+        font-size: 12px;
+      }
+      #rangePanel .rgrid {
+        min-height: 66px;
+        align-content: start;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #rangePanel .rv {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.07);
+        text-align: left;
+      }
+      #rangePanel .rv small {
+        opacity: 0.7;
+        font-size: 12px;
+      }
+      #rangePanel .rbtns {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      #rangePanel .rbtns button {
+        flex: 1;
+        padding: 14px 8px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        font-weight: 800;
+      }
+      #rangePanel .rbtns .leave {
+        background: #b91c1c;
+      }
       /* The horn, bottom left over the pedals. With the stick at the left it moves to the right. */
       #hornBtn {
         position: absolute;
@@ -1065,7 +1161,7 @@
         transform: scale(0.92);
         background: rgba(255, 210, 80, 0.6);
       }
-      /* "Så spelar du" (step 17). */
+      /* How to play. */
       #howto {
         z-index: 25;
         max-height: 92vh;
@@ -1124,8 +1220,8 @@
       }
       .sheet {
         position: fixed;
-        left: 0;
-        right: 0;
+        left: max(0px, calc(50vw - 300px)); /* the whole width of a phone, 600 points of a computer */
+        right: max(0px, calc(50vw - 300px));
         bottom: 0;
         z-index: 16;
         max-height: 82vh;
@@ -1281,6 +1377,7 @@
       <div class="startBtns">
         <button id="continueBtn" type="button" data-ui class="big">Drive</button>
         <div class="row2"><button id="settingsBtn" type="button" data-ui>⚙️ Settings</button><button id="howtoBtn" type="button" data-ui>❓ How to play</button></div>
+        <button id="rangeStartBtn" type="button" data-ui>🧪 Test ground</button>
       </div>
       <h3 class="pick">Choose a town</h3>
       <div id="towns"></div>

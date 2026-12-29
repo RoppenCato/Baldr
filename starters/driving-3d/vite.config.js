@@ -3,11 +3,14 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // The page is index.html at the root; the towns' data files live in public/towns and are fetched at play time.
 export default defineConfig({
+  // Relative, as the manifest's own addresses below: the game then runs, and installs, from any folder of any site
+  // (GitHub Pages puts it under /<repo>/, where '/' would be somebody else's page).
+  base: './',
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     target: 'es2022',
-    // Three.js is about 650 kB of script (170 kB gzipped); the starter is 760 kB. Warn above the budget
+    // Three.js is about 650 kB of script (170 kB gzipped); the starter is about 790 kB. Warn above the budget
     // (test/budget.test.js holds the same number).
     chunkSizeWarningLimit: 900,
   },
@@ -23,8 +26,8 @@ export default defineConfig({
         short_name: '{{GAME}}',
         description: 'Drive around town.',
         lang: 'en',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         display: 'fullscreen',
         orientation: 'portrait',
         background_color: '#1b1f2a',
@@ -36,8 +39,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // The town files are JSON: cached too, so an installed game plays with no network.
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,json}'],
+        // The town files are JSON and the recorded sounds OGG: cached too, so an installed game plays with no network.
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,json,ogg}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
       },
       // Off in dev: the browser pane and hot reload stay simple. `npm run build && npm run preview` has the real thing.

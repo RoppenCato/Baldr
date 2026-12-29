@@ -56,14 +56,14 @@ describe('the classification', () => {
   });
 
   it('knows the landmarks and what their signs say', () => {
-    expect(landmarkOf({ shop: 'supermarket', brand: 'ICA', name: 'ICA Kvantum Knivsta' })).toEqual({ t: 'supermarket', n: 'ICA', pr: 1, cut: false });
-    expect(landmarkOf({ railway: 'station', name: 'Knivsta' })).toMatchObject({ t: 'station', n: 'Knivsta' });
+    expect(landmarkOf({ shop: 'supermarket', brand: 'ICA', name: 'ICA Kvantum Nystad' })).toEqual({ t: 'supermarket', n: 'ICA', pr: 1, cut: false });
+    expect(landmarkOf({ railway: 'station', name: 'Nystad' })).toMatchObject({ t: 'station', n: 'Nystad' });
     expect(landmarkOf({ railway: 'station' })).toMatchObject({ t: 'station', n: 'Station' });
     expect(landmarkOf({ amenity: 'fuel' })).toMatchObject({ t: 'fuel', n: 'Bensin' });
     expect(landmarkOf({ shop: 'convenience' })).toBeNull(); // no name, no sign
     expect(landmarkOf({ shop: 'hairdresser', name: 'Salong X' })).toBeNull();
-    expect(landmarkOf({ building: 'church', name: 'Knivsta kyrka' })).toMatchObject({ t: 'church' });
-    expect(landmarkOf({ amenity: 'school', name: 'Thunmanskolan i Knivsta kommun, högstadiet' }).n).toBe('Thunmanskolan i Knivsta');
+    expect(landmarkOf({ building: 'church', name: 'Nystad kyrka' })).toMatchObject({ t: 'church' });
+    expect(landmarkOf({ amenity: 'school', name: 'Parkskolan i Nystad kommun, högstadiet' }).n).toBe('Parkskolan i Nystad');
   });
 });
 

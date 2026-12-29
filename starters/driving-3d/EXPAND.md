@@ -37,7 +37,8 @@ place. Big work gets three (a look, a hero car, a song): three real stills or th
 shape as about twenty numbers (`src/view/car/shape.js` lofts the body from them, in the styles hatch, wagon, sedan,
 fastback, van, suv, sports) and the stats (`physicsOf` turns them into the simulation's numbers). The class gives the
 engine's voice. **Add:** the line; a class if it is a new kind. Nothing else: the parked cars, the picker in Settings
-and the save take it. **Test:** `test/car.test.js` drives `CAR`; add the new car's top speed and stopping distance.
+and the save take it, and the test ground's panel finds it by its class (a new class goes in a group in
+`src/ui/range.js`; `test/range.test.js` says so if it is forgotten). **Test:** `test/car.test.js` drives `CAR`; add the new car's top speed and stopping distance.
 **MrDriver:** `src/data/cars.js` (about forty). **Watch out:** real makes and models are not named; a shape is a
 likeness in numbers, and the name is made up.
 
@@ -75,8 +76,7 @@ and haggling in `src/data/blocket.js`, `src/ui/blocket.js`.
 ### Wear, dirt and fuel
 
 **Ready:** `playerCar.setWear(dirt, condition)` already dulls and dirties the paint. **Add:** the numbers in the
-save, what a kilometre costs, the car wash and the garage as shops. **MrDriver:** `src/sim/range.js`,
-`src/ui/range.js` (how far the tank goes), `src/data/economy.js`.
+save, what a kilometre costs, the car wash and the garage as shops. **MrDriver:** `src/data/economy.js`, `src/game/services.js`.
 
 ### The view from inside the car
 
@@ -121,7 +121,10 @@ walls; where boats are hired. **MrDriver:** `src/main.js` (how a boat is stepped
 **Ready:** a look is data (`LOOKS` in `src/view/look.js`): the palette and the light by the hour. A town names its
 own (`look` on its line); `?look=<name>` tries `public/looks/<name>.json` without a build; `?hour=21` sets the time.
 Night is already there (the lamps, the windows, the car's lights). **Add:** the Art Director's look as a third
-entry. Rain and snow are not built anywhere yet. **Watch out:** a light at bumper height does not light the road
+entry. **MrDriver** has more to take: showers and wet roads (`src/sim/weather.js`, `src/view/rain.js`, `uRain` in its
+`src/view/sky.js`), the grain of asphalt, plaster and brick (`SURFACES` in `src/view/town/materials.js`), stop lines,
+arrows and manhole covers (`src/view/town/roads.js`), brake and reversing lamps (`setBrake`, `setReverse` in
+`src/view/car/build.js`). Snow is not built anywhere yet. **Watch out:** a light at bumper height does not light the road
 (lesson 37); paint a thing or draw it, never both (`C:/dev/Baldr/lessons/3d.md`).
 
 ### Things to knock over, and money that glitters
@@ -136,8 +139,15 @@ what each weighs (`THINGS`) and what it drops (`moneyIn`); the lamp posts are dr
 
 ### Ramps and stunts
 
-**MrDriver:** `src/sim/ramps.js`, `src/view/ramps.js`; the car already leaves the ground and lands
-(`playerCar`'s body height, `chase.setBodyY`).
+**He says:** "make options with some ramps and stuff to jump". **Ready:** ramps (`makeRamp` in `src/sim/ramps.js`: a
+kicker, a quarter pipe, a funbox), drawn by `src/view/ramps.js`, on the test ground (`rangeRamps`); a car leaves the lip,
+flies and lands, and its back and sides stop it (`stopAtLedge` in `src/main.js`). **Add:** ramps in a town: fill
+`state.ramps` when it is loaded (`setRamps`). For a rider (a skateboard, a bicycle) the second half of `ramps.js` is
+ready and tested but **called by nothing yet**: the pull of a slope, the lip of a quarter pipe, the flight that turns
+him and lands him in the same ramp. **MrDriver:** `rampsOf` (ramps on a town's squares and car parks), `skateRamps` and
+`skateTown` (a skate park) in its `src/sim/ramps.js` and `range.js`; `rampRules` in its `src/main.js` (the rider's
+rules wired in); rails to grind on (`railCatch`, `railStep`). **Watch out:** a new place is ridden before it is shown
+(lesson 53).
 
 ---
 
@@ -214,18 +224,27 @@ start with the smallest version that can be driven.
 
 ### Music
 
-**Ready:** `sound.music(on)` (the start screen's) and `sound.song(id)` (while driving) are there and empty, with
-their own volume in Settings and their own gain (`src/audio/sound.js`). **Add:** the Sound Director's songs, played
-into that gain. Any song is three different pieces of about a minute first; Robin picks; the pick is finished.
-**MrDriver:** `src/audio/songs.js` (songs written as notes in code). Its car radio (`src/audio/radio.js`) plays a
-real station live from the broadcaster's own open API: that needs the broadcaster's terms read and Robin's yes, for
-each game anew.
+**Ready:** songs as stations (`src/audio/radio.js`): a station stands where the clock says, in the middle of a song, as
+a real one does, and goes on to the next. Its list is **empty** (`src/audio/stations.js`, which says where songs come
+from); with one station in it Settings shows "Music" by itself, with its own volume. A song is fetched whole and begun
+from the tap, which a phone asks for (lesson 51: from an address the song started in its middle or not at all).
+**Add:** the songs, each with its maker and licence in `public/audio/CREDITS.md`. Any song made for the game is three
+different pieces of about a minute first; Robin picks; the pick is finished. **MrDriver:** `src/audio/songs.js` (songs
+written as notes in code), `tools/dev/music-build.mjs`; its radio also plays a real station live from the broadcaster's
+own open API: that needs the broadcaster's terms read and Robin's yes, for each game anew. **Not tried:** a real song in
+this starter.
 
 ### Better sounds
 
-Every sound in the starter is made in code and **nobody has heard it**. A sound starts from a reference Robin likes;
-the Sound Director replaces the stand-ins one kind at a time (the engine first: it is heard all the time).
-`test/sound.test.js` runs every engine on a made-up sound device, so a replacement cannot crash a phone.
+**Ready:** three recorded engines (an old four, a loud four, a diesel), the tyres, gravel, wind, crashes, the gearbox, a
+landing, the starter and two horns, all CC0 (`src/audio/recordings.js`). Each class of car names its engine, its horn and
+whether its exhaust pops (`CAR_CLASSES` in `src/data/cars.js`; a car's own `sound` wins). Where there is no recording, or
+the browser cannot read the file (older iPhones may not read OGG; not tried on one), the sound made in code plays. **Add:** more from
+`C:/dev/Baldr/library/sounds/driving` (17 more engines: V8, V10, motorbikes, buses, boats; a van's horn, tyres on the
+road, a scrape, a car going by): copy the files, their entry from its `set.json` and their line of the credits; **seven
+of them are CC BY and must be named on screen**. The Sound Director chooses from a reference Robin likes, the engine
+first: it is heard all the time. **MrDriver:** its `src/audio/sound.js` also has the turbo, a car going by and the scrape
+wired in; `tools/dev/sound-build.mjs` cuts loops out of recordings. Lessons 48 to 50.
 
 ---
 
@@ -235,7 +254,8 @@ the Sound Director replaces the stand-ins one kind at a time (the engine first: 
 
 **MrDriver:** `tools/bot.mjs`, `src/sim/autopilot.js`: it takes jobs and drives them headless for hours, and finds
 the corner where a route ends in a wall before a player does. Worth adding as soon as there is more than one job
-(lesson 16), with the town audit (lesson 17).
+(lesson 16), with the town audit (lesson 17). Until then `npm run blocked` and `npm run stuck` find the roads with
+something on them and say how a crash feels; run both on every new town.
 
 ### Another language
 
@@ -250,6 +270,6 @@ the old build from the phone's cache), and send him the link. `C:/dev/Baldr/plat
 
 ### When the script grows
 
-The starter's script is about 765 kB (220 kB as a phone fetches it), most of it Three.js. `test/budget.test.js`
+The starter's script is about 790 kB (230 kB as a phone fetches it), most of it Three.js. `test/budget.test.js`
 holds a ceiling. When the game reaches it, split the script so a part loads when first needed (the big map, the
 shop); do not just raise the number.

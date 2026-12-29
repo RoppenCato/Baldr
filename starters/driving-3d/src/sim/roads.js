@@ -123,7 +123,7 @@ export function snapToRoad(g, x, z, r = 80, { mainOnly = false } = {}) {
 }
 
 /**
- * Where the "Till vägen" button puts a car stuck at (x, z) facing `heading` (Robin, 2026-11-05: "a button to get
+ * Where the "Back to the road" button puts a car stuck at (x, z) facing `heading` (Robin, 2026-11-05: "a button to get
  * you back on the road, if you have hit a wall and feel stuck"): the nearest point of the main network (of any road
  * if none is near), facing along the road the way the car faced; moved along the road in 4 m steps, nearest first,
  * up to 40 m either way, until `free(x, z, heading)` (no wall, no parked or passing car there). { x, z, heading, e }

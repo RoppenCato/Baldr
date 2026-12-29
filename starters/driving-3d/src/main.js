@@ -7,7 +7,7 @@
 //   data/    the vehicles and the kinds of places, as plain data
 //   view/    Three.js: the scene, the town's picture a square at a time, the car, the camera, the rings
 //   ui/      the page: the controls, the HUD, the menus, the map
-//   audio/   the sound, made in code
+//   audio/   the sound: recorded, with a stand-in made in code for each; songs
 //
 // The starter's game is small on purpose: drive, and deliver to the ring the blue line leads to. EXPAND.md says
 // how each next thing is added. A test or the browser pane drives it through `window.dev` (and `?drive=1` stops
@@ -22,6 +22,8 @@ import { createPlayerCar } from './view/playerCar.js';
 import { createRings } from './view/rings.js';
 import { createGps } from './view/gps.js';
 import { createFx } from './view/fx.js';
+import { createRampsView } from './view/ramps.js';
+import { kerbLift } from './view/town/roads.js';
 import { createControls, KEY_GEARS } from './ui/controls.js';
 import { createHud } from './ui/hud.js';
 import { createMenu } from './ui/menu.js';
@@ -31,7 +33,10 @@ import { createLogPanel } from './ui/logPanel.js';
 import { createStatus } from './ui/status.js';
 import { createNav } from './ui/nav.js';
 import { bakeTownMap, createMinimap, createMapScreen } from './ui/map.js';
+import { createRangeUi } from './ui/range.js';
 import { createSound } from './audio/sound.js';
+import { createRadio } from './audio/radio.js';
+import { STATIONS } from './audio/stations.js';
 import { loadSettings, saveSettings } from './game/settings.js';
 import { createSession } from './game/session.js';
 import { loadIndex, loadTown } from './towns.js';
@@ -39,14 +44,17 @@ import { startMap } from './sim/mapfile.js';
 import { buildWorld } from './sim/world.js';
 import { buildRoadGraph, liftSpot, route, routeProgress, routeTurns, snapToRoad } from './sim/roads.js';
 import { bodyOf, newCar, stepCar, CAR, carBetween } from './sim/car.js';
+import { roadIndex } from './sim/geom.js';
+import { rampHeight, rampLedge } from './sim/ramps.js';
+import { RANGE_ID, rangeLayout, rangeRamps, rangeSpawn, rangeTown } from './sim/range.js';
 import { placesOf } from './sim/places.js';
 import { nextDelivery } from './sim/jobs.js';
-import { CAR_BY_ID, defaultLook, physicsOf, engineOf } from './data/cars.js';
+import { CARS, CAR_BY_ID, defaultLook, physicsOf, engineOf, soundOf } from './data/cars.js';
 
 const q = new URLSearchParams(location.search);
 // The link's switches: ?mute=1 no sound (every page a test opens), ?drive=1 the clock stands still for a test,
 // ?lite=1 the lowest picture, ?q=high|medium|low a picture level, ?fps=1 the frame counter, ?town=<id> straight
-// into a town, ?map=<link> a map file from anywhere, ?hour=14 the time of day, ?look=<name> a look.json, ?fresh=1
+// into a town (?town=range the test ground), ?map=<link> a map file from anywhere, ?hour=14 the time of day, ?look=<name> a look.json, ?fresh=1
 // a new game.
 const flags = { mute: q.has('mute'), drive: q.has('drive'), lite: q.has('lite'), fps: q.has('fps'), town: q.get('town'), map: q.get('map'), q: q.get('q'), hour: q.get('hour'), look: q.get('look') };
 // The simulation's step. The picture is drawn as often as the screen asks, between the last two steps.
@@ -70,6 +78,7 @@ let shrinking = true;
 let script = null;
 const auto = createAutoQuality();
 const sound = createSound({ volume: settings.volume, muted: flags.mute });
+const radio = createRadio({ muted: flags.mute, volume: () => settings.volume.master * settings.volume.music, onTrack: (t) => status.toast(`♪ ${t.title} – ${t.artist}`, 'info', 3400) });
 window.addEventListener('pointerdown', () => sound.unlock(), { capture: true });
 window.addEventListener('keydown', () => sound.unlock(), { capture: true });
 document.addEventListener('click', (e) => e.target.closest && e.target.closest('button') && sound.ui('tap'), true);
@@ -92,6 +101,7 @@ const gps = createGps(view.scene);
 const navUi = createNav(hudEl);
 const rings = createRings(view.scene);
 const fx = createFx(view.scene);
+const rampsView = createRampsView(view.scene);
 const minimap = createMinimap(hudEl, { onTap: openMap });
 const mapScreen = createMapScreen(document.body, {
   onPick: (t) => {
@@ -108,12 +118,18 @@ const mapScreen = createMapScreen(document.body, {
 
 // Everything about the town being driven. `car` is the simulation's car; `prevCar` its step before (the picture
 // is drawn between the two); `job` the delivery under way.
-const state = { index: null, town: null, world: null, graph: null, places: [], car: null, prevCar: null, drawCar: null, chunks: null, group: null, kit: null, baked: null, job: null, detour: false, running: false, acc: 0, last: 0, time: 0, tick: 0, frameNo: 0, shown: 0, buildMs: 0, metres: 0, hour: flags.hour !== null && !Number.isNaN(Number(flags.hour)) ? Number(flags.hour) : 14, lastCrash: -9, touchedAt: -99, slowFor: 0, stuckFor: 0, offFor: 0, holdFor: 0, blockHints: 0 };
+const state = { index: null, town: null, world: null, roadIndex: null, ramps: [], graph: null, places: [], car: null, prevCar: null, drawCar: null, chunks: null, group: null, kit: null, baked: null, job: null, detour: false, running: false, acc: 0, last: 0, time: 0, tick: 0, frameNo: 0, shown: 0, buildMs: 0, metres: 0, hour: flags.hour !== null && !Number.isNaN(Number(flags.hour)) ? Number(flags.hour) : 14, skyHold: 'clock', lastCrash: -9, touchedAt: -99, slowFor: 0, stuckFor: 0, offFor: 0, holdFor: 0, blockHints: 0 };
 const nav = { target: null, route: null, turns: [], along: 0, left: 0, hint: 0, arrivedAt: null };
 const frameLog = { times: new Float32Array(240), at: 0, n: 0 };
 
-// The ground under the car, or the deck of the bridge it drove onto (never a bridge it passes under).
-const heightAt = (x, z) => (state.world ? state.world.heightAt(x, z, state.car ? state.car.deck : null) : 0);
+// The ground under the car, or the deck of the bridge it drove onto (never a bridge it passes under); on the ground
+// with what a ramp and a raised pavement add.
+const heightAt = (x, z) => {
+  if (!state.world) return 0;
+  const deck = state.car ? state.car.deck : null;
+  const y = state.world.heightAt(x, z, deck);
+  return deck ? y : y + rampHeight(state.ramps, x, z) + kerbLift(state.roadIndex, x, z);
+};
 // A road's own height at a point: a bridge's deck, else the ground.
 const roadHeight = (x, z, road) => (road && road.b && road.deck ? state.world.heightAt(x, z, road) : state.world.groundAt(x, z));
 // The open roof over a point (a canopy) and the top of a building at a point: the camera keeps out of both.
@@ -128,9 +144,13 @@ function setDriving(id) {
   driving.P = physicsOf(entry, CAR);
   carMesh.setCar(entry, defaultLook(entry));
   carMesh.setWear(0, 1);
+  chase.setNear(entry.shape.L > 8 ? 1 + (entry.shape.L - 8) * 0.11 : 1); // (a long one from further off, so all of it is seen)
   // Each car its own voice within its kind: a heavy one lower, a fast one higher, a quick one brighter.
   const st = entry.stats;
-  sound.setEngine(engineOf(entry), { pitch: Math.max(0.6, Math.min(1.45, 1.3 - st.mass * 0.35 + (st.top - 150) / 600)), bright: Math.max(0.7, Math.min(2.2, 0.6 + st.accel / 20)) });
+  const own = soundOf(entry);
+  const pitch = Math.max(0.6, Math.min(1.45, 1.3 - st.mass * 0.35 + (st.top - 150) / 600));
+  sound.setEngine(engineOf(entry), { pitch, bright: Math.max(0.7, Math.min(2.2, 0.6 + st.accel / 20)), horn: own.horn, pops: own.pops }, own.recorded);
+  sound.ignition();
 }
 setDriving(session.state.car);
 session.onEvents((events, s) => {
@@ -173,6 +193,7 @@ const pauseMenu = createPauseMenu({
     resume();
   },
   map: openMap,
+  range: () => (state.town.range ? openRange() : enterRange()),
   settings: () => settingsUi.show(),
   start: openMenu,
 });
@@ -182,6 +203,15 @@ const settingsUi = createSettings({
   car: () => session.state.car,
   // (The stand-ins are all his to try: a game with a dealer sells them instead. EXPAND.md, "A car dealer".)
   onCar: (id) => session.act(session.state.cars.includes(id) ? { t: 'selectCar', model: id } : { t: 'buyCar', model: id, price: 0 }),
+  // (The hour held still, for a look at the town by day, at sunset or by night. Not saved.)
+  sky: () => state.skyHold,
+  onSky: holdSky,
+  station: () => radio.station || 'off',
+  onStation: async (id) => {
+    if (id === 'off') return radio.off();
+    const r = await radio.play(STATIONS.find((s) => s.id === id));
+    status.toast(r.on ? `♪ ${r.track.title} – ${r.track.artist}` : r.error, 'info', 3400);
+  },
   onReset: () => {
     session.reset();
     if (state.town) nextJob();
@@ -203,6 +233,55 @@ const howto = createHowTo({
   },
 });
 document.getElementById('howtoBtn').addEventListener('click', () => howto.show());
+
+// ---- The test ground (sim/range.js): a place of its own to feel every vehicle in, from the start screen or the pause
+// menu. Nothing done there is saved: no job, no odometer, and the car he owns is his again when he leaves. To cut it
+// away: this block, sim/range.js, ui/range.js, view/ramps.js, sim/ramps.js, and what names them.
+const rangeBtn = button('rangeBtn', '🚗', 'Change vehicle or ground', () => openRange());
+rangeBtn.hidden = true;
+const rangeUi = createRangeUi({
+  onLayout: (l) => {
+    applySetting({ rangeLayout: l });
+    setRamps(rangeRamps(l));
+    state.town.spawn = rangeSpawn(l);
+    backToStart();
+    resume();
+  },
+  onVehicle: (id) => {
+    setDriving(id);
+    backToStart();
+    resume();
+  },
+  onRestart: () => {
+    backToStart();
+    resume();
+  },
+  onLeave: () => startTown(homeTown()),
+  onClose: resume,
+});
+document.getElementById('rangeStartBtn').addEventListener('click', () => enterRange());
+async function enterRange(layout = null) {
+  if (layout) applySetting({ rangeLayout: rangeLayout(layout) });
+  await startTown(RANGE_ID);
+  status.toast('The test ground. The round button at the left changes the vehicle and the ground.', 'level', 5000);
+}
+function openRange() {
+  state.running = false;
+  controls.clear();
+  const mine = session.state.cars;
+  rangeUi.show({ vehicles: CARS.map((c) => ({ id: c.id, name: c.name, cls: c.cls, owned: mine.includes(c.id) })), layout: rangeLayout(settings.rangeLayout), vehicle: driving.entry.id });
+}
+/** The ramps that stand in this place now. */
+function setRamps(ramps) {
+  state.ramps = ramps;
+  rampsView.build(ramps, state.world.groundAt);
+}
+/** Back at the place's start, standing still. */
+function backToStart() {
+  state.car = newCar(state.town.spawn);
+  settle();
+}
+
 controls.setTilt(settings.steering === 'tilt');
 controls.setStickSide(settings.stickSide);
 controls.setMode(settings.controls);
@@ -224,7 +303,10 @@ function applySetting(patch) {
   if ('controls' in patch) controls.setMode(settings.controls);
   if ('navMode' in patch) setNavMode(settings.navMode);
   if ('stickSide' in patch) controls.setStickSide(settings.stickSide);
-  if ('volume' in patch) sound.setVolumes(settings.volume);
+  if ('volume' in patch) {
+    sound.setVolumes(settings.volume);
+    radio.setVolume(settings.volume.master * settings.volume.music);
+  }
   if ('quality' in patch) {
     // "Auto" chosen: measured afresh from the top (the way back up after a slow moment took the picture down).
     // A level chosen by hand is drawn at its full size.
@@ -356,16 +438,21 @@ async function startTown(id, url = null) {
   menu.say(`Loading ${entry ? entry.name : id}…`);
   let town;
   try {
-    town = await loadTown(id, url);
+    town = id === RANGE_ID ? rangeTown(settings.rangeLayout) : await loadTown(id, url);
   } catch (err) {
     menu.say(`Could not load ${id}: ${err.message}`);
     errors.push(String(err));
     return;
   }
   state.town = town;
-  if (!url && session.state.town !== id) session.act({ t: 'travel', town: id });
+  if (!url && !town.range && session.state.town !== id) session.act({ t: 'travel', town: id });
   state.graph = buildRoadGraph(town.roads);
   state.world = buildWorld(town);
+  state.roadIndex = roadIndex(town);
+  setRamps(town.range ? rangeRamps(settings.rangeLayout) : []);
+  rangeBtn.hidden = !town.range;
+  rangeUi.hide();
+  if (!town.range && driving.entry.id !== session.state.car) setDriving(session.state.car); // (his own again)
   state.places = placesOf(town, state.graph, (x, z) => !state.world.collide(x, z, 2).hit);
   state.car = newCar(town.spawn);
   state.prevCar = null;
@@ -442,12 +529,21 @@ function resume() {
 function rescue() {
   const car = state.car;
   if (!car) return false;
+  if (state.town.range) {
+    backToStart();
+    return true;
+  }
   const { r, off } = bodyOf(driving.P);
   const free = (x, z, h) => !state.world.collide(x + Math.sin(h) * off, z - Math.cos(h) * off, r + 0.15).hit && !state.world.collide(x - Math.sin(h) * off, z + Math.cos(h) * off, r + 0.15).hit;
   const s = liftSpot(state.graph, car.x, car.z, car.heading, free);
   if (!s) return false;
   const road = state.graph.edges[s.e].road;
   state.car = { ...car, x: s.x, z: s.z, heading: s.heading, speed: 0, steer: 0, deck: road.b ? road : null, drift: 0, crash: 0, blocked: 0 };
+  settle();
+  return true;
+}
+/** The car was put down somewhere: at rest, nothing asked of it, the camera behind it at once. */
+function settle() {
   state.prevCar = null;
   state.stuckFor = 0;
   state.offFor = 0;
@@ -456,7 +552,6 @@ function rescue() {
   controls.setNotch(0);
   chase.reset(state.car, view.portrait(), heightAt, ceilingAt, solidAt);
   rescueBtn.hidden = true;
-  return true;
 }
 
 // ---- The job: a delivery to a ring -------------------------------------------------------------------------------
@@ -571,9 +666,23 @@ function updateNav(dt) {
 }
 
 // ---- One step of the simulation ----------------------------------------------------------------------------------
+/**
+ * A ramp's back and sides are a ledge (sim/ramps.js): met by the car's middle, or by the end it drives with, the car
+ * stops there. In the air and high enough it comes down on top.
+ */
+function stopAtLedge(before, c) {
+  if (!state.ramps.length || c.deck) return c;
+  const way = c.speed < 0 ? -1 : 1;
+  const reach = (driving.P.wheelbase / 2 + 0.15) * way;
+  const nx = Math.sin(c.heading) * reach;
+  const nz = -Math.cos(c.heading) * reach;
+  if (!rampLedge(state.ramps, before.x, before.z, c.x, c.z) && !rampLedge(state.ramps, before.x + nx, before.z + nz, c.x + nx, c.z + nz)) return c;
+  if (carMesh.flying && carMesh.height > heightAt(c.x + nx, c.z + nz) - 0.15) return c;
+  return { ...c, x: before.x, z: before.z, speed: -c.speed * 0.15, blocked: way };
+}
 function step(input) {
   const before = state.car;
-  state.car = stepCar(before, input, DT, state.world, driving.P);
+  state.car = stopAtLedge(before, stepCar(before, input, DT, state.world, driving.P));
   const c = state.car;
   // Hit nose first (or tail first, backing up): the speed asked for that way comes off, so the car does not ram
   // on, and the control that gets it out flashes.
@@ -590,29 +699,33 @@ function step(input) {
   if (c.crash > before.crash + 0.12 && state.time - state.lastCrash > 0.6) {
     state.lastCrash = state.time;
     sound.crash(c.crash);
-    // Sparks off the front (or the back, reversing), and the camera shakes with the bump.
+    // Sparks off the front (or the back, reversing).
     const dir = c.speed >= 0 && before.speed >= 0 ? 1 : -1;
     const fx0 = Math.sin(c.heading) * dir;
     const fz0 = -Math.cos(c.heading) * dir;
     const half = driving.entry.shape.L / 2;
     fx.sparks(c.x + fx0 * half, heightAt(c.x, c.z) + 0.5, c.z + fz0 * half, -fx0, -fz0, c.crash);
-    chase.shake(Math.min(0.3, 0.05 + c.crash * 0.3));
   }
   if (c.blocked || c.crash > 0.02) state.touchedAt = state.time;
 }
 
 // ---- One picture -------------------------------------------------------------------------------------------------
+/** Holds the day at an hour (one of `SKY_HOURS`, or any number), or lets it go on: 'clock'. */
+function holdSky(h) {
+  state.skyHold = h;
+  if (h !== 'clock') state.hour = Number(h);
+}
 /** The hour moves (a day in forty-eight minutes): the sun, the sky, the lit windows, the car's lamps. */
 function updateDay(dt) {
-  if (flags.hour === null) state.hour = (state.hour + dt / 120) % 24;
+  if (state.skyHold === 'clock' && flags.hour === null) state.hour = (state.hour + dt / 120) % 24;
   state.time += dt;
   const light = view.setDay(state.hour, dt);
   setTownNight(state.kit, light.night, state.time);
   carMesh.setNight(light.night);
   sound.setDay(light.night < 0.5);
 }
-/** The tyres' marks and smoke in a slide, the dust off the road. */
-function updateFx(dt) {
+/** The tyres' marks and smoke in a slide and at a hard stop, the dust off the road; `landed` how hard it came down (m/s). */
+function updateFx(dt, landed) {
   const car = state.drawCar || state.car;
   const sh = driving.entry.shape;
   const fx0 = Math.sin(car.heading);
@@ -627,7 +740,11 @@ function updateFx(dt) {
   const slide = carMesh.flying || Math.abs(car.speed) < 5 ? 0 : Math.max(0, Math.min(1, (Math.abs(car.drift || 0) - 0.08) * 4));
   // The longer and the faster the slide, the more smoke.
   state.driftFor = slide > 0.15 ? (state.driftFor || 0) + dt : Math.max(0, (state.driftFor || 0) - dt * 3);
-  fx.update(dt, wheels, slide, slide * (0.55 + Math.min(1.6, state.driftFor * 0.55) * Math.min(1.2, Math.abs(car.speed) / 18)), !car.onRoad);
+  const smoke = slide * (0.55 + Math.min(1.6, state.driftFor * 0.55) * Math.min(1.2, Math.abs(car.speed) / 18));
+  // (A hard stop from speed locks the wheels for a moment.)
+  const skid = !carMesh.flying && car.speed > 12 && carMesh.accel < -10.5;
+  fx.update(dt, wheels, Math.max(slide, skid ? 0.3 : 0), Math.max(smoke, skid ? 0.4 : 0), !car.onRoad);
+  if (landed > 3) sound.land(Math.min(0.45, landed * 0.07));
 }
 
 function update(dt) {
@@ -637,7 +754,7 @@ function update(dt) {
   if (state.tick >= 1) {
     // Once a second: the odometer to the rules.
     state.tick = 0;
-    if (state.metres > 1) session.act({ t: 'drove', metres: Math.round(state.metres) });
+    if (state.metres > 1 && !state.town.range) session.act({ t: 'drove', metres: Math.round(state.metres) });
     state.metres = 0;
   }
   const c = state.car;
@@ -654,8 +771,8 @@ function update(dt) {
   // The car and the camera where the car is between its last two steps: smooth on a screen that shows more
   // pictures than the game takes steps (a phone at 90 or 120, a computer at 144).
   const seen = state.drawCar || state.car;
-  carMesh.update(seen, dt, heightAt);
-  updateFx(dt);
+  const landed = carMesh.update(seen, dt, heightAt);
+  updateFx(dt, landed);
   chase.setBodyY(carMesh.group.position.y);
   chase.update(seen, dt, view.portrait(), heightAt, ceilingAt, solidAt);
   view.followLight(seen.x, seen.z);
@@ -783,7 +900,7 @@ function report() {
     `Drawn: ${info.calls} calls, ${info.triangles} triangles`,
     `Graphics: ${gpuName()}${softwareGraphics(gpuName()) ? " (NO GRAPHICS CARD: the browser's graphics acceleration is off)" : ''}`,
     script ? `Script: ${Math.round(script.loopMs * 10) / 10} ms against ${Math.round(script.ownMs * 10) / 10}${script.slow ? " (SLOW: the browser's fast script engine is off)" : ' (fast)'}` : 'Script: not measured yet',
-    s ? `Town: ${state.town.name}, ${s.tiles} tiles (${state.shown} shown), ${s.meshes} parts, ${s.triangles} triangles, built in ${state.buildMs} ms` : 'Town: none loaded',
+    s ? `Town: ${state.town.name}, ${s.tiles} tiles (${state.shown} shown), ${s.meshes} parts, ${Math.round(s.triangles)} triangles, built in ${state.buildMs} ms` : 'Town: none loaded',
     `Errors: ${errors.length ? '' : 'none'}`,
     ...errors.slice(-20).map((e) => `  ${e}`),
   ].join('\n');
@@ -838,6 +955,15 @@ window.dev = {
     return { calls: i.calls, triangles: i.triangles };
   },
   notch: (n) => (n === undefined ? controls.notch() : controls.setNotch(n)),
+  /** The body's flight: the nose's angle (over 0: up), how fast it rises, its height, whether it is in the air. */
+  body: () => ({ pitch: carMesh.pitch, vy: carMesh.vy, height: carMesh.height, flying: carMesh.flying }),
+  /** Onto the test ground ('race' | 'ramps'); `drive(id)` another vehicle there. */
+  enterRange,
+  drive: setDriving,
+  /** The hour held still (a number), or 'clock'. */
+  sky: holdSky,
+  /** When every recording has come: whether the car's recorded engine plays, or null while the one made in code does. */
+  sound: () => sound.loaded().then(() => (sound.ready ? !!sound.recorded : null)),
   rescue,
   /** n steps of 1/60 s with the given input (or the controls' own when none), then one picture drawn. */
   step(n = 1, input) {

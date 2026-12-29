@@ -13,5 +13,5 @@ export const TOWNS = [
   // The starter's own town, made up: it plays with no network and names no real place. The name is a working name.
   { id: 'gridby', name: 'Gridby', country: '', make: 'grid', seed: 7, blocks: 6, pitch: 100, start: true },
   // A real town is one line like this one (a small square of a real place to try the fetch with):
-  // { id: 'knivsta', name: 'Knivsta', country: 'Sweden', center: [59.7256, 17.7876], radius: 700 },
+  // { id: 'visby', name: 'Visby', country: 'Sweden', center: [57.635, 18.297], radius: 700 },
 ];
