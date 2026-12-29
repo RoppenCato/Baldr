@@ -1,35 +1,24 @@
-/* Admin: the board on Escape. Continue, restart, save to a file, load from a file, download the error log, the frame log and the
-   settings (every key the browser keeps for the game, so a number tuned in an editor can be made the game's own), sound on and
-   off, and the frame skip (draws nothing: measure a change against a near-empty frame). The release build hides everything but
-   Continue, Restart, Save and Load (RELEASE.admin false). Admin.toggle(); Admin.draw(c, view); Admin.key(action); Admin.click(x, y). */
+/* Admin: the boards of choices. Escape opens the menu (go on, begin again, the save to and from a file, the logs, sound), H the test
+   board (src/scenes.js) while RELEASE.admin is true. A board is sections of chips (Hud.chips), all seen at once: the mouse presses one,
+   or the arrows go among them and E or Enter presses. What cannot be undone asks once more.
+     Admin.setup({ sections: function (which) -> secs, act: function (id), title: function (which) }, view); Admin.toggle('menu' | 'test')
+     Admin.key(action), Admin.click(x, y) -> true when the board took it; Admin.draw(c, view, mouse); Admin.isOpen() */
 var Admin = (function () {
-  var open = false, sel = 0, rows = [], hooks = {}, view = { w: 400, h: 250 };
-  function setup(h, v) { hooks = h; view = v || view; }
-  function list() {
-    var r = [{ t: 'Continue', f: function () { open = false; } }, { t: 'Restart the game', f: hooks.restart, sure: true },
-      { t: 'Save to a file', f: hooks.saveFile }, { t: 'Load from a file', f: hooks.loadFile }];
-    if (hooks.admin) r.push({ t: 'Download the error log (' + (hooks.errCount ? hooks.errCount() : 0) + ')', f: hooks.errLog },
-      { t: 'Download the frame log', f: hooks.frameLog }, { t: 'Download my settings', f: hooks.settings },
-      { t: 'Sound: ' + (hooks.soundOn && hooks.soundOn() ? 'on' : 'off'), f: hooks.sound }, { t: 'Frame skip: ' + (hooks.skipOn && hooks.skipOn() ? 'on' : 'off'), f: hooks.skip });
-    return r;
+  function need(name, file) { return typeof require === 'function' ? require(file) : window[name]; }
+  var Hud = need('Hud', './hud.js'), open = null, sel = 0, hits = [], hooks = {}, armed = null, wood = null, tip = '';
+  function setup(h) { hooks = h; if (typeof Image !== 'undefined' && !wood) { wood = new Image(); wood.src = 'assets/ui/wood.webp'; } }
+  function toggle(which) { open = open === which ? null : which || 'menu'; sel = 0; armed = null; hits = []; }
+  function press(q) { if (!q) return; if (/^!/.test(q.id) && armed !== q.id) { armed = q.id; return; } armed = null; hooks.act(q.id.replace(/^!/, '')); }
+  function near(dx, dy) { var a = hits[sel], best = -1, bd = 1e9; if (!a) return; hits.forEach(function (b, i) { var x = b.x + b.w / 2 - a.x - a.w / 2, y = b.y - a.y; if (i === sel || (dx && (x * dx <= 0 || Math.abs(y) > 4)) || (dy && y * dy <= 2)) return; var d = dx ? Math.abs(x) : Math.abs(y) * 6 + Math.abs(x); if (d < bd) { bd = d; best = i; } }); if (best >= 0) sel = best; }
+  function key(action) { if (!open) return false; if (action === 'left') near(-1, 0); else if (action === 'right') near(1, 0); else if (action === 'up') near(0, -1); else if (action === 'down') near(0, 1); else if (action === 'use' || action === 'enter') press(hits[sel]); else if (action === 'menu' || (action === 'test' && open === 'test')) { open = null; armed = null; } return true; }
+  function click(x, y) { if (!open) return false; hits.forEach(function (q, i) { if (x >= q.x && x <= q.x + q.w && y >= q.y && y < q.y + q.h) { sel = i; press(q); } }); return true; }
+  function draw(c, v, mouse) {
+    if (!open) return; var secs = hooks.sections(open), w = Math.min(430, v.w - 30), x = (v.w - w) / 2, m = Hud.chips(c, x + 14, 0, w - 28, secs, null, true), h = m.h + 46, y = Math.max(4, (v.h - h) / 2), q;
+    c.save(); c.fillStyle = 'rgba(16,12,8,0.35)'; c.fillRect(0, 0, v.w, v.h); Hud.board(c, x, y, w, h, wood); Hud.text(c, hooks.title ? hooks.title(open) : '', v.w / 2, y + 17, 12.5, { align: 'center', bold: true, ink: '#f1d79a' });
+    hits = Hud.chips(c, x + 14, y + 25, w - 28, secs, mouse).hits; tip = ''; hits.forEach(function (o) { if (o.over) tip = o.tip; }); q = hits[Math.min(sel, hits.length - 1)];
+    if (q) { c.strokeStyle = '#f1d79a'; c.lineWidth = 0.8; c.beginPath(); c.roundRect(q.x - 0.8, q.y - 0.8, q.w + 1.6, q.h + 1.6, 3); c.stroke(); if (!tip) tip = q.tip; }
+    Hud.text(c, armed ? 'Once more, and it is done' : tip, v.w / 2, y + h - 8, 8, { align: 'center', ink: armed ? '#ffb48a' : '#d9c396', edge: null }); c.restore();
   }
-  var armed = -1;
-  function act(i) { var r = rows[i]; if (!r || !r.f) return; if (r.sure && armed !== i) { armed = i; return; } armed = -1; r.f(); }
-  function toggle() { open = !open; sel = 0; armed = -1; }
-  function key(action) { if (!open) return false; if (action === 'up') sel = (sel + rows.length - 1) % rows.length; else if (action === 'down') sel = (sel + 1) % rows.length; else if (action === 'use' || action === 'enter') act(sel); else if (action === 'menu') open = false; return true; }
-  function rowAt(x, y) { var x0 = view.w / 2 - 90, y0 = 46; if (x < x0 || x > x0 + 180) return -1; var i = Math.floor((y - y0) / 18); return i >= 0 && i < rows.length ? i : -1; }
-  function click(x, y) { if (!open) return false; var i = rowAt(x, y); if (i >= 0) { sel = i; act(i); } return true; }
-  function draw(c, v) {
-    if (!open) return; rows = list(); view = v;
-    c.save(); c.fillStyle = 'rgba(14,12,10,0.72)'; c.fillRect(0, 0, v.w, v.h);
-    var x0 = v.w / 2 - 90, y0 = 46, h = rows.length * 18 + 36;
-    c.fillStyle = '#2b2219'; c.strokeStyle = '#c9a553'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x0 - 12, y0 - 28, 204, h, 6); c.fill(); c.stroke();
-    c.fillStyle = '#ead08a'; c.font = 'bold 10px Georgia, serif'; c.textAlign = 'center'; c.fillText(hooks.title ? hooks.title() : 'Paused', v.w / 2, y0 - 12);
-    c.font = '8px Georgia, serif'; c.textAlign = 'left';
-    for (var i = 0; i < rows.length; i++) { var on = i === sel; c.fillStyle = on ? '#f6e2b8' : '#cdbb99'; c.fillText((on ? '> ' : '  ') + rows[i].t + (armed === i ? '  (again to confirm)' : ''), x0, y0 + i * 18 + 6); }
-    c.fillStyle = '#8a7a5a'; c.font = '7px Georgia, serif'; c.textAlign = 'center'; c.fillText('Up and down, Enter or E; Escape closes', v.w / 2, y0 + rows.length * 18 + 2);
-    c.restore();
-  }
-  return { setup: setup, toggle: toggle, key: key, click: click, draw: draw, isOpen: function () { return open; }, close: function () { open = false; } };
+  return { setup: setup, toggle: toggle, key: key, click: click, draw: draw, isOpen: function () { return open; }, close: function () { open = null; armed = null; } };
 })();
 if (typeof module !== 'undefined') module.exports = Admin;

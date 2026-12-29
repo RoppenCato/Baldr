@@ -4,29 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game</title>
-<!-- The game page: one canvas at a fixed logical size (RULES.view), scripts in dependency order, no bundler. Runs from file://
-     (npm start) and from a local server (.claude/launch.json). Open it with ?mute=1 when the AI tests it in its browser pane.
-     Each src file loads in Node too, for the tests; only game.js touches the page. Add a packed sheet or sound set as a script
-     line here (assets/sheets/<name>.js, assets/sounds/<set>.js from tools/pack.js). -->
+<!-- The game page: one canvas that fills the window, scripts in the order they need each other, no bundler. Runs from file:// (a double click, npm
+     start) and from a server. ?mute=1 no sound; ?scene=wolves a test scene (src/scenes.js); ?drive=1 stands still until Loop.step(n). -->
 <style>
-  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
-  canvas { position: absolute; left: 0; top: 0; image-rendering: auto; }
+  @font-face { font-family: Alegreya; src: url(assets/ui/alegreya-latin.woff2) format('woff2'); font-weight: 400 900; }
+  html, body { margin: 0; height: 100%; background: #14100c; overflow: hidden; font-family: Alegreya; }
+  canvas { position: absolute; left: 0; top: 0; }
 </style>
 </head>
 <body>
-<canvas id="game" width="1200" height="750"></canvas>
+<canvas id="game"></canvas>
 <script src="release.js"></script>
+<script src="data/game.js"></script>
+<script src="assets/things.js"></script>
+<script src="assets/sheets/hero.js"></script>
+<script src="assets/sheets/boar.js"></script>
+<script src="assets/sheets/wolf.js"></script>
+<script src="assets/sheets/deer.js"></script>
 <script src="src/rules.js"></script>
+<script src="src/idea.js"></script>
 <script src="src/log.js"></script>
 <script src="src/input.js"></script>
 <script src="src/loop.js"></script>
 <script src="src/sheets.js"></script>
 <script src="src/scene.js"></script>
+<script src="src/squares.js"></script>
 <script src="src/sfx.js"></script>
 <script src="src/save.js"></script>
 <script src="src/world.js"></script>
+<script src="src/ground.js"></script>
+<script src="src/props.js"></script>
+<script src="src/sun.js"></script>
+<script src="src/life.js"></script>
 <script src="src/hero.js"></script>
+<script src="src/foes.js"></script>
+<script src="src/goal.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/map.js"></script>
 <script src="src/admin.js"></script>
+<script src="src/scenes.js"></script>
 <script src="src/game.js"></script>
 </body>
 </html>

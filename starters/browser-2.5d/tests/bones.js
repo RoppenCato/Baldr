@@ -1,50 +1,33 @@
-// The bones, in Node: the modules load without a browser, the numbers are what the rules say, the input maps, the facings turn the
-// right way, the scene sorts, a save survives a version bump and refuses another layout, the world is the same from its seed,
-// the hero moves at his speed, the log marks a spike. Prints values with labels; a line starting with !! is a fault.
+// The bones, in Node: the modules load without a browser, the input maps, the facings turn the right way, the list sorts, a save survives a new version and
+// refuses another land, the island is the same from its seed, the hero goes, dodges and strikes as the rules say, the boards take keys. A line starting with !! is a fault.
 const path = require('path'), src = f => require(path.join(__dirname, '..', 'src', f));
-const { RULES } = src('rules.js'), Input = src('input.js'), Sheets = src('sheets.js'), Scene = src('scene.js'), Save = src('save.js'), World = src('world.js'), Hero = src('hero.js'), Log = src('log.js'), Admin = src('admin.js');
-const fault = (ok, msg) => console.log((ok ? '   ' : '!! ') + msg);
+const { RULES } = src('rules.js'), Input = src('input.js'), Sheets = src('sheets.js'), Scene = src('scene.js'), Save = src('save.js'), World = src('world.js'), Hero = src('hero.js'), Log = src('log.js'), Admin = src('admin.js'), Sun = src('sun.js'), Hud = src('hud.js');
+const say = (ok, msg) => console.log((ok ? '   ' : '!! ') + msg), dt = 1 / RULES.loop.steps;
 
-console.log('rules: hero walk ' + RULES.hero.walk + ' sprint ' + RULES.hero.sprint + ' view ' + RULES.view.w + 'x' + RULES.view.h + ' at ' + RULES.view.px + ' px a unit');
-fault(RULES.hero.sprint > RULES.hero.walk, 'the sprint is faster than the walk');
+Input.key('KeyA', true); let ax = Input.axis(); say(ax.x === -1 && ax.moving && Input.pressed('left'), 'input: A held gives x -1, and left is pressed this step'); Input.endStep(); say(!Input.pressed('left') && Input.held('left'), 'input: the step after it is held, not pressed');
+Input.key('KeyE', true); Input.key('KeyE', false); say(Input.pressed('use') && !Input.held('use'), 'input: a press that came and went between two steps is still a press'); Input.clear();
+Input.key('KeyW', true); Input.key('KeyD', true); ax = Input.axis(); say(Math.abs(Math.hypot(ax.x, ax.y) - 1) < 1e-9, 'input: aslant he is no faster'); Input.clear(); say(Input.actionOf('Escape') === 'menu' && Input.actionOf('Mouse0') === 'strike', 'input: Escape is the menu, the left button strikes');
 
-Input.key('KeyA', true); let ax = Input.axis(); fault(ax.x === -1 && ax.moving, 'input: A held gives axis x -1 (' + ax.x + ')');
-fault(Input.pressed('left'), 'input: left is pressed this frame'); Input.endFrame(); fault(!Input.pressed('left') && Input.held('left'), 'input: after the frame it is held, not pressed');
-Input.key('KeyA', false); Input.key('KeyW', true); Input.key('KeyD', true); ax = Input.axis(); fault(Math.abs(Math.hypot(ax.x, ax.y) - 1) < 1e-9, 'input: a diagonal is normalised (' + Math.hypot(ax.x, ax.y).toFixed(3) + ')'); Input.key('KeyW', false); Input.key('KeyD', false);
-fault(Input.actionOf('Escape') === 'menu' && Input.actionOf('KeyE') === 'use', 'input: Escape is menu, E is use');
+const m8 = { dirs: 8 }, d = f => Sheets.DIRS8[Sheets.dirOf(m8, f)], walk = { frames: 12, fps: 12, stride: 36 }; say(d(Math.PI / 2) === 's' && d(0) === 'e' && d(Math.PI) === 'w' && d(-Math.PI / 2) === 'n' && d(3 * Math.PI / 4) === 'sw', 'sheets: the facings turn clockwise from the one that looks at us');
+say(Sheets.byDistance(walk, 18) === 6 && Sheets.byDistance(walk, 36) === 0 && Sheets.byTime(walk, 0.5) === 6, 'sheets: half a stride is half the walk, half a second at 12 a second is frame 6'); const at = { frames: 10, contact: 2 }; say(Sheets.through(at, 0.149, 0.15, 0.4) === 1 && Sheets.through(at, 0.151, 0.15, 0.4) === 2 && Sheets.through(at, 0.5, 0.15, 0.4) === 9, 'sheets: a blow\'s picture lands when the rules say it lands');
 
-const meta8 = { dirs: 8, frame: { w: 10, h: 10 }, anchor: { x: 5, y: 9 }, anims: { walk: { frames: 12, fps: 12, stride: 36, sheets: {} } } };
-const d = f => Sheets.DIRS8[Sheets.dirOf(meta8, f)];
-console.log('facings: south ' + d(Math.PI / 2) + ' east ' + d(0) + ' west ' + d(Math.PI) + ' north ' + d(-Math.PI / 2) + ' south-west ' + d(3 * Math.PI / 4));
-fault(d(Math.PI / 2) === 's' && d(0) === 'e' && d(Math.PI) === 'w' && d(-Math.PI / 2) === 'n' && d(3 * Math.PI / 4) === 'sw', 'facings turn clockwise from s');
-fault(Sheets.frameByDistance(meta8.anims.walk, 36) === 0 && Sheets.frameByDistance(meta8.anims.walk, 18) === 6, 'a stride of 36 over 12 frames: 18 units is frame 6, 36 is frame 0 again');
-fault(Sheets.frameAt(meta8.anims.walk, 0.5) === 6, 'half a second at 12 fps is frame 6');
+const order = [], it = (y, k) => Scene.add(y, { draw: () => order.push(k) }); Scene.begin({ save() {}, translate() {} }, { sx: 0, sy: 0 }, { w: 400, h: 300 }); it(30, 'b'); it(10, 'a'); it(20, 'c'); Scene.flush({}); say(order.join('') === 'acb', 'scene: what stands further south is drawn later');
+const cam = Scene.follow({ x: 0, y: 0 }, { x: -500, y: -500 }, 1, RULES.camera, { w: 2400, h: 1600 }, { w: 400, h: 300 }); say(cam.x === 200 && cam.y === 150, 'scene: the eye stays inside the world');
 
-const order = []; Scene.begin({ save() {}, translate() {} }, { x: 0, y: 0 }, { w: 400, h: 250 }); Scene.add(30, () => order.push('b')); Scene.add(10, () => order.push('a')); Scene.add(20, () => order.push('c')); Scene.flush({}); Scene.end({ restore() {} });
-fault(order.join('') === 'acb', 'scene: drawn in y order (' + order.join('') + ')');
-const cam = Scene.follow({ x: 0, y: 0 }, { x: -500, y: -500 }, 1, RULES.camera, { w: 2400, h: 1600 }, RULES.view);
-fault(cam.x === 200 && cam.y === 125, 'scene: the camera stays inside the world (' + cam.x + ',' + cam.y + ')');
+const mem = {}, store = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+Save.setup({ storage: store, key: 't', version: 1, layoutKey: 'L1', every: 10, migrate: {} }); Save.write({ wood: 3 }); say(Save.read().wood === 3, 'save: there and back'); Save.setup({ version: 2, migrate: { 2: s => { s.stone = 0; s.wood *= 2; return s; } } }); const s2 = Save.read(); say(s2.wood === 6 && s2.stone === 0, 'save: an old one is brought up to the new version'); Save.setup({ layoutKey: 'L2' }); say(Save.read() === null && /another world/.test(Save.why()), 'save: one from another land is refused');
 
-const store = (() => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; } }; })();
-Save.setup({ storage: store, key: 't.save', version: 1, layoutKey: 'L1', every: 10, migrate: {} });
-Save.write({ wood: 3 }); let got = Save.read(); fault(got && got.wood === 3, 'save: a round trip (' + JSON.stringify(got) + ')');
-Save.setup({ version: 2, migrate: { 2: s => { s.stone = s.stone || 0; s.wood *= 2; return s; } } }); got = Save.read(); fault(got && got.wood === 6 && got.stone === 0, 'save: the migration to version 2 ran (' + JSON.stringify(got) + ')');
-Save.setup({ layoutKey: 'L2' }); got = Save.read(); fault(got === null && /another world layout/.test(Save.why()), 'save: another layout is refused: ' + Save.why());
+for (const kind of Object.keys(World.KINDS)) { const W = { w: RULES.world.w, h: RULES.world.h, seed: 7, kind }, a = World.make(W), b = World.make(W), P = a.places, dry = ['start', 'camp', 'far', 'shore'].every(k => World.height(a, P[k].x, P[k].y) > 0.05), clear = !World.near(a, P.start.x, P.start.y, 20, t => t.r > 0); let wet = 0; for (const t of a.things) if (t.kind !== 'reeds' && World.height(a, t.x, t.y) < 0) wet++;
+  say(a.things.length === b.things.length && JSON.stringify(a.things[9]) === JSON.stringify(b.things[9]) && dry && clear && !wet, 'world: ' + kind + ', ' + a.things.length + ' things; the same twice, its places dry, room to begin, nothing in the sea'); }
+{ const seeds = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map(seed => World.make({ w: 3200, h: 2400, seed, kind: 'meadow' })), dist = seeds.map(w => Math.hypot(w.places.far.x - w.places.start.x, w.places.far.y - w.places.start.y)); say(Math.min(...dist) > 400, 'world: over eleven seeds the far place is ' + Math.round(Math.min(...dist)) + ' to ' + Math.round(Math.max(...dist)) + ' units off'); }
+const w = World.make(RULES.world), t0 = w.things.find(t => t.r > 5), p = World.collide(w, t0.x + 1, t0.y, 7); say(Math.hypot(p.x - t0.x, p.y - t0.y) >= t0.r + 7 - 1e-6, 'world: he is pushed out of a tree'); { let x = w.places.start.x, y = w.places.start.y; for (let i = 0; i < 4000; i++) { const q = World.collide(w, x, y + 1, 7, x, y); x = q.x; y = q.y; } say(World.free(w, x, y) && y < w.h - 20, 'world: walking south for ever he stands in the shallows, not in the deep'); }
 
-const w1 = World.make(RULES.world), w2 = World.make(RULES.world);
-console.log('world: ' + w1.things.length + ' things, first ' + w1.things[0].kind + ' at ' + Math.round(w1.things[0].x) + ',' + Math.round(w1.things[0].y) + ', ' + w1.blots.length + ' ground blots');
-fault(w1.things.length === w2.things.length && w1.things[0].x === w2.things[0].x, 'world: the same seed makes the same world');
-fault(w1.things.length >= RULES.world.trees + RULES.world.rocks - 10, 'world: nearly every thing found a spot');
-const t0 = w1.things[0], pushed = World.collide(w1, t0.x + 1, t0.y, 8); fault(Math.hypot(pushed.x - t0.x, pushed.y - t0.y) >= t0.r + 8 - 1e-6, 'world: a figure is pushed out of a solid');
-fault(World.near(w1, t0.x + 20, t0.y, 40) === t0, 'world: near finds the nearest thing');
+const keys = o => ({ held: a => !!o[a], pressed: a => { const v = o['+' + a]; o['+' + a] = false; return !!v; }, axis: () => ({ x: o.x || 0, y: o.y || 0, moving: !!(o.x || o.y) }) }), H = RULES.hero, run = (h, o, sec, out) => { const k = keys(o); for (let i = 0; i < Math.round(sec / dt); i++) { const q = { }; Hero.update(h, dt, k, H, null, 0.75, q); if (out) for (const n in q) if (q[n] === true) out[n] = (out[n] || 0) + 1; } return h; };
+let h = run(Hero.make(H, 0, 0), { x: 1 }, 1); say(h.x > H.walk * 0.85 && h.x < H.walk && d(h.face) === 'e', 'hero: a second to the east takes him ' + h.x.toFixed(1) + ' (walk ' + H.walk + ')'); h = run(h, {}, 0.6); say(!h.moving && h.vx === 0, 'hero: he stops when the keys are let go'); h = run(Hero.make(H, 0, 0), { y: -1 }, 1); say(Math.abs(h.y / (H.walk * 0.75) + 0.92) < 0.08 && h.dist > -h.y * 1.6, 'hero: north he covers ' + (-h.y).toFixed(1) + ' of the picture and his legs count ' + h.dist.toFixed(1));
+let out = {}; h = run(Hero.make(H, 0, 0), { '+strike': true }, 1, out); say(out.swing === 1 && out.land === 1 && !h.act, 'hero: one press, one blow, and it lands once'); out = {}; h = run(Hero.make(H, 0, 0), { x: 1, '+dodge': true }, 0.1, out); say(out.dodge === 1 && h.safe > 0, 'hero: he rolls, and nothing touches him in it'); Hero.hurt(h, 999, H); say(h.dead > 0 && h.hp === 0, 'hero: he can fall');
 
-const h = Hero.make(RULES.hero, 500, 500), In = { held: a => a === 'right', pressed: () => false, axis: () => ({ x: 1, y: 0, moving: true }) };
-for (let i = 0; i < 60; i++) Hero.update(h, 1 / 60, In, RULES.hero, null);
-console.log('hero: after 1 s walking right x ' + h.x.toFixed(1) + ' (walk ' + RULES.hero.walk + ', accel first), dist ' + h.dist.toFixed(1) + ', facing ' + d(h.face));
-fault(h.x - 500 > RULES.hero.walk * 0.7 && h.x - 500 <= RULES.hero.walk + 1 && d(h.face) === 'e', 'hero: moves at about the walk, facing east');
-const still = { held: () => false, pressed: () => false, axis: () => ({ x: 0, y: 0, moving: false }) }; for (let i = 0; i < 60; i++) Hero.update(h, 1 / 60, still, RULES.hero, null);
-fault(!h.moving && h.vx === 0, 'hero: stops when the keys are let go');
+const noon = Sun.state(12), eve = Sun.state(18.5), night = Sun.state(23.5), late = Sun.state(2); say(noon.night === 0 && night.night === 1 && late.night === 1 && eve.len > noon.len * 2 && Sun.state(8).side > 0 && eve.side < 0, 'sun: short shadows at noon, long at evening, from the other side than in the morning, and dark at night'); { let most = 0; for (let q = 0; q < 24; q += 0.01) { const a = Sun.state(q), b = Sun.state(q + 0.01); most = Math.max(most, Math.abs(a.night - b.night), Math.abs(a.len - b.len), Math.abs(a.sk - b.sk)); } say(most < 0.03, 'sun: it never jumps (at most ' + most.toFixed(4) + ' in half a minute of the day)'); }
 
-Log.setup({ spikeMs: 50 }); Log.frame(10, { update: 2, draw: 8 }); Log.frame(70, { update: 60, draw: 10 }); Log.err('test', new Error('a test error'));
-fault(/SPIKE 70ms/.test(Log.frameText()), 'log: a 70 ms frame writes a SPIKE line'); fault(Log.count() === 1 && /a test error/.test(Log.errText()), 'log: the error is kept');
-Admin.setup({ admin: true, restart: () => {}, errCount: () => 0 }, RULES.view); Admin.toggle(); fault(Admin.isOpen() && Admin.key('down') && Admin.key('menu') === true && !Admin.isOpen(), 'admin: opens, takes keys, Escape closes');
+Log.setup({ spikeMs: 50 }); Log.frame(70, { update: 60, draw: 10 }); Log.err('test', new Error('a test error')); say(/SPIKE 70ms/.test(Log.frameText()) && Log.count() === 1 && /a test error/.test(Log.errText()), 'log: a slow frame and an error are written down');
+let did = ''; const pen = new Proxy({}, { get: (o, k) => k === 'measureText' ? s => ({ width: String(s).length * 4 }) : k in o ? o[k] : () => {}, set: (o, k, v) => { o[k] = v; return true; } }); Admin.setup({ sections: () => [{ head: 'A', rows: [{ label: 'x', chips: [{ id: 'one', t: 'one' }, { id: 'two', t: 'two' }] }, { label: 'y', chips: [{ id: '!gone', t: 'gone' }] }] }], act: id => { did += id + ' '; } });
+Admin.toggle('menu'); Admin.draw(pen, { w: 533, h: 300 }, { x: 0, y: 0 }); Admin.key('right'); Admin.key('use'); Admin.key('down'); Admin.key('use'); const once = did; Admin.key('use'); say(once === 'two ' && did === 'two gone ', 'boards: the arrows go among the chips, E presses, and what cannot be undone asks once more'); Admin.key('menu'); say(!Admin.isOpen() && Hud.chips(pen, 0, 0, 300, [], null).h === 0, 'boards: Escape closes');
