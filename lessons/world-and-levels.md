@@ -17,6 +17,9 @@ The rule first, then what happened (the game). How it is done well: `craft/level
 
 ## Traps
 
+- **Every place one can jump, drop or climb into has a way out, with the doors locked as they are at that moment.** A bot that walks never finds these: it cleared the circus time and again, and Robin climbed the seats, jumped a wall and sat behind the curtain with every door shut (2026-12-30, Shooter). `tools/stuck.mjs` there takes every place, jump, drop and ladder in a minute; it found six more in nine levels. The cures: a bolt on the inside of a gate, a ladder back up, or the scene begins when he gets in.
+- **What opens a thing stands beside it**, in sight of it, with a sign. The rope of a curtain hung 60 m behind him and only a line of text said so (Shooter).
+- **Nobody can hurt the boss before his door opens; if he does, the fight begins.** (Shooter)
 - **What can take him somewhere can bring him back.** Dead on another island he woke far from his boat (Skargard: she drifts in to him).
 - **Every edge of water has a way up**, also at walls, piers and ice.
 - **Before a place is called a trap, trace the game that failed there**, a line every few seconds. The bot walked to and fro between two goals, one above the other (Shooter).
