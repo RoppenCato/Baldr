@@ -39,14 +39,17 @@ new name here.
 
 Helpers (testers, builders) have names too, without a chat of their own; for Skargard and Baldr classic Canadian ones (Robin, 2026-12-28): Terry, Wayne, Keith, Norm, Gordon, Neil, Stan,
 Glenn, Murdoch, Dale, Russ, Clint, Ross. A helper's name may be used again.
+| Roland | GD | Zite World (C:\dev\Zite World) | 2026-12-30 |
+| Percy | AD | Zite World | 2026-12-30 |
+| Melvin | SD | Zite World | 2026-12-30 |
 
 ## To pick from
 
 British: Alfred, Bernard, Cecil, Dennis, Edward, Ernest, Geoffrey, George, Henry, Herbert, Malcolm, Maurice, Neville,
-Norman, Oswald, Percy, Reginald, Roland, Rupert, Sidney, Trevor, Wilfred, William.
+Norman, Oswald, Reginald, Rupert, Sidney, Trevor, Wilfred, William.
 
 American: Buddy, Calvin, Chester, Clarence, Dale, Earl, Eugene, Floyd, Franklin, Gene, Glenn, Harvey, Homer, Howard,
-Jack, Jimmy, Lloyd, Marvin, Melvin, Milton, Ralph, Randy, Roy, Vernon, Warren, Wayne, Wendell.
+Jack, Jimmy, Lloyd, Marvin, Milton, Ralph, Randy, Roy, Vernon, Warren, Wayne, Wendell.
 
 Pick one per studio, from either list, and avoid two names that start with the same letter in one game, so a tag is
 never needed to tell them apart in a hurry.

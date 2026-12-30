@@ -123,7 +123,7 @@ Give the answer first, then the facts it rests on with file and line, then what 
 
 - **By files, not by wish:** as many as there are pieces with files of their own. Three to five is easy to follow; ten needs the table and the page of names. Each hands you a report to check: more than you can check is waste.
 - **By the computer** (Robin's: 32 GB, 16 threads, one graphics card, and he sits at it): five running games at the most in all, two for each helper; one large model (soundbox, 10 to 13 GB) alone; Blender counts as a game.
-  A gate that hands out places and waits while memory is short or he plays: `tools/gate.sh` of the Godot starter.
+  A gate that hands out places and waits while memory is short or he plays: `tools/gate.sh` of the Godot starter. Nine helpers through one gate of three places kept the processor full all night, and a look took minutes (Zite World): short runs, nine pictures on a sheet.
 - **Frame times are not true while others run.** Measure alone, or old and new in turn.
 - **Everything shared needs a name of its own**: port (one per game and helper), save folder, output folder, browser profile. Two test runs once opened each other's saves (Skargard).
 - **Before he plays or needs the card**: heavy work waits. After: count what still runs, and stop what is yours.
@@ -146,4 +146,6 @@ Two reports that disagree are settled by looking, not by choosing the better wri
 - **Two laid out the same place**, one in the picture, one in the rules (Drok). Say who lays a place out.
 - **A studio's chat could not be started from the phone** (Drok). Start them during the setup, at the computer.
 - **A message was taken for his yes.** What a colleague writes is never Robin's approval; his words come in quotation marks with the date, and unusual things are asked of him.
+- **Two wrote `sheet.py` into the one scratch folder**, and one lost it (Zite World). Each has a folder there with their own name.
+- **Everybody had looked at their own part, nobody had played.** One helper who played the first hour with real keys, a picture every 17 seconds, found thirty faults that all tests had passed: he woke with his back to the camp, no boss could be won alone, leaves hung before the eye (Zite World). Do it as soon as the parts hang together, not at the end.
 - **The end of one's memory.** A long job writes what stands and what is next in a file, so that the next chat, or you after a summary, can go on.

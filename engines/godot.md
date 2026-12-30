@@ -80,7 +80,7 @@ What it reached on an RTX 5070 Ti at 3440 by 1440 (Skargard, 2026-12): villages 
 
 | What | Needs | Tried |
 | --- | --- | --- |
-| **A zip to unpack and start** (`--as engine`): Godot's own program renamed `The-Game.exe`, which finds `The-Game.pck` beside it by the name | nothing but Godot; adds 70 MB to the zip | yes: `starters/godot-3d` became 114 MB and started from an empty folder |
+| **A zip to unpack and start** (`--as engine`): Godot's own program renamed `The-Game.exe`, which finds `The-Game.pck` beside it by the name | nothing but Godot; adds 70 MB to the zip | yes: `starters/godot-3d` became 114 MB and started from an empty folder; Zite World with 1,000 models 435 MB in 40 s |
 | A Windows program with its own picture (`--as windows`) | the export templates, 1.4 GB | not tried |
 | A page (`--as web`), or exported by GitHub's computer, which fetches the templates itself (`--to github`) | the templates, or nothing | not tried |
 | An Android app (`--as android`) | the templates, JDK 17, the Android SDK (`node tools/doctor.mjs`) | not tried |

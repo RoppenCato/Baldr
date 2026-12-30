@@ -4,6 +4,7 @@ All met in Skargard (Godot 4.8, Forward+, Windows, no editor). The rule first, t
 
 ## Files, classes, import
 
+- **`.uid` files stop a merge** when Godot has made them on both sides and one side has not committed them: clear those the other branch has already (Zite World).
 - **Run `--headless --import` after a new `class_name`, a new `.glsl`, a changed `.glb`.** Without it: "could not find type", or the old model still on the screen.
 - **It is also the quickest check of every script.** Starting the game names only the errors of scripts it happens to load.
 - **Each git worktree has a `.godot/` of its own**: import there once, or everything is missing.
@@ -54,6 +55,7 @@ All met in Skargard (Godot 4.8, Forward+, Windows, no editor). The rule first, t
 
 ## Light and shadow
 
+- **A camera that sees one layer sees only the lamps of that layer.** A second eye on the hero for his page (`cull_mask`) got neither sun nor lamp, and he stood there grey: `light.layers` as well as `light_cull_mask` (Zite World).
 - **Turn the sun a little every frame, never in steps**, and keep the light's roll so that the shadow's squares lie still: stepped shadows tick, turned ones crawl.
 - **A lamp with a shadow draws all it shines on six times.** A village as one mesh cost 25 ms by its lamps, house by house 8. Split large meshes, and give shadows only to the lamps nearest him.
 
