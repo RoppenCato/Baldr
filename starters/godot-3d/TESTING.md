@@ -23,6 +23,7 @@ Every window is out of sight and silent, and a player's saves are never touched.
 | --- | --- |
 | `walk` | runs, sprints, jumps, dodges, swims, comes to ten places |
 | `fight` | fells one of each foe; the shield holds; he falls and rises (`foes=wolf weapon=axe`) |
+| `arms` | his arms: beside and before him in every gait, and the empty hand takes part in every blow |
 | `doors` | the calls that skills, traps and other systems make of the fight and the foes: stun, slow, push, leap, land, a fall told of |
 | `goals` | every goal an idea file can set, won and lost; who hunts, who waits, who comes again |
 | `boards` | every board opened, whole on the glass, shut; a picture of each (`theme=wood`, `only=bag,shop`) |
