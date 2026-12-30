@@ -46,6 +46,7 @@ For menus and quests the same: press boards' buttons at random for a thousand pr
 
 A bot knows where things are; so do you. Give an agent the start command, the keys and nothing else (the brief: `communication/agents.md`, "A tester who has not seen it").
 What it brings that no bot can: "I did not know what to do for four minutes", a key nobody told of, a sign pointing at what cannot be seen, a button named for one thing that does another. Once for each chapter, with a new agent each time: it is a stranger only once.
+**Send it through every new thing as well, on the day it lands**: buy it, use it, look what the screen says then. In Zite World an elixir had its price, its picture, its effect and its test, and a right click on it in the bag did nothing: all tests called it by its name. The stranger found that and twenty more in half an hour (2026-12-30).
 
 ## 6. The odd cases
 

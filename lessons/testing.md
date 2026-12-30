@@ -46,7 +46,8 @@ The rule first, then what happened (the game). How to test: `testing/README.md`.
 
 - **What a script starts, it stops, however it ends.** A browser starts itself again under another number: stop all that hold its profile, and count what is left (MrDriver). Never stop what you did not start.
 - **Sound off, windows out of his way.** Godot moves a window back that lies beyond the screen, and draws nothing when minimized (Skargard: `aside.gd`).
-- **Tests wait or go gently while he plays**: they took a third of his pictures (Skargard).
+- **Tests wait or go gently while he plays**: they took a third of his pictures (Skargard). The queue must not count that time: its waiting ran out after forty minutes and a test went in beside the player (Zite World).
+- **Every test can also run without a screen** (`LIGHT=1 FLAGS=--headless`): then the work goes on while he plays. Two traps: the window is 16 dots wide until the bot gives it a size, so the mouse hits nothing; and a picture that is waited for never comes (Zite World; both are in `bot.gd` of godot-3d).
 - **Runs at once have a folder of their own each** for saves and pictures.
 - **A failed run on a busy computer is run once more alone** before it is believed.
 

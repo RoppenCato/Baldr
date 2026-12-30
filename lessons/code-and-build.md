@@ -69,3 +69,4 @@ The rule first, then what happened (the game). Newest mistakes go to the end of 
 - **`git -C "<root>"` and `git rev-parse --show-toplevel` before the first commit.** A repo was begun in a subfolder (Zite2).
 - **A patch goes in from the root, and `git status` is read after it.** From a subfolder `git apply` said nothing and skipped every file (Shooter): `git apply --directory="<folder>"`.
 - **Line ends are settled in `.gitattributes`** before a second worktree exists; a shell script with Windows line ends does not run.
+- **A check says how much it read.** An import cut off by the clock gave an empty answer, and empty was taken for clean. `tools/check.sh` of godot-3d wants a last line from Godot ("248 scripts, 67 shaders read") and is a fault without it. A shader is read without a screen as soon as one asks for its uniforms (Zite World).
