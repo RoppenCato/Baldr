@@ -17,6 +17,7 @@ The rule first, then what happened (the game). How it is done well, with the num
 ## Numbers of foes
 
 - **At most two strike at once, 0.75 s or more apart**; the rest circle or shout (Skargard). "Enemies are too many and attack you too fast. You get swarmed" (Robin, 2026-12-24, Shooter): one shot had woken nearly the whole street.
+- **A battle of forty is still one fight, his own, against one to three.** The rest are at each other or stand round without striking, a cut bites the first man fully and the next much less, and signs tell his men from those who hold him. Else "i just end up aoe slashing everything with my sword til they die" (Robin, 2026-12-29, Skargard).
 - **Who hears, who sees and who is called are three numbers with three limits**, and a leash counts a floor three times its height (Shooter).
 - **One he has hurt fights on, also when he stands in the safe place.** Struck from inside it, monsters went home and healed for ever (Drok).
 - **A pause after a fight.** A new pack of wolves came nine seconds after the last; now two minutes of peace (Skargard).

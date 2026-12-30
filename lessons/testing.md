@@ -6,6 +6,8 @@ The rule first, then what happened (the game). How to test: `testing/README.md`.
 
 - **A test that finds nothing is first shown something it must find** (an old version, a fault put in on purpose). 843 pictures of an unseen change were the same (Shooter).
 - **It says how much it looked at.** "No faults in the walls" stood there for a day; no wall had been marked as one (Skargard).
+- **It asks each round whether it still stands where it tries things.** The hero had walked out of the cave, and four in ten of the numbers were nonsense (Skargard).
+- **Every wall is pushed at, not walked past**: sent at it each metre and a half, at a run and in a leap, he found the holes that no walk had (Skargard).
 - **An error in a script is a fault, whatever the last line says.** A run ended "no faults" with a dead script behind it (Skargard). Look for the fault marks in the whole output.
 - **A run that did not come to its end is a fault.** So is one that forgot its faults when it loaded a save (Skargard).
 - **A stand-in that works hides what is missing**: a noise in place of wading, an empty shape in place of a door. Stand-ins write a line in the log.
