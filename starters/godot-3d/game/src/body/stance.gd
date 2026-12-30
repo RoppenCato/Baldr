@@ -8,7 +8,7 @@ extends RefCounted
 ## (Robin, 2026-12-29: the arm is "moving too much when walking/running".)
 static var SIDE := _slab(Vector3(0.95, 0.10, 0.28), Vector3(-0.26, -0.34, 0.90), Vector3(0.29, -0.27, 0.17), {"k": 16.0, "sway": 1.0, "swing": 1.0, "c": true})
 static var SIDEW := _slab(Vector3(0.92, 0.08, 0.38), Vector3(-0.36, -0.16, 0.92), Vector3(0.285, -0.20, 0.19), {"k": 16.0, "swing": 1.0, "c": true})
-static var SIDERUN := _slab(Vector3(0.88, 0.10, 0.46), Vector3(-0.46, 0.06, 0.88), Vector3(0.29, -0.12, 0.20), {"k": 18.0, "swing": 1.0, "c": true})
+static var SIDERUN := _slab(Vector3(0.88, 0.10, 0.46), Vector3(-0.46, 0.06, 0.88), Vector3(0.285, -0.13, 0.25), {"k": 18.0, "swing": 1.0, "c": true})
 static var SIDELOW := _slab(Vector3(0.88, 0.14, 0.45), Vector3(-0.44, 0.10, 0.89), Vector3(0.29, -0.16, 0.19), {"k": 14.0, "swing": 0.6, "c": true})      # and as he sneaks
 static var SIDEHIP := _slab(Vector3(0.92, 0.06, 0.38), Vector3(-0.34, -0.30, 0.89), Vector3(0.34, 1.02, 0.26), {})      # and in a dash: from the ground
 ## While he thrusts with the other hand (Strokes.HELD)
@@ -18,12 +18,12 @@ static var SIDEHURT := _slab(Vector3(0.80, 0.0, 0.60), Vector3(-0.60, 0.0, 0.80)
 ## What he holds is carried, not waved about: low as he stands or walks, no p: the hand stays where the movements have it, and only turns, as far as a wrist goes; the rest goes with the arm (m).
 ## As he runs the hand is by his hip with the thing forward, and has a share of the arm's swing (with): an arm that carries something swings less.
 const LOW := {"y": Vector3(-0.12, -0.42, 0.90), "x": Vector3(0, -0.90, -0.42), "k": 14.0, "m": 0.75}
-const HIGH := {"p": Vector3(-0.33, 1.02, 0.17), "y": Vector3(-0.13, 0.22, 0.97), "x": Vector3(0, -0.97, 0.22), "k": 14.0, "m": 0.80, "e": Vector3(-0.55, -0.45, -0.8), "with": 0.45}
+const HIGH := {"p": Vector3(-0.27, -0.21, 0.27), "y": Vector3(-0.13, 0.22, 0.97), "x": Vector3(0, -0.97, 0.22), "k": 18.0, "m": 0.80, "e": Vector3(-0.45, -0.75, -0.45), "with": 0.6, "cp": true}
 ## Seen through his own eyes he carries them where he sees them: the blade up at the right, the shield's edge low at the left. Higher or nearer is a larger `p.y` or a smaller `p.z`.
 const SEEN := {"p": Vector3(-0.29, 1.20, 0.50), "y": Vector3(0.16, 0.74, 0.65), "x": Vector3(0, -0.66, 0.75), "k": 14.0, "e": Vector3(-0.6, -0.7, -0.3), "bob": 0.5, "sway": 1.0}
 static var SEEN_L := _seen_board(0.42, 1.10, 0.44)
 const UPR := {"p": Vector3(-0.36, 1.06, 0.20), "y": Vector3(-0.04, 0.98, 0.18), "x": Vector3(0, -0.18, 0.98), "k": 14.0, "e": Vector3(-0.7, -0.6, -0.4), "bob": 0.4, "sway": 1.0}
-const UPRUN := {"p": Vector3(-0.36, 0.98, 0.12), "y": Vector3(0.02, 0.30, 0.95), "x": Vector3(0, -0.95, 0.30), "k": 14.0, "e": Vector3(-0.6, -0.2, -0.8), "bob": 1.0}
+const UPRUN := {"p": Vector3(-0.30, -0.36, 0.22), "y": Vector3(0.02, 0.24, 0.97), "x": Vector3(0, -0.97, 0.24), "k": 18.0, "e": Vector3(-0.5, -0.7, -0.5), "with": 0.35, "cp": true}
 const HOPR := {"p": Vector3(-0.36, 1.00, 0.22), "y": Vector3(-0.25, 0.45, 0.86), "x": Vector3(0, -0.88, 0.46), "k": 30.0, "e": Vector3(-0.7, -0.6, -0.4)}
 const OPEN := {"p": Vector3(0.23, 1.10, 0.40), "k": 30.0, "e": Vector3(0.40, -0.9, -0.2)}
 const OUT := {"p": Vector3(0.50, 1.12, 0.22), "k": 34.0, "e": Vector3(0.6, -0.8, -0.2)}
