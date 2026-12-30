@@ -17,6 +17,7 @@ The rule first, then what happened (the game). How a good interface is made: `cr
 - **A new move is tried with every weapon and in both hands' states.** A rune loosed with both buttons could never be loosed with a spear, whose throw has the same buttons (Skargard).
 - **Look with the mouse in screen points** (`screen_relative` in Godot), so it is as quick in every size of window.
 - **A browser keeps some keys**: Mouse 4 goes back, Ctrl+S saves, Ctrl+W shuts the tab and cannot be refused. Refuse what can be, ask before leaving, and give crouch a key that is not Ctrl (Shooter).
+- **In a browser the mouse is asked for first, then the whole screen, and again every third of a second for some seconds.** Asked for the other way round the mouse was refused, and every level began behind "Click to play" (Shooter; mine, from the code, still to be judged on his computer).
 
 ## Signs over things
 

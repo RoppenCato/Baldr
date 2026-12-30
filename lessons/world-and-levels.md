@@ -35,6 +35,7 @@ The rule first, then what happened (the game). How it is done well: `craft/level
 
 - **It may be hard to reach, never hard to recognise.** "In the trunk", in a hotel with six trunks (Shooter). The use key opens it, and it shows.
 - **A clue is judged at its real distance, in its real weather.** The swimmer's bubbles were four white dots from the roof (Shooter).
+- **What he must take or use is drawn, and shines while it can be used, before any line speaks of it.** The words led to a winch's handle that no one had drawn: E answered to a bare wall. "I couldnt tell if there was something to loot, i just looted it" (Robin, 2026-12-30, Shooter). A stand-in may be plain, never unseen; a list of every thing E answers to, each looked at once, finds the rest.
 
 ## Quests and people
 

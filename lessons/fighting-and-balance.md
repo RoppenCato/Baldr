@@ -13,6 +13,7 @@ The rule first, then what happened (the game). How it is done well, with the num
 - **The next foe becomes the target when the target falls**, and one who strikes him while he stands idle becomes it too (Zite2).
 - **A blow meant for one who fell is not passed on to the next man by itself** (Skargard).
 - **After a hard blow both let go.** A car set to its old speed rammed the wall again and again (MrDriver); a foe that stood in him could not be struck.
+- **A first weapon that is good at everything is the only one used.** Fourteen others lay about; "Right now i end up just using the normal pistol as it feels most efficient" (Robin, 2026-12-30, Shooter). Each other one is best at one thing by a table of times at each distance, and what he carries is always in sight, with its rounds.
 
 ## Numbers of foes
 
