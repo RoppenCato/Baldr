@@ -14,6 +14,7 @@ def about(path, what):
     g = Glb(path); j = g.j; A = j['accessors']; tri = lambda m: sum(A[p['indices']]['count'] if 'indices' in p else A[p['attributes']['POSITION']]['count'] for p in j['meshes'][m]['primitives']) // 3; name = os.path.basename(path)[:-4]
     N = [n for n in j['nodes'] if 'mesh' in n]; near = [n for n in N if n['name'].rsplit('.', 1)[-1] not in ('1', '2', 'far')]; far = [n for n in N if n not in near]; o = {'name': name, 'file': '/'.join(path.replace('\\', '/').split('/')[-2:])}
     if name in what: o['what'] = what[name]
+    if not N: o.update(kb=os.path.getsize(path) // 1024, bones=len({c['target']['node'] for q in j['animations'] for c in q['channels']}), movements={q['name']: round(max(A[c['input']]['max'][0] for c in q['samplers']), 2) for q in sorted(j['animations'], key=lambda q: q['name'])}); return o      # movements alone
     B = [A[p['attributes']['POSITION']] for n in near for p in j['meshes'][n['mesh']]['primitives']]; lo, hi = np.min([b['min'] for b in B], 0), np.max([b['max'] for b in B], 0)
     o.update(size=[round(float(v), 2) for v in hi - lo], low=round(float(lo[1]), 2), triangles=sum(tri(n['mesh']) for n in near), kb=os.path.getsize(path) // 1024)
     if far: o['far'] = [tri(n['mesh']) for n in far]

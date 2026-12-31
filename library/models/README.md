@@ -1,6 +1,6 @@
 # Models ready to take: people, beasts, trolls, trees, stones, houses, furniture, weapons
 
-249 models in `.glb`, 61 MB, made for our own games (most for Skargard, a Viking survival game). **Look at the sheets first**, then copy the
+250 models in `.glb`, 65 MB, made for our own games (most for Skargard, a Viking survival game). **Look at the sheets first**, then copy the
 files you want into your game's own folder; never build on the ones that lie here.
 
 | Sheet | Folder | What |
@@ -58,6 +58,19 @@ The hero has 44, the folk 49, among them `drink`, `eat`, `talk`, `greet`, `bless
 
 **Where they come from:** `attack1 attack2 chop mine hit death bow_draw bow_shoot standup` are Mixamo's (Adobe), tidied by us; `block overhead dodge` are ours over Mixamo's
 stance; all the rest is ours, written with `library/tools/sculpt/`. Robin's word (2026-12-29): "It is ok to use the mixamo things that are good."
+**Borrowed ones, free for any use:** `figures/borrowed.glb` (1.6 MB, bones and 84 movements, no body) is Quaternius' Universal Animation Library 1 and 2, the free parts (CC0), laid on our bones by `library/tools/sculpt/borrow.py`. Onto a figure, those you want and no more (in `library/tools/sculpt/`):
+`python -c "from moves import *; b = Figure('../../models/figures/borrowed.glb'); f = Figure('your.glb'); lend(b, f, ['Walk_Carry_Loop', 'Farm_Harvest']); f.save('out.glb')"`
+
+| For | Movements | |
+| --- | --- | --- |
+| Work | `Farm_Harvest Farm_PlantSeed Farm_Watering Fixing_Kneeling Push_Loop Walk_Carry_Loop TreeChopping_Loop Chest_Open PickUp_Table Interact Consume` | carrying is made for 0.65 m a second, pushing for 0.3 |
+| Rest and talk | `Sitting_Enter Sitting_Idle_Loop Sitting_Talking_Loop Sitting_Exit LayToIdle Idle_Loop Idle_Talking_Loop Idle_FoldArms_Loop Idle_No_Loop Yes Idle_Rail_Loop Idle_Rail_Call Idle_Torch_Loop Idle_Lantern_Loop Idle_TalkingPhone_Loop Dance_Loop` | `Rail`: leaning on a rail, a counter |
+| Going | `Walk_Loop Walk_Formal_Loop Jog_Fwd_Loop Sprint_Loop Crouch_Fwd_Loop Crouch_Idle_Loop Swim_Fwd_Loop Swim_Idle_Loop Zombie_Walk_Fwd_Loop` | 1.0, 1.0, 5.4, 8.3, 0.75, swimming 2.2, the dead 1.05 m a second |
+| Leaps and rolls | `Jump_Start Jump_Loop Jump_Land NinjaJump_... Roll Slide_Start Slide_Loop Slide_Exit ClimbUp_1m` | a roll 5 m in 1.5 s, a slide starts with 4 m in 0.8 s, up a metre in 0.67 s |
+| Fighting | `Punch_Jab Punch_Cross Melee_Hook Sword_Regular_A _B _C (with _Rec, the way back) Sword_Regular_Combo Sword_Heavy_Combo Sword_Dash Sword_Block Sword_Attack Shield_... OverhandThrow Hit_Chest Hit_Head Hit_Knockback Death01` | long on the way: play them quicker, or take ours |
+| Others | `Spell_Simple_... Pistol_... Driving_Loop Zombie_Scratch Zombie_Idle_Loop` | |
+
+They do not know our closed fist nor a haft in both hands, and a cloak's bones stand still in them (bent over he has it straight out behind): let the game hang the cloak. Looked at in pictures and measured, not yet in a game.
 **More of Mixamo's:** Robin downloads them himself, signed in as himself (FBX for Unity, without skin, 30 a second); the AI never signs in anywhere. Or write one: `craft/animation.md`.
 
 ## When a file is too heavy or too light

@@ -12,6 +12,7 @@ numpy) for making shapes, plain Python with numpy and Pillow for movements and p
 | `parts.py` | boards, logs, ropes, cobbles, leaves, needles, fur, bark, the dark in the corners (`ao`), `lash` and `grip` for hafts | |
 | `glb.py` | reads and writes `.glb`: `still()` for things, `figure()` for bodies, weights reckoned (`weigh`) | |
 | `moves.py` | poses in metres and degrees to a movement in the file; `lend()` gives one figure another's movements | its first lines tell how a pose is written |
+| `borrow.py` | movements of Quaternius' free library (Unreal's bones) on ours; so `figures/borrowed.glb` was made | `python borrow.py UAL1_Standard.glb hero.glb out.glb only=Push_Loop` |
 | `gait.py` | walks and runs whose feet stand still on the ground, for man and beast | `python gait.py hero.glb out.glb` |
 | `fight.py` `people.py` `beasts.py` | the poses of blows, of daily life, of seven beasts: change a number, run, look | `python fight.py hero.glb out.glb only=cut` |
 | **`look.py`** | **pictures of anything:** from six sides, a movement in moments, a folder of things | `python look.py time hero.glb cut out.png hold=R:sword.glb` |

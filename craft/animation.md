@@ -97,8 +97,8 @@ In the engine, each frame, in this order: the clip (mixed) · hips and feet to t
 5. `python measure.py out.glb name`: a foot below the ground, sliding, a loop that jumps.
 
 **Mixamo's** are good for whole-body work (chopping, mining, drawing a bow): Robin downloads, signed in as himself. Take out the travel, cut what is before and after, check the wrists with our tools in them. Ours are better for quick blows, because the time is ours.
-**Quaternius' Universal Animation Library 1 and 2** (quaternius.com, itch.io; free for any use, CC0): the free "Standard" parts have 45 and 42 movements (going in eight directions, crawling, swimming, sitting; carrying, sword, throwing, sliding, sowing, harvesting), as FBX and GLB, with and without travel. No sign-in, so good for a quick concept.
-Said to fit Mixamo's skeleton; not tried by us yet (2026-12-31). itch.io's `robots.txt` keeps its download addresses from robots: **Robin fetches the two files**, 15 and 17 MB. They are other people's style: our times, our rules above, and `lend()` before they go into a game he keeps.
+**Quaternius' Universal Animation Library 1 and 2** (quaternius.com; free for any use, CC0): the 84 movements of the free parts lie on our own skeleton in `library/models/figures/borrowed.glb` (Robin fetched the files, 2026-12-31). Which are good, their speeds and how to put them on a figure: `library/models/README.md`.
+Tried on the hero and the folk: all fit, the walks go round without a jump. Good for a quick concept and for what we have not made (sowing, harvesting, carrying, sitting down, pushing, swimming, punching); for blows and for a game that is kept, ours come first: theirs wind up long (a sword blow 0.4 to 2 s) and **must not make him wait** (rule 8). Their other files, with more movements, cost money: ask Robin.
 `lend()` puts any movement of one figure on another with the same bones.
 
 ## Judging what cannot be watched
