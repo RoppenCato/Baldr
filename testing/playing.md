@@ -62,6 +62,7 @@ For each thing the player can do, a table: across, what can happen in its middle
 | the thing gone: felled, burnt, taken by another | what was on it, what pointed at it |
 
 Each way to lose or die, once in each level, and its words read. Then the order: do a later thing first, a quest's deed before the quest is given, give the thing away and come to deliver it. Then **wrong hands**: every key while every board is open; two keys at once; a hold let go outside.
+**A test that fails one time in three is not a flaky test until you know why**: print all it stood on in that moment, run it six times side by side, compare a bad run with a good one. Once it was the game (a click swallowed by a villager 29 m behind), once the test (it took whoever stood nearest, and he was only passing by).
 Then **again and again**: in and out of cave, house, boat, board, load, up to 80 times; whole years; count nodes, memory and what lies about.
 
 ## 7. The save

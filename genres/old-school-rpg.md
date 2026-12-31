@@ -186,6 +186,8 @@ The survival game's: `craft/movement-and-physics.md`, `craft/camera.md`, `craft/
 - Run 5.0 m/s, no breath for running; breath or mana only for skills and the dodge. (4.4 suits a wood; fields want a little more. Not felt yet.)
 - The eye a little higher and farther, 7.5 m, to see the camp; the wheel from 3 to 12. It never turns by itself.
 - A light pull of the blow towards the nearest foe within 40 degrees of his look; Tab holds one, or nothing does. He aims with his body, not with a cursor.
+- **Or the classic way, a foe chosen and an attack that goes on by itself** (Robin, 2026-12-31, for Zite World: "normal world of warcraft combat"). A right click on a foe begins it, a left click only chooses; out of reach it waits without a word and begins as he gets there; it goes by the weapon's speed, **and no timer is shown** (we drew one: "I dont want that visually"). When his foe falls it goes on with the next that already fights him. A caster's wand or staff shoots between spells and never delays one. Its sounds are heard for hours: groans and cries at small blows only now and then.
+- **Tell a click from a turn of the eye as the button comes up**: held under 0.24 s, or under 0.4 s and hardly drawn (mine, not felt yet). A click on somebody too far off to speak to is a click on nothing, or it seems lost.
 - Blows reach two or three foes from the start. Fields are for many, bosses for one.
 - Killing pauses are short (`craft/fighting.md`): with ten kills a minute a long one is a stutter.
 

@@ -23,6 +23,7 @@ For people and beasts in 3D first, drawn ones at the end. Blows as play: `fighti
 | point | 2 to 40 ms |
 
 The blade trails 30 to 70 degrees behind the hand and whips through. The weight goes over the front foot **before** the blade lands. The edge leads. Afterwards the body gives (knees, chest) and only then comes back. A heavy blow goes further back and is held a moment, never slower through.
+**A blow is measured from the feet up before it is shown** (Robin, 2026-12-31, liked the survival game's and not the new ones, which turned hips and chest just as far): a step of about 30 cm into the first blow, the hips carried 35 cm forward and 15 down, the back heel rising, each blow beginning where the last one ended. The ones he turned down stepped 4 to 13 cm.
 **The free hand works too**: back as the other goes forward, or on the shaft.
 
 **Joints do not go everywhere:** a wrist over or under 50 degrees, towards the thumb 28, towards the little finger 40; an elbow works between 66 and 113 in a blow. A hand turned past it looks broken at once.
