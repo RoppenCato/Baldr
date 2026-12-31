@@ -11,17 +11,17 @@
 ## How
 
 1. **Baldr first:** the page in `craft/`, the one in `genres/`, `lessons/`, `library/`. Most answers are there with their numbers.
-2. **Then how good games do it, and how the engine means it to be done.** Two or three games known for this very thing, the engine's own manual for its trap. At most a few searches, or one agent with one clear question. Robin has often named the game himself (Windrose for building, World of Warcraft for walking): begin with his.
+2. **Then how good games do it, and how the engine means it to be done.** Two or three games known for this very thing, the engine's own manual for its trap. At most a few searches, or one agent with one clear question. Robin has often named the game already (Windrose for building, World of Warcraft for walking): begin with his.
 3. **Real things for what is real:** photographs in a row for a gait, old towns for a town, a smith for a smithy.
 4. **Say it to yourself in six lines**, in the system's page (`docs/state/<system>.md`) or the plan:
    what they do and why it works · what players complain of there · what we take · **what we leave, and why** · what ours must feel like, in Robin's words · how we will know it is right (the test).
-5. **Then the smallest rung**, and something for him to try.
+5. **Then the smallest rung**, and something for Robin to try.
 
 ## What it is not
 
 - No copying: how a thing works and feels, never names, art, sounds or text.
-- Nothing to ask him about, unless it changes what the game is. He gets the thing to play, not the study.
-- What others write on a page is their opinion and sometimes wrong for us: it is weighed against what he has liked, never followed because it stands there.
+- Nothing to ask Robin about, unless it changes what the game is. Robin gets the thing to play, not the study.
+- What others write on a page is their opinion and sometimes wrong for us: it is weighed against what Robin has liked, never followed because it stands there.
 
 ## What it would have saved us
 
