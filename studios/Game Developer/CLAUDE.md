@@ -37,7 +37,7 @@ How the studios and Robin work together is in `..\CLAUDE.md`; read it with this 
 | "work while I sleep" | `long-session` |
 | something learnt that would serve any game | `harvest` |
 
-Before a **kind** of work begins (light, a creature, fighting, menus, a village, putting it online), read its page in Baldr: the table in `C:\dev\Baldr\GUIDE.md`, part C. Before the first: `C:\dev\Baldr\lessons\start.md`.
+**Before a system this game has not had: `C:\dev\Baldr\craft\looking-first.md`**, a quarter of an hour on how good games solve it, six lines in its state page, then the smallest rung (Robin, 2026-12-31). Before a **kind** of work begins (light, a creature, fighting, menus, a village, putting it online), read its page in Baldr: the table in `C:\dev\Baldr\GUIDE.md`, part C. Before the first: `C:\dev\Baldr\lessons\start.md`.
 
 ## Every day
 

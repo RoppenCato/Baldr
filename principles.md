@@ -11,7 +11,8 @@ A game may add its own in its brief; it does not drop these without Robin's word
 4. **A checklist for each chapter**: every item goes Built, then Checked by Robin; a change to it opens it again. "What's next" has an answer at any time.
 5. **A list that can be worked through alone** while he is away, and a report at the end: what was done, what was tried, what waits for him. Several things agreed are all built, tested and
    told of once (Robin, 2026-10-23).
-6. **Big systems as a ladder**: the smallest case first, its faults mended, then the next size, each rung with a way to try it.
+6. **Look before building** (Robin, 2026-12-31): before a system this game has not had, a quarter of an hour on how good games solve it (`craft/looking-first.md`). Then
+   **big systems as a ladder**: the smallest case first, its faults mended, then the next size, each rung with a way to try it.
 7. **Big art and any song come in threes** (Robin, 2026-11-04): a look, a hero, a title, a main creature, a theme: three truly different ones, he picks, the pick is finished. Not a button or a stone.
 8. **Undecided ideas have a place** (`docs/idea-bank.md`), never the brief.
 9. **Work is split where it can be** between agents with files of their own (Robin, 2026-12-29: "split up work and make it more efficient"). One puts it together and checks it: a report is no proof.
@@ -31,7 +32,7 @@ A game may add its own in its brief; it does not drop these without Robin's word
 
 ## What Robin likes, unless the game says otherwise
 
-- **Handling first.** Smooth and snappy as in World of Warcraft; things turn smoothly to any heading, never in fixed steps. The camera is the player's: it never moves by itself, and never shakes (no screen shake, ever).
+- **Handling first** ("its most important gameplay feels responsive and snappy", Robin, 2026-12-31). No movement, however fine, makes him wait. Smooth and snappy as in World of Warcraft; things turn smoothly to any heading, never in fixed steps. The camera is the player's: it never moves by itself, and never shakes (no screen shake, ever).
 - **A blow is felt**: a short pause, a flash, a push, a sound. The whole body moves; a back is never stiff; what dies falls with weight.
 - **Reward, do not punish.** No meters that drain and hurt, no repair chores. Being prepared gives an advantage; being unprepared is only the plain state.
 - **Few words, subtle guidance.** No walls of text, no tutorials; quests are short, there are hints, each gives something that makes sense. The map is not cluttered. Looting is instant.

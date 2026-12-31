@@ -62,13 +62,14 @@ open them: a new chat in the studio's folder, "You are <Name>, AD. Read CLAUDE.m
 `summary_template.md`, filled in.
 
 ### 9. Then the work
-Chapter by chapter. Before a kind of work begins, read its page (the table in C). Split what can be split between agents (`communication/agents.md`), test as `testing/README.md` says,
+Chapter by chapter. Before a kind of work begins, read its page (the table in C); before a system the game has not had, look how good games solve it (`craft/looking-first.md`, a quarter of an hour). Split what can be split between agents (`communication/agents.md`), test as `testing/README.md` says,
 and give him something to play at the end of every round.
 
 ## C. The page for the job
 
 | The job | Read |
 | --- | --- |
+| a system this game has not had, or one he has turned down twice | `craft/looking-first.md` |
 | choosing an engine, a computer or a phone or both | `engines/README.md`, `platforms/` |
 | the look, a picture that is not good yet | `craft/art.md`, `craft/look-of-the-world.md` |
 | light, night, mist, colours that came out wrong | `craft/light.md` |

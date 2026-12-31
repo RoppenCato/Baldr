@@ -11,7 +11,8 @@ For people and beasts in 3D first, drawn ones at the end. Blows as play: `fighti
 5. **No two sides alike, no two times alike.** Two arms in the same pose are a doll.
 6. **Slow in, fast through, slow out.** The blow takes 0.1 s, what comes before and after takes the rest.
 7. **Snappy comes from the start, not from speed.** The first frame after the press already shows the new pose beginning. A sword blow done in 0.26 s was "comically fast, spasmic"; "this feels good": 0.11 up, 0.4 for the blow, 0.2 back (Robin).
-8. **The eyes go first, then the head, then the body.** In a turn, at a sound, before a step.
+8. **No movement makes him wait** (Robin, 2026-12-31: "Like in games where theres a stop animation when you walk it can feel like "running in water" or something. Its best if its snappy."). Setting off, stopping and turning are drawn over what the body does already: speed and heading change at the press, as if the movement were not there, and any key breaks it off. Measured: from the press to his full speed, and from letting go to standing, with it and without; the same to the frame, or it goes.
+9. **The eyes go first, then the head, then the body.** In a turn, at a sound, before a step.
 
 ## Order in a stroke, measured
 
@@ -96,6 +97,8 @@ In the engine, each frame, in this order: the clip (mixed) · hips and feet to t
 5. `python measure.py out.glb name`: a foot below the ground, sliding, a loop that jumps.
 
 **Mixamo's** are good for whole-body work (chopping, mining, drawing a bow): Robin downloads, signed in as himself. Take out the travel, cut what is before and after, check the wrists with our tools in them. Ours are better for quick blows, because the time is ours.
+**Quaternius' Universal Animation Library 1 and 2** (quaternius.com, itch.io; free for any use, CC0): the free "Standard" parts have 45 and 42 movements (going in eight directions, crawling, swimming, sitting; carrying, sword, throwing, sliding, sowing, harvesting), as FBX and GLB, with and without travel. No sign-in, so good for a quick concept.
+Said to fit Mixamo's skeleton; not tried by us yet (2026-12-31). itch.io's `robots.txt` keeps its download addresses from robots: **Robin fetches the two files**, 15 and 17 MB. They are other people's style: our times, our rules above, and `lend()` before they go into a game he keeps.
 `lend()` puts any movement of one figure on another with the same bones.
 
 ## Judging what cannot be watched
