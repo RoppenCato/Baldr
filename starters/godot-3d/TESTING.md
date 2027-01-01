@@ -31,6 +31,7 @@ Every window is out of sight and silent, and a player's saves are never touched.
 | `sounds` | every file opens, every name asked for in `src/` exists, rain, night and fire are heard |
 | `fingers` | the phone: stick, turning, round buttons, belt, boards |
 | `worlds` | every kind of land made, left and made again |
+| `grass` | the grass in its tiles is the same, point against point, as in one shape (`n=60 weather=storm`); `each=30` reckons every blade without a picture, `ms=3` what it costs |
 | `monkey` | presses everything at random: `minutes=10 seed=3`. An hour: `MOST=300 T=320 sh tools/play.sh monkey C:/folder minutes=60` |
 | `frames` | frames a second, the slowest hundredth, the card, our own code; real time. The card must be free |
 | `report_test` | a report from a made voice file: `voice=C:/voice.wav`. **It never opens the microphone; no test may** |

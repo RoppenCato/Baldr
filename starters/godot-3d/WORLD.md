@@ -96,6 +96,9 @@ What this code taught us:
 - **Smoke from one roof in three.** From every roof it stood like pillars over the town.
 - **Patches of ground end torn, never round**, and none begins right at a shore: there it is sand that ends the grass.
 - **What comes between the eye and him thins out in dots** (`FADE`), so the eye never has to jump forward. It costs nothing.
+- **Grass is dealt into tiles** (`small.gd`, 5 by 5 round the eye, 4 by 4 in the low picture; flowers, leaves, twigs and pebbles too), each with true bounds, so that what is behind him is not drawn. The shader still places each blade, by the number it carries in its custom data
+  (in two halves, for the low picture packs them as half floats). **Who makes a blade taller in the shader, or lets it lean further, makes the bounds wider too** (`side`, `leans`, `up`: the numbers `_grass` and `_small` give to `_lay`) and runs `tests/grass.gd` with `weather=storm`;
+  how far it is seen (`GONE`), the square (`SPAN`) and a land's own `high` are followed by themselves.
 
 ## What it costs
 
@@ -114,6 +117,9 @@ busy, the same places took 14 to 29. The world's own code takes 0.3 ms a frame. 
 | `snow` | 6.5 | 1.6 | 1.4 | 1.2 | 1.3 |
 | `desert` | 5.4 | 0.6 | 2.8 | 1.6 | 0.7 |
 | `flat` | 4.1 | 0.3 | 2.1 | 0.6 | 0.2 |
+
+The grass column is from when it was one shape. **In tiles** it costs 0.5 to 1.3 ms less looking level or down and 0.8 to 2.1 less looking up, for some 70 more things drawn (measured 2027-01-01 at each land's start, shape and tiles in turn: `tests/grass.gd ms=3`). What is left of it, looking level:
+meadow 1.9 ms, coast 1.7, autumn 1.6, vale 1.5, dark forest 1.4, flat 1.0, desert 0.8, snow 0.5.
 
 What is left when all these are taken away is the sky, the land and above all the trees near the eye: a spruce a few metres off fills the picture with cards that lie over each other.
 
@@ -137,7 +143,7 @@ weather and town. **What is lost:**
 - all lamps and fires but the three nearest; their smoke
 - three quarters of the grass, and the small things in it; the fine shape of trees (their leaves are larger and fewer); how things melt from one shape into the next
 
-It draws 0.7 to 0.9 million triangles in 140 to 250 calls at 412 by 915, 2 million at 1600 by 900. **Not tried on a real phone or in a browser**, only in that renderer on this computer.
+It draws 0.7 to 0.9 million triangles in 140 to 250 calls at 412 by 915, 2 million at 1600 by 900 (since the grass is in tiles 0.15 to 0.25 million less, in a dozen calls more). **Not tried on a real phone or in a browser**, only in that renderer on this computer.
 
 **The trap in it:** the Compatibility renderer reckons in the colours of the screen, the full one in linear light. The same shader came out much too dark. `Shade._lower()` rewrites every shader for it: no
 engine light, our own sum, turned to screen colours at the end. So **make every material by `Shade.file(path)` or `Shade.make(...)`**, never by `load()`, and keep `NORMAL` and the name `vW` (the place in the

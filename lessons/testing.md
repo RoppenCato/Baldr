@@ -4,7 +4,7 @@ The rule first, then what happened (the game). How to test: `testing/README.md`.
 
 ## Green, and broken
 
-- **A test that finds nothing is first shown something it must find** (an old version, a fault put in on purpose). 843 pictures of an unseen change were the same (Shooter).
+- **A test that finds nothing is first shown something it must find** (an old version, a fault put in on purpose). 843 pictures of an unseen change were the same (Shooter). And it looks often enough: bounds of the grass a metre too narrow showed in one picture of sixty, in none of the first 24 (Skargard).
 - **It says how much it looked at, and nothing looked at is a fault.** "No faults in the walls" stood there for a day; no wall had been marked as one (Skargard). A walk to 120 places skipped every town whose ways were not written and said "no faults, 0.0 minutes of play"; it stood as passed in two rounds, and the first true run found a stair in the first camp that nobody could climb (Zite World). Read the time and the count, not only the verdict.
 - **What he double-clicks is run as he runs it, from a fresh copy of the repo.** Every test found the engine by a script of its own; `Play.bat` had another list and would have ended in "No Godot found" (Zite World). Put `echo` before its last step and run it.
 - **The tries by which a number was tuned do not prove it.** Fresh tries, on one version, when all numbers stand still (Zite World).

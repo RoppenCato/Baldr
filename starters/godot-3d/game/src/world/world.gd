@@ -263,6 +263,7 @@ static func step(dt: float, eye_: Vector3) -> void:
 	Sky3.tick(dt)
 	_parts.things.tick(eye, jump)
 	Brush.tick(dt, walkers)
+	_parts.small.look(eye)
 	Small.tick(walkers)
 	_parts.lamps.tick(dt, eye)
 	if dt > 0.0: Pace.tick(dt)
