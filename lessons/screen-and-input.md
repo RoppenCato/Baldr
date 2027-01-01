@@ -10,7 +10,7 @@ The rule first, then what happened (the game). How a good interface is made: `cr
 - **Keys are dropped when the window loses the keyboard**, or he walks on by himself (Skargard, FapleGlory). A button let go while the picture was dark went on striking (Skargard): what is up is read, not remembered.
 - **A button changes the state from the state, never from what the screen last drew.** Two quick presses on "+" counted once (Drok).
 - **One press too many must not cost.** After the last line one more E began the same talk again; a press sold his only axe two kilometres from home. A short pause after a talk; a merchant sells back what he bought today at the same price (Skargard).
-- **When several things could take E, the one he looks at wins**, and before that whoever has something to say to him. "Pull the grass" came before the man with a "!" over his head (Skargard).
+- **When several things could take E, the one he looks at wins**, and before that whoever has something to say to him, **but only when he has turned to that one**. "Pull the grass" came before the man with a "!" over his head; then a woman with a "!" answered for the pot he stood looking into (Skargard).
 - **The use key needs an open way to the thing.** "Sleep" and "Open" were offered through the wall of a house (Skargard).
 - **A button on a layer that lets presses through must ask for its own** (`pointer-events: auto`). One never took a tap for a month, while `button.click()` in the tests worked each time. Press at its place; `document.elementFromPoint` there must be the button (MrDriver).
 - **Before two ways of doing a thing go on a switch, ask whether both can work at once.** Tap and stick did (Robin, 2026-11-20, Drok).

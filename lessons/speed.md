@@ -26,6 +26,7 @@ The rule first, then what happened (the game). How it is measured: `testing/look
 - **A place ten times the size is made in squares round the eye and let go behind it** (MrDriver: 6.2 million triangles and 1.3 GB at once). Everything that picked "a random street" must then pick a near one.
 - **What stands by the hundred thousand is not kept but found from its square's number** (MrDriver: 245,000 mangroves in no file).
 - **One huge area gets a grid of its own**: the sea was one shape of 3,000 corners, asked by every tree (MrDriver).
+- **What follows the eye as one shape with endless bounds is never left out.** Grass placed by its shader, one shape right round him: the card went through five million triangles in every picture, also when he looked straight up (Skargard). Deal it into tiles: `craft/look-of-the-world.md`, "Grass and small things".
 - **Each lamp with a shadow draws all it shines on again, six times.** A village as one mesh of 687,000 points cost 25 ms, house by house 8 (Skargard).
 
 ## Heavy

@@ -15,6 +15,7 @@ The rule first, then what happened (the game). How to test: `testing/README.md`.
 - **A stand-in that works hides what is missing**: a noise in place of wading, an empty shape in place of a door. Stand-ins write a line in the log.
 - **Both sides of a rule are measured from where the rule holds them.** A test compared a thing with a copy of itself (FapleGlory).
 - **The test stands in the world the player has.** Its sky stood at nine in the morning, so every night raid was tested in daylight (Skargard).
+- **A part that several places use is tested in each of them after a change**, not only where the change was wanted. The villages were green, and a camp that ran on the same code stood empty (Skargard).
 - **The build is not a start.** It packs the data and does not run it (Shooter): start the game and load every level.
 - **Numbers printed with their names are read by somebody.** Vitest hides what a passing test prints: `silent: false` (Drok).
 

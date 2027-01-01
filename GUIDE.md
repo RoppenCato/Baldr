@@ -81,6 +81,7 @@ and give him something to play at the end of every round.
 | too easy, too hard, too slow | `craft/balance.md` |
 | menus, the bag, maps, text | `craft/interface.md` |
 | lands, villages, levels, houses one builds | `craft/level-design.md`, `craft/building.md` |
+| people who live in a village, a town, his own home | `craft/daily-life.md` |
 | people, quests, words | `craft/story.md` |
 | a sound, a song | `craft/sound.md`, `craft/music.md`; first look in `library/sounds.html` |
 | something is wrong, slow or feels off | `testing/README.md`, the topic in `lessons/` |

@@ -36,6 +36,9 @@ In Godot most of this runs in `starters/godot-3d/game/src/world/`; in a browser 
 - **Blades in tufts, by instances**, higher in lush patches and by the foot of things; root dark, tip light; the colour is the ground's own at the foot, so there is no seam.
 - **Each blade thins to nothing at a distance of its own**, spread over some 40 m. All at one distance is a circle that walks with him (Robin's "invisible circle").
 - **Gusts go over it** as bands, slow. It bends from his legs and nothing else of it follows him; none stands right before the eye.
+- **Dealt into tiles** (Skargard, `small.gd`, `Row`; the Godot starter still lays it as one shape). Each blade's own number says which tile it is in, and a tile has a fixed place in the world, with true bounds: as low and high as the land is there, and as far out as a blade leans in the hardest wind. What is behind him is then left out.
+  In a tile the blades lie in order, those seen from farthest off first, and of a tile some way off only the first so many are drawn. Bounds change only when the eye crosses a tile's line. At 3440 by 1440 it gave 0.6 to 1.2 ms of 8 to 11 looking level and 1.4 to 1.6 looking up, for some 70 more things to draw.
+  **The proof that it is the same grass:** stop the clock, draw the same eye the old way and the new, point against point; and the old way once in reverse order, to learn what the order alone changes. Count triangles too: milliseconds lie on a shared card.
 - **Flowers in patches of one kind**, not mixed one by one. Ferns in shade, heather on dry ground, reeds in water.
 - **Loose things:** twigs, cones, pebbles, leaves under trees. Cheap, and the ground stops being a carpet.
 

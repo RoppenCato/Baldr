@@ -57,6 +57,7 @@ What makes a deed visible. The section on magic is from two games seen from abov
 - **In 2D:** ten pictures at 12 a second, three colours inside each other. A flame of two pictures: "They are static and look ugly." (Robin)
 - **Smoke** is the sky's colour, not grey: puffs that rise, widen, go with the wind and thin out; its foot lit by the fire at night. From a roof all day: the best sign of life in a village.
 - **It gives light** that flickers by less than a tenth (`lamps.gd`), no two alike. A fire that lights nothing is a sticker.
+- **A drawn line shows through smoke.** The line is found from depth, and smoke writes none: trees behind it were gone and their outlines stood there alone. Skargard draws the same puffs once more (`smoke_veil.gdshader`): nothing of them is seen, but they add to the picture's fourth channel, which nobody else uses, how much they hide, and the line sinks by that. Not in the starter yet.
 - Lower under a kettle, thinned out when it stands close before the eye.
 
 ## Lightning

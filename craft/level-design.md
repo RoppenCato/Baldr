@@ -61,7 +61,7 @@ Written as **parts**: each has a sentence of what is to be done, what makes it d
 - **One winding road**, narrow at the ends and wide in the yard; ragged edges; a worn step at every door.
 - **Not a ring of houses in clean grass**: a woodpile, a cart, washing, a bench by the wall, trodden earth, hens.
 - **Fences follow the land** in angled runs, never a square (Robin, 2026-11-30).
-- **People have a day**: work, the fire, the bed; one is in the wrong place. 3 to 5 on a farm, 10 to 15 in a village.
+- **People have a day**: work, the fire, the bed; one is in the wrong place. 3 to 5 on a farm, 10 to 15 in a village. How they fill it: `craft/daily-life.md`.
 - A town is checked against pictures of real old towns; it climbs, its lanes bend, its walls are thick.
 
 ## Inside
